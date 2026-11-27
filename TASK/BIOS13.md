@@ -1,6 +1,6 @@
 # BIOS13 — Querdokumente der drei Audits: COMPATIBILITY, MEM12, Ledger, Vergleichsregel, ERRATA, Waechter
 
-Status: PARKED (2026-11-11) | Priority: P3 | Reason: owner pre-start check 2026-10-31: pure doc/ledger maintenance, no program, no open fix | Reopen: an open fix or a program needs the maintained entries
+Status: OBSOLETE (2026-11-27) | Priority: P3 | Reason: owner 2026-11-27: documentation-only ticket; items 1-7 corrected earlier, the last stale cites by SPEC07 (95eddbb26), docs/analysis/bios-parked-review-2026-11-20.md | Target: SPEC07
 
 Migrated (owner batch 9, 2026-11-11), evidence: TASK/BIOS13.md status line: GEPARKT 2026-10-31 (Anwender, Vor-Start-Pruefung: reine Doku-/Ledger-Pflege, kein Programm, kein offener Fix)
 
@@ -53,3 +53,6 @@ Dokument- und Regelbefunde, die keiner Funktion gehoeren (alle S4, MEASURED; Bel
   Modul- und `setexc`-Kommentare neu geschrieben.
 - Punkt 7 ist [TOOL16](TOOL16.md).
 
+## Status history
+
+- 2026-11-27: set to OBSOLETE by `cargo xtask set-status` (was "Status: PARKED (2026-11-11) | Priority: P3 | Reason: owner pre-start check 2026-10-31: pure doc/ledger maintenance, no program, no open fix | Reopen: an open fix or a program needs the maintained entries")

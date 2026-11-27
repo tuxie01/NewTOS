@@ -1,6 +1,6 @@
 # XBIOS07 — Spec und Doku der Zeichengeraete/Tastatur widersprechen Messung und Code
 
-Status: PARKED (2026-11-11) | Priority: P3 | Reason: owner pre-start check 2026-10-31: doc correction without a user | Reopen: a user needs the corrected doc
+Status: OBSOLETE (2026-11-27) | Priority: P3 | Reason: owner 2026-11-27: documentation-only ticket; points 1-5 corrected earlier, the three remaining statements by SPEC07 (95eddbb26), docs/analysis/bios-parked-review-2026-11-20.md | Target: SPEC07
 
 Migrated (owner batch 12, 2026-11-11), evidence: TASK/XBIOS07.md status line: GEPARKT 2026-10-31 (Anwender, Vor-Start-Pruefung: Doku-Korrektur ohne Nutzer)
 
@@ -56,3 +56,6 @@ Status: **GEPARKT** 2026-10-31 (Anwender, Vor-Start-Pruefung: Doku-Korrektur ohn
 - Entscheidung fuer [XBIOS05](XBIOS05.md) (`Bconmap`-Profil): Optionen in
   `2c-bconmap.md`, „NewTOS implementation notes“.
 
+## Status history
+
+- 2026-11-27: set to OBSOLETE by `cargo xtask set-status` (was "Status: PARKED (2026-11-11) | Priority: P3 | Reason: owner pre-start check 2026-10-31: doc correction without a user | Reopen: a user needs the corrected doc")
