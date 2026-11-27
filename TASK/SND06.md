@@ -41,8 +41,10 @@ die funktionen abzudecken die der PI mit sich bringt. Allerdings dokumentiert").
 ## Acceptance
 
 - The four calls answer as the pinned oracle in the tosdump cases (register read-back, `Dosound` pointer return).
-- A test program plays a tone through `Giaccess` and through `Dosound` on the real Pi (owner's ear), mixed with or
-  beside DMA sound as decided.
+- The bell (`Bconout(2,7)` with `conterm` bit 2) and the key click (`conterm` bit 0) sound at the jack on the real
+  Pi (owner's ear), also while DMA sound plays; a tone written through `Giaccess` or `Dosound` is not played
+  (ADR-012 amendment 2026-11-27). Reworded by the owner 2026-11-27 after option A+E; the old line asked for a tone
+  through `Giaccess` and `Dosound`.
 - `docs/COMPATIBILITY.md` and `docs/DEVIATIONS.md` state what conforms and what is extension.
 
 ## Not in this ticket
