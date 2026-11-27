@@ -132,7 +132,8 @@ low 16 bits after a `baud`-only call, but the canonical query is `baud == -2`.
     last ambiguity: contract = sign-extended, implementation = zero-extended
     until fixed.
   - **Which register bytes** the oracle returns is a per-machine device
-    parameter (next section), separate from the extension rule.
+    parameter (next section), separate from the extension rule. NewTOS follows
+    the TT/MFP profile (owner 2026-10-30, "NewTOS implementation notes").
 
   | m68k stack | AArch64 reg | Name    | Type / size |
   |------------|-------------|---------|-------------|
@@ -218,7 +219,8 @@ low 16 bits after a `baud`-only call, but the canonical query is `baud == -2`.
   `datamask` (`:830`), `wr5` (`:832`). Field offsets: see
   `docs/api/structures/iorec.md` (`extiorec`: `baudrate` m68k 28 / LP64 48,
   `flowctrl` 29 / 49, `ucr` 30 / 50, `datamask` 31 / 51).
-- **NewTOS today:** the shadows `RS_*` are private statics
+- **NewTOS today (the decided fix writes `baudrate`/`flowctrl` only, see
+  "NewTOS implementation notes"):** the shadows `RS_*` are private statics
   (`tos-api/src/xbios/system.rs:235@RS_BAUD`..`:239@RS_TSR`); the record at
   `Iorec(0)` is **not** updated (it keeps the power-up line
   `tos-api/src/xbios/iorec.rs:154@AUX_LINE`) — a gap, XBIOS06 sub-point
@@ -325,14 +327,77 @@ low 16 bits after a `baud`-only call, but the canonical query is `baud == -2`.
 
 ## NewTOS implementation notes
 
-**XBIOS06 status (2026-10-30), facts only:** NewTOS keeps private shadows
-(`tos-api/src/xbios/system.rs:235@RS_BAUD`, `:237@RS_UCR`, `:238@RS_RSR`,
-`:239@RS_TSR`), does not touch the PL011 in `rsconf`
-(`tos-api/src/xbios/system.rs:254@rsconf`), does not write the `Iorec(0)`
-record, returns zero-extended, and starts with the register image
-`0x88010100` (TSR `0x01`). The register-byte profile (TT-like `0x81`,
-Falcon-like `0x00`, or own) is an open owner decision; see
-`docs/analysis/xbios06-rsconf-profile-2026-10-30.md`.
+**XBIOS06 status at main `8916b8e67` (re-checked 2026-11-27), facts only:**
+NewTOS keeps private shadows (`tos-api/src/xbios/system.rs:235@RS_BAUD`,
+`:237@RS_UCR`, `:238@RS_RSR`, `:239@RS_TSR`; `RS_FLOW` `:236`), does not touch
+the PL011 in `rsconf` (`tos-api/src/xbios/system.rs:254@rsconf`), does not
+write the `Iorec(0)` record, answers `-2` from `RS_BAUD` (`:263`), returns
+zero-extended (`:286@old`) and starts with the register image `0x88010100`
+(TSR `0x01`). Nothing else reads the `RS_*` statics (grep over `tos-api/` and
+`kernel/`), so they are an internal and free to go once the record carries
+baud and flow. BIOS22 (`aa8eb691f`) changed neither `system.rs` nor
+`iorec.rs` (its `tos-api` files are `bios/bconvec.rs`, `bdos/*`,
+`gemdos/*`, ...); the cited lines are unchanged.
+
+**Decision (owner, 2026-10-30, `TASK/XBIOS06.md` "Decision"; started
+2026-11-27) — the contract the fix builds, all four parts:**
+
+1. **Profile: TT/MFP (option a)**, matching `Bconmap` device 6 (XBIOS05,
+   `tos-api/src/xbios/bconmap.rs:8@mapped_device`). The Falcon-SCC bytes (`0x88000000`, RSR
+   and TSR differ) are an **ACCEPTED** difference; `docs/COMPATIBILITY.md`
+   has no entry for it yet (grep 2026-11-27: `Rsconf` appears only at `:2263`,
+   the zero-extension line) — the fix's work unit adds it and rewrites that
+   sentence.
+2. **Sign extension:** the `ULONG` is returned as a sign-extended `i64`
+   (`0xFFFFFFFF_88018100`). The `-2` query returns the UBYTE `baudrate`
+   zero-extended (`bios/serport.c:223`, `UBYTE baudrate` `bios/serport.h:60`).
+3. **TSR byte `0x81` and read-back `written | 0x80`:** initial TSR image
+   `0x81`; after a write of `tsr >= 0` the next call returns `(tsr & 0xFF) |
+   0x80` (measured tt: `00`->`80`, `08`->`88`, `FF`->`FF`, restore
+   `81`->`81`, run `measurements/measurement-2026-10-30-xbios06-rsprobe/RUNINFO.TXT`
+   answer 1). *Inferred:* the rule is a fit to four writes and is Hatari's MFP
+   model, not a real MC68901 (the run says so); `rsr`/`ucr` keep read = written
+   (equal today, S01-S18). The `0x80` is a software image of a chip flag;
+   whether that counts as (a) or hardware-bound (b) is the review's open
+   classification (`docs/analysis/bios-parked-review-2026-11-20.md`, section
+   "Not established"); the owner's decision names option (a).
+4. **`Iorec(0)` record:** `Rsconf` writes **only** `baudrate` (when `0 <=
+   speed <= 15`) and `flowctrl` (when `0 <= ctrl <= 3`) into the record
+   (tt, `bios/serport.c:231-232,237-238`; measured P01-P11b, ucr/datamask/wr5
+   stay `88/ff/ea` through P12-P15), and `Rsconf(-2)` answers from the
+   record's `baudrate` byte, so a program's own write there is seen (P16: tt 7,
+   NewTOS today 4). Not `ucr`/`datamask`/`wr5` (those are the SCC branch,
+   `:811,830,832`, Falcon profile, not chosen). Offsets: `OFF_BAUDRATE` 48,
+   `OFF_FLOWCTRL` 49 (`tos-api/src/xbios/iorec.rs:104@OFF_BAUDRATE`,
+   `:106@OFF_FLOWCTRL`); the record's power-up line is `1,0,0x88,0xFF,0xEA`
+   (`:154@AUX_LINE`) = the shadows' defaults, so baud/flow need no second copy.
+
+**Shape of the fix (inferred from the code, an internal, not contract):**
+the record page is the one global page `mmu::iorec_page_kva()`
+(`tos-api/src/xbios/iorec.rs:405@page`), reached through the IRQ-masked
+`with_page` (`:416@with_page`) with a private `Page::write_u8`/`read_u8`
+(`:248`, `:253`). `record_va` (`:580@record_va`) only maps a device number to
+an address and cannot write. The fix therefore needs a small `pub(super)`
+accessor in `iorec.rs` (like `with_bconmap_area`, `:433`) to read/write the two
+bytes; `rsconf` has no such path today. The record is EL0-writable, so the
+`-2` read must come from the page each call, not from a cached copy.
+
+**Acceptance per part** (all on the TT profile; the oracle reference of the
+NewTOS cases is the TT dump, the Falcon dump differs by decision):
+
+| Part | Case | Oracle value to match |
+|---|---|---|
+| 2 sign extension | `tosdump/cases/bios-r1.tsv:105@Rsconf`, `tosdump/cases/xbios-chardev-r1.tsv:31@Rsconf` | `0xFFFFFFFF_88018100` (tt); Falcon `0xFFFFFFFF_88000000` stays DIFF, ACCEPTED |
+| 3 TSR | probe `tosdump/probes/rsprobe.c` lines P00, S19-S21r, Z01 (`tosdump/probes/run-rsprobe.sh`, tt) | ret/`g` per the table in the run |
+| 4 record | rsprobe P01-P17 (ib, if), P16 (`-2` = 7), P18 | tt record columns |
+| all | `rsprobe` upper half `hi`, S01-S18 stay equal | `ffffffff` whenever bit 31 set |
+
+`bios-r1`/`xbios-chardev-r1` cannot move to tosdiff beyond the all-`-1`
+inquiry while `tosdump/core/cases.c:4050-4055@CR_RSCONF` locks baud-setting
+cases (TASK/TOOL27); rsprobe stays the acceptance for parts 3 and 4 until
+then. No Falcon (SCC) probe line is expected equal: `falcontc` differs by
+decision on every ret/`g` line (RSR, TSR bytes) and from P12 on in the
+record's ucr/datamask/wr5.
 
 PHASE-07 (historic intent, not a measured statement about today's code): NewTOS implements `Rsconf` against the PL011 UART — the baud index
 maps to IBRD/FBRD divisors; flow bits map to CR.RTSEn/CTSEn. The MFP register
@@ -413,7 +478,7 @@ registers do not exist on the PL011.
   set/query (`-2`), `-1` keep, out-of-range handling and UCR/RSR set/readback
   agree with the oracle (audit probe S01-S18); only the TSR byte (`0x81` TT
   vs `0x01` NewTOS shadow, `tos-api/src/xbios/system.rs:239@RS_TSR`) and the
-  upper 32 bits differ (XBIOS-CHARDEV-006, **pending XBIOS06**). The
+  upper 32 bits differ (XBIOS-CHARDEV-006, **fix decided 2026-10-30, see "NewTOS implementation notes"**). The
   "synthesizes plausible bytes" statements in the table above describe the
   intent; the measured result is as stated here.
 - **R2 (GAP):** even when wired, the `ucr` framing bits are planned to be
@@ -421,3 +486,24 @@ registers do not exist on the PL011.
   for word-length/parity/stop changes.
 - **R5 (NOTE):** HARD/BOTH flow (`ctrl` 2/3) cannot be honoured until GPIO16/17
   are muxed to CTS0/RTS0 (ALT3); today only NONE/SOFT are physically possible.
+
+---
+
+## Open points
+
+- STOP-blocks: none. The profile, the sign extension, the TSR rule and the
+  record fields are decided (owner 2026-10-30) and cited above.
+- Inferred: TSR read-back `written | 0x80` is a fit to four measured writes on
+  Hatari's MFP (RUNINFO answer 1), not a source line; a real 68901 is not
+  measured. Initial `RSR`/`UCR` read = written is measured only for the values
+  S01-S18 and P12-P15 write.
+- Inferred: `tsr`/`rsr`/`ucr` stored masked to a byte (the MFP registers are
+  bytes; `bios/serport.c:241-246` assigns to `mfp->..`).
+- Owner classification still open in the review: whether the `0x80` image
+  counts as (a) or hardware-bound (b); the decision text names option (a).
+- To do with the fix (not this spec): `docs/COMPATIBILITY.md` entry for the
+  accepted Falcon difference and the rewritten sentence at `:2263`.
+- Out of scope: `Rsconf` while `Bconmap` has mapped device 7/8 (NewTOS table
+  has one entry, `tos-api/src/xbios/bconmap.rs:238@bconmap`); the `Rsconf` slot of the
+  `Bconmap` table (`:140`, recognised call targets) and a program patching it;
+  `ucr` framing to `LCRH` (R2) and RTS/CTS pins (R5) above.
