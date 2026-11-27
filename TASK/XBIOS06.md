@@ -1,123 +1,137 @@
-# XBIOS06 — `Rsconf(-1 x6)`: TSR-Byte ohne Bit 7, obere 32 Bit null statt vorzeichenerweitert
+# XBIOS06 — `Rsconf(-1 x6)`: TSR byte without bit 7, upper 32 bits zero instead of sign-extended
 
-Status: PARKED (2026-11-11) | Priority: P2 | Reason: owner 2026-10-30: resume with MIDI/IO01, fix parked, measurement xbios06-rsprobe stays as evidence | Reopen: IO01 (MIDI) is taken up
+Status: OPEN (2026-11-27) | Priority: P2
 
 Migrated (owner batch 12, 2026-11-11), evidence: TASK/XBIOS06.md status line: GEPARKT 2026-10-30 (Anwender: wieder aufnehmen mit MIDI/[IO01](IO01.md), Fix geparkt, Messung `measurements/me
 
 Line 3 before the migration:
 Status: **GEPARKT** 2026-10-30 (Anwender: wieder aufnehmen mit MIDI/[IO01](IO01.md); Fix geparkt; Messung `measurements/measurement-2026-10-30-xbios06-rsprobe/RUNINFO.TXT` bleibt Beleg) · Prioritaet: **P2** · Typ: Developer (Erweiterung) + Researcher (Spec gegen ABI, Geraeteprofil der Registerbytes) — Anwenderentscheidung 2026-10-28, aus Audit `docs/audits/2026-10-28-xbios-chardev.md`
 
-## Sachverhalt
+## Facts
 
-**XBIOS-CHARDEV-006 — S3 — CONFIRMED.** Beleg: Bericht Abschnitt 2, Lauf `measurements/measurement-2026-10-28-xbios-chardev-audit/RUNINFO.TXT`.
+**XBIOS-CHARDEV-006 — S3 — CONFIRMED.** Evidence: report section 2, run `measurements/measurement-2026-10-28-xbios-chardev-audit/RUNINFO.TXT`.
 
-- Faelle: `bios-r1` 105, `xbios-chardev-r1` 31 — EXACT-DIFF: TT `0xFFFFFFFF_88018100`, Falcon `0xFFFFFFFF_88000000` (SCC), NewTOS `0x00000000_88010100` (`measurements/measurement-2026-10-28-xbios-chardev-audit/runs/NEWTOS-xbios-chardev-r1/tosdiff-newtos-vs-emutos.txt`).
-- Sonde S01–S18: Baud setzen/abfragen, `-1` behaelt, `16`/`-3` ausserhalb, UCR/RSR setzen und zuruecklesen, Maskierung, Wiederherstellung sind gleich; nur das TSR-Byte (`81` gegen `01`) und die obere Haelfte weichen ab (`measurements/measurement-2026-10-28-xbios-chardev-audit/runs/PROBE-EMUTOS-tt`, `measurements/measurement-2026-10-28-xbios-chardev-audit/runs/PROBE-NEWTOS-raspi4b`).
-- Lokalisiert: `tos-api/src/xbios/system.rs:239@RS_TSR` (Schatten `0x01`) und `tos-api/src/xbios/system.rs:254-286@rsconf` (`old as i64`, nullerweitert).
-- EmuTOS-Stelle: `references/emutos/bios/serport.c:217-249` (`rsconf_mfp` liest die MFP-Register; TSR Bit 7 = „Puffer leer“).
-- Spec: `docs/api/xbios/0f-rsconf.md` sagt „zero-extended into `x0`“ — widerspricht `tos-api/src/trap.rs` („sign-extended `i64`“) und `docs/TOS-REFERENCE-DUMPER.md` §3 (`ret_hi`). Die Registerbytes sind Geraeteparameter (TT ≠ Falcon); ohne COMPATIBILITY-Eintrag DIFF.
-- Fehlerbild: LP64-Programm, das `long r = Rsconf(-1,…)` als negativ erwartet, oder das TSR-Bit „Sender leer“ abfragt.
+- Cases: `bios-r1` 105, `xbios-chardev-r1` 31 — EXACT-DIFF: TT `0xFFFFFFFF_88018100`, Falcon `0xFFFFFFFF_88000000` (SCC), NewTOS `0x00000000_88010100` (`measurements/measurement-2026-10-28-xbios-chardev-audit/runs/NEWTOS-xbios-chardev-r1/tosdiff-newtos-vs-emutos.txt`).
+- Probe S01–S18: setting/querying the baud rate, `-1` keeps, `16`/`-3` out of range, setting and reading back UCR/RSR, masking and restoring are equal; only the TSR byte (`81` against `01`) and the upper half differ (`measurements/measurement-2026-10-28-xbios-chardev-audit/runs/PROBE-EMUTOS-tt`, `measurements/measurement-2026-10-28-xbios-chardev-audit/runs/PROBE-NEWTOS-raspi4b`).
+- Localized: `tos-api/src/xbios/system.rs:239@RS_TSR` (shadow `0x01`) and `tos-api/src/xbios/system.rs:254-286@rsconf` (`old as i64`, zero-extended).
+- EmuTOS site: `references/emutos/bios/serport.c:217-249` (`rsconf_mfp` reads the MFP registers; TSR bit 7 = "buffer empty").
+- Spec: `docs/api/xbios/0f-rsconf.md` said "zero-extended into `x0`", contradicting `tos-api/src/trap.rs` ("sign-extended `i64`") and `docs/TOS-REFERENCE-DUMPER.md` §3 (`ret_hi`). The register bytes are device parameters (TT ≠ Falcon); without a COMPATIBILITY entry they are a DIFF.
+- Failure: an LP64 program that expects `long r = Rsconf(-1,…)` to be negative, or that polls the TSR bit "transmitter empty".
 
-## Arbeit
+## Work
 
-1. Researcher: Spec `docs/api/xbios/0f-rsconf.md` gegen das Trap-ABI korrigieren; Geraeteprofil der Registerbytes (TT/Falcon) entscheiden.
-2. Developer: Vorzeichenerweiterung und TSR-Bit 7 gemaess Entscheidung; Hosttest je Rueckgabe.
+1. Researcher: correct the spec `docs/api/xbios/0f-rsconf.md` against the trap ABI; decide the device profile of the register bytes (TT/Falcon).
+2. Developer: sign extension and TSR bit 7 as decided; one host test per return value.
 
-## Abnahme
+## Acceptance
 
-- Bestaetigende Faelle: `bios-r1` 105 und `xbios-chardev-r1` 31 EQUAL gegen das Orakel (bei Geraeteprofil-Entscheidung: DIFF nur in den Registerbytes, mit COMPATIBILITY-Eintrag ACCEPTED); Sonde S01–S18 gleich.
-- Kein vorher gleicher Fall in `bios-r1.tsv`, `bios-core-r1.tsv`, `xbios-chardev-r1.tsv`, `xbios-system-r1.tsv` weicht neu ab.
-- `cargo xtask test` gruen.
-- `docs/STATUS.md` und Spec im selben Commit; `cargo xtask doc-check` der geaenderten Doku 0 Fehler.
+- Confirming cases: `bios-r1` 105 and `xbios-chardev-r1` 31 EQUAL against the oracle (with a device-profile decision: DIFF only in the register bytes, ACCEPTED with a COMPATIBILITY entry); probe S01–S18 equal.
+- No case of `bios-r1.tsv`, `bios-core-r1.tsv`, `xbios-chardev-r1.tsv`, `xbios-system-r1.tsv` that was equal before differs now.
+- `cargo xtask test` green.
+- `docs/STATUS.md` and the spec in the same work unit; `cargo xtask doc-check` of the changed docs 0 failures.
 
-## Anwender 2026-10-28 und Pruefung durch den Lead
+## Owner 2026-10-28 and check by the lead
 
-- Vorzeichenerweiterung gemaess Regel (`tos-api/src/trap.rs:6@TrapArgs`;
-  `docs/COMPATIBILITY.md`, „LONG results in `x0`“). Die Kommentare in
-  `tos-api/src/xbios/system.rs` (heute „zero-extended“, passend zum heutigen
-  Code) werden **mit diesem Fix** geaendert, nicht vorher.
-- TSR-Byte, Schluss des Anwenders geprueft: EmuTOS nutzt TSR Bit 7 selbst als
-  „Sender leer“ — gesendet wird bei leerem Ring und gesetztem Bit (`:314`,
-  TT-MFP `:433`). **Berichtigt 2026-10-30:** `Bcostat` antwortet im Referenzbau
-  aus dem Ausgabering (`references/emutos/bios/serport.c:278-281`); die Abfrage
-  `tsr & 0x80` gibt es nur im Debug-Bau mit `RS232_DEBUG_PRINT` (`:275-276`); `Rsconf` liefert das alte TSR im Byte
-  15–8 (`:229`). Gemessen: TT `0x81`, NewTOS `0x01`; Falcon (SCC) `0x00`.
-  Abgeleitet: ein Programm, das auf Bit 7 wartet, wartet auf NewTOS ewig. Kein
-  portierter Nutzer von `Rsconf` gefunden
-  (`docs/analysis/abi-assumptions-check-2026-10-28.md` §5). Vorschlag fuer die
-  Entscheidung: ruhender Port meldet „Sender leer“ (Bit 7 gesetzt).
+- Sign extension according to the rule (`tos-api/src/trap.rs:6@TrapArgs`;
+  `docs/COMPATIBILITY.md`, "LONG results in `x0`"). The comments in
+  `tos-api/src/xbios/system.rs` (today "zero-extended", matching today's
+  code) are changed **with this fix**, not before.
+- TSR byte, the owner's conclusion checked: EmuTOS itself uses TSR bit 7 as
+  "transmitter empty" — it sends when the ring is empty and the bit is set
+  (`:314`, TT MFP `:433`). **Corrected 2026-10-30:** in the reference build
+  `Bcostat` answers from the output ring (`references/emutos/bios/serport.c:278-281`);
+  the query `tsr & 0x80` exists only in the debug build with
+  `RS232_DEBUG_PRINT` (`:275-276`); `Rsconf` returns the old TSR in byte
+  15–8 (`:229`). Measured: TT `0x81`, NewTOS `0x01`; Falcon (SCC) `0x00`.
+  Derived: a program that waits for bit 7 waits forever on NewTOS. No ported
+  user of `Rsconf` found (`docs/analysis/abi-assumptions-check-2026-10-28.md`
+  §5). Proposal for the decision: an idle port reports "transmitter empty"
+  (bit 7 set).
 
-## Teilpunkt 2026-10-29 (Anwender, aus XBIOS01)
+## Sub-item 2026-10-29 (owner, from XBIOS01)
 
-- `Rsconf` schreibt Baudrate und Flusssteuerung nicht in den Record von
-  Geraet 0 (`Iorec(0)`); EmuTOS tut das (`references/emutos/bios/serport.c:222-240`).
-  Gefunden beim XBIOS01-Lauf, nicht gemessen
+- `Rsconf` does not write the baud rate and flow control into the record of
+  device 0 (`Iorec(0)`); EmuTOS does (`references/emutos/bios/serport.c:222-240`).
+  Found in the XBIOS01 run, not measured
   (`measurements/measurement-2026-10-29-xbios01/RUNINFO.TXT`).
-- **Abnahme:** MEASURED-Sonde beidseitig gegen das Orakel (Sondenregel,
-  CLAUDE.md „Testing“): `Rsconf(speed, flow, …)`, danach Feld-Dump von
-  `Iorec(0)` (Layout aus `docs/api/structures/iorec.md`, TOOL16-Capture),
-  `baudrate`/`flowctrl` gleich dem Orakel.
+- **Acceptance:** MEASURED probe on both sides against the oracle (probe rule,
+  CLAUDE.md "Testing"): `Rsconf(speed, flow, …)`, then a field dump of
+  `Iorec(0)` (layout from `docs/api/structures/iorec.md`, TOOL16 capture),
+  `baudrate`/`flowctrl` equal to the oracle.
 
 ## Researcher 2026-10-30
 
-`docs/analysis/xbios06-rsconf-profile-2026-10-30.md`; Spec
-`docs/api/xbios/0f-rsconf.md` gegen das Trap-ABI korrigiert (Vertrag
-vorzeichenerweitert, heute nullerweitert, getrennt markiert).
+`docs/analysis/xbios06-rsconf-profile-2026-10-30.md`; spec
+`docs/api/xbios/0f-rsconf.md` corrected against the trap ABI (contract
+sign-extended, today zero-extended, marked apart).
 
-- **Korrektur oben (Lead geprueft):** `Bcostat(1)` = `-1` bei `tsr & 0x80`
-  gilt nur im Bau mit `RS232_DEBUG_PRINT`
-  (`references/emutos/bios/serport.c:275-276`); im Referenzbau antwortet
-  `bcostat1` aus dem Ausgabering (`:278-281`). TSR Bit 7 steht nur in
-  `bconout1`/`bconoutTT` (`:314`, `:433`).
-- Gegen Falcon weichen zwei Bytes ab (RSR und TSR), nicht nur TSR.
-- Optionen (a) TT/MFP mit TSR `0x81`, (b) Falcon/SCC, (c) eigene Bytes +
-  COMPATIBILITY; Empfehlung des Researchers (a), passend zur Bconmap-Tabelle
-  (Geraet 6, MFP; XBIOS05). Offene Fragen in der Analyse Abschnitt "Offene
-  Fragen". Entscheidung des Anwenders siehe unten.
+- **Correction above (checked by the lead):** `Bcostat(1)` = `-1` on
+  `tsr & 0x80` holds only in the build with `RS232_DEBUG_PRINT`
+  (`references/emutos/bios/serport.c:275-276`); in the reference build
+  `bcostat1` answers from the output ring (`:278-281`). TSR bit 7 is used only
+  in `bconout1`/`bconoutTT` (`:314`, `:433`).
+- Against Falcon two bytes differ (RSR and TSR), not only TSR.
+- Options (a) TT/MFP with TSR `0x81`, (b) Falcon/SCC, (c) own bytes +
+  COMPATIBILITY; the researcher recommends (a), matching the Bconmap table
+  (device 6, MFP; XBIOS05). Open questions in the analysis, section "Offene
+  Fragen". The owner's decision follows.
 
-## Entscheidung (Anwender, 2026-10-30)
+## Decision (owner, 2026-10-30)
 
-1. **Option (a) TT/MFP**, passend zu XBIOS05 (Geraet 6). Rueckgabe
-   vorzeichenerweitert auf 64 Bit nach dem ABI (`tos-api/src/trap.rs:6@TrapArgs`).
-   Abweichung gegen Falcon **ACCEPTED** mit Eintrag in `docs/COMPATIBILITY.md`.
-2. **Erst messen, dann fixen:** neue dauerhafte Sonde `rsprobe.c` (neu, unter `tosdump/probes/`)
-   (Muster `mdprobe`, beide Seiten gegen das Orakel, Eingabespur
-   `bios-arg-trace`): TSR `0x00`/`0x08`/`0xFF` und P16 (woher antwortet
-   `Rsconf(-2)`: Record oder Schatten). **Bericht vor dem Fix.**
-3. `Rsconf` schreibt nur `baudrate` und `flowctrl` in `Iorec(0)` (MFP-Weg),
-   nicht `ucr`/`datamask`.
-4. Folgeticket [TOOL27](TOOL27.md): `rsprobe`-Faelle nach tosdiff, sobald die
-   Rsconf-Sperre in `tosdump/core/cases.c:4050-4055@CR_RSCONF` es zulaesst.
-5. Ticket-Text zu `Bcostat` berichtigt (oben).
+1. **Option (a) TT/MFP**, matching XBIOS05 (device 6). Return value
+   sign-extended to 64 bits per the ABI (`tos-api/src/trap.rs:6@TrapArgs`).
+   The difference against Falcon is **ACCEPTED** with an entry in `docs/COMPATIBILITY.md`.
+2. **Measure first, then fix:** a new permanent probe `rsprobe.c` (new, under `tosdump/probes/`)
+   (model `mdprobe`, both sides against the oracle, input trace
+   `bios-arg-trace`): TSR `0x00`/`0x08`/`0xFF` and P16 (where `Rsconf(-2)`
+   answers from: record or shadow). **Report before the fix.**
+3. `Rsconf` writes only `baudrate` and `flowctrl` into `Iorec(0)` (MFP path),
+   not `ucr`/`datamask`.
+4. Follow-up ticket [TOOL27](TOOL27.md): `rsprobe` cases to tosdiff once the
+   Rsconf lock in `tosdump/core/cases.c:4050-4055@CR_RSCONF` allows it.
+5. Ticket text on `Bcostat` corrected (above).
 
-## Arbeit, Schritt 1 (Developer, nur Sonde und Messung)
+## Work, step 1 (developer, probe and measurement only)
 
-- `rsprobe.c` + Bau-/Laufskripte nach `mdprobe` (`tosdump/Makefile`,
+- `rsprobe.c` + build/run scripts after `mdprobe` (`tosdump/Makefile`,
   `tosdump/build-mdprobe-newtos.sh`, `tosdump/probes/run-mdprobe.sh`);
-  Fallentwurf in `docs/analysis/xbios06-rsconf-profile-2026-10-30.md`
+  case draft in `docs/analysis/xbios06-rsconf-profile-2026-10-30.md`
   (P00–P17, S19–S21).
-- Laeufe: Orakel tt und falcontc, NewTOS raspi4b (mit `bios-arg-trace`).
-- Kein Produktcode. Ergebnis als Messlauf; danach Entscheidungsvorlage.
+- Runs: oracle tt and falcontc, NewTOS raspi4b (with `bios-arg-trace`).
+- No product code. Result as a measurement run; then a decision paper.
 
-## Messung Schritt 1 (2026-10-30)
+## Measurement step 1 (2026-10-30)
 
-Sonde `tosdump/probes/rsprobe.c`, Lauf
-`measurements/measurement-2026-10-30-xbios06-rsprobe/RUNINFO.TXT` (je Seite
-zweimal, Logs byte-gleich; NewTOS mit `bios-arg-trace`, Spur geprueft).
+Probe `tosdump/probes/rsprobe.c`, run
+`measurements/measurement-2026-10-30-xbios06-rsprobe/RUNINFO.TXT` (each side
+twice, logs byte-identical; NewTOS with `bios-arg-trace`, trace checked).
 
-- Obere Haelfte: tt/falcontc `ffffffff` bei gesetztem Bit 31, NewTOS immer 0.
-- TSR zuruecklesen: tt (Hatari-MFP) gelesen = geschrieben `| 0x80`
-  (00→80, 08→88, FF→FF); falcontc nur Bit 3; NewTOS gelesen = geschrieben.
-- P16: tt und falcontc antworten `Rsconf(-2)` aus dem `Iorec(0)`-Record (7),
-  NewTOS aus dem Schatten `RS_BAUD` (4).
-- Record: tt schreibt nur `baudrate` (0..15) und `flowctrl` (0..3); falcontc
-  zusaetzlich `ucr`, `datamask`, `wr5`; NewTOS schreibt kein Feld.
-- Hinweis: in der Analyse §3.2 sind die Bit-Etiketten fuer ucr `0x28`/`0x68`
-  vertauscht (gemessen: `0x28` → 7 Bit, `0x68` → 5 Bit; datierter Snapshot,
-  nicht geaendert).
-- Fix-Entscheidung des Anwenders steht aus.
+- Upper half: tt/falcontc `ffffffff` with bit 31 set, NewTOS always 0.
+- TSR readback: tt (Hatari MFP) read = written `| 0x80`
+  (00→80, 08→88, FF→FF); falcontc only bit 3; NewTOS read = written.
+- P16: tt and falcontc answer `Rsconf(-2)` from the `Iorec(0)` record (7),
+  NewTOS from the shadow `RS_BAUD` (4).
+- Record: tt writes only `baudrate` (0..15) and `flowctrl` (0..3); falcontc
+  also `ucr`, `datamask`, `wr5`; NewTOS writes no field.
+- Note: in the analysis §3.2 the bit labels for ucr `0x28`/`0x68` are
+  swapped (measured: `0x28` → 7 bits, `0x68` → 5 bits; dated snapshot, not
+  changed).
+- The owner's fix decision was pending.
 
-## Geparkt (Anwender, 2026-10-30)
+## Parked (owner, 2026-10-30)
 
-Kein Programm auf der Karte nutzt AUX oder `Rsconf`; wieder aufnehmen mit
-MIDI ([IO01](IO01.md)). Messungen bleiben als Beleg.
+No program on the card uses AUX or `Rsconf`; resume with MIDI
+([IO01](IO01.md)). The measurements stay as evidence.
+
+## Reopened (owner, 2026-11-20 and 2026-11-27)
+
+TASK/BIOS23.md: EmuTOS is the yardstick, "no program calls it" no longer keeps a difference parked. The review
+`docs/analysis/bios-parked-review-2026-11-20.md` (section XBIOS06) classes all three parts as (a), equal to EmuTOS
+without hardware the Pi lacks: (1) sign extension, (2) TSR byte `0x81` and readback `written | 0x80` as a software
+image of the 68901 flag, (3) `baudrate`/`flowctrl` written into `Iorec(0)` and `Rsconf(-2)` answered from the
+record. The owner put XBIOS06 next in the queue after XBIOS11 (2026-11-20) and started it on 2026-11-27. The fix
+decision is the one of 2026-10-30 above; the measurement of step 1 is its acceptance basis.
+
+## Status history
+
+- 2026-11-27: reopened (was "Status: PARKED (2026-11-11) | Priority: P2 | Reason: owner 2026-10-30: resume with MIDI/IO01, fix parked, measurement xbios06-rsprobe stays as evidence | Reopen: IO01 (MIDI) is taken up"): owner 2026-11-20 (TASK/BIOS23.md queue order) and 2026-11-27: started, fix as decided 2026-10-30
