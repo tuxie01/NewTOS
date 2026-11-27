@@ -46,3 +46,24 @@ lead's recommendations for the first two ("ok mit denen Empfehlungen"):
 Q3-Q8 go to the owner with the lead's recommendations. Open point 3 of the gate (slot 1 on the Falcon profile) is
 answered by the BIOS21 read cases: slot 1 holds ROM routine addresses on both oracle profiles, different per
 profile.
+
+## Owner decisions 2026-11-27 (spec gate, second part)
+
+The owner followed the lead's recommendations for Q3-Q8 ("ok machen wir so wie empfohlen"):
+
+- **Q3** a patched routine runs with super on, restored at return (the `kbdvec`/`Supexec` rule); arguments in
+  `x0`/`x1` zero-extended; the result is the low 32 bits sign-extended (the trap-argument rule; the BIOS returns a
+  LONG).
+- **Q4 A** the tables are per process (page 0 of the process); the kernel calls only the running process's own
+  code. A patch by a resident program or an accessory does not reach other processes: a difference to EmuTOS that
+  gets a row in `docs/DEVIATIONS.md`.
+- **Q5 A** recursion as on EmuTOS: a routine that calls its own slot through the trap is called again, bounded by
+  the existing upcall nesting limit (8, then `Pterm(-998)`); chaining to the old pointer reaches the native path.
+- **Q6** slot 1 holds the stub of the AUX entry; the `MAPTAB` entries stay non-callable (XBIOS05) and are not part
+  of this ticket.
+- **Q7** ADR-031 and rule S10 (`docs/api/_super-state.md`) get amendments for the kernel reading these cells to call
+  them; their wording goes to the owner before the developer starts.
+- **Q8** one warning key per table (four per process), for a patched slot that is still not called (AES/VDI callers
+  without a program frame, e.g. bell, VT52).
+
+Next: the researcher works the decisions into the contract and drafts the two amendments; the lead lands it.

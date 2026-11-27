@@ -84,3 +84,24 @@ it either. The owner agreed to the lead's recommendations ("einverstanden"):
 Next: the researcher turns A+E into the spec in `docs/api/xbios/_psg-group.md` and drafts the ADR-012 amendment;
 the questions of the earlier analysis that A+E leaves open (e.g. reading the script in the tick or a snapshot at
 the call) go to the owner with recommendations.
+
+## Owner decisions 2026-11-27 (spec for A+E)
+
+The researcher's spec (`74cb2d8d2`, branch `worktree-agent-a08fc397ec01ad5d0`, not landed: `_psg-group.md` rewritten,
+file `snd06-spec-2026-11-27.md` under `docs/analysis/` with the ADR-012 amendment draft §2 and the choices O1-O8 §3)
+returned GAPS. The owner followed every recommendation ("ok machen wir so wie empfohlen"):
+
+- **O1** the script is read in place by the tick, not copied at the call. **O2** a byte outside the process pools
+  ends the script, checked per byte, with a read bound per step. **O3** a `Dosound` argument counts as a query when
+  it is negative as a 64-bit value or equals `0xFFFFFFFF`. **O4** the native tone is summed into the backend's
+  output with saturation while DMA sound plays. **O5** `_SND` stays `0x14`, `SND_PSG` clear. **O6** port A boots
+  as `0x27` (bit 7 clear, `_MCH` is `0xFFFFFFFF`). **O7** lost 50 Hz steps are credited, with a bound. **O8** the
+  bell and the key click run through the interpreter as on EmuTOS, plus the native tone.
+- **STOP-1 and STOP-2:** the chip values EmuTOS does not give (reset values, write return against later read,
+  unused-bit masks, script register numbers 16..0x7F) are measured by a permanent probe under `tosdump/probes/`
+  that runs on the pinned oracle and on NewTOS (CLAUDE.md "Testing", probe as acceptance case); a follow-up
+  ticket moves its cases to tosdiff once a table kind can write, pass a script and wait.
+- **ADR-012 amendment:** approved in substance as drafted (§2 of the spec analysis, with O5 and O8 as decided);
+  the lead enters it in `docs/MEMORY.md` when the developer starts.
+
+Next: the researcher works the decisions into the spec; the lead lands it; the developer starts.
