@@ -1,0 +1,50 @@
+XBIOS06 tester run, 2026-11-27. Agent aa1a0e34a7840604f (tester). Phase test (branch not landed). Verdict: PASS (QEMU/Hatari scope; real-Pi4-only items below).
+Scope: developer commit ce09f607c (branch xbios06): Rsconf answers as the TT's MFP port, sign-extended, baud/flow written into Iorec(0), against TASK/XBIOS06.md acceptance and the decision block of docs/api/xbios/0f-rsconf.md.
+Machine: Ingo's Mac mini; macOS 27.0.1; Claude Code 2.1.332; host_clang Apple clang version 21.0.0 (clang-2100.4.1.1).
+Clones (scratch, gitignored): target-agents/agent-aa1a0e34a7840604f/wt (detached ce09f607c, clean) and .../base (detached b1835e75e = main, baseline). Whole agent dir 8.9G (du -sh). Run directory 1.0M.
+Cited gitignored outputs (target-agents/agent-aa1a0e34a7840604f/out/), size, sha256:
+  kernel8-rpi4-release-trace.img 1.6M aa54da4becc6d65403d351c24cac90ea20799138b422d18bdcc8b6f600a55c7f (rpi4 release, ce09f607c, --features bios-arg-trace; rsprobe)
+  kernel8-rpi4-release.img       1.6M 1b5522e0cd56b896bbfce00fed203383fd8db32a355ffc87820a220637b1fe68 (rpi4 release, ce09f607c; APITEST)
+  bin/APITEST.NCP                160K 6212ab6428e92dbb051522ab6a8af0228469625caca2eb25cd05f1eb02d962d6 (rebuilt here, sdk/apps/apitest/build-apitest.sh)
+  bin/PTERMCH.NCP                8.0K 30fa331eb3a5a5355664a3f6c7c4c1b8c68d9e1c642281db0a18c11acb64194e
+  apitest/apicard.img            64M  f63ba9ab2b37ec1b852bf7b4f72c3e5a2510cd64db2685ab7933b45fa1b6fa0b (tools/mkcard.sh, #Z autorun of APITEST.NCP)
+  probes (wt/tosdump/build): RSPROBE.PRG b58fcf2e9f4c1d870392565e7f14aee08a1e4d538c2fe5e1a8235a14a766bcf0, RSPROBE.NAP 8fd42975e582882c66cb68fb512c1e2e389236e2b8f7f6749b61356b2056f7e4
+  rsprobe NewTOS card after the run (booted clone): 5b4360fb9f4981c1cb6361765426fd72d0ef3cf2ce375b783af2e4481ea7ae17 (serial/probe/newtos/run.txt)
+Oracle: pinned ROM sha256 323c87bbff65096e54a8dc00b474f6924a950ebf25cc9513bd53d495a2d2750c (checked by run-rsprobe.sh); frozen references tosdump/reference/EMUTOS-1a7484ab-* unchanged by the commit (not in its diff stat).
+
+COMMANDS (board, outcome)
+ 1. cargo xtask build --board qemu-virt and --board rpi4 (wt): both OK, 159 warning lines each (= baseline 159 of earlier runs) (serial/build/build-virt.txt, build-rpi4.txt). cargo clippy -p tos-api --all-targets: wt 118 warning lines, base b1835e75e 118, 0 in xbios/system.rs or xbios/iorec.rs (serial/build/clippy-*.txt). New warnings: 0.
+ 2. cargo xtask test (full, wt): exit 0, 2655 passed / 0 failed / 7 ignored over 225 results (serial/build/xtask-test.txt). Baseline docs/STATUS.md 2649/0/7; +6 = the developer's six new tests (rsconf_tests x5, iorec rsconf_reaches_only_baudrate_and_flowctrl_of_device_0), all seen "ok" in the log.
+ 3. Probe rsprobe (tosdump/probes/run-rsprobe.sh, one emulator at a time; method/rsprobe-commands.txt), serial/probe/<side>/RSPROBE.LOG, all three ended "Z99 reached; Z02 final equals initial=1":
+    oracle tt (Hatari, pinned ROM), oracle falcontc, NewTOS raspi4b (release kernel with bios-arg-trace, #Z autorun).
+    NewTOS vs oracle tt (serial/probe/newtos-vs-tt.diff): the ONLY differing line is L00 (m68k sizeof(long)=4 sizeof(_IOREC)=14 base=28, NewTOS 8/24/48, both ok=1, the ABI layout line). P00, S19-S21r, P01-P18, Z01 are byte-equal to the tt column, including hi/q/g/ib/if/iu/idm/iw fields (P16: q=7, hi=ffffffff on the Rsconf(-1 x6) rows).
+    My oracle tt log equals the 2026-10-30 log (RSPROBE-EMUTOS-tt-2) byte for byte.
+    Input trace check (serial/probe/trace-check.txt, the 2026-10-30 trace-check.py): RESULT OK, 79 calls (Iorec 1 + Rsconf 78), no other [biostrace] line; BOOT-SERIAL 80 [biostrace] lines, 0 EXC/PANIC.
+    oracle falcontc vs tt (serial/probe/falcontc-vs-tt.diff): P00-Z01 differ in the TSR/RSR bytes (88000000 vs 88018100), S20/S21 wr5 (fa), P12-P15 iu/idm/iw following ucr (28/7f/aa, 48/3f/ca, 68/1f/8a). NewTOS equals tt, so every falcontc difference is one of the three rows ACCEPTED in docs/COMPATIBILITY.md ("`Rsconf` answers as the TT's MFP port": return bytes, TSR write read-back / wr5, ucr record fields). No falcontc difference outside them.
+ 4. Four tables via cargo xtask tosdump bios (method/run-tables.sh), raspi4b, one QEMU at a time, both frozen references, on wt AND on base b1835e75e; all "run complete" exit 0 (serial/tables-wt, serial/tables-base):
+      table             base tt / falcontc     branch tt / falcontc
+      bios-r1           34/147  29/147         33/147  29/147
+      bios-core-r1      2/44    1/44           2/44    1/44
+      xbios-chardev-r1  1/23    2/23           0/23    2/23
+      xbios-system-r1   9/43    9/43           9/43    9/43
+    diff of the tosdiff texts base vs branch (paths stripped): tt: only case 105 (bios-r1) and case 31 (xbios-chardev-r1) disappear; falcontc: only the NewTOS value of the same two cases changes (0x88010100 -> 0xFFFFFFFF88018100, still != 0xFFFFFFFF88000000 = ACCEPTED Falcon). bios-core-r1 and xbios-system-r1: texts identical. No case equal on base differs now.
+    xbios-chardev-r1 falcontc keeps case 43 Bconmap(-1) 7 vs 6 (pre-existing, same on base; outside this ticket).
+ 5. APITEST (rebuilt in wt, card tools/mkcard.sh, method/runapi2.sh), rpi4 release kernel, raspi4b: default, memprot=off, memprot=strict: TOTAL 110 / 0 / 6 each (= BIOS22 run 110/0/6); 0 EXC/PANIC; 2 "[hook] warning" lines per log are APITEST's deliberate IKBD and vector-0x20 writes (serial/apitest).
+ 6. cargo xtask run --headless --board qemu-virt and --board rpi4 (wt, 90 s each, killed): both "[desk] desktop up (0 drives)", 0 EXC/PANIC (serial/boot).
+ 7. cargo xtask doc-check docs/COMPATIBILITY.md docs/api/xbios/0f-rsconf.md TASK/XBIOS06.md in wt: 6 failures, all "missing" cites into vendored sdk sources (sdk/gemlib, sdk/cflib, sdk/zview) that my worktree lacks (gitignored inputs); none in a line the commit changed. Not counted as a result either way; the developer's receipt reports 0 introduced.
+
+VERDICT PER ACCEPTANCE LINE
+ - bios-r1 105 and xbios-chardev-r1 31 equal to oracle tt: PASS (item 4; both cases gone from the tt diff; Falcon column differs by ACCEPTED device parameters, COMPATIBILITY entry present).
+ - rsprobe P00-P18, S19-S21r, Z01 equal to the oracle tt column: PASS (item 3). L00 judged on its own: ABI layout line, m68k 4/14/28 vs LP64 8/24/48, ok=1 on both, equal by design.
+ - falcontc differences only those ACCEPTED: PASS (item 3, three COMPATIBILITY rows).
+ - no case equal on main b1835e75e differs now (four tables, both profiles): PASS (item 4).
+ - cargo xtask test green: PASS (2655/0/7). Both boards build and boot: PASS. APITEST x3: PASS. Clippy delta 0: PASS.
+ - Sub-item 2026-10-29 (baudrate/flowctrl in Iorec(0) equal to oracle): PASS, probe fields ib/if on every line equal to tt.
+
+FAILURES: none.
+DROVE: both board builds, clippy delta, full host tests, rsprobe on three sides with the input trace check, four tables x two profiles x (branch, base), APITEST x3, headless boots of both boards.
+COULD NOT VERIFY: doc-check of the changed docs in a clean sense (worktree lacks vendored sdk sources; see item 7); deps --check-mapping and status-check (not run; the developer reports 0 problems). QED/TeraDesk start not run (not in the handover's retest list).
+REAL-PI4-ONLY (not claimed): the PL011 is not programmed by Rsconf (unchanged), so a real baud/UCR effect on the AUX line, a real MC68901 TSR behaviour (the 0x80 image is a fit to Hatari's MFP), and interactive serial input on silicon; QEMU is not silicon. 3 items.
+OUT-OF-SCOPE OBSERVATIONS: (1) trace-check.py reports "Supexec lines 1" on this run, the 2026-10-30 run recorded 2 (P16 write, P18 restore); the log and call sequence are byte-equal to the oracle so it is a counter difference in the checker, not a result. (2) My boot loop used pkill -f qemu-system-aarch64, which would also end another job's QEMU; none was known to be running. (3) Case 43 Bconmap(-1) differs on falcontc (7 vs 6), same on base.
+
+IMAGE MANIFESTS (copies under serial/, host_clang Apple clang version 21.0.0 (clang-2100.4.1.1) in each; optional_missing verbatim "optional_missing none" in every one): serial/probe/newtos/card.img.manifest, serial/apitest/apicard.img.manifest, serial/tables-wt/<table>/card.img.manifest (4), serial/tables-base/<table>/card.img.manifest (4).

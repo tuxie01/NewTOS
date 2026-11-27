@@ -1,0 +1,8 @@
+rsprobe run, side newtos (2026-11-27T20:42:09Z)
+tree      ce09f607cf41222e9172d31d7c9bab72a52c47f5 0 dirty paths in kernel tos-api tos-types tosdump/probes
+probes    RSPROBE.PRG b58fcf2e9f4c1d870392565e7f14aee08a1e4d538c2fe5e1a8235a14a766bcf0 RSPROBE.NAP 8fd42975e582882c66cb68fb512c1e2e389236e2b8f7f6749b61356b2056f7e4
+kernel    aa54da4becc6d65403d351c24cac90ea20799138b422d18bdcc8b6f600a55c7f /Volumes/Daten/Development/PiRusTOS/target-agents/agent-aa1a0e34a7840604f/out/kernel8-rpi4-release-trace.img
+card      178786dc4d4b725c182fbaa342625bee1a8eaef444f6a1e082aab8b6e17593b4 (tools/mkcard.sh, C:\RSPROBE.NAP, #Z autorun)
+qemu      probe-exited; stopped
+card      after 5b4360fb9f4981c1cb6361765426fd72d0ef3cf2ce375b783af2e4481ea7ae17 (the booted clone)
+end       Z99 reached; Z02 final equals initial=1

@@ -1,0 +1,6 @@
+export RSPROBE_SCRATCH=<agent dir>/scratch
+cargo xtask build --board rpi4 --release --features bios-arg-trace      # in wt (ce09f607c)
+tosdump/probes/run-rsprobe.sh emutos tt       <out>/oracle-tt
+tosdump/probes/run-rsprobe.sh emutos falcontc <out>/oracle-falcontc
+tosdump/probes/run-rsprobe.sh newtos <out>/newtos <that kernel8.img>
+python3 -I measurements/measurement-2026-10-30-xbios06-rsprobe/method/trace-check.py RSPROBE.LOG BOOT-SERIAL.txt

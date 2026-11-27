@@ -1,0 +1,3 @@
+EMUTOS-1a7484ab-XBIOS-chardev.BIN vs NEWTOS.BIN -- area BIOS, 23 cases from xbios-chardev-r1.tsv
+
+0 of 23 cases differ

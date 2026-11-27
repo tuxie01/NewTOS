@@ -1,0 +1,4 @@
+2c2
+< L00 sizeof(long)=4 sizeof(_IOREC)=14 base=28 two_iorec=28 ok=1
+---
+> L00 sizeof(long)=8 sizeof(_IOREC)=24 base=48 two_iorec=48 ok=1

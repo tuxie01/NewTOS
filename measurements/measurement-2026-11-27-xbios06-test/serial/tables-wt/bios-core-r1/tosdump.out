@@ -1,0 +1,37 @@
+    Finished `dev` profile [optimized + debuginfo] target(s) in 0.05s
+     Running `target/debug/xtask tosdump bios tosdump/cases/bios-core-r1.tsv --out /Volumes/Daten/Development/PiRusTOS/target-agents/agent-aa1a0e34a7840604f/out/tables-wt/newtos-bios-core-r1 --reference /Volumes/Daten/Development/PiRusTOS/target-agents/agent-aa1a0e34a7840604f/wt/tosdump/reference/EMUTOS-1a7484ab-BIOS-core.BIN --reference /Volumes/Daten/Development/PiRusTOS/target-agents/agent-aa1a0e34a7840604f/wt/tosdump/reference/EMUTOS-1a7484ab-BIOS-core-falcontc.BIN --scratch /Volumes/Daten/Development/PiRusTOS/target-agents/agent-aa1a0e34a7840604f/out/tables-wt/scratch-bios-core-r1`
+tosdump: command   cargo xtask tosdump bios tosdump/cases/bios-core-r1.tsv --out /Volumes/Daten/Development/PiRusTOS/target-agents/agent-aa1a0e34a7840604f/out/tables-wt/newtos-bios-core-r1 --reference /Volumes/Daten/Development/PiRusTOS/target-agents/agent-aa1a0e34a7840604f/wt/tosdump/reference/EMUTOS-1a7484ab-BIOS-core.BIN --reference /Volumes/Daten/Development/PiRusTOS/target-agents/agent-aa1a0e34a7840604f/wt/tosdump/reference/EMUTOS-1a7484ab-BIOS-core-falcontc.BIN --scratch /Volumes/Daten/Development/PiRusTOS/target-agents/agent-aa1a0e34a7840604f/out/tables-wt/scratch-bios-core-r1
+tosdump: cwd       /Volumes/Daten/Development/PiRusTOS/target-agents/agent-aa1a0e34a7840604f/wt
+tosdump: tree      /Volumes/Daten/Development/PiRusTOS/target-agents/agent-aa1a0e34a7840604f/wt (measured: kernel, dumper)
+tosdump: harness   /Volumes/Daten/Development/PiRusTOS/target-agents/agent-aa1a0e34a7840604f/wt (instruments: mkcard, mktestdisk, tosdiff, biostrace-check)
+tosdump: commit    ce09f607cf41222e9172d31d7c9bab72a52c47f5
+tosdump: dirty     0 path(s) in git status --porcelain
+tosdump: harness commit ce09f607cf41222e9172d31d7c9bab72a52c47f5
+tosdump: features  (none)
+tosdump: bootargs  serial=on (the default; no --bootargs)
+tosdump: table     /Volumes/Daten/Development/PiRusTOS/target-agents/agent-aa1a0e34a7840604f/wt/tosdump/cases/bios-core-r1.tsv sha256 db802dc60c30099409f82399b37c42faa3f483d802bbfa7c6694e6d9d633e4dc
+tosdump: table     names the unit token u:0: no; a program path x:<path>: no
+tosdump: profile   none (no disk round): no DISKUNIT.TXT, no PROGEXT.TXT (the table needs neither)
+tosdump: target/   own (7 artifact dep-info files checked before the build)
+tosdump: building  kernel (cargo xtask build --board rpi4 --release) in the measured tree …
+tosdump: target/   own (7 artifact dep-info files checked after the build)
+tosdump: kernel8.img /Volumes/Daten/Development/PiRusTOS/target-agents/agent-aa1a0e34a7840604f/wt/target/aarch64-unknown-none-softfloat/release/kernel8.img
+tosdump: kernel8.img sha256 1b5522e0cd56b896bbfce00fed203383fd8db32a355ffc87820a220637b1fe68
+tosdump: kernel ELF  sha256 5cbb4eb7284f4bd3a35322cdb9dd52786d72d908bb13d44f50e0b352aa54a426 (/Volumes/Daten/Development/PiRusTOS/target-agents/agent-aa1a0e34a7840604f/wt/target/aarch64-unknown-none-softfloat/release/kernel)
+tosdump: building  DUMPBIOS.NAP (tosdump/build-dumpbios-newtos.sh) in the measured tree …
+tosdump: dumper build id ce09
+tosdump: DUMPBIOS.NAP sha256 0bbbdc623729c6311db9861a6121b85a23decdf02588bf8bda385de101f49572
+tosdump: card.img.manifest: image_sha256 5f38f3d55fadff9e8fe807d8305a6e4bc015b73912191a373d4515d85206bdeb
+tosdump: card.img.manifest: optional_missing none
+tosdump: card      /Volumes/Daten/Development/PiRusTOS/target-agents/agent-aa1a0e34a7840604f/out/tables-wt/scratch-bios-core-r1/tosdump-17111/card.img sha256 5f38f3d55fadff9e8fe807d8305a6e4bc015b73912191a373d4515d85206bdeb (booted as an APFS clone)
+tosdump: qemu      raspi4b, -append serial=on, time limit 480 s
+tosdump: run       ended normally after 19 s: desktop up after DUMPBIOS.NAP, rc=0
+tosdump: card after the run sha256 83552a474d99dbfc149e0e57c58a55b28adfaec0e5d7568c7a0b13b6968fae30
+tosdump: BIOS.BIN 14112 bytes, sha256 74d18df8a3b8bffa3242a415f6281def691f70d6c2e3889167be5c2a18931ee0
+tosdump: BIOS.LOG 168 bytes, sha256 065530909f9e4ea12c8068fe732a7051347c81203ad6789c525b61258e12d6f5
+tosdump: tosdiff   /Volumes/Daten/Development/PiRusTOS/target-agents/agent-aa1a0e34a7840604f/wt/tosdump/host/build/tosdiff sha256 9c7a65911e0a6bd25d87cfd84de7ea0f13dc41346aa062b8992311c32b54062f
+tosdump: tosdiff --validate: exit 0 BIOS.BIN: area BIOS, 44 records of 320 bytes, build ce09, case CRC C056A3E0
+tosdump: tosdiff EMUTOS-1a7484ab-BIOS-core.BIN vs NEWTOS.BIN: exit 1, 2 of 44 cases differ
+tosdump: tosdiff EMUTOS-1a7484ab-BIOS-core-falcontc.BIN vs NEWTOS.BIN: exit 1, 1 of 44 cases differ
+tosdump: total     34 s
+tosdump: result    run complete (differences above are findings, not failures)
