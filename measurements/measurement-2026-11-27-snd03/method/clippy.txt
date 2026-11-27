@@ -1,0 +1,1 @@
+clippy (cd kernel; cargo clippy --release --features board-rpi4; count of '^warning' lines): base 196, change 196

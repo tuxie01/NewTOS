@@ -1,0 +1,4 @@
+rpi4-release.bin diff bytes 22 inside version string 16 [(834912, 834933), (1270856, 1270877)]
+rpi4-dev.bin diff bytes 35 inside version string 16 [(1263808, 1263829), (1372249, 1372270)]
+qemu-virt-release.bin diff bytes 23 inside version string 16 [(800472, 800493), (1233704, 1233725)]
+qemu-virt-dev.bin diff bytes 31 inside version string 16 [(871432, 871453), (1341601, 1341622)]

@@ -1,0 +1,39 @@
+measurement-2026-11-27-snd03 -- tester run for SND03 (sound hardware probe H1-H5), acceptance check at e287b2c4f
+=================================================================================================================
+Scope: the acceptance lines of TASK/SND03.md checked against the landed feat commit e287b2c4f (feature snd-probe, board-rpi4).
+Machine: Ingo’s Mac mini; macOS 27.0.1; Claude Code 2.1.332; host_clang: Apple clang version 21.0.0 (clang-2100.4.1.1)
+Agent: agent-a7fbe363cd58be7e1 (tester). Clone: target-agents/agent-a7fbe363cd58be7e1/wt (e287b2c4f) and target-agents/agent-a7fbe363cd58be7e1/wtbase (e287b2c4f^ = 95084ea94), size of target-agents/agent-a7fbe363cd58be7e1: 8,0G.
+No SD image built or booted by me (no image manifest; optional_missing: n/a). The real-Pi run's manifest is
+measurements/measurement-2026-11-12-snd03-pi/card.manifest (not re-booted here).
+
+COMMANDS AND OUTCOME
+1. method/buildall.sh <wt|wtbase> <out>  (cargo xtask build --board rpi4|qemu-virt x --release|dev, feature off, raw binaries)
+   -> all 4 builds OK on both trees. Build warnings 159 on each of the 8 builds (method/warnings-base.txt, warnings-change.txt).
+   sha256: method/base.sha256, method/change.sha256.
+2. Feature-off identity (TOOL08 method; TOOL13 xtask command is parked): base vs change, same size in all four
+   (1538288 / 1642370 / 1500712 / 1609602). measurements/measurement-2026-10-28-tool08/method/locdiff.py explains the
+   core::panic::Location line fields (+12, kernel/src/lib.rs; method/locdiff-*.txt). It reports 4-5 "UNEXPLAINED" words per
+   image: these are exactly the embedded version string "2026-11-27 (<commit8>)" (95084ea9 vs e287b2c4, two copies per image,
+   16 bytes each; method/version-string-check.txt proves every such byte lies inside that string). The tool exits 1 only because of
+   that string (a different commit hash by construction). No code byte and no other data byte differs: PASS.
+3. cargo xtask test (full, in wt): 2454 passed / 0 failed / 7 ignored, exit 0 (serial/xtask-test.log). The STATUS.md baseline
+   2599/0/7 is the later state of main (BIOS20/21 added tests); at e287b2c4f the developer measured the same 2454/0/7. 0 failed.
+4. clippy delta: method/clippy.txt, base 196, change 196 (delta 0). Build warnings delta 0 (item 1).
+5. doc-check docs/hardware/pwm-audio.md at main: 0 failures, 17 anchored cites. The file carries the measured facts
+   (clk_pwm off at boot, 107 143 019 Hz, FIFO 64, non-coherent DMA, PACTL_CS bit 23, GPIO ALT0, QEMU PWM1 abort), commit 174ea6147.
+6. H5 re-run in QEMU raspi4b (11.x, method/qemu-h5.sh copy, serial/qemu-h5.log, boot args serial=on sndprobe=qemu sndprobe=nowait):
+   memory-to-memory DMA, PERMAP 0: END+INT set, ERROR 0, 1024/1024 words after maintenance; GIC INTID 117 pending 1/1, 0 after
+   CS.INT cleared. Reproduces the developer's RESULT 1. Image target-agents/.../h5/kernel8-snd-probe.img, 1,5M, sha256 6b21f602b1ae6aaf4163ed696e286bdabed15d2b0d7354c0d25034dc1759bfa6.
+7. Default boots, feature off, at e287b2c4f: cargo xtask run --board rpi4 --headless and --board qemu-virt --headless, 150 s each
+   (serial/boot-rpi4.log, serial/boot-qemu-virt.log): both reach "[desk] desktop up (0 drives)", 0 lines matching exception|panic.
+8. Real-Pi numbers (H1-H4) not re-driven (no hardware action): read from measurements/measurement-2026-11-12-snd03-pi/RUNINFO.TXT
+   (H1 107143019 Hz FIFO timing / 107143064 firmware, H2 depth 64, H3 not coherent, exact with clean+invalidate, 125-132 us, H4 1 MHz,
+   DMA mask 7fff). Present with numbers as the acceptance requires; they are the owner's measurement, not mine.
+9. Tone heard: per the owner decision 2026-11-19 in TASK/SND03.md (tone of 2026-11-18, SNDTONE, TASK/SND05.md "Real-Pi run": audible, clean).
+
+DROVE: items 1-7. COULD NOT VERIFY: H1-H4 on silicon and the hearing (taken from the owner's recorded run and decision).
+Failures: none. Reproducing commands: items above.
+REAL-PI-ONLY: H1-H4 numbers, cache coherence, the audible tone, PWM1 access (all already measured by the owner on the Pi;
+  not re-claimed here).
+OUT-OF-SCOPE: default boot prints no selftest PASS lines on either board (desktop-up is the end marker here); locdiff.py
+  needs a version-string exception when base and change are different commits (tool gap, one line).
