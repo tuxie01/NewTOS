@@ -53,7 +53,7 @@ For the owner, found and not changed: differences to EmuTOS without a row in `do
 `Midiws` and `Ikbdws` (the oracle transmits through the ACIA, NewTOS drops the bytes); `Jdisint` and `Jenabint`
 (TASK/XBIOS16.md). Code comments that compare with "an EmuTOS build without the switch" although the pinned build
 has it on: `tos-api/src/xbios/system.rs:101@YM2149`, `tos-api/src/vdi/escape.rs:705@bell`,
-`tos-api/src/gemdos/console.rs:552@cprnout` and `tos-api/src/gemdos/console.rs:1089@cprnos`; for the developer who
+`tos-api/src/gemdos/console.rs:582@cprnout` and `tos-api/src/gemdos/console.rs:1185@cprnos`; for the developer who
 next touches those files.
 
 A documentation-only ticket: it cannot reach DONE through `accept`; the lead brings it, BIOS13 and XBIOS07 to the

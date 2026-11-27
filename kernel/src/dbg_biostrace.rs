@@ -274,7 +274,7 @@ pub fn record(class: TrapClass, args: &TrapArgs, result: i64) {
         TrapClass::Xbios => 14,
         _ => return,
     };
-    emit(trap, args.func, &args.regs, args.space, Some(result));
+    emit(trap, args.func, &args.regs, args.space, (!tos_api::bios::bconvec::request_posted()).then_some(result));
 }
 
 /// Called by the `svc` handler for an EL0 `Supexec`, before it becomes an

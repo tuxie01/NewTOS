@@ -139,8 +139,8 @@ const NAMED: [Hook; 24] = [
     Hook::VexTimv,
 ];
 
-/// Number of warning keys: the 256 vectors, [`NAMED`], then [`IKBD_KEY`].
-const NKEYS: usize = IKBD_KEY + 1;
+/// Number of warning keys: the 256 vectors, [`NAMED`], [`IKBD_KEY`], [`BCON_KEY0`]..
+const NKEYS: usize = BCON_KEY0 + 4;
 /// Words of the per-process "warned" bit set.
 const WORDS: usize = NKEYS.div_ceil(64);
 
@@ -425,6 +425,8 @@ pub enum Kind {
     /// NewTOS has no IKBD controller and does not interpret them
     /// (TASK/XBIOS04). `value` is 0.
     IkbdIgnored(IkbdPath),
+    /// A patched `bcon*_vec` cell (= `value`) a kernel caller passed natively ([`note_passed_natively`]).
+    PassedNatively(crate::bios::bconvec::Table, NativeCaller),
 }
 
 /// One warning for the log.
@@ -472,6 +474,7 @@ impl fmt::Display for Warning {
                  controller, so no mode changes and no response packets (TASK/XBIOS04, ADR-031)",
                 path
             ),
+            Kind::PassedNatively(t, caller) => passed_natively(f, t, caller, self.value),
         }
     }
 }
@@ -809,4 +812,80 @@ const _: () = assert!(super::loader::VBL_LIST_SLOTS == 1 + VBL_SLOT_HOOKS.len())
 /// [`PAGE0_HOOKS`], then the `vblqueue` slots 1-7.
 pub fn page0_hook_cells() -> impl Iterator<Item = &'static Page0Hook> {
     PAGE0_HOOKS.iter().chain(VBL_SLOT_HOOKS.iter())
+}
+
+// ─── The `bcon*_vec` cells passed natively (TASK/BIOS22) ─────────────────
+
+/// The first of the four warning keys of the `bcon*_vec` tables, one per
+/// table and process (`docs/api/bios/_bcon-vec-contract.md` 9.7), in
+/// `bconvec::Table::ALL` order, after [`IKBD_KEY`].
+const BCON_KEY0: usize = IKBD_KEY + 1;
+
+const _: () = assert!(BCON_KEY0 > IKBD_KEY && NKEYS <= WORDS * 64);
+
+/// A kernel caller that passes a patched `bcon*_vec` cell natively (class K
+/// of `docs/api/bios/_bcon-vec-contract.md` 9.2, R2 (a)): on EmuTOS each is
+/// a `trap #13` through the cell. Serving them is TASK/BIOS24.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum NativeCaller {
+    /// The AES form dialog's bell, `Bconout(2, 7)`
+    /// (`references/emutos/aes/gemfmlib.c:333`).
+    FormBell,
+    /// The VDI's VT52 writer of the alpha escapes (`bios_conws`,
+    /// `references/emutos/vdi/vdi_esc.c:39-43`).
+    VdiEscape,
+    /// VDI `v_curtext`, through `Crawio` (`references/emutos/vdi/vdi_esc.c:196-207`).
+    VdiCurtext,
+    /// The VDI locator / string key poll, `Bconstat(2)` and `Bconin(2)`
+    /// (`references/emutos/vdi/vdi_mouse.c:210-211`, `vdi/vdi_input.c:219-220`).
+    VdiKeyPoll,
+}
+
+impl fmt::Display for NativeCaller {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.write_str(match self {
+            NativeCaller::FormBell => "the AES form-dialog bell",
+            NativeCaller::VdiEscape => "the VDI VT52 escape writer",
+            NativeCaller::VdiCurtext => "VDI v_curtext",
+            NativeCaller::VdiKeyPoll => "the VDI key poll",
+        })
+    }
+}
+
+/// Warn that `caller` passed process `slot`'s patched cell of table `t`
+/// (= `value`) natively instead of calling it, as EmuTOS would — once per
+/// table and process (ADR-031 amendment 2026-11-27, item 4; TASK/BIOS22). The
+/// detection point is the call itself (`crate::bios::bconvec::note_native`).
+pub fn note_passed_natively(slot: usize, t: crate::bios::bconvec::Table, value: u64, caller: NativeCaller) {
+    warn_once(slot, BCON_KEY0 + t.index(), Kind::PassedNatively(t, caller), value);
+}
+
+/// The text of a [`Kind::PassedNatively`] warning.
+fn passed_natively(
+    f: &mut fmt::Formatter<'_>,
+    t: crate::bios::bconvec::Table,
+    caller: NativeCaller,
+    value: u64,
+) -> fmt::Result {
+    write!(
+        f,
+        "patched {} = 0x{:x}; {} passes it natively, the routine is not called there: a patched \
+         cell is called from the BIOS trap and the GEMDOS console calls only (ADR-031 amendment \
+         2026-11-27, TASK/BIOS22)",
+        t.name(),
+        value,
+        caller
+    )
+}
+
+#[cfg(test)]
+mod bios22_tests {
+    use super::*;
+
+    #[test]
+    fn the_bcon_vec_keys_follow_the_ikbd_key_and_fit_the_bit_set() {
+        for t in crate::bios::bconvec::Table::ALL {
+            assert!(BCON_KEY0 + t.index() < NKEYS);
+        }
+    }
 }

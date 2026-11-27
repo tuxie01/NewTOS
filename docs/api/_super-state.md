@@ -133,12 +133,23 @@ compare). The `kbdvec`/`ikbdsys` slots and the `G_USERDEF`
 result move off page 0 (MEM12 E2). `Setexc(n < 0x200, v)` keeps reading and
 writing the cell through the kernel, in either state (MEM12 E5: the TOS API
 path, EmuTOS allows it).
+The 32 cells of the four `bcon*_vec` tables (`0x51E`-`0x59D`, LONGs at 2 mod 4):
+each compared (full 32 bits) with its default stub address; a different value
+is a code address of the process, delivered to the upcall of S11 and **never
+dereferenced by the kernel**; a value that is not executable code faults the
+program at EL0 as a bad `Supexec` pointer does (S6). Cells 6 and 7 of each
+table are never read (EmuTOS reads them for no handle,
+`references/emutos/bios/bios.c:920-933`). (TASK/BIOS22; ADR-031 amendment of
+2026-11-27, `docs/MEMORY.md`.)
 
 **S11 — upcalls.** The `kbdvec` hook upcall runs in **super state**, as
 EmuTOS calls `kbdvec` from the IKBD interrupt in supervisor mode
 (`bios/aciavecs.S:405-414`); the state in force before the upcall is
 restored at its `Psigreturn` (O1 = yes). Other upcalls (`G_USERDEF`, …) run
 in the process's current state and leave it unchanged.
+The slot upcall runs in **super** state, the state before is restored at its
+`Psigreturn`; its result is the low 32 bits of `x0`, sign-extended.
+(TASK/BIOS22, `docs/api/bios/_bcon-vec-contract.md` 9.3.)
 
 **S13 — whose `Kbdvbase` table gets a key** (D9, `xbios/22-kbdvbase.md`
 Teil D): the innermost started process (`process::emutos_run()`), whichever

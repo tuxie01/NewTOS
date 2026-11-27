@@ -140,7 +140,7 @@ at once (P3), and `Vsync` publishes before it returns. Cited facts about
   `kernel/src/drivers/timer.rs:171@advance`); with no running process nothing is
   written (`publish`, early `return`).
 * `set_current` stores `RUN` and rewrites the `os_run` cell of an accessory; it
-  refreshes no counter (`tos-api/src/bdos/process.rs:977@set_current`).
+  refreshes no counter (`tos-api/src/bdos/process.rs:1011@set_current`).
 * A process switched out keeps its last value; the period is 5 ms
   (`tos-api/src/bios/tick.rs:61@TICK_HZ`). A new process is seeded from the live
   counter at load (`tos-api/src/bdos/process/loader.rs:1262@HZ_200_ADDR`).
@@ -149,12 +149,12 @@ Decided behaviour for `_frclock` and `_vbclock` (the rule; the code is the
 developer's):
 
 1. **Running process (P1).** The place that publishes `_hz_200`
-   (`tick.rs:108@publish`, through `tos-api/src/bdos/process.rs:1084@current_page0_kva`)
+   (`tick.rs:108@publish`, through `tos-api/src/bdos/process.rs:1118@current_page0_kva`)
    or a sibling in `tick.rs` also stores the two counters into the running
    process's page 0. Nothing is written when no process runs (EL1 code), as for
    `_hz_200`.
 2. **Switch-in (P3).** `set_current`
-   (`tos-api/src/bdos/process.rs:977@set_current`) refreshes the counters of the
+   (`tos-api/src/bdos/process.rs:1011@set_current`) refreshes the counters of the
    process it makes current, for **every** process, not only accessories
    (today it only rewrites `os_run` for an accessory). A resumed process then
    never reads a value up to 5 ms old. The same refresh point serves the cells of
@@ -223,7 +223,7 @@ Owner decisions 2026-11-20: **C1**, the 60 Hz frame clock `Vsync` waits on
      frame (`kernel/src/vbl.rs:123@run_if_due`; the frame test is the
      `LAST_FRAME` swap, then `vb_draw`). The gate sits between them: when a
      process runs and its `_vblsem` (read through
-     `tos-api/src/bdos/process.rs:1084@current_page0_kva`) is at or below 0,
+     `tos-api/src/bdos/process.rs:1118@current_page0_kva`) is at or below 0,
      the frame is skipped, no `vb_draw`. The frame stays consumed (a skipped
      frame is not redone later), as the EmuTOS VBL skips its body for that
      interrupt (`bios/vectors.S:339`). With no running process (EL1) the gate
@@ -724,7 +724,7 @@ NewTOS places the developer touches: `tos-api/src/bdos/process/loader.rs:1149@po
 (static cells: `_timer_ms`, `_vblsem`, `_nvbls`, `_vblqueue`, the three vectors, and
 `_v_bas_ad`, `_hdv_*`, `_themd`, `_dskbufp`; not `_pun_ptr`);
 `tos-api/src/bios/tick.rs:108@publish` or a sibling (counters, `_vblsem` read);
-`tos-api/src/bdos/process.rs:977@set_current` (switch-in refresh);
+`tos-api/src/bdos/process.rs:1011@set_current` (switch-in refresh);
 `tos-api/src/xbios/system.rs:33@vsync` (publish before return);
 `tos-api/src/xbios/screen.rs:290@setscreen` (refresh `$44E`);
 `tos-api/src/bdos/process/hooks.rs:294@DumpVec` (default);

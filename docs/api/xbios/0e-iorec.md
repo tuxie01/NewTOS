@@ -312,7 +312,7 @@ replaced buffer is noticed "at the next trap" even when no key moves. Each
 repair is warned about once per process tenancy
 (`tos-api/src/xbios/iorec.rs:555@take_warnings`, printed by
 `kernel/src/console.rs:341@report_iorec_repairs`, reset at process exit
-`tos-api/src/bdos/process.rs:1366@release_slot`):
+`tos-api/src/bdos/process.rs:1403@release_slot`):
 `[iorec] warning: Iorec(1) IKBD buffer or size replaced by the program ...`.
 
 **E2 — 32-bit entries, shift at push time.** The decoder pushes

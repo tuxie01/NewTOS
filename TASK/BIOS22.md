@@ -1,6 +1,6 @@
 # BIOS22 — BIOS character calls dispatch through the `bcon*_vec` tables as on EmuTOS
 
-Status: OPEN (2026-11-20) | Priority: P2
+Status: IMPLEMENTED (2026-11-27) | Priority: P2 | Commit: self | Missing: tester run: the probe bvprobe on the oracle (tt, falcontc) and on NewTOS with bios-arg-trace, the retest tables with the new bios-bconvec-r1.tsv, APITEST, both boards booted
 
 Type: researcher (spec gate), developer, tester. Owner decision 2026-11-20 (EmuTOS is the yardstick), from finding
 6.2 of `docs/api/bios/_sysvars-contract.md` (TASK/BIOS19.md).

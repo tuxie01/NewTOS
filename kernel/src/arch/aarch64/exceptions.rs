@@ -702,7 +702,7 @@ fn sync_handler(frame: &mut ExceptionFrame) {
     #[cfg(feature = "bios-arg-trace")]
     crate::dbg_biostrace::record(class, &args, result);
 
-    if complete_call_tail(frame, result) {
+    if !bcon_request(frame) && complete_call_tail(frame, result) { // TASK/BIOS22: `bcon_request`
         if let Some(sw) = post_call_switch {
             yield_after_completed_call(frame, &sw);
         }
@@ -795,7 +795,7 @@ fn complete_call_tail(frame: &mut ExceptionFrame, result: i64) -> bool {
             }
         }
         // Otherwise the next byte for the process's `kbdvec` hook (KEYS02).
-        if deliver_pending_kbdvec(frame) {
+        if deliver_pending_kbdvec(frame, false) {
             return false;
         }
     }
@@ -809,7 +809,7 @@ fn complete_call_tail(frame: &mut ExceptionFrame, result: i64) -> bool {
 /// If the ring turns out empty, the `svc` simply re-executes.
 fn restart_for_kbdvec(frame: &mut ExceptionFrame) {
     frame.elr = frame.elr.wrapping_sub(4);
-    deliver_pending_kbdvec(frame);
+    deliver_pending_kbdvec(frame, false);
 }
 
 /// Deliver the next byte queued for the running process's `kbdvec` hook as an
@@ -826,10 +826,10 @@ fn restart_for_kbdvec(frame: &mut ExceptionFrame) {
 /// upcall was delivered.
 ///
 /// [`UPCALL_MASK_KBDVEC`]: tos_api::bdos::process::UPCALL_MASK_KBDVEC
-fn deliver_pending_kbdvec(frame: &mut ExceptionFrame) -> bool {
+fn deliver_pending_kbdvec(frame: &mut ExceptionFrame, console_resume: bool) -> bool {
     use core::sync::atomic::Ordering;
     use tos_api::bdos::process::{
-        current, slot_for, Disposition, UpcallDesc, PROCESS_TABLE, UPCALL_MASK_KBDVEC,
+        current, slot_for, UpcallDesc, PROCESS_TABLE, UPCALL_MASK_KBDVEC,
     };
     use tos_api::xbios::kbdvecs;
 
@@ -870,7 +870,7 @@ fn deliver_pending_kbdvec(frame: &mut ExceptionFrame) -> bool {
                 // `docs/api/xbios/22-kbdvbase.md` D2a).
                 args: [u64::from(byte), tos_api::xbios::iorec::IKBD_IOREC_VA, 0, 0],
                 mask_bit: UPCALL_MASK_KBDVEC,
-                disposition: Disposition::ResumeSuper { prev_super },
+                disposition: kbdvec_disposition(console_resume, prev_super),
             },
         );
         return true;
@@ -1352,7 +1352,7 @@ fn apply_switch(frame: &mut ExceptionFrame, sw: &tos_api::bdos::process::sched::
             deliver_upcall(frame, u);
         } else {
             // …or the next byte for its `kbdvec` hook (KEYS02).
-            deliver_pending_kbdvec(frame);
+            deliver_pending_kbdvec(frame, false);
         }
     }
 }
@@ -2059,13 +2059,16 @@ fn handle_psigreturn(frame: &mut ExceptionFrame) {
             // SAFETY: as above.
             unsafe { tos_api::bdos::process::superstate::set_super(slot_idx, prev_super) };
         }
+        Disposition::BconReturn { .. } | Disposition::ConsoleResume { .. } => {
+            return bcon_psigreturn(frame, slot_idx, top, disp, handler_x0); // TASK/BIOS22
+        }
         _ => {}
     }
 
     // KEYS02 (B4): more bytes for the `kbdvec` hook — chain the next upcall
     // onto the context just restored instead of resuming it, so a make and
     // its break that arrived in one poll both reach the hook, in order.
-    deliver_pending_kbdvec(frame);
+    deliver_pending_kbdvec(frame, false);
 }
 
 /// Read a NUL-terminated string from a **kernel** pointer (ordinary
@@ -2506,4 +2509,157 @@ fn unhandled(frame: &ExceptionFrame, kind: &str) -> ! {
         crate::kprintln!("[EXC] FAR=0x{:016x}", addr);
     }
     crate::arch::aarch64::halt();
+}
+
+// ─── The `bcon*_vec` cells (TASK/BIOS22) ─────────────────────────────────
+//
+// After the rest of the file so the line cites into it stay where they are.
+
+/// The `Disposition` of a `kbdvec` upcall ([`deliver_pending_kbdvec`]): it
+/// restores the frame and the super state ([`Disposition::ResumeSuper`]); with
+/// `console_resume` its `Psigreturn` resumes a GEMDOS console call that
+/// stopped for it instead ([`Disposition::ConsoleResume`], [`bcon_request`]).
+///
+/// [`Disposition::ResumeSuper`]: tos_api::bdos::process::Disposition::ResumeSuper
+/// [`Disposition::ConsoleResume`]: tos_api::bdos::process::Disposition::ConsoleResume
+fn kbdvec_disposition(console_resume: bool, prev_super: bool) -> tos_api::bdos::process::Disposition {
+    use tos_api::bdos::process::Disposition;
+    if console_resume {
+        Disposition::ConsoleResume { prev_super }
+    } else {
+        Disposition::ResumeSuper { prev_super }
+    }
+}
+
+/// The call just dispatched reached a `bcon*_vec` cell its process patched
+/// (`docs/api/bios/_bcon-vec-contract.md` 9.2): the BIOS trap itself (class
+/// T) or a GEMDOS console or device call that stopped at the cell (class G).
+/// The call's result is a placeholder: instead of the completion tail, the
+/// process's routine runs first ([`deliver_bcon_request`]); the call is
+/// finished by the routine's `Psigreturn` ([`bcon_psigreturn`]). `false` when
+/// nothing was posted; only an EL0 caller's call posts a request
+/// (`tos_api::bios::bconvec`). Checked in the trap tail after the KEYS02
+/// restart and the argument trace, which records such a BIOS call without a
+/// result (`dbg_biostrace::record`).
+fn bcon_request(frame: &mut ExceptionFrame) -> bool {
+    match tos_api::bios::bconvec::take_request() {
+        Some(req) if frame.spsr & 0xF == 0 => {
+            deliver_bcon_request(frame, req);
+            true
+        }
+        _ => false,
+    }
+}
+
+/// Act on a `bcon*_vec` request (contract 9.3); `frame` is the caller's, right
+/// after its `svc`:
+///
+/// * [`Request::Trap`] / [`Request::Console`]: the patched routine runs as an
+///   EL0 upcall in **super state** (`docs/api/_super-state.md` S11), `x0`/`x1`
+///   = handle and `what`, on the caller's stack. No mask bit: a routine that
+///   calls its own cell again nests, up to [`MAX_UPCALL_NEST`] (9.5). Its
+///   `Psigreturn` answers the BIOS call ([`Disposition::BconReturn`]) or
+///   resumes the stopped GEMDOS call ([`Disposition::ConsoleResume`]).
+/// * [`Request::GiveWay`]: a stopped read gave way to the process's `kbdvec`
+///   hook — deliver its next byte with [`Disposition::ConsoleResume`]; with
+///   nothing deliverable, resume the call at once.
+///
+/// [`Request::Trap`]: tos_api::bios::bconvec::Request::Trap
+/// [`Request::Console`]: tos_api::bios::bconvec::Request::Console
+/// [`Request::GiveWay`]: tos_api::bios::bconvec::Request::GiveWay
+/// [`MAX_UPCALL_NEST`]: tos_api::bdos::process::MAX_UPCALL_NEST
+/// [`Disposition::BconReturn`]: tos_api::bdos::process::Disposition::BconReturn
+/// [`Disposition::ConsoleResume`]: tos_api::bdos::process::Disposition::ConsoleResume
+fn deliver_bcon_request(frame: &mut ExceptionFrame, mut req: tos_api::bios::bconvec::Request) {
+    use core::sync::atomic::Ordering;
+    use tos_api::bdos::process::{current, slot_for, superstate, Disposition, UpcallDesc, PROCESS_TABLE};
+    use tos_api::bios::bconvec::{resume, Request, Step};
+
+    let Some(slot) = slot_for(current()) else {
+        return;
+    };
+    loop {
+        match req {
+            Request::Trap(c) | Request::Console(c) => {
+                let prev_super = superstate::is_super(slot);
+                // SAFETY: trap context under the BDOS giant lock; running slot.
+                unsafe { superstate::set_super(slot, true) };
+                let disposition = if matches!(req, Request::Trap(_)) {
+                    Disposition::BconReturn { prev_super }
+                } else {
+                    Disposition::ConsoleResume { prev_super }
+                };
+                deliver_upcall(
+                    frame,
+                    UpcallDesc {
+                        handler_va: c.va,
+                        args: [c.args[0], c.args[1], 0, 0],
+                        mask_bit: 0,
+                        disposition,
+                    },
+                );
+                return;
+            }
+            Request::GiveWay => {
+                if deliver_pending_kbdvec(frame, true) {
+                    return;
+                }
+                let depth = PROCESS_TABLE[slot].upcall_depth.load(Ordering::Acquire) as usize;
+                match resume(slot, depth, 0) {
+                    Step::Done(v) => {
+                        complete_call_tail(frame, i64::from(v));
+                        return;
+                    }
+                    Step::Suspended(r) => req = r,
+                }
+            }
+        }
+    }
+}
+
+/// The `Psigreturn` of a `bcon*_vec` upcall ([`handle_psigreturn`], after the
+/// interrupted context — the caller right after its `svc` — is restored):
+///
+/// * [`Disposition::BconReturn`] (class T): the routine's LONG is the BIOS
+///   result, the low 32 bits of its `x0` sign-extended (contract 9.3).
+/// * [`Disposition::ConsoleResume`] (class G): the GEMDOS call that stopped at
+///   the routine (or at the `kbdvec` hook it gave way to, `top` its level)
+///   resumes with the routine's `x0`; it finishes through the ordinary
+///   completion tail or stops at its next patched cell.
+///
+/// Either way the super state goes back to what it was before the upcall.
+///
+/// [`Disposition::BconReturn`]: tos_api::bdos::process::Disposition::BconReturn
+/// [`Disposition::ConsoleResume`]: tos_api::bdos::process::Disposition::ConsoleResume
+fn bcon_psigreturn(
+    frame: &mut ExceptionFrame,
+    slot: usize,
+    top: usize,
+    disp: tos_api::bdos::process::Disposition,
+    handler_x0: u64,
+) {
+    use tos_api::bdos::process::{superstate, Disposition};
+    use tos_api::bios::bconvec::{resume, Step};
+
+    match disp {
+        Disposition::BconReturn { prev_super } => {
+            frame.gpr[0] = handler_x0 as u32 as i32 as i64 as u64;
+            // SAFETY: trap context under the BDOS giant lock; running slot.
+            unsafe { superstate::set_super(slot, prev_super) };
+            // KEYS02 (B4): more bytes for the `kbdvec` hook, as after a
+            // `Supexec`.
+            deliver_pending_kbdvec(frame, false);
+        }
+        Disposition::ConsoleResume { prev_super } => {
+            // SAFETY: as above.
+            unsafe { superstate::set_super(slot, prev_super) };
+            match resume(slot, top, handler_x0) {
+                Step::Done(v) => {
+                    complete_call_tail(frame, i64::from(v));
+                }
+                Step::Suspended(r) => deliver_bcon_request(frame, r),
+            }
+        }
+        _ => {}
+    }
 }

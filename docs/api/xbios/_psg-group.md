@@ -253,7 +253,7 @@ conform. The kernel's two built-in scripts are published read-only to EL0 (`user
 "keyclick, key repeat & system bell on by default") — **C**. NewTOS: `do_bell` already tests the bit
 (`tos-api/src/vdi/escape.rs:694@do_bell`, `CONTERM_BELL` `:58@CONTERM_BELL`) and calls `bell()`
 (`tos-api/src/vdi/escape.rs:706@bell`), which since SND06 calls `tos-api/src/xbios/psg.rs:397@bell`; the AES click calls `bconout_handle(2, 0x07)`
-(`tos-api/src/aes/form.rs:671@bconout_handle`); the console type-ahead bell constant is `tos-api/src/gemdos/console.rs:660@BEL` (its use not read further here) — **N**. The `bell()` of NewTOS is therefore the **one** call site
+(`tos-api/src/aes/form.rs:671@bconout_handle`); the console type-ahead bell constant is `tos-api/src/gemdos/console.rs:695@BEL` (its use not read further here) — **N**. The `bell()` of NewTOS is therefore the **one** call site
 for E's bell: every EmuTOS trigger above that exists on NewTOS already ends in it.
 
 ### 7.2 Where EmuTOS plays the key click (all **C**)

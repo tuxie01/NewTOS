@@ -17,7 +17,7 @@
 //! reset entry (RST01, `docs/api/bios/_reset-warm-cold.md`) — and
 //! [`S_NEWTOS_USBSNAP`] (2022), the USB snapshot (USB01 step 2,
 //! `docs/api/usb/usb-snapshot.md`) — and [`S_NEWTOS_SCRPITCH`] (2023), the
-//! framebuffer's bytes per line (PITEST04). 2000 is free: FreeMiNT's own header
+//! framebuffer's bytes per line (PITEST04), 2024 the `bcon*_vec` stubs (BIOS22). 2000 is free: FreeMiNT's own header
 //! reserves 0–29, 100, `0x54f8`, 900–999 and 1000–**1999**
 //! (`references/freemint/sys/mint/ssystem.h`, the two `reserved` comments),
 //! and the highest number its dispatcher answers is the build-gated test mode
@@ -137,6 +137,7 @@ pub fn ssystem(args: &TrapArgs) -> Long {
         }
         S_NEWTOS_KBDVEC => s_newtos_kbdvec(args),
         S_NEWTOS_RESET => crate::bios::reset::s_newtos_reset(args),
+        crate::bios::bconvec::S_NEWTOS_BCONVEC => crate::bios::bconvec::s_newtos_bconvec(args),
         S_NEWTOS_KVERSION => s_newtos_kversion(args),
         S_NEWTOS_USBSNAP => s_newtos_usbsnap(args),
         #[cfg(feature = "sd-diag")]

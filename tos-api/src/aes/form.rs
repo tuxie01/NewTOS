@@ -668,6 +668,7 @@ fn run_form(tree: *mut Object, start_fld: i16) -> i16 {
             if hit == NIL {
                 // Click into empty space: ring the bell and select no object
                 // (EmuTOS fm_do, gemfmlib.c:332-335 `Bconout(2, 0x07)`).
+                crate::bios::bconvec::note_form_bell(); // class K (TASK/BIOS22)
                 crate::bios::chardev::bconout_handle(2, 0x07);
                 next_obj = 0;
             } else {

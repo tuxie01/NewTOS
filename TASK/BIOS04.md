@@ -123,7 +123,7 @@ gefolgert.
   ruft nie einen Geraeteeintrag (`tos-api/src/xbios/system.rs:142@ikbdws`).
 - Kein Kernel-/GEMDOS-Pfad ruft Geraet 3/4: `bconout_handle`-Aufrufer in
   `gemdos/console.rs` laufen ueber `std_dev` → `hxform` (Geraet 0..2,
-  `tos-api/src/gemdos/console.rs:75@std_dev`), sonst nur `Midiws`.
+  `tos-api/src/gemdos/console.rs:88@std_dev`), sonst nur `Midiws`.
 
 ### 3. Betroffene Programme (Quelle: Greps 2026-10-29)
 

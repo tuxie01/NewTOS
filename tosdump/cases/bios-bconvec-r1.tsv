@@ -1,0 +1,54 @@
+# bios-bconvec-r1.tsv -- DUMPBIOS, the four character-device tables
+# bconstat_vec, bconin_vec, bcostat_vec, bconout_vec ($51E-$59D, TASK/BIOS22):
+# one peek case per cell, 32 cases. Against EmuTOS 1a7484ab (references/emutos,
+# docs/analysis/ORACLE.md); contract docs/api/bios/_bcon-vec-contract.md
+# section 9.1 (the cells hold one routine address per distinct EmuTOS routine:
+# ROM addresses on EmuTOS, the stub-page stubs on NewTOS).
+#
+# Form: docs/TOS-REFERENCE-DUMPER.md section 6, "System variables: the peek
+# case"; read inside a Supexec callback, read-only. A cell is a LONG at an
+# address 2 mod 4 (references/emutos/tosvars.ld:101-104). Every cell is
+# PTR_RAM (non-null, even, >= 0x400, < 0x80000000), never compared by value:
+# ROM and stub addresses differ by design. Which cells hold equal values (the
+# equality classes) is measured by the probe tosdump/probes/bvprobe.c, case
+# B01; its tosdiff form is TASK/TOOL72.md.
+#
+# A separate table, so bios-sysvars-r1.tsv and its frozen references stay as
+# they are. One table per round: the case id is the physical line number and
+# the dump header carries the CRC of this file, so it is frozen once measured.
+# ---- _bconstat_vec $51E -- bios/chardev.c:30-32, slot 1 bios/serport.c:997; read at bios/bios.c:932
+peek:0x51E:4	-	PTR_RAM	-	_bconstat_vec[0] $51E L char_dummy
+peek:0x522:4	-	PTR_RAM	-	_bconstat_vec[1] $522 L bconstat1 (per machine)
+peek:0x526:4	-	PTR_RAM	-	_bconstat_vec[2] $526 L bconstat2
+peek:0x52A:4	-	PTR_RAM	-	_bconstat_vec[3] $52A L bconstat3
+peek:0x52E:4	-	PTR_RAM	-	_bconstat_vec[4] $52E L char_dummy
+peek:0x532:4	-	PTR_RAM	-	_bconstat_vec[5] $532 L char_dummy
+peek:0x536:4	-	PTR_RAM	-	_bconstat_vec[6] $536 L char_dummy
+peek:0x53A:4	-	PTR_RAM	-	_bconstat_vec[7] $53A L char_dummy
+# ---- _bconin_vec $53E -- bios/chardev.c:34-36, slot 1 bios/serport.c:998; read at bios/bios.c:976
+peek:0x53E:4	-	PTR_RAM	-	_bconin_vec[0] $53E L bconin0
+peek:0x542:4	-	PTR_RAM	-	_bconin_vec[1] $542 L bconin1 (per machine)
+peek:0x546:4	-	PTR_RAM	-	_bconin_vec[2] $546 L bconin2
+peek:0x54A:4	-	PTR_RAM	-	_bconin_vec[3] $54A L bconin3
+peek:0x54E:4	-	PTR_RAM	-	_bconin_vec[4] $54E L char_dummy
+peek:0x552:4	-	PTR_RAM	-	_bconin_vec[5] $552 L char_dummy
+peek:0x556:4	-	PTR_RAM	-	_bconin_vec[6] $556 L char_dummy
+peek:0x55A:4	-	PTR_RAM	-	_bconin_vec[7] $55A L char_dummy
+# ---- _bcostat_vec $55E -- bios/chardev.c:38-41 (3/4 swapped), slot 1 bios/serport.c:999; read at bios/bios.c:1161
+peek:0x55E:4	-	PTR_RAM	-	_bcostat_vec[0] $55E L bcostat0
+peek:0x562:4	-	PTR_RAM	-	_bcostat_vec[1] $562 L bcostat1 (per machine)
+peek:0x566:4	-	PTR_RAM	-	_bcostat_vec[2] $566 L bcostat2
+peek:0x56A:4	-	PTR_RAM	-	_bcostat_vec[3] $56A L bcostat4
+peek:0x56E:4	-	PTR_RAM	-	_bcostat_vec[4] $56E L bcostat3
+peek:0x572:4	-	PTR_RAM	-	_bcostat_vec[5] $572 L char_dummy
+peek:0x576:4	-	PTR_RAM	-	_bcostat_vec[6] $576 L char_dummy
+peek:0x57A:4	-	PTR_RAM	-	_bcostat_vec[7] $57A L char_dummy
+# ---- _bconout_vec $57E -- bios/chardev.c:43-45, slot 1 bios/serport.c:1000; read at bios/bios.c:1009
+peek:0x57E:4	-	PTR_RAM	-	_bconout_vec[0] $57E L bconout0
+peek:0x582:4	-	PTR_RAM	-	_bconout_vec[1] $582 L bconout1 (per machine)
+peek:0x586:4	-	PTR_RAM	-	_bconout_vec[2] $586 L bconout2
+peek:0x58A:4	-	PTR_RAM	-	_bconout_vec[3] $58A L bconout3
+peek:0x58E:4	-	PTR_RAM	-	_bconout_vec[4] $58E L bconout4
+peek:0x592:4	-	PTR_RAM	-	_bconout_vec[5] $592 L bconout5
+peek:0x596:4	-	PTR_RAM	-	_bconout_vec[6] $596 L charout_dummy
+peek:0x59A:4	-	PTR_RAM	-	_bconout_vec[7] $59A L charout_dummy

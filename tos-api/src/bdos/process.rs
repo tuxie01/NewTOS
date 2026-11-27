@@ -613,6 +613,28 @@ pub enum Disposition {
         /// The process's super state before the upcall.
         prev_super: bool,
     },
+    /// The handler was a patched `bcon*_vec` routine called for the BIOS
+    /// trap of the process (class T, TASK/BIOS22,
+    /// `docs/api/bios/_bcon-vec-contract.md` 9.3): on `Psigreturn` the
+    /// interrupted context — the caller right after its `svc` — resumes with
+    /// `x0` = the **low 32 bits** of the routine's `x0`, sign-extended (the
+    /// BIOS returns a LONG), and the super state goes back to `prev_super`.
+    BconReturn {
+        /// The caller's super state before the routine ran.
+        prev_super: bool,
+    },
+    /// The handler ran for a GEMDOS console or device call that is suspended
+    /// in the kernel (class G, TASK/BIOS22, contract 9.2 and R1 A): a patched
+    /// `bcon*_vec` routine, or a `kbdvec` hook the call gave way to. On
+    /// `Psigreturn` the interrupted context — the caller right after its
+    /// `svc` — is restored, the super state goes back to `prev_super`, and the
+    /// call resumes at the point it stopped with the routine's `x0`
+    /// (`crate::bios::bconvec::resume`); it either finishes (its result in
+    /// `x0`) or stops at its next patched cell.
+    ConsoleResume {
+        /// The caller's super state before the handler ran.
+        prev_super: bool,
+    },
 }
 
 impl Disposition {
@@ -631,6 +653,10 @@ impl Disposition {
     const SUPEXEC_TAG: u64 = 1 << 60;
     /// Tag bit of [`Disposition::ResumeSuper`]; bit 0 = `prev_super`.
     const RESUME_SUPER_TAG: u64 = 1 << 59;
+    /// Tag bit of [`Disposition::BconReturn`]; bit 0 = `prev_super`.
+    const BCON_RETURN_TAG: u64 = 1 << 58;
+    /// Tag bit of [`Disposition::ConsoleResume`]; bit 0 = `prev_super`.
+    const CONSOLE_RESUME_TAG: u64 = 1 << 57;
 
     /// Encode into the per-nest / pending `AtomicU64`. [`Disposition::Resume`]
     /// is `0`, so a freshly-zeroed slot means "resume".
@@ -648,6 +674,10 @@ impl Disposition {
             Disposition::UserdefReturn => Self::USERDEF_TAG,
             Disposition::SupexecReturn { prev_super } => Self::SUPEXEC_TAG | u64::from(prev_super),
             Disposition::ResumeSuper { prev_super } => Self::RESUME_SUPER_TAG | u64::from(prev_super),
+            Disposition::BconReturn { prev_super } => Self::BCON_RETURN_TAG | u64::from(prev_super),
+            Disposition::ConsoleResume { prev_super } => {
+                Self::CONSOLE_RESUME_TAG | u64::from(prev_super)
+            }
         }
     }
 
@@ -664,6 +694,10 @@ impl Disposition {
             Disposition::SupexecReturn { prev_super: v & 1 != 0 }
         } else if v & Self::RESUME_SUPER_TAG != 0 {
             Disposition::ResumeSuper { prev_super: v & 1 != 0 }
+        } else if v & Self::BCON_RETURN_TAG != 0 {
+            Disposition::BconReturn { prev_super: v & 1 != 0 }
+        } else if v & Self::CONSOLE_RESUME_TAG != 0 {
+            Disposition::ConsoleResume { prev_super: v & 1 != 0 }
         } else {
             Disposition::Resume
         }
@@ -1361,6 +1395,9 @@ pub fn free_slot(idx: usize) {
     // hook lived in the address space that is going away; its table in the
     // private page is rewritten for the next tenant (the stubs are shared).
     crate::xbios::kbdvecs::release_slot(idx);
+    // Drop any GEMDOS console call still suspended at a patched `bcon*_vec`
+    // routine (TASK/BIOS22): the routine's address space is going away.
+    crate::bios::bconvec::release_slot(idx);
     // The next tenant of the slot gets its own IOREC repair warnings (XBIOS01
     // E4); the shared IOREC page itself outlives every process.
     crate::xbios::iorec::release_slot(idx);

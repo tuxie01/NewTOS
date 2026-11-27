@@ -490,3 +490,14 @@ section 6, "System variables: the peek case".
 | line | call | admitted as | why safe |
 |---|---|---|---|
 | `peek:<addr>:<width>` | no trap of the table's own: `Supexec` (`14:0x26`) with the dumper's `td_cb_peek` (`tosdump/core/runner_call.c`); `MONOTONE` adds `Vsync` (`14:0x25`) twice | `0x380 <= addr`, `addr + width <= 0x800`, width 1/2/4, a WORD or LONG even; no argument, no capture; `poke:`/`write:` refused | the callback only loads one RAM cell of the system-variable area, which has no read side effect; `Vsync` is round 1 (above) |
+
+## Character-device tables -- `bios-bconvec-r1.tsv` (BIOS22, 2026-11-27)
+
+The 32 cells of `bconstat_vec`, `bconin_vec`, `bcostat_vec`, `bconout_vec`
+(`$51E`-`$59D`, `docs/api/bios/_bcon-vec-contract.md` 9.1), one `peek` case each, all
+`PTR_RAM`: ROM routine addresses on EmuTOS, stub addresses on NewTOS. The same
+admission as `bios-sysvars-r1.tsv` above; a separate table, so that table, its CRC and its
+references stay as they are. Which cells are equal (the equality classes) is case B01
+of the probe `tosdump/probes/bvprobe.c`; its tosdiff form is TASK/TOOL72.md. References
+`tosdump/reference/EMUTOS-1a7484ab-BIOS-bconvec` (TT) and `-BIOS-bconvec-falcontc`, produced by
+the BIOS22 tester run of 2026-11-27 (commit `8fe888eea`).

@@ -388,7 +388,7 @@ pub fn install_device(
 }
 
 /// The entry in table slot `dev` (0..5), or `None` past the table.
-fn slot_entry(dev: u16) -> Option<&'static dyn CharDevice> {
+pub(crate) fn slot_entry(dev: u16) -> Option<&'static dyn CharDevice> {
     let cell = DEVICES.get(dev as usize)?;
     // SAFETY: as in `install_device`.
     Some(unsafe { *cell.load(Ordering::Acquire) })

@@ -683,6 +683,7 @@ impl Con<'_> {
     }
 
     fn puts(&mut self, s: &[u8]) {
+        crate::bios::bconvec::note_vt52_writer(); // `bios_conws`: class K (TASK/BIOS22)
         for &c in s {
             self.cputc(c);
         }
@@ -819,6 +820,7 @@ pub fn v_escape(pb: &Vdipb, backend: &dyn RasterBackend) {
             // directly through `move_cursor`'s clamp (decision Q6).
             let row = (i32::from(pb.intin(0)) - 1).clamp(i16::MIN.into(), i16::MAX.into()) as i16;
             let col = (i32::from(pb.intin(1)) - 1).clamp(i16::MIN.into(), i16::MAX.into()) as i16;
+            crate::bios::bconvec::note_vt52_writer(); // EmuTOS: `ESC Y` via `bios_conws`
             lock(Some(backend)).move_cursor(col, row);
         }
         12 => {

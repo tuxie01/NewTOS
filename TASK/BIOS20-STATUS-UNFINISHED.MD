@@ -33,7 +33,7 @@ Changes:
   per-slot static array in this file (`VBL_LOST`), `acct_fc` one global word (spec section 6: placement is the
   developer's). All lock-free, no allocation, no I/O: one `CNTPCT` read through `Host::frame_clock`, relaxed
   atomics, unaligned stores into the static page 0.
-- `tos-api/src/bdos/process.rs:977@set_current`: calls `refresh_on_switch(slot_for(current()), slot_for(bp))`
+- `tos-api/src/bdos/process.rs:1011@set_current`: calls `refresh_on_switch(slot_for(current()), slot_for(bp))`
   before `RUN` changes (`:1462@refresh_on_switch`, end of file): `_v_bas_ad` of the new process, then
   `tick::switch_frames`. For every process, not only accessories.
 - `tos-api/src/xbios/system.rs:33@vsync`: after the spin, `tick::publish_frames_running()` (spec section 5 rule

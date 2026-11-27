@@ -1303,6 +1303,7 @@ fn populate_sysvars(tpa: &mut [u8], pd: u64) {
     wr_long(tpa, 0x506, crate::xbios::kbdvecs::RET_STUB_VA as u32);
     wr_long(tpa, 0x50A, crate::xbios::kbdvecs::RET_STUB_VA as u32);
     write_bios20_cells(tpa, stram_start, stram_end); // + the cells of TASK/BIOS20, below
+    crate::bios::bconvec::write_cells(tpa); // + the bcon*_vec tables $51E-$59D (TASK/BIOS22)
     // ── The vector cells $000-$40F (TASK/BIOS07, `docs/api/bios/05-setexc.md`
     //    D3): the m68k vectors and `etv_*`, one cell for every process in
     //    `bios::vectors`, copied here so the program reads at `4 * num` what
@@ -1444,7 +1445,7 @@ static STUB_PAGE_READY: core::sync::atomic::AtomicBool = core::sync::atomic::Ato
 
 /// Write every EL0 stub into the shared stub page (`mmu::STUB_PAGE_VA`,
 /// MEM12) — the upcall trampoline, the `G_USERDEF` callout stub, the KEYS02
-/// `kbdvec` stubs and the RST01 reset entry — once, the first time a process
+/// `kbdvec` stubs, the RST01 reset entry, the BIOS22 `bcon*_vec` stubs — once, the first time a process
 /// is installed, then make them visible to instruction fetch (clean D-cache
 /// to PoU, invalidate I-cache: QEMU is cache-less, the A72 is not). The page
 /// is EL0 execute-only; no process can change it.
@@ -1463,6 +1464,7 @@ pub unsafe fn ensure_stub_page() {
     write_stub_code(page, USERDEF_TRAMPOLINE_VA, &USERDEF_STUB_CODE);
     crate::xbios::kbdvecs::write_stubs(page);
     crate::bios::reset::write_stub(page);
+    crate::bios::bconvec::write_stubs(page);
     // SAFETY: the stub page is live and mapped in the kernel's high half.
     unsafe { mmu::sync_code_cache(page.as_ptr() as usize, page.len()) };
     STUB_PAGE_READY.store(true, Ordering::Release);
@@ -2288,4 +2290,41 @@ fn write_bios20_cells(tpa: &mut [u8], stram_start: tos_types::Long, stram_end: t
     // page (EmuTOS `dskbufp = dskbuf`, `bios/blkdev.c:90-92`; Q6 (b)).
     wr_long(tpa, 0x4C6, (USER_VA_BASE + DSKBUF_VA) as u32);
     // pun_ptr ($516) stays 0: TASK/BIOS18.md (Q7).
+}
+
+#[cfg(test)]
+mod bios22_tests {
+    use super::*;
+    use crate::bios::bconvec::{default_value, Table, BCONVEC_STUB_AREA_SIZE, BCONVEC_STUB_AREA_VA, NUM_CHAR_VECS};
+
+    /// BIOS22: the 32 `bcon*_vec` cells of a fresh page 0 hold their
+    /// routine's stub (`docs/api/bios/_bcon-vec-contract.md` 9.1), and
+    /// `_longframe` ($59E) after them is not written.
+    #[test]
+    fn populate_sysvars_writes_the_bcon_vec_tables() {
+        let mut page0 = vec![0u8; RESERVED_LOW_END as usize];
+        populate_sysvars(&mut page0, 0x0109_7000);
+        let rd32 = |off: usize| u32::from_le_bytes(page0[off..off + 4].try_into().unwrap());
+        for t in Table::ALL {
+            for h in 0..NUM_CHAR_VECS {
+                assert_eq!(rd32(t.cell_addr(h)), default_value(t, h), "{:?}[{}]", t, h);
+                assert_ne!(rd32(t.cell_addr(h)), 0);
+            }
+        }
+        assert_eq!(&page0[0x59E..0x5A0], &[0, 0], "_longframe");
+    }
+
+    /// BIOS22: the `bcon*_vec` stubs follow the reset entry in the stub page
+    /// and do not overlap the stubs before them.
+    #[test]
+    fn the_bcon_vec_stubs_follow_the_reset_entry() {
+        let mut stubs = vec![0u8; mmu::PAGE_SIZE as usize];
+        crate::bios::reset::write_stub(&mut stubs);
+        let reset = stubs.clone();
+        crate::bios::bconvec::write_stubs(&mut stubs);
+        let area = (BCONVEC_STUB_AREA_VA - mmu::STUB_PAGE_VA) as usize;
+        assert!(area >= (RESET_STUB_AREA_VA + RESET_STUB_AREA_SIZE - mmu::STUB_PAGE_VA) as usize);
+        assert_eq!(&stubs[..area], &reset[..area], "everything before the area is unchanged");
+        assert!(stubs[area..area + BCONVEC_STUB_AREA_SIZE as usize].iter().any(|&b| b != 0));
+    }
 }

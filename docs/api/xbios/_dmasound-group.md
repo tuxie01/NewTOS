@@ -841,7 +841,7 @@ instead of filling the gap.**
   `Setexc` (< 0x100), `Mfpint`, `Xbtimer`, `Jdisint`, `Jenabint`").
 * An EL0 upcall mechanism exists (ADR-029): `post_upcall(slot, desc)` stores a
   handler VA plus up to four arguments in the target process's slot
-  (`tos-api/src/bdos/process.rs:1213@post_upcall`, `:1233@take_pending_upcall`);
+  (`tos-api/src/bdos/process.rs:1247@post_upcall`, `:1233@take_pending_upcall`);
   the SVC handler delivers it **at that process's next syscall return to EL0**
   (`kernel/src/arch/aarch64/exceptions.rs:791@take_pending_upcall`,
   `deliver_upcall` at `:1809@deliver_upcall`). The handler is an ordinary C-callable
@@ -936,7 +936,7 @@ choices.
 **Delivery of a detected frame end to the program**
 
 * **U1 — at the next syscall return** (what `post_upcall` does today,
-  `tos-api/src/bdos/process.rs:1213@post_upcall`). No new kernel work. Latency is
+  `tos-api/src/bdos/process.rs:1247@post_upcall`). No new kernel work. Latency is
   bounded only for a program that traps often. Double-buffer players usually do
   (they write to the device or poll), but that is a property of the program, not
   the contract.

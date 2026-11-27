@@ -183,7 +183,7 @@ slot.
   **0** in the oracle build (`references/emutos-oracle/1a7484ab/include/config.h:1438-1440`).
 * **Not a call at all:** a standard handle forced to a file (`p_uft[h] > 0`) is
   answered by file I/O before any device call (`references/emutos/bdos/bdosmain.c:498-568`,
-  as `tos-api/src/gemdos/console.rs:97@redirected_std` mirrors it); the slot is
+  as `tos-api/src/gemdos/console.rs:110@redirected_std` mirrors it); the slot is
   not reached.
 * **`what` is not always a byte:** `xconout(int ch)` passes its 16-bit `ch`
   unchanged down to `Bconout(h, ch)` (`references/emutos/bdos/console.c:236-241,
@@ -289,11 +289,11 @@ inside `measurements/`), so the statement "the gap is empty by construction" is
   `Bconmap` entry) [C] `chardev.rs:413@device`, `tos-api/src/xbios/bconmap.rs:92@MAPTABSIZE`.
   `bcostat_handle` has the 3/4 swap [C] `chardev.rs:448@bcostat_handle`.
 * **The GEMDOS and kernel callers do not use the trap.** They call the same
-  Rust core directly: `conout` [C] `tos-api/src/gemdos/console.rs:419@conout`,
+  Rust core directly: `conout` [C] `tos-api/src/gemdos/console.rs:431@conout`,
   `cauxout` `:536@cauxout`, `cprnout` `:554@cprnout`, `rawio` `:593@rawio`,
   the `Fwrite`-to-device loop, the AES bell `tos-api/src/aes/form.rs:671@bconout_handle`,
   `Midiws` `tos-api/src/xbios/system.rs:93@bconout_handle`. Standard output on
-  CON bypasses even the device table: `tos-api/src/gemdos/console.rs:607@console_write_byte`.
+  CON bypasses even the device table: `tos-api/src/gemdos/console.rs:644@console_write_byte`.
   Consequence [I]: a hook at the trap entry alone would not see these callers;
   on EmuTOS they all pass the slot (section 2).
 * **A driver plugs in through `install_device`**, one table entry for every
@@ -341,7 +341,7 @@ Entry points [C]:
   the process with `Pterm(-998)` [C] `tos-api/src/bdos/process.rs:80@MAX_UPCALL_NEST`,
   `kernel/src/arch/aarch64/exceptions.rs:1827@MAX_UPCALL_NEST`. While a `kbdvec` upcall runs, the mask bit
   `UPCALL_MASK_KBDVEC` stops a second `kbdvec` delivery (depth 1 for that type)
-  [C] `tos-api/src/bdos/process.rs:699@UPCALL_MASK_KBDVEC`,
+  [C] `tos-api/src/bdos/process.rs:733@UPCALL_MASK_KBDVEC`,
   `kernel/src/arch/aarch64/exceptions.rs:822@UPCALL_MASK_KBDVEC`.
 * **A blocking call gives way** (restart): a read that would wait while hook bytes
   are queued returns a placeholder; the trap tail rewinds `elr` by one
@@ -409,7 +409,7 @@ What every output character takes **today** [C]: `svc` -> exception entry ->
 (`chardev.rs:570@bconout`) -> `device()` (arithmetic and one atomic load of a
 `DEVICES` cell, `chardev.rs:413@device`, `:391`) -> the `CharDevice` method.
 GEMDOS paths skip the trap and call `bconout_handle` directly
-(`tos-api/src/gemdos/console.rs:419@conout`). In super state the page-0 check additionally runs
+(`tos-api/src/gemdos/console.rs:431@conout`). In super state the page-0 check additionally runs
 before and after the trap (`hooks.rs:657@before_trap`, `:670@after_trap`).
 
 What a *served* slot adds (counted from the code, **not measured**; no number
@@ -417,7 +417,7 @@ here is a timing):
 
 * To decide "patched or not" the kernel must read the running process's slot:
   `slot_for(current())`, a **linear scan over `PROCESS_TABLE`** (16 entries)
-  [C] `tos-api/src/bdos/process.rs:1381@slot_for`, `MAX_PROCESSES = 16`
+  [C] `tos-api/src/bdos/process.rs:1418@slot_for`, `MAX_PROCESSES = 16`
   (`tos-api/src/bdos/process.rs:69@MAX_PROCESSES`); then the page-0 cell through `page0_kva(slot)` (an array
   index, `tos-api/src/bdos/process/mmu.rs:657@page0_kva`) and one unaligned 32-bit load; then one compare
   with the default. [I: three small steps per character on the unpatched path;
@@ -504,15 +504,15 @@ call made from AES or VDI code inside a larger kernel routine.
 | EmuTOS caller (slot passed, section 2) | NewTOS path today (section 5) | Class | How it reaches a patched slot |
 |---|---|---|---|
 | `Bconstat`/`Bconin`/`Bcostat`/`Bconout` trap | `tos-api/src/bios/mod.rs:103-106@BCONSTAT` -> `chardev::bconstat/bconin/bcostat/bconout` | **T** | before the native dispatch, the trap handler reads the process's cell for `(table, handle)`; a cell that differs from its stub is delivered as an upcall (9.3) and the native path never runs. Handles 6 and up read no cell (9.6). |
-| `Cconin` (`xconin`), `Cnecin`, `Crawcin`: `conbrk` = `Bconstat(h)`, if non-zero `Bconin(h)`; `getch` = `Bconin(h)`; echo `Bconout(h, ch)`; `Ctrl-C` ends (`references/emutos/bdos/console.c:206-261,351-410`) | `tos-api/src/gemdos/console.rs:381@conbrk`, `:452@getch`, `:419@conout` | **G** | the call sequence of EmuTOS, each slot call made as in 9.3; the result built from the routines' values as EmuTOS builds it (R1 for the mechanism) |
-| `Cconout`: `tabout` -> `conout` -> `conbrk`, `Bconout(h, ch)` | `tos-api/src/gemdos/console.rs:419@conout`, `:436@tabout` | **G** | as above; `what` = the 16-bit `ch` as the program passed it (section 2) |
-| `Cconws`, `Fwrite` to `-1`: `tabout(h, (unsigned char)c)` per byte | `tos-api/src/gemdos/console.rs:1021@cconws`, `:1262@device_write_with` | **G** | per byte: `Bconstat(2)` (and `Bconin` if ready), then `Bconout(2, c)` |
-| `Fwrite` to `-2`, `-3` (not the console): `Bconout(h, (unsigned char)c)` per byte, **stops at the first result 0** and returns the count so far (`references/emutos/bdos/bdosmain.c:631-634`) | `tos-api/src/gemdos/console.rs:1262@device_write_with` | **G** | the routine's result decides the stop, as native |
-| `Cauxout`, `Cprnout`: `return Bconout(h, ch)` (`references/emutos/bdos/console.c:331-343`) | `tos-api/src/gemdos/console.rs:536@cauxout`, `:554@cprnout` | **G** | the routine's LONG is the GEMDOS result |
+| `Cconin` (`xconin`), `Cnecin`, `Crawcin`: `conbrk` = `Bconstat(h)`, if non-zero `Bconin(h)`; `getch` = `Bconin(h)`; echo `Bconout(h, ch)`; `Ctrl-C` ends (`references/emutos/bdos/console.c:206-261,351-410`) | `tos-api/src/gemdos/console.rs:372@conbrk`, `:452@getch`, `:419@conout` | **G** | the call sequence of EmuTOS, each slot call made as in 9.3; the result built from the routines' values as EmuTOS builds it (R1 for the mechanism) |
+| `Cconout`: `tabout` -> `conout` -> `conbrk`, `Bconout(h, ch)` | `tos-api/src/gemdos/console.rs:431@conout`, `:436@tabout` | **G** | as above; `what` = the 16-bit `ch` as the program passed it (section 2) |
+| `Cconws`, `Fwrite` to `-1`: `tabout(h, (unsigned char)c)` per byte | `tos-api/src/gemdos/console.rs:1114@cconws`, `:1262@device_write_with` | **G** | per byte: `Bconstat(2)` (and `Bconin` if ready), then `Bconout(2, c)` |
+| `Fwrite` to `-2`, `-3` (not the console): `Bconout(h, (unsigned char)c)` per byte, **stops at the first result 0** and returns the count so far (`references/emutos/bdos/bdosmain.c:631-634`) | `tos-api/src/gemdos/console.rs:1362@device_write_with` | **G** | the routine's result decides the stop, as native |
+| `Cauxout`, `Cprnout`: `return Bconout(h, ch)` (`references/emutos/bdos/console.c:331-343`) | `tos-api/src/gemdos/console.rs:566@cauxout`, `:554@cprnout` | **G** | the routine's LONG is the GEMDOS result |
 | `Cauxin`: `return Bconin(h)` (`references/emutos/bdos/console.c:433-435`) | `tos-api/src/gemdos/console.rs:521@cauxin` | **G** | likewise |
-| `Cconrs`, `Fread` on `-1..-3`: `cgets` (`getch`, `conout`, `cookdout`; `references/emutos/bdos/console.c:530-582`; `references/emutos/bdos/bdosmain.c:604-616`) | `tos-api/src/gemdos/console.rs:966@cconrs`, `:1201@device_read_with` | **G** | the sequence of `getch`/`conout` calls of `cgets` |
-| `Crawio`: write `Bconout(HXFORM(p_uft[1]), parm)` (`references/emutos/bdos/console.c:441-452`); read `constat(i) ? getch(i) : 0` | `tos-api/src/gemdos/console.rs:593@rawio` (the CON write bypasses the table, `:607`) | **G** | the write passes slot 2 (or the device's) with the unmasked WORD |
-| `Cconis`, `Cauxis` (`constat`: typeahead first, else `Bconstat(h)`); `Cconos`, `Cprnos`, `Cauxos` (`Bcostat(h)`) (`references/emutos/bdos/console.c:143-188`) | `tos-api/src/gemdos/console.rs:82@constat`, `:1078@cconos` | **G** | one slot call; typeahead short-cuts it exactly as EmuTOS (no slot call when a key is queued) |
+| `Cconrs`, `Fread` on `-1..-3`: `cgets` (`getch`, `conout`, `cookdout`; `references/emutos/bdos/console.c:530-582`; `references/emutos/bdos/bdosmain.c:604-616`) | `tos-api/src/gemdos/console.rs:1056@cconrs`, `:1201@device_read_with` | **G** | the sequence of `getch`/`conout` calls of `cgets` |
+| `Crawio`: write `Bconout(HXFORM(p_uft[1]), parm)` (`references/emutos/bdos/console.c:441-452`); read `constat(i) ? getch(i) : 0` | `tos-api/src/gemdos/console.rs:624@rawio` (the CON write bypasses the table, `:607`) | **G** | the write passes slot 2 (or the device's) with the unmasked WORD |
+| `Cconis`, `Cauxis` (`constat`: typeahead first, else `Bconstat(h)`); `Cconos`, `Cprnos`, `Cauxos` (`Bcostat(h)`) (`references/emutos/bdos/console.c:143-188`) | `tos-api/src/gemdos/console.rs:92@constat`, `:1078@cconos` | **G** | one slot call; typeahead short-cuts it exactly as EmuTOS (no slot call when a key is queued) |
 | AES form dialog bell: `Bconout(2, 0x07)` (`references/emutos/aes/gemfmlib.c:333`) | `tos-api/src/aes/form.rs:671@bconout_handle` | **K** | see R2; until the developer makes it resumable: not served, Q8 warning |
 | VDI VT52 writer `bios_conws` (the alpha escapes) (`references/emutos/vdi/vdi_esc.c:39-43`), `v_curtext` through `Crawio` (`:196-207`) | `tos-api/src/vdi/escape.rs:685@puts` (writes the automaton directly under the backend lock), `:829@rawio` | **K** | see R2; not served, Q8 warning |
 | VDI locator/string key poll `Bconstat(2)`, `Bconin(2)` (`references/emutos/vdi/vdi_mouse.c:210-211`, `references/emutos/vdi/vdi_input.c:219-220`) | `tos-api/src/vdi/input.rs:107@try_read_key_word` (host key ring, not the table) | **K** | see R2; not served, Q8 warning on `bconstat_vec` / `bconin_vec` |
@@ -894,7 +894,7 @@ Inferred statements (labelled **[I]** in the text):
 
 Out-of-scope observations:
 
-11. `tos-api/src/gemdos/console.rs:607@console_write_byte` (the CON write of
+11. `tos-api/src/gemdos/console.rs:644@console_write_byte` (the CON write of
     `rawio` bypasses the `DEVICES` table), and `tos-api/src/bios/chardev.rs:570@bconout`
     truncates `what` to a byte for the native path: both change with this ticket's
     class G / T work (9.3).

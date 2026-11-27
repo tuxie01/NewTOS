@@ -23,7 +23,8 @@
 > that knows them is kernel-only (2000/2001), the kernel entry of the
 > default `kbdvec` stub (2002, KEYS02), and the effective system settings a
 > system-information tool shows (2003–2020, SYSINFO01 / KEYOWNER), and the
-kernel entry of the OSHEADER reset entry (2021, RST01), and the USB snapshot (2022, USB01). These are *not* FreeMiNT modes and are
+kernel entry of the OSHEADER reset entry (2021, RST01), the USB snapshot (2022, USB01), the framebuffer pitch (2023, PITEST04)
+and the kernel entry of the `bcon*_vec` routine stubs (2024, BIOS22). These are *not* FreeMiNT modes and are
 > marked as ours wherever they appear; 2000+ is a range FreeMiNT leaves free.
 
 > **Contract vs. reference** — see [`docs/COMPATIBILITY.md`](../../COMPATIBILITY.md).
@@ -179,8 +180,8 @@ NewTOS identity, but that is a separate decision.
 Approved 2026-10-23, **built 2026-10-23** (kernel part, `S_NEWTOS_USBSNAP` in
 `tos-api/src/gemdos/ssystem.rs`, store and encoder in
 `kernel/src/drivers/usb/snapshot.rs`). Mode 2023 (below) took the first free
-number, so it is now **2024** (PITEST04); `tos-api/tests/gemdos_ssystem_sysinfo.rs` and
-`gemdos_ssystem_cpuinfo.rs` pin it (the developer of PITEST04 moves both pins).
+number (PITEST04) and mode 2024 the next (BIOS22), so it is now **2025**;
+`tos-api/tests/gemdos_ssystem_sysinfo.rs` and `gemdos_ssystem_cpuinfo.rs` pin it.
 
 | Mode | Value | Group | Notes |
 |------|------:|-------|-------|
@@ -233,6 +234,25 @@ because 2016-2022 are taken.
   `S_NEWTOS_CPUMEAS..=S_NEWTOS_SERIAL | S_NEWTOS_INPUTMODE`
   (`tos-api/src/gemdos/ssystem.rs:146@S_NEWTOS_CPUMEAS`); 2023 lies outside the range and
   is a further alternative of that arm into `sysinfo_value`.
+
+### NewTOS-own mode 2024 — the `bcon*_vec` routine stubs (TASK/BIOS22)
+
+Decided 2026-11-27 (owner, `TASK/BIOS22.md`; contract
+`docs/api/bios/_bcon-vec-contract.md` 9.8 and R3: one mode, the stub id as argument);
+**built 2026-11-27** (BIOS22, `S_NEWTOS_BCONVEC` in `tos-api/src/bios/bconvec.rs`).
+
+| Mode | Value | Group | Notes |
+|------|------:|-------|-------|
+| `S_NEWTOS_BCONVEC` | 2024 | kernel | the kernel entry of the 20 stubs the cells of `bconstat_vec`/`bconin_vec`/`bcostat_vec`/`bconout_vec` (`$51E`-`$59D`) hold: `Ssystem(2024, id, handle, what)` runs the native behaviour of EmuTOS routine `id` (0 `char_dummy` … 19 `bconout5`, the order of `Routine` in `tos-api/src/bios/bconvec.rs`) on its device entry and returns its LONG; no cell is read, so a program that chains to the old cell value reaches the native path. `EINVFN` for an `id` above 19. |
+
+- **Who calls it.** The stub in each cell (`mov x3,x1; mov x2,x0; mov x1,#id; mov x0,#2024;
+  mov x8,#0x154; svc #1; ret`, `tos-api/src/bios/bconvec.rs`), entered like a cell
+  routine: `x0` = handle, `x1` = the `Bconout` WORD. A program may also call a cell's
+  default value itself.
+- **`what`.** The `Bconout` routines send the low byte, as the native `Bconout` does.
+- **A blocking read.** The `bconin` routines give way to the running process's `kbdvec`
+  hook like the BIOS trap's `Bconin` does: the stub's `svc` is restarted after the hook ran
+  (`docs/api/xbios/22-kbdvbase.md` B4).
 
 ### NewTOS-own modes 2090, 2091 — debug features only (TASK/HW08)
 
@@ -472,7 +492,8 @@ Where a fact is not known on a board, the answer is `ERROR` — the same rule as
 | 2019 | string | string | `ERROR` |
 | 2020 | 0 / 1 | 0 / 1 | `ERROR` |
 
-Tests: `tos-api/tests/gemdos_ssystem_sysinfo.rs` (2023 the pitch, 2024 the first free number answering `EINVFN`; 2021 is
+Tests: `tos-api/tests/gemdos_ssystem_sysinfo.rs` (2023 the pitch, 2025 the first free number answering `EINVFN`; 2024 is
+the BIOS22 stub entry, `tos-api/tests/bios22_bcon_vec.rs`; 2021 is
 `S_NEWTOS_RESET`, 2022 the USB snapshot — on a host without a USB stack a
 well-formed 2022 request is `ERROR`); the snapshot itself:
 `tos-api/tests/gemdos_ssystem_usbsnap.rs` (return values of
@@ -775,5 +796,5 @@ fix, not a spec correction:
 
 - Inferred: the `raspi4b` pitch is a multiple of 4 (`pitch / 4` truncates at `kernel/src/drivers/bcm2711/framebuffer.rs:596@stride_px`); only the 640-wide observation backs it.
 - Inferred: no pitch reaches `i32::MAX`.
-- Mode 2023 is built (PITEST04); the tests pinning the first free number moved to 2024 (`tos-api/tests/gemdos_ssystem_sysinfo.rs:318@the_block_ends_at_2020_and_2024_is_the_first_free_number`, `tos-api/tests/gemdos_ssystem_cpuinfo.rs:192@mode`).
+- Mode 2023 is built (PITEST04) and mode 2024 (BIOS22); the tests pinning the first free number moved to 2025 (`tos-api/tests/gemdos_ssystem_sysinfo.rs:319@the_block_ends_at_2020_and_2025_is_the_first_free_number`, `tos-api/tests/gemdos_ssystem_cpuinfo.rs:193@mode`).
 - Out of scope: the rest of this file was not re-audited; the 2022 row is untouched.

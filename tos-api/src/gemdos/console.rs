@@ -31,12 +31,25 @@
 //! (`i32` in `x0`). The semantics mirror EmuTOS exactly so binary
 //! programs see TOS-bit-compatible behaviour; per-function citations
 //! point to the EmuTOS source location used to derive the code.
+//!
+//! **The `bcon*_vec` cells (TASK/BIOS22).** On EmuTOS each device access of
+//! this layer is a `trap #13` through the process's `bconstat_vec` ..
+//! `bconout_vec` cell. The bodies here are `async fn`s over a
+//! [`bconvec::Ctx`], whose `bconstat`/`bconin`/`bconout`/`bcostat` are those
+//! trap calls: with no patched cell they are the native device calls and the
+//! call runs to its end at once; when the EL0 caller's process patched a
+//! cell, the call stops there, the kernel runs the program's routine, and the
+//! call resumes where it stopped ([`bconvec::run`],
+//! `docs/api/bios/_bcon-vec-contract.md` 9.2, R1 A).
 
 use core::sync::atomic::{AtomicI16, AtomicI32, AtomicU32, Ordering};
 
+use crate::bdos::process::hooks::NativeCaller;
+use crate::bios::bconvec::{self, Ctx};
 use crate::bios::chardev::{self, DEV_AUX, DEV_CON};
 use crate::host::host;
 use crate::trap::TrapArgs;
+use crate::uaccess::Space;
 use tos_types::error::EUNDEV;
 use tos_types::Long;
 
@@ -77,12 +90,12 @@ fn std_dev(std: u16) -> u16 {
 }
 
 /// EmuTOS `constat(h)` (`bdos/console.c:143-153`): only AUX (1) and CON (2)
-/// have an input status — `-1` while their BDOS typeahead holds a key, else
-/// the device's `Bconstat`; every other device answers `0`.
-fn constat(dev: u16) -> Long {
+/// have an input status — `-1` while their BDOS typeahead holds a key (no
+/// `Bconstat`), else the device's `Bconstat`; every other device answers `0`.
+async fn constat(ctx: Ctx, dev: u16) -> Long {
     match typeahead(dev) {
         Some(t) if t.has_input() => -1,
-        Some(_) => chardev::bconstat_handle(dev),
+        Some(_) => ctx.bconstat(dev).await,
         None => 0,
     }
 }
@@ -378,16 +391,20 @@ pub struct Terminated;
 /// stand-in for the keyboard interrupt that fills EmuTOS' queue while output
 /// is written. The blocking reads of the pause never give way to a `kbdvec`
 /// hook: keys may already be in the typeahead.
-fn conbrk(dev: u16) -> Result<(), Terminated> {
-    if chardev::bconstat_handle(dev) == 0 {
+///
+/// `Bconstat`, `Bconin` and the bell's `Bconout` are trap calls on EmuTOS
+/// and pass the process's cells ([`Ctx`], TASK/BIOS22).
+async fn conbrk(ctx: Ctx, dev: u16) -> Result<(), Terminated> {
+    if ctx.bconstat(dev).await == 0 {
         return Ok(());
     }
-    let (Some(buf), Some(d)) = (typeahead(dev), chardev::device(dev)) else {
+    // `typeahead` names AUX and CON only, both table entries.
+    let Some(buf) = typeahead(dev) else {
         return Ok(());
     };
     let mut stop = false;
     loop {
-        let ch = d.bconin();
+        let ch = ctx.bconin(dev).await;
         match ch as u8 {
             CTRL_C => {
                 buf.flush();
@@ -401,7 +418,7 @@ fn conbrk(dev: u16) -> Result<(), Terminated> {
                     buf.flush();
                 }
                 if !buf.push(ch) {
-                    let _ = d.bconout(BEL);
+                    let _ = ctx.bconout(dev, u16::from(BEL)).await;
                 }
             }
         }
@@ -415,10 +432,10 @@ fn conbrk(dev: u16) -> Result<(), Terminated> {
 /// to the device (`Bconout`, result ignored), then the column: `+1` for a byte
 /// `>= ' '` (as `unsigned char`, so 0x80..0xFF count), `0` after a CR, `-1`
 /// after a BS — CR and BS compared on the whole `ch`, as EmuTOS compares the
-/// `int`.
-fn conout(dev: u16, ch: u16) -> Result<(), Terminated> {
-    conbrk(dev)?;
-    chardev::bconout_handle(dev, ch as u8);
+/// `int`. A patched `bconout_vec` cell gets the whole WORD `ch`.
+async fn conout(ctx: Ctx, dev: u16, ch: u16) -> Result<(), Terminated> {
+    conbrk(ctx, dev).await?;
+    ctx.bconout(dev, ch).await;
     let col = glbcolumn(dev);
     if ch as u8 >= b' ' {
         col.fetch_add(1, Ordering::Relaxed);
@@ -433,42 +450,41 @@ fn conout(dev: u16, ch: u16) -> Result<(), Terminated> {
 /// EmuTOS `tabout(h, ch)` (`bdos/console.c:292-303`): a TAB is written as
 /// spaces up to the next multiple of 8 of the tracked column — at least one —
 /// anything else goes to [`conout`].
-fn tabout(dev: u16, ch: u16) -> Result<(), Terminated> {
+async fn tabout(ctx: Ctx, dev: u16, ch: u16) -> Result<(), Terminated> {
     if ch == u16::from(TAB) {
         loop {
-            conout(dev, u16::from(b' '))?;
+            conout(ctx, dev, u16::from(b' ')).await?;
             if glbcolumn(dev).load(Ordering::Relaxed) & 7 == 0 {
                 return Ok(());
             }
         }
     }
-    conout(dev, ch)
+    conout(ctx, dev, ch).await
 }
 
 /// EmuTOS `getch(h)` (`bdos/console.c:351-369`): the oldest key of the
 /// typeahead (AUX, CON), else the device's `Bconin` — blocking and never
 /// giving way to a `kbdvec` hook (the read of `cgets`, which may already have
 /// stored keys). A device past the table answers `0` (`bios/bios.c:973-976`).
-fn getch(dev: u16) -> Long {
+async fn getch(ctx: Ctx, dev: u16) -> Long {
     if let Some(ch) = typeahead(dev).and_then(Typeahead::pop) {
         return ch;
     }
-    chardev::device(dev).map_or(0, |d| d.bconin())
+    ctx.bconin(dev).await
 }
 
 /// [`getch`] for the single-key reads with no side effect before their key
 /// (`Cconin`, `Cnecin`, `Crawcin`, a one-byte `Fread`): `None` when the
 /// `Bconin` has to give way to the running process's `kbdvec` hook (KEYS02;
 /// the caller requests the restart and returns without side effects). Keys
-/// already in the typeahead stay there across the restart.
-fn getch_restartable(dev: u16) -> Option<Long> {
+/// already in the typeahead stay there across the restart. A served call
+/// ([`Ctx::bconin_give_way`]) waits for the hook instead and never answers
+/// `None`.
+async fn getch_restartable(ctx: Ctx, dev: u16) -> Option<Long> {
     if let Some(ch) = typeahead(dev).and_then(Typeahead::pop) {
         return Some(ch);
     }
-    match chardev::device(dev) {
-        Some(d) => d.bconin_restartable(),
-        None => Some(0),
-    }
+    ctx.bconin_give_way(dev).await
 }
 
 // ---------------------------------------------------------------------------
@@ -490,9 +506,12 @@ fn getch_restartable(dev: u16) -> Option<Long> {
 /// go into the BDOS typeahead.
 pub fn cconout(args: &TrapArgs) -> Long {
     let _ = host_or_eundev!();
-    // A Ctrl-C has requested the terminate; the SVC handler performs it.
-    let _ = tabout(std_dev(STDOUT), args.arg_u16(0));
-    1
+    let (dev, ch) = (std_dev(STDOUT), args.arg_u16(0));
+    bconvec::run(args.space, move |ctx| async move {
+        // A Ctrl-C has requested the terminate; the SVC handler performs it.
+        let _ = tabout(ctx, dev, ch).await;
+        1
+    })
 }
 
 // ---------------------------------------------------------------------------
@@ -518,8 +537,18 @@ pub fn cconout(args: &TrapArgs) -> Long {
 /// the hook ran (XBIOS18). Without that driver (host tests) the table's
 /// "port present, no cable" entry answers `0` at once
 /// (`docs/api/gemdos/console/03-cauxin.md`; `3f-fread.md` item 1a).
-pub fn cauxin(_: &TrapArgs) -> Long {
-    chardev::bconin_handle(std_dev(STDAUX))
+pub fn cauxin(args: &TrapArgs) -> Long {
+    let dev = std_dev(STDAUX);
+    bconvec::run(args.space, move |ctx| async move {
+        match ctx.bconin_give_way(dev).await {
+            Some(v) => v,
+            None => {
+                // The read gave way to a `kbdvec` hook: restart the trap.
+                crate::xbios::kbdvecs::request_restart();
+                0
+            }
+        }
+    })
 }
 
 // ---------------------------------------------------------------------------
@@ -532,10 +561,11 @@ pub fn cauxin(_: &TrapArgs) -> Long {
 /// as EmuTOS' `xauxout` (`bdos/console.c:333`): by default the AUX entry of
 /// the device table. The no-cable entry
 /// discards the byte and returns `1`
-/// (`docs/api/gemdos/console/04-cauxout.md`, option A).
+/// (`docs/api/gemdos/console/04-cauxout.md`, option A). A patched cell gets
+/// the whole WORD and its LONG is the result.
 pub fn cauxout(args: &TrapArgs) -> Long {
-    let ch = args.arg_u16(0) as u8;
-    chardev::bconout_handle(std_dev(STDAUX), ch)
+    let (dev, ch) = (std_dev(STDAUX), args.arg_u16(0));
+    bconvec::run(args.space, move |ctx| async move { ctx.bconout(dev, ch).await })
 }
 
 // ---------------------------------------------------------------------------
@@ -550,10 +580,11 @@ pub fn cauxout(args: &TrapArgs) -> Long {
 /// device table. With the absent-device entry (no printer port) the byte is
 /// never accepted and the call returns `0` at once — the value EmuTOS'
 /// `bconout0` returns without `CONF_WITH_PRINTER_PORT`
-/// (`bios/parport.c:144-172`; FS11 note in the spec).
+/// (`bios/parport.c:144-172`; FS11 note in the spec). A patched cell gets
+/// the whole WORD and its LONG is the result.
 pub fn cprnout(args: &TrapArgs) -> Long {
-    let ch = args.arg_u16(0) as u8;
-    chardev::bconout_handle(std_dev(STDPRN), ch)
+    let (dev, ch) = (std_dev(STDPRN), args.arg_u16(0));
+    bconvec::run(args.space, move |ctx| async move { ctx.bconout(dev, ch).await })
 }
 
 // ---------------------------------------------------------------------------
@@ -583,31 +614,35 @@ pub fn cprnout(args: &TrapArgs) -> Long {
 pub fn crawio(args: &TrapArgs) -> Long {
     let w = args.arg_u16(0);
     let _ = host_or_eundev!();
-    rawio(w)
+    bconvec::run(args.space, move |ctx| rawio_body(ctx, w))
 }
 
-/// The body of [`crawio`] — EmuTOS `xrawio(parm)` (`bdos/console.c:437-451`)
-/// for an in-kernel caller: VDI `v_curtext` writes each character through
-/// `Crawio` (`vdi/vdi_esc.c:201-206`). Without a host it does nothing and
-/// answers `0`.
+/// [`crawio`] for an in-kernel caller: VDI `v_curtext` writes each character
+/// through `Crawio` (`vdi/vdi_esc.c:201-206`). A class K caller
+/// (`docs/api/bios/_bcon-vec-contract.md` 9.2): a patched cell it passes is
+/// passed natively and warned about once ([`bconvec::run_native`]).
 pub(crate) fn rawio(w: u16) -> Long {
-    let Some(h) = host() else {
+    bconvec::run_native(NativeCaller::VdiCurtext, move |ctx| rawio_body(ctx, w))
+}
+
+/// The body of [`crawio`] — EmuTOS `xrawio(parm)` (`bdos/console.c:437-451`).
+/// Without a host it does nothing and answers `0`.
+async fn rawio_body(ctx: Ctx, w: u16) -> Long {
+    if host().is_none() {
         return 0;
-    };
+    }
     if w == 0x00FF {
         // `constat(i) ? getch(i) : 0` (`bdos/console.c:445-449`): a key in
         // the BDOS typeahead first, else the device's own input — the whole
         // `Bconin` LONG, so a non-ASCII key (arrow / function) keeps its
         // scancode. `constat` said a key is there, so `getch` does not wait.
         let dev = std_dev(STDIN);
-        if constat(dev) != 0 { getch(dev) } else { 0 }
+        if constat(ctx, dev).await != 0 { getch(ctx, dev).await } else { 0 }
     } else {
-        let dev = std_dev(STDOUT);
-        if dev == DEV_CON {
-            h.console_write_byte(w as u8);
-        } else {
-            chardev::bconout_handle(dev, w as u8);
-        }
+        // `Bconout(HXFORM(run->p_uft[1]), parm)` (`:451`) with the whole WORD
+        // for a patched cell. Natively the CON entry writes the byte to the
+        // console, as the direct `console_write_byte` before TASK/BIOS22 did.
+        let _ = ctx.bconout(std_dev(STDOUT), w).await;
         0
     }
 }
@@ -674,25 +709,27 @@ const BEL: u8 = 0x07;
 /// from [`getch`] (BDOS typeahead first) echoed unconditionally through
 /// [`conout`] on the same device (also the NUL of a scancode-only key, and the
 /// Ctrl-C itself) — then the Ctrl-C check.
-pub fn cconin(_: &TrapArgs) -> Long {
+pub fn cconin(args: &TrapArgs) -> Long {
     let dev = std_dev(STDIN);
-    if conbrk(dev).is_err() {
-        return 0; // value ignored — handler redirects to Pterm.
-    }
-    // `Bconin` of that entry gives way to a `kbdvec` hook (KEYS02): ask for
-    // the restart, nothing has been echoed yet.
-    let Some(ch) = getch_restartable(dev) else {
-        crate::xbios::kbdvecs::request_restart();
-        return 0;
-    };
-    if conout(dev, u16::from(ch as u8)).is_err() {
-        return 0;
-    }
-    if ch as u8 == CTRL_C {
-        crate::bdos::process::request_terminate(CTRLC_RC);
-        return 0; // value ignored — handler redirects to Pterm.
-    }
-    ch
+    bconvec::run(args.space, move |ctx| async move {
+        if conbrk(ctx, dev).await.is_err() {
+            return 0; // value ignored — handler redirects to Pterm.
+        }
+        // `Bconin` of that entry gives way to a `kbdvec` hook (KEYS02): ask
+        // for the restart, nothing has been echoed yet.
+        let Some(ch) = getch_restartable(ctx, dev).await else {
+            crate::xbios::kbdvecs::request_restart();
+            return 0;
+        };
+        if conout(ctx, dev, u16::from(ch as u8)).await.is_err() {
+            return 0;
+        }
+        if ch as u8 == CTRL_C {
+            crate::bdos::process::request_terminate(CTRLC_RC);
+            return 0; // value ignored — handler redirects to Pterm.
+        }
+        ch
+    })
 }
 
 // ---------------------------------------------------------------------------
@@ -706,16 +743,19 @@ pub fn cconin(_: &TrapArgs) -> Long {
 /// packed console LONG (scancode in bits 16-23, ASCII in bits 0-7).
 ///
 /// The device is stdin's, `HXFORM(run->p_uft[0])` (`bdos/console.c:377`).
-pub fn crawcin(_: &TrapArgs) -> Long {
-    // `getch(h)` (`bdos/console.c:375-378`): the BDOS typeahead first, else
-    // `Bconin` of that entry; no `conbrk`.
-    match getch_restartable(std_dev(STDIN)) {
-        Some(ch) => ch,
-        None => {
-            crate::xbios::kbdvecs::request_restart();
-            0 // discarded — the trap handler re-executes the call
+pub fn crawcin(args: &TrapArgs) -> Long {
+    let dev = std_dev(STDIN);
+    bconvec::run(args.space, move |ctx| async move {
+        // `getch(h)` (`bdos/console.c:375-378`): the BDOS typeahead first,
+        // else `Bconin` of that entry; no `conbrk`.
+        match getch_restartable(ctx, dev).await {
+            Some(ch) => ch,
+            None => {
+                crate::xbios::kbdvecs::request_restart();
+                0 // discarded — the trap handler re-executes the call
+            }
         }
-    }
+    })
 }
 
 // ---------------------------------------------------------------------------
@@ -729,21 +769,23 @@ pub fn crawcin(_: &TrapArgs) -> Long {
 /// console LONG (scancode in bits 16-23, ASCII in bits 0-7).
 ///
 /// The device is stdin's, `HXFORM(run->p_uft[0])` (`bdos/console.c:419`).
-pub fn cnecin(_: &TrapArgs) -> Long {
+pub fn cnecin(args: &TrapArgs) -> Long {
     // `xnecin` (`bdos/console.c:414-426`): `conbrk`, `getch`, Ctrl-C check.
     let dev = std_dev(STDIN);
-    if conbrk(dev).is_err() {
-        return 0; // value ignored — handler redirects to Pterm.
-    }
-    let Some(key) = getch_restartable(dev) else {
-        crate::xbios::kbdvecs::request_restart();
-        return 0;
-    };
-    if key as u8 == CTRL_C {
-        crate::bdos::process::request_terminate(CTRLC_RC);
-        return 0; // value ignored — handler redirects to Pterm.
-    }
-    key
+    bconvec::run(args.space, move |ctx| async move {
+        if conbrk(ctx, dev).await.is_err() {
+            return 0; // value ignored — handler redirects to Pterm.
+        }
+        let Some(key) = getch_restartable(ctx, dev).await else {
+            crate::xbios::kbdvecs::request_restart();
+            return 0;
+        };
+        if key as u8 == CTRL_C {
+            crate::bdos::process::request_terminate(CTRLC_RC);
+            return 0; // value ignored — handler redirects to Pterm.
+        }
+        key
+    })
 }
 
 // ---------------------------------------------------------------------------
@@ -813,14 +855,57 @@ impl From<Terminated> for Stop {
     }
 }
 
+/// The line editor's I/O as the editor itself uses it: [`LineEditIo`] with
+/// the two device calls as `async fn`s, so that the trap path's backend
+/// ([`DeviceLineIo`]) can stop at a patched `bcon*_vec` cell and resume there
+/// (TASK/BIOS22). A [`LineEditIo`] backend enters through [`Ready`].
+trait LineIo {
+    /// [`LineEditIo::read_byte`].
+    async fn read_byte(&mut self) -> u8;
+    /// [`LineEditIo::conout`].
+    async fn conout(&mut self, b: u8) -> Result<(), Terminated>;
+    /// [`LineEditIo::column`].
+    fn column(&self) -> i16;
+    /// [`LineEditIo::store_byte`].
+    fn store_byte(&mut self, i: usize, b: u8);
+    /// [`LineEditIo::load_byte`].
+    fn load_byte(&self, i: usize) -> u8;
+    /// [`LineEditIo::faulted`].
+    fn faulted(&self) -> bool;
+}
+
+/// A [`LineEditIo`] backend as a [`LineIo`]: every call is ready at once.
+struct Ready<'a, Io: LineEditIo>(&'a mut Io);
+
+impl<Io: LineEditIo> LineIo for Ready<'_, Io> {
+    async fn read_byte(&mut self) -> u8 {
+        self.0.read_byte()
+    }
+    async fn conout(&mut self, b: u8) -> Result<(), Terminated> {
+        self.0.conout(b)
+    }
+    fn column(&self) -> i16 {
+        self.0.column()
+    }
+    fn store_byte(&mut self, i: usize, b: u8) {
+        self.0.store_byte(i, b)
+    }
+    fn load_byte(&self, i: usize) -> u8 {
+        self.0.load_byte(i)
+    }
+    fn faulted(&self) -> bool {
+        self.0.faulted()
+    }
+}
+
 /// EmuTOS `cookdout(h, ch)` (`bdos/console.c:312-325`) over a
 /// [`LineEditIo`]: TAB expanded (`tabout`, `:292-303`), a control byte below
 /// `' '` as `^` and `ch | 0x40`, anything else as is.
-fn io_cookdout<Io: LineEditIo>(io: &mut Io, ch: u8) -> Result<(), Terminated> {
+async fn io_cookdout<Io: LineIo>(io: &mut Io, ch: u8) -> Result<(), Terminated> {
     if ch == TAB {
         // `tabout`: spaces to the next multiple of 8, at least one.
         loop {
-            io.conout(b' ')?;
+            io.conout(b' ').await?;
             if io.column() & 7 == 0 {
                 return Ok(());
             }
@@ -828,10 +913,10 @@ fn io_cookdout<Io: LineEditIo>(io: &mut Io, ch: u8) -> Result<(), Terminated> {
     }
     let mut ch = ch;
     if ch < b' ' {
-        io.conout(b'^')?;
+        io.conout(b'^').await?;
         ch |= 0x40;
     }
-    io.conout(ch)
+    io.conout(ch).await
 }
 
 /// EmuTOS `newline(h, startcol)` (`bdos/console.c:480-489`): CR, LF, then
@@ -840,12 +925,12 @@ fn io_cookdout<Io: LineEditIo>(io: &mut Io, ch: u8) -> Result<(), Terminated> {
 /// at column 0) would write about 2^32 spaces; NewTOS writes them only while
 /// `startcol > 0` (pending a user decision, `0a-cconrs.md` "NewTOS
 /// implementation notes"; identical for every column >= 0).
-fn newline<Io: LineEditIo>(io: &mut Io, startcol: i32) -> Result<(), Terminated> {
-    io.conout(CR)?;
-    io.conout(LF)?;
+async fn newline<Io: LineIo>(io: &mut Io, startcol: i32) -> Result<(), Terminated> {
+    io.conout(CR).await?;
+    io.conout(LF).await?;
     let mut n = startcol;
     while n > 0 {
-        io.conout(b' ')?;
+        io.conout(b' ').await?;
         n -= 1;
     }
     Ok(())
@@ -855,7 +940,7 @@ fn newline<Io: LineEditIo>(io: &mut Io, startcol: i32) -> Result<(), Terminated>
 /// last byte, recompute the column the remaining line ends at from the start
 /// column `col` (TAB to the next multiple of 8, a control byte 2 columns,
 /// anything else 1), then `BS SP BS` until the tracked column is there.
-fn backsp<Io: LineEditIo>(io: &mut Io, retlen: usize, col: i32) -> Result<usize, Stop> {
+async fn backsp<Io: LineIo>(io: &mut Io, retlen: usize, col: i32) -> Result<usize, Stop> {
     let retlen = retlen.saturating_sub(1);
     let mut col = col;
     for i in 0..retlen {
@@ -873,9 +958,9 @@ fn backsp<Io: LineEditIo>(io: &mut Io, retlen: usize, col: i32) -> Result<usize,
         }
     }
     while i32::from(io.column()) > col {
-        io.conout(BS)?;
-        io.conout(b' ')?;
-        io.conout(BS)?;
+        io.conout(BS).await?;
+        io.conout(b' ').await?;
+        io.conout(BS).await?;
     }
     Ok(retlen)
 }
@@ -898,45 +983,50 @@ fn backsp<Io: LineEditIo>(io: &mut Io, retlen: usize, col: i32) -> Result<usize,
 /// Every echo goes through [`LineEditIo::conout`], whose `conbrk` may see a
 /// Ctrl-C (→ `Terminated`) or pause on Ctrl-S.
 pub fn edit_line<Io: LineEditIo>(io: &mut Io, max: usize) -> LineEdit {
-    match cgets(io, max) {
+    line_edit(bconvec::run_to_end(async move { cgets(&mut Ready(io), max).await }))
+}
+
+/// [`edit_line`]'s outcome of a [`cgets`] result.
+fn line_edit(r: Result<usize, Stop>) -> LineEdit {
+    match r {
         Ok(n) => LineEdit::Done(n),
         Err(Stop::Terminated) => LineEdit::Terminated,
         Err(Stop::Faulted) => LineEdit::Faulted,
     }
 }
 
-fn cgets<Io: LineEditIo>(io: &mut Io, max: usize) -> Result<usize, Stop> {
+async fn cgets<Io: LineIo>(io: &mut Io, max: usize) -> Result<usize, Stop> {
     let stcol = i32::from(io.column());
     let mut retlen: usize = 0;
     while retlen < max {
-        let ch = io.read_byte();
+        let ch = io.read_byte().await;
         match ch {
             CR | LF => {
-                io.conout(CR)?;
+                io.conout(CR).await?;
                 return Ok(retlen);
             }
-            BS | RUB => retlen = backsp(io, retlen, stcol)?,
+            BS | RUB => retlen = backsp(io, retlen, stcol).await?,
             CTRL_C => return Err(Stop::Terminated),
             CTRL_X => loop {
-                retlen = backsp(io, retlen, stcol)?;
+                retlen = backsp(io, retlen, stcol).await?;
                 if retlen == 0 {
                     break;
                 }
             },
             CTRL_U => {
-                io.conout(b'#')?;
-                newline(io, stcol)?;
+                io.conout(b'#').await?;
+                newline(io, stcol).await?;
                 retlen = 0;
             }
             CTRL_R => {
-                io.conout(b'#')?;
-                newline(io, stcol)?;
+                io.conout(b'#').await?;
+                newline(io, stcol).await?;
                 for i in 0..retlen {
                     let c = io.load_byte(i);
                     if io.faulted() {
                         return Err(Stop::Faulted);
                     }
-                    io_cookdout(io, c)?;
+                    io_cookdout(io, c).await?;
                 }
             }
             _ => {
@@ -945,7 +1035,7 @@ fn cgets<Io: LineEditIo>(io: &mut Io, max: usize) -> Result<usize, Stop> {
                     return Err(Stop::Faulted);
                 }
                 retlen += 1;
-                io_cookdout(io, ch)?;
+                io_cookdout(io, ch).await?;
             }
         }
     }
@@ -976,21 +1066,24 @@ pub fn cconrs(args: &TrapArgs) -> Long {
     let Ok(max) = args.space.get_u8(p) else {
         return crate::uaccess::FAULTED;
     };
-    let buf = SpaceBuf { space: args.space, base: p + 2 };
-    let mut io = DeviceLineIo { dev: std_dev(STDIN), buf: &buf, faulted: core::cell::Cell::new(false) };
-    let len = match edit_line(&mut io, max as usize) {
-        LineEdit::Done(n) => n,
-        LineEdit::Terminated => {
-            crate::bdos::process::request_terminate(CTRLC_RC);
-            return 0; // value ignored — handler redirects to Pterm.
+    let (space, dev) = (args.space, std_dev(STDIN));
+    bconvec::run(space, move |ctx| async move {
+        let buf = SpaceBuf { space, base: p + 2 };
+        let mut io = DeviceLineIo { ctx, dev, buf, faulted: core::cell::Cell::new(false) };
+        let len = match line_edit(cgets(&mut io, max as usize).await) {
+            LineEdit::Done(n) => n,
+            LineEdit::Terminated => {
+                crate::bdos::process::request_terminate(CTRLC_RC);
+                return 0; // value ignored — handler redirects to Pterm.
+            }
+            LineEdit::Faulted => return crate::uaccess::FAULTED,
+        };
+        // `p + 1` is the record's length byte.
+        if space.put_u8(p + 1, len as u8).is_err() {
+            return crate::uaccess::FAULTED;
         }
-        LineEdit::Faulted => return crate::uaccess::FAULTED,
-    };
-    // `p + 1` is the record's length byte.
-    if args.space.put_u8(p + 1, len as u8).is_err() {
-        return crate::uaccess::FAULTED;
-    }
-    0
+        0
+    })
 }
 
 // ---------------------------------------------------------------------------
@@ -1019,38 +1112,39 @@ pub fn cconrs(args: &TrapArgs) -> Long {
 /// kernel's syscall tail — the caller (EmuTOS: bus error in the trap → `dopanic` →
 /// `Pterm(-1)`, `docs/api/bios/_exception-crash.md`).
 pub fn cconws(args: &TrapArgs) -> Long {
-    let mut p = args.arg_ptr(0);
-    if p.is_null() {
+    let s = args.arg_u64(0);
+    if s == 0 {
         return 0;
     }
     let _ = host_or_eundev!();
-    let dev = std_dev(STDOUT);
-    let mut count: Long = 0;
-    // Hard cap to prevent runaway loops if the caller forgot the NUL.
-    // 64 KiB matches TOS's effective practical limit (Cconrs buffers).
-    const MAX: Long = 65_535;
-    while count < MAX {
-        // `s` is a *user* pointer: read through `uaccess` (unprivileged
-        // `ldtrb`, permission-checked as EL0 — the access the trap contract
-        // calls for). A bad pointer no longer halts the machine (ARCH03 0c):
-        // the read faults recoverably, the bytes before it are already
-        // written (as on EmuTOS, whose `prt_line` takes the bus error in the
-        // middle of the string), and the syscall tail terminates the caller
-        // with the crash report — the count returned here never reaches it.
-        let Ok(b) = args.space.get_u8(p as u64) else {
-            break;
-        };
-        if b == 0 {
-            break;
+    let (space, dev) = (args.space, std_dev(STDOUT));
+    bconvec::run(space, move |ctx| async move {
+        let mut count: Long = 0;
+        // Hard cap to prevent runaway loops if the caller forgot the NUL.
+        // 64 KiB matches TOS's effective practical limit (Cconrs buffers).
+        const MAX: Long = 65_535;
+        while count < MAX {
+            // `s` is a *user* pointer: read through `uaccess` (unprivileged
+            // `ldtrb`, permission-checked as EL0 — the access the trap
+            // contract calls for). A bad pointer no longer halts the machine
+            // (ARCH03 0c): the read faults recoverably, the bytes before it
+            // are already written (as on EmuTOS, whose `prt_line` takes the
+            // bus error in the middle of the string), and the syscall tail
+            // terminates the caller with the crash report — the count
+            // returned here never reaches it.
+            let Ok(b) = space.get_u8(s + count as u64) else {
+                break;
+            };
+            if b == 0 {
+                break;
+            }
+            if tabout(ctx, dev, u16::from(b)).await.is_err() {
+                break; // Ctrl-C: stop writing; SVC handler redirects to Pterm.
+            }
+            count += 1;
         }
-        if tabout(dev, u16::from(b)).is_err() {
-            break; // Ctrl-C: stop writing; SVC handler redirects to Pterm.
-        }
-        // SAFETY: same provenance as `p`; bounded by `MAX` above.
-        p = unsafe { p.add(1) };
-        count += 1;
-    }
-    count
+        count
+    })
 }
 
 // ---------------------------------------------------------------------------
@@ -1064,8 +1158,9 @@ pub fn cconws(args: &TrapArgs) -> Long {
 /// by default `Bconstat(2)` of the CON entry, `-1` if a console byte is
 /// available, else `0` (NewTOS has no BDOS typeahead buffer to check first);
 /// a stdin device other than AUX/CON answers `0` ([`constat`]).
-pub fn cconis(_: &TrapArgs) -> Long {
-    constat(std_dev(STDIN))
+pub fn cconis(args: &TrapArgs) -> Long {
+    let dev = std_dev(STDIN);
+    bconvec::run(args.space, move |ctx| constat(ctx, dev))
 }
 
 // ---------------------------------------------------------------------------
@@ -1075,8 +1170,9 @@ pub fn cconis(_: &TrapArgs) -> Long {
 /// `Cconos()` — `Bcostat(HXFORM(run->p_uft[1]))` (`bdos/console.c:170`): by
 /// default the CON entry, `-1` (the console is always ready to accept a
 /// byte).
-pub fn cconos(_: &TrapArgs) -> Long {
-    chardev::bcostat_handle(std_dev(STDOUT))
+pub fn cconos(args: &TrapArgs) -> Long {
+    let dev = std_dev(STDOUT);
+    bconvec::run(args.space, move |ctx| ctx.bcostat(dev))
 }
 
 // ---------------------------------------------------------------------------
@@ -1087,8 +1183,9 @@ pub fn cconos(_: &TrapArgs) -> Long {
 /// `Cprnos()` — `Bcostat(HXFORM(run->p_uft[3]))` (`bdos/console.c:179`): by
 /// default the PRN entry; `0` (not ready) for the absent printer, as EmuTOS
 /// without `CONF_WITH_PRINTER_PORT` (`bios/parport.c:139-140`).
-pub fn cprnos(_: &TrapArgs) -> Long {
-    chardev::bcostat_handle(std_dev(STDPRN))
+pub fn cprnos(args: &TrapArgs) -> Long {
+    let dev = std_dev(STDPRN);
+    bconvec::run(args.space, move |ctx| ctx.bcostat(dev))
 }
 
 // ---------------------------------------------------------------------------
@@ -1101,8 +1198,9 @@ pub fn cprnos(_: &TrapArgs) -> Long {
 /// first): `-1` while the kernel's serial driver has a byte in `Iorec(0)`'s
 /// input ring (XBIOS15, BIOS09), else `0`. A stdaux device
 /// other than AUX/CON answers `0` ([`constat`]).
-pub fn cauxis(_: &TrapArgs) -> Long {
-    constat(std_dev(STDAUX))
+pub fn cauxis(args: &TrapArgs) -> Long {
+    let dev = std_dev(STDAUX);
+    bconvec::run(args.space, move |ctx| constat(ctx, dev))
 }
 
 // ---------------------------------------------------------------------------
@@ -1113,8 +1211,9 @@ pub fn cauxis(_: &TrapArgs) -> Long {
 /// `Cauxos()` — `Bcostat(HXFORM(run->p_uft[2]))` (`bdos/console.c:197`): by
 /// default the AUX entry, `-1` (ready) for the no-cable entry
 /// (`docs/api/gemdos/console/13-cauxos.md`, option A).
-pub fn cauxos(_: &TrapArgs) -> Long {
-    chardev::bcostat_handle(std_dev(STDAUX))
+pub fn cauxos(args: &TrapArgs) -> Long {
+    let dev = std_dev(STDAUX);
+    bconvec::run(args.space, move |ctx| ctx.bcostat(dev))
 }
 
 // ---------------------------------------------------------------------------
@@ -1156,22 +1255,24 @@ impl DevBuf for SpaceBuf {
     }
 }
 
-/// [`LineEditIo`] over BIOS device `dev` and the caller's buffer — the
+/// [`LineIo`] over BIOS device `dev` and the caller's buffer — the
 /// `cgets(h, …)` of `Cconrs` and `Fread`: input from [`getch`] (`char ch`,
-/// `console.c:542`), echo through [`conout`], the column `glbcolumn[dev]`.
-struct DeviceLineIo<'a, B: DevBuf> {
+/// `console.c:542`), echo through [`conout`], the column `glbcolumn[dev]`;
+/// the device calls through the process's cells ([`Ctx`]).
+struct DeviceLineIo<B: DevBuf> {
+    ctx: Ctx,
     dev: u16,
-    buf: &'a B,
+    buf: B,
     faulted: core::cell::Cell<bool>,
 }
 
-impl<B: DevBuf> LineEditIo for DeviceLineIo<'_, B> {
-    fn read_byte(&mut self) -> u8 {
+impl<B: DevBuf> LineIo for DeviceLineIo<B> {
+    async fn read_byte(&mut self) -> u8 {
         // Never gives way to a `kbdvec` hook: keys may already be stored.
-        getch(self.dev) as u8
+        getch(self.ctx, self.dev).await as u8
     }
-    fn conout(&mut self, b: u8) -> Result<(), Terminated> {
-        conout(self.dev, u16::from(b))
+    async fn conout(&mut self, b: u8) -> Result<(), Terminated> {
+        conout(self.ctx, self.dev, u16::from(b)).await
     }
     fn column(&self) -> i16 {
         glbcolumn(self.dev).load(Ordering::Relaxed)
@@ -1194,11 +1295,11 @@ impl<B: DevBuf> LineEditIo for DeviceLineIo<'_, B> {
 
 /// `Fread` on a character-device handle `numl` (`-1..-3`): `len` bytes into
 /// `ubuf` in `space` (EmuTOS `osif`, `bdos/bdosmain.c:608-620`).
-pub(crate) fn device_read(numl: i16, space: crate::uaccess::Space, len: i32, ubuf: u64) -> Long {
-    device_read_with(numl, len, &SpaceBuf { space, base: ubuf })
+pub(crate) fn device_read(numl: i16, space: Space, len: i32, ubuf: u64) -> Long {
+    device_read_with(space, numl, len, SpaceBuf { space, base: ubuf })
 }
 
-fn device_read_with<B: DevBuf>(numl: i16, len: i32, buf: &B) -> Long {
+fn device_read_with<B: DevBuf + 'static>(space: Space, numl: i16, len: i32, buf: B) -> Long {
     let dev = hxform(numl);
     if chardev::device(dev).is_none() {
         return 0;
@@ -1210,39 +1311,41 @@ fn device_read_with<B: DevBuf>(numl: i16, len: i32, buf: &B) -> Long {
     }
     // `pw[3]` is a signed WORD: 32768..65535 are negative here.
     let lo = len as u16 as i16;
-    if lo == 1 {
-        // `conin(dev)` (`console.c:384-390`): one key from `getch` (BDOS
-        // typeahead first), echoed through `conout`, stored as its low byte —
-        // CR and Ctrl-C included, no line editing. No side effect happens
-        // before the key arrives, so the read may give way to a `kbdvec` hook
-        // (KEYS02) and be re-executed.
-        let Some(key) = getch_restartable(dev) else {
-            crate::xbios::kbdvecs::request_restart();
-            return 0; // discarded — the trap handler re-executes the call
-        };
-        let ch = key as u8;
-        if conout(dev, u16::from(ch)).is_err() {
-            return 0; // Ctrl-C in the echo's `conbrk`: handler redirects to Pterm.
-        }
-        if !buf.put(0, ch) {
-            return crate::uaccess::FAULTED;
-        }
-        return 1;
-    }
     if lo <= 0 {
         // `cgets` with `maxlen <= 0`: the loop never runs (`console.c:546`).
         return 0;
     }
-    // `cgets(dev, len, buf)` = the `Cconrs` line editor over this device.
-    let mut io = DeviceLineIo { dev, buf, faulted: core::cell::Cell::new(false) };
-    match edit_line(&mut io, lo as usize) {
-        LineEdit::Done(n) => n as Long,
-        LineEdit::Terminated => {
-            crate::bdos::process::request_terminate(CTRLC_RC);
-            0 // value ignored — handler redirects to Pterm.
+    bconvec::run(space, move |ctx| async move {
+        if lo == 1 {
+            // `conin(dev)` (`console.c:384-390`): one key from `getch` (BDOS
+            // typeahead first), echoed through `conout`, stored as its low
+            // byte — CR and Ctrl-C included, no line editing. No side effect
+            // happens before the key arrives, so the read may give way to a
+            // `kbdvec` hook (KEYS02) and be re-executed.
+            let Some(key) = getch_restartable(ctx, dev).await else {
+                crate::xbios::kbdvecs::request_restart();
+                return 0; // discarded — the trap handler re-executes the call
+            };
+            let ch = key as u8;
+            if conout(ctx, dev, u16::from(ch)).await.is_err() {
+                return 0; // Ctrl-C in the echo's `conbrk`: handler redirects to Pterm.
+            }
+            if !buf.put(0, ch) {
+                return crate::uaccess::FAULTED;
+            }
+            return 1;
         }
-        LineEdit::Faulted => crate::uaccess::FAULTED,
-    }
+        // `cgets(dev, len, buf)` = the `Cconrs` line editor over this device.
+        let mut io = DeviceLineIo { ctx, dev, buf, faulted: core::cell::Cell::new(false) };
+        match line_edit(cgets(&mut io, lo as usize).await) {
+            LineEdit::Done(n) => n as Long,
+            LineEdit::Terminated => {
+                crate::bdos::process::request_terminate(CTRLC_RC);
+                0 // value ignored — handler redirects to Pterm.
+            }
+            LineEdit::Faulted => crate::uaccess::FAULTED,
+        }
+    })
 }
 
 /// `Fwrite` on a character-device handle `numl` (`-1..-3`): `count` bytes
@@ -1255,31 +1358,35 @@ fn device_read_with<B: DevBuf>(numl: i16, len: i32, buf: &B) -> Long {
 /// result `count`. Any other device: the raw byte to its `Bconout`, no break
 /// check; a `0` from `Bconout` ends the call with the number of bytes before
 /// it.
-pub(crate) fn device_write(numl: i16, space: crate::uaccess::Space, count: i32, ubuf: u64) -> Long {
-    device_write_with(numl, count, &SpaceBuf { space, base: ubuf })
+pub(crate) fn device_write(numl: i16, space: Space, count: i32, ubuf: u64) -> Long {
+    device_write_with(space, numl, count, SpaceBuf { space, base: ubuf })
 }
 
-fn device_write_with<B: DevBuf>(numl: i16, count: i32, buf: &B) -> Long {
+fn device_write_with<B: DevBuf + 'static>(space: Space, numl: i16, count: i32, buf: B) -> Long {
     if count <= 0 {
         return count;
     }
     let dev = hxform(numl);
-    let Some(d) = chardev::device(dev) else {
+    if chardev::device(dev).is_none() {
         return 0;
-    };
-    for n in 0..count as u64 {
-        let Some(b) = buf.get(n) else {
-            return crate::uaccess::FAULTED;
-        };
-        if numl == H_CONSOLE {
-            if tabout(dev, u16::from(b)).is_err() {
-                return n as Long; // Ctrl-C: SVC handler redirects to Pterm.
-            }
-        } else if d.bconout(b) == 0 {
-            return n as Long;
-        }
     }
-    count
+    bconvec::run(space, move |ctx| async move {
+        for n in 0..count as u64 {
+            let Some(b) = buf.get(n) else {
+                return crate::uaccess::FAULTED;
+            };
+            if numl == H_CONSOLE {
+                if tabout(ctx, dev, u16::from(b)).await.is_err() {
+                    return n as Long; // Ctrl-C: SVC handler redirects to Pterm.
+                }
+            } else if ctx.bconout(dev, u16::from(b)).await == 0 {
+                // `Bconout(HXFORM(num), (unsigned char)*pb2++) == 0`
+                // (`bdos/bdosmain.c:634`): the routine's result decides.
+                return n as Long;
+            }
+        }
+        count
+    })
 }
 
 #[cfg(test)]
@@ -1375,22 +1482,22 @@ mod tests {
     #[test]
     fn wt4_fwrite_reads_the_byte_before_the_device_call() {
         for numl in [-2, -3] {
-            assert_eq!(device_write_with(numl, 3, &FaultBuf::new(0)), crate::uaccess::FAULTED);
+            assert_eq!(device_write_with(Space::Kernel, numl, 3, FaultBuf::new(0)), crate::uaccess::FAULTED);
         }
         // Readable: the absent PRN refuses the first byte → short count 0;
         // the no-cable AUX accepts every byte → 3 (`3f-fread.md` item 1a).
-        assert_eq!(device_write_with(-3, 3, &FaultBuf::new(8)), 0);
-        assert_eq!(device_write_with(-2, 3, &FaultBuf::new(8)), 3);
+        assert_eq!(device_write_with(Space::Kernel, -3, 3, FaultBuf::new(8)), 0);
+        assert_eq!(device_write_with(Space::Kernel, -2, 3, FaultBuf::new(8)), 3);
     }
 
     /// The device read stops with `FAULTED` at the first byte it cannot store
     /// (ARCH03 3a, `3f-fread.md` implementation notes).
     #[test]
     fn fread_device_store_fault() {
-        assert_eq!(device_read_with(-2, 1, &FaultBuf::new(0)), crate::uaccess::FAULTED);
+        assert_eq!(device_read_with(Space::Kernel, -2, 1, FaultBuf::new(0)), crate::uaccess::FAULTED);
         let b = FaultBuf::new(2);
-        assert_eq!(device_read_with(-3, 4, &b), crate::uaccess::FAULTED);
-        assert_eq!(device_read_with(-3, 2, &FaultBuf::new(2)), 2);
+        assert_eq!(device_read_with(Space::Kernel, -3, 4, b), crate::uaccess::FAULTED);
+        assert_eq!(device_read_with(Space::Kernel, -3, 2, FaultBuf::new(2)), 2);
     }
 
     #[test]

@@ -251,7 +251,7 @@ after the call]`** that X01 reads.
   the next timer interrupt (`publish` writes only the running process's page).
 - **Calling process's page-0 cell:** matches what the program literally reads,
   including a lagging cell, and would differ from the kernel counter only in that
-  case; it needs `current_page0_kva()` (`tos-api/src/bdos/process.rs:1084@current_page0_kva`) and an unaligned
+  case; it needs `current_page0_kva()` (`tos-api/src/bdos/process.rs:1118@current_page0_kva`) and an unaligned
   read at `0x4BA`. A program that *writes* its own `$4BA` is seen by EmuTOS's
   `Random` but by neither NewTOS option for the kernel counter (only the cell
   option would see it); not measured, no known user.

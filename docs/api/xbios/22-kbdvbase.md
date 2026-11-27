@@ -754,7 +754,7 @@ pump polls in the context of an accessory, DOOM's hook does not see the byte.
 
 **Proposal:** the recipient is the **innermost started process** — EmuTOS'
 `run` without accessories, in NewTOS `process::emutos_run()`
-(`tos-api/src/bdos/process.rs:1023@emutos_run`): the foreground program or
+(`tos-api/src/bdos/process.rs:1057@emutos_run`): the foreground program or
 its running `Pexec` child. Regardless of which process has the CPU at the poll:
 
 * If its `kbdvec` holds the default (or no started process lives),

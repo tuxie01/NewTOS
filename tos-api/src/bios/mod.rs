@@ -10,6 +10,7 @@
 //! `x0..`, result in `x0`.
 
 pub mod bcache;
+pub mod bconvec;
 pub mod block;
 pub mod bpb;
 pub mod chardev;
@@ -100,10 +101,10 @@ pub(crate) const TICKCAL_MS: Long = 20;
 pub fn dispatch(args: &TrapArgs) -> i64 {
     match args.func_id() {
         GETMPB => getmpb::getmpb(args) as i64,
-        BCONSTAT => chardev::bconstat(args) as i64,
-        BCONIN => chardev::bconin(args) as i64,
-        BCONOUT => chardev::bconout(args) as i64,
-        BCOSTAT => chardev::bcostat(args) as i64,
+        BCONSTAT => bconvec::trap_or(args, chardev::bconstat) as i64,
+        BCONIN => bconvec::trap_or(args, chardev::bconin) as i64,
+        BCONOUT => bconvec::trap_or(args, chardev::bconout) as i64,
+        BCOSTAT => bconvec::trap_or(args, chardev::bcostat) as i64,
         RWABS => rwabs(args) as i64,
         SETEXC => vectors::setexc(args),
         TICKCAL => TICKCAL_MS as i64,

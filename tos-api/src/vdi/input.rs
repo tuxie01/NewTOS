@@ -99,12 +99,14 @@ fn is_request(dev: usize) -> bool {
 /// scancode-carrying source used by `v_string`'s extended (`j < 0`) mode,
 /// mirroring EmuTOS `gchr_key`/`TERM_CH`. `None` if no host.
 fn read_key_word() -> Option<u16> {
+    crate::bios::bconvec::note_key_poll(); // EmuTOS `Bconstat(2)`/`Bconin(2)`: class K (TASK/BIOS22)
     crate::host::host().map(|h| h.console_read_key_blocking())
 }
 
 /// Non-blocking read of one whole key word (`scancode << 8 | ascii`), or
 /// `None` if no key is pending (or no host).
 fn try_read_key_word() -> Option<u16> {
+    crate::bios::bconvec::note_key_poll(); // as `read_key_word`
     crate::host::host().and_then(|h| h.console_try_read_key())
 }
 
