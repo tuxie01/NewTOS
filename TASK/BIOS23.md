@@ -1,6 +1,6 @@
 # BIOS23 — Review of the parked BIOS and XBIOS tickets against the EmuTOS yardstick
 
-Status: OPEN (2026-11-20) | Priority: P2
+Status: OBSOLETE (2026-11-27) | Priority: P2 | Reason: owner 2026-11-27: documentation-only ticket, review landed (0aa912a7b); its queue continues in XBIOS06 (DONE), XBIOS16, XBIOS19 | Target: XBIOS16
 
 Type: researcher (reading). Owner decision 2026-11-20: EmuTOS is the yardstick and the BIOS level is to be finished
 soon; "no program calls it" is no longer a sufficient reason to leave a difference parked.
@@ -43,3 +43,7 @@ mit deinen empfehlungen"):
 4. The documentation rests of TASK/BIOS13.md and TASK/XBIOS07.md and the two stale spec files the review found go
    into TASK/SPEC07.md; both tickets are closed after it. TASK/BIOS14.md stays parked behind the product fixes.
 5. TASK/XBIOS24.md stays parked until the owner chooses among the options of the analysis of 2026-11-18.
+
+## Status history
+
+- 2026-11-27: set to OBSOLETE by `cargo xtask set-status` (was "Status: OPEN (2026-11-20) | Priority: P2")
