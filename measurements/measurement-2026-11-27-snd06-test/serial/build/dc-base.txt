@@ -1,0 +1,35 @@
+docs/COMPATIBILITY.md: sdk/cflib/cflib-21/fsnorm.c:85-92: missing
+docs/COMPATIBILITY.md: sdk/cflib/cflib-21/purec.c:166,171: missing
+docs/COMPATIBILITY.md: sdk/gemlib/gemlib-0.44.0/a_graf_xhandle.c:48-49: missing
+docs/COMPATIBILITY.md: sdk/gemlib/gemlib-0.44.0/a_wind_get.c:355-358: missing
+docs/COMPATIBILITY.md: sdk/gemlib/gemlib-0.44.0/a_wind_set_ptr_int.c:27-28: missing
+docs/COMPATIBILITY.md: sdk/zview/z-tools-04805b7/zview/zvdi/vdi.c:28: missing
+docs/HARDWARE-PROFILE.md: bcm2711/emmc.rs: missing
+docs/HARDWARE-PROFILE.md: bcm2711/emmc.rs:16-18: missing
+docs/HARDWARE-PROFILE.md: bcm2711/framebuffer.rs: missing
+docs/HARDWARE-PROFILE.md: bcm2711/mailbox.rs: missing
+docs/HARDWARE-PROFILE.md: bcm2711/pl011.rs: missing
+docs/HARDWARE-PROFILE.md: bcm2711/pl011.rs: missing
+docs/HARDWARE-PROFILE.md: console.rs:109-133: ambiguous (2 matches)
+docs/HARDWARE-PROFILE.md: console.rs:91-107: ambiguous (2 matches)
+docs/HARDWARE-PROFILE.md: desktop.rs:822,1124-1126: missing
+docs/HARDWARE-PROFILE.md: drivers/usb/hid.rs:106-112: line 112 beyond end (71 lines) of kernel/src/drivers/usb/hid.rs
+docs/HARDWARE-PROFILE.md: framebuffer.rs:178-179: ambiguous (2 matches)
+docs/HARDWARE-PROFILE.md: hid.rs:108: line 108 beyond end (71 lines) of kernel/src/drivers/usb/hid.rs
+docs/HARDWARE-PROFILE.md: hid.rs:69-100: line 100 beyond end (71 lines) of kernel/src/drivers/usb/hid.rs
+docs/HARDWARE-PROFILE.md: init.rs:14-21,195-205: ambiguous (2 matches)
+docs/HARDWARE-PROFILE.md: lib.rs:311-313: ambiguous (7 matches)
+docs/HARDWARE-PROFILE.md: pl011.rs:128-129: ambiguous (2 matches)
+docs/HARDWARE-PROFILE.md: pl011.rs:132: ambiguous (2 matches)
+docs/HARDWARE-PROFILE.md: pl011.rs:135: ambiguous (2 matches)
+docs/HARDWARE-PROFILE.md: pl011.rs:14-18: ambiguous (2 matches)
+docs/HARDWARE-PROFILE.md: pl011.rs:29: ambiguous (2 matches)
+docs/HARDWARE-PROFILE.md: pl011.rs:98-103: ambiguous (2 matches)
+docs/HARDWARE-PROFILE.md: qemu_virt/pl011.rs: missing
+docs/HARDWARE-PROFILE.md: qemu_virt/pl011.rs:11: missing
+docs/HARDWARE-PROFILE.md: qemu_virt/ramfb.rs: missing
+docs/HARDWARE-PROFILE.md: qemu_virt/ramfb.rs:80-81: missing
+docs/HARDWARE-PROFILE.md: usb/hid.rs: missing
+docs/HARDWARE-PROFILE.md: usb/hid.rs: missing
+docs/MEMORY.md: Applications/: missing
+docs/MEMORY.md: sdk/ldg/ldg-r133/demo/libs/ex_lib.c:66-69: missing

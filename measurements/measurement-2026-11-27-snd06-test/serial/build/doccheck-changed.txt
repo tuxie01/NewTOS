@@ -1,0 +1,4 @@
+docs/MEMORY.md:1368: sdk/ldg/ldg-r133/demo/libs/ex_lib.c:66-69: missing
+docs/MEMORY.md:3311: Applications/: missing
+doc-check: 8 files, 1901 path cites and 323 ADR cites checked, 35 failures, 0 skipped (reference tree missing); 201 anchored line cites, 107 unanchored line cites into NewTOS code on lines unchanged since HEAD (fixed when touched)
+xtask: doc-check: 35 failures (see above)

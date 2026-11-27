@@ -1,0 +1,4 @@
+psprobe run, side emutos (2026-11-27T16:37:29Z)
+tree      32c3c9b35ca949ad0b10ab87e15d215ee6fcb79b 0 dirty paths in kernel tos-api tos-types tosdump/probes
+probes    PSPROBE.PRG 542a0c2d8999805f2ac163e1f969a4bf455db127ae80b4e6d5534169c2cf4fed PSPROBE.NAP 549bdad263bebcaeef28c7e7473ab8b8c0a1fc22fe5ea02b6400ce85d9fa7d14
+oracle    tools/hatari-oracle.sh tt (pinned ROM, tools/oracle/hatari.cfg)
