@@ -64,3 +64,23 @@ programs hand over the sound"). Before the options are decided:
   names the tree).
 - Which sound interfaces the programs in the trees actually use to hand over sound (PSG calls, DMA sound, bell),
   so that the need for a chip renderer follows from the programs.
+
+## Owner decisions 2026-11-27 (after the MagiC addendum)
+
+The researcher's addendum (`768cbc699`, `docs/analysis/snd06-magic-and-programs-2026-11-27.md`, with the earlier
+analysis) answered: no program in the trees produces sound through the chip; the hosted MagiC builds do not model
+it either. The owner agreed to the lead's recommendations ("einverstanden"):
+
+1. **Option A+E now, B later:** the four calls answer as the oracle at the call level (register image, port bits,
+   `Dosound` pointer and the 50 Hz script run over time); the bell and the key click play a native tone through the
+   existing sound backend. A chip renderer (B) only when a program needs chip tones.
+2. **Native bell tone:** its waveform may differ from the oracle's; the difference gets a row in
+   `docs/DEVIATIONS.md`.
+3. **Programs that write the chip at its bus address** (`$FFFF8800`, e.g. Vanilla-Conquer) are not a target; they
+   belong to the m68k emulator after 1.0.
+4. **The CLAUDE.md non-goal stays** (no chip model, no bus address); ADR-012 gets an amendment for the call-level
+   register image, its wording shown to the owner first.
+
+Next: the researcher turns A+E into the spec in `docs/api/xbios/_psg-group.md` and drafts the ADR-012 amendment;
+the questions of the earlier analysis that A+E leaves open (e.g. reading the script in the tick or a snapshot at
+the call) go to the owner with recommendations.
