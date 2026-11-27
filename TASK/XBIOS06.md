@@ -1,6 +1,6 @@
 # XBIOS06 — `Rsconf(-1 x6)`: TSR byte without bit 7, upper 32 bits zero instead of sign-extended
 
-Status: IMPLEMENTED (2026-11-27) | Priority: P2 | Commit: self | Missing: tester run of rsprobe on NewTOS against the oracle tt/falcontc and the bios-r1, bios-core-r1, xbios-chardev-r1, xbios-system-r1 retest
+Status: DONE (2026-11-27) | Priority: P2 | Commit: 775562752 | Receipt: XBIOS06-STATUS-DONE.MD
 
 Migrated (owner batch 12, 2026-11-11), evidence: TASK/XBIOS06.md status line: GEPARKT 2026-10-30 (Anwender: wieder aufnehmen mit MIDI/[IO01](IO01.md), Fix geparkt, Messung `measurements/me
 
