@@ -67,3 +67,19 @@ The owner followed the lead's recommendations for Q3-Q8 ("ok machen wir so wie e
   without a program frame, e.g. bell, VT52).
 
 Next: the researcher works the decisions into the contract and drafts the two amendments; the lead lands it.
+
+## Owner decisions 2026-11-27 (spec gate, third part)
+
+The owner approved the remaining points of the contract `docs/api/bios/_bcon-vec-contract.md` ("freigabe erteilt"):
+
+- **R2 (a)** the class K callers (AES form-dialog bell, VDI VT52 writer and `v_curtext`, VDI key polls) are not
+  served in this ticket; a patched slot they pass natively is warned (Q8), and `docs/DEVIATIONS.md` gets the
+  conditional second row of section 11. Serving them is TASK/BIOS24.md.
+- **R1 A** a class G call reaches a patched slot through a resumable state machine per GEMDOS console function;
+  unpatched cells keep the native path.
+- **Amendments (Q7).** The ADR-031 amendment of section 10.1 is entered verbatim in `docs/MEMORY.md` (lead,
+  b80eadd86). The developer enters S10 and S11 of section 10.2 in `docs/api/_super-state.md` verbatim, and both
+  rows of section 11 in `docs/DEVIATIONS.md` (the second one because R2 (a) leaves class K unserved), in its
+  `feat` commit.
+- R3-R5 stay with the developer's defaults of section 13.
+- The acceptance probe of section 12 gets its tosdiff follow-up, TASK/TOOL72.md.
