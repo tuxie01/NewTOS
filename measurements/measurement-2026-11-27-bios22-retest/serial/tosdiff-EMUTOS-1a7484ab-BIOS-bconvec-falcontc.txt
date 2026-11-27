@@ -1,0 +1,3 @@
+EMUTOS-1a7484ab-BIOS-bconvec-falcontc.BIN vs NEWTOS.BIN -- area BIOS, 32 cases from bios-bconvec-r1.tsv
+
+0 of 32 cases differ

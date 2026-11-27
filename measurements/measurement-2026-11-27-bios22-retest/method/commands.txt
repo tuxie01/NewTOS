@@ -1,0 +1,3 @@
+git diff --name-only 8f4a9b1e4 c7de704ef
+shasum -a 256 tosdump/reference/EMUTOS-1a7484ab-BIOS-bconvec*.BIN   (in the detached tree at c7de704ef)
+cargo xtask tosdump bios tosdump/cases/bios-bconvec-r1.tsv --out <o> --reference tosdump/reference/EMUTOS-1a7484ab-BIOS-bconvec.BIN --reference tosdump/reference/EMUTOS-1a7484ab-BIOS-bconvec-falcontc.BIN --scratch <s>
