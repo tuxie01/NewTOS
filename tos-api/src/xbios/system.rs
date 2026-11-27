@@ -4,7 +4,7 @@
 //!
 //! Spec: `docs/api/xbios/{11-random,25-vsync}.md`.
 
-use core::sync::atomic::{AtomicU16, AtomicU32, Ordering};
+use core::sync::atomic::{AtomicU16, AtomicU32, AtomicU8, Ordering};
 
 use crate::bdos::process::hooks::{self, IkbdPath};
 use crate::host;
@@ -226,64 +226,64 @@ pub fn setprt(args: &TrapArgs) -> i64 {
 
 // ── Rsconf (0x0F) — RS-232 configuration ──────────────────────────────────
 //
-// Thin adapter over the PL011 UART0 (no MFP 68901 / ACIA on the Pi). The
-// packed old-register return has no hardware source and is synthesised from
-// software shadows (`docs/api/xbios/0f-rsconf.md` §Pi binding). The shadow
-// defaults are EmuTOS's power-up values (`bios/serport.c:89,1039`): baud
-// B9600 = index 1, UCR 0x88, RSR 1, TSR 1, flow NONE.
+// Thin adapter over the PL011 UART0 (no MFP 68901 on the Pi) on the TT/MFP
+// profile (XBIOS06, owner 2026-10-30, option (a); `Bconmap` device 6). Baud
+// rate and flow control live in the record `Iorec(0)` returns, as on EmuTOS
+// ([`super::iorec::with_aux_line`]); the packed return comes from a software
+// image of the three MFP registers, starting as `init_serport`'s
+// `Rsconf(B9600, 0, 0x88, 1, 1, 0)` leaves the TT's MFP (`bios/serport.c:1066`).
+// The Falcon (SCC B) answer is an ACCEPTED difference (`docs/COMPATIBILITY.md`).
 
-static RS_BAUD: AtomicU16 = AtomicU16::new(1); // B9600 (DEFAULT_BAUDRATE)
-static RS_FLOW: AtomicU16 = AtomicU16::new(0); // FLOW_CTRL_NONE
-static RS_UCR: AtomicU16 = AtomicU16::new(0x88);
-static RS_RSR: AtomicU16 = AtomicU16::new(0x01);
-static RS_TSR: AtomicU16 = AtomicU16::new(0x01);
+static RS_UCR: AtomicU8 = AtomicU8::new(0x88);
+static RS_RSR: AtomicU8 = AtomicU8::new(0x01);
+static RS_TSR: AtomicU8 = AtomicU8::new(0x01 | TSR_BUFFER_EMPTY);
+/// MFP TSR bit 7, "buffer empty": read 1 by the oracle tt after every write
+/// (`measurements/measurement-2026-10-30-xbios06-rsprobe/RUNINFO.TXT`, answer 1).
+const TSR_BUFFER_EMPTY: u8 = 0x80;
 
-/// `Rsconf` (0x0F) — configure the RS-232 port.
-///
-/// `x0` = `speed`, `x1` = `ctrl`, `x2` = `ucr`, `x3` = `rsr`, `x4` = `tsr`,
-/// `x5` = `scr`. Contract (EmuTOS `rsconf_mfp`, `bios/serport.c:217-249`,
-/// `docs/api/xbios/0f-rsconf.md`):
-/// - `speed == -2` → **query**: return the current baud code, change nothing.
-/// - `speed` in `0..=15` sets the baud index; `-1` keeps it.
-/// - `ctrl` in `0..=3` sets the flow-control mode; `-1` keeps it.
-/// - `ucr`/`rsr`/`tsr` each applied only when `>= 0` (stored masked to a
-///   byte); `scr` is accepted but neither stored nor returned (EmuTOS omits
-///   it, `:229`).
-/// - otherwise return the **old** packed `(ucr << 24) | (rsr << 16) |
-///   (tsr << 8)` (low byte 0), zero-extended into `x0`.
+/// `Rsconf` (0x0F): `x0` = `speed`, `x1` = `ctrl`, `x2` = `ucr`, `x3` =
+/// `rsr`, `x4` = `tsr`, `x5` = `scr`; EmuTOS `rsconf_mfp`
+/// (`bios/serport.c:217-249`, `docs/api/xbios/0f-rsconf.md`). `speed == -2`
+/// returns the record's `baudrate` (a `UBYTE`). Else `speed` 0..=15 and
+/// `ctrl` 0..=3 go to the record's `baudrate`/`flowctrl`, `ucr`/`rsr >= 0`
+/// are stored as their low byte, `tsr >= 0` as `(tsr & 0xFF) | 0x80`, `scr`
+/// is dropped (`:229`), and the old `(ucr << 24) | (rsr << 16) | (tsr << 8)`
+/// comes back as a `ULONG` sign-extended into `x0` (`tos-api/src/trap.rs:6@TrapArgs`).
 pub fn rsconf(args: &TrapArgs) -> i64 {
-    let speed = args.arg_i16(0);
-    let ctrl = args.arg_i16(1);
-    let ucr = args.arg_i16(2);
-    let rsr = args.arg_i16(3);
-    let tsr = args.arg_i16(4);
-    // arg5 = scr: ignored (excluded from the return, `serport.c:229`).
+    super::iorec::with_aux_line(|line| rsconf_on([&RS_UCR, &RS_RSR, &RS_TSR], line, args))
+}
 
+/// One `Rsconf` on the register image `[ucr, rsr, tsr]` and device 0's
+/// record `line` (IRQs masked by [`super::iorec::with_aux_line`]).
+fn rsconf_on(regs: [&AtomicU8; 3], line: &super::iorec::AuxLine, args: &TrapArgs) -> i64 {
+    let [ucr_reg, rsr_reg, tsr_reg] = regs;
+    let (speed, ctrl) = (args.arg_i16(0), args.arg_i16(1));
+    let (ucr, rsr, tsr) = (args.arg_i16(2), args.arg_i16(3), args.arg_i16(4));
+    // arg5 = scr: ignored (excluded from the return, `serport.c:229`).
     if speed == -2 {
-        return RS_BAUD.load(Ordering::Relaxed) as i64;
+        return i64::from(line.baudrate());
     }
 
-    let old = ((RS_UCR.load(Ordering::Relaxed) as u32) << 24)
-        | ((RS_RSR.load(Ordering::Relaxed) as u32) << 16)
-        | ((RS_TSR.load(Ordering::Relaxed) as u32) << 8);
-
+    let load = |r: &AtomicU8| r.load(Ordering::Relaxed);
+    // (ucr << 24) | (rsr << 16) | (tsr << 8), read before any write.
+    let old = u32::from_be_bytes([load(ucr_reg), load(rsr_reg), load(tsr_reg), 0]);
     if (0..=15).contains(&speed) {
-        RS_BAUD.store(speed as u16, Ordering::Relaxed);
+        line.set_baudrate(speed as u8);
     }
     if (0..=3).contains(&ctrl) {
-        RS_FLOW.store(ctrl as u16, Ordering::Relaxed);
+        line.set_flowctrl(ctrl as u8);
     }
     if ucr >= 0 {
-        RS_UCR.store((ucr as u16) & 0xFF, Ordering::Relaxed);
+        ucr_reg.store(ucr as u8, Ordering::Relaxed);
     }
     if rsr >= 0 {
-        RS_RSR.store((rsr as u16) & 0xFF, Ordering::Relaxed);
+        rsr_reg.store(rsr as u8, Ordering::Relaxed);
     }
     if tsr >= 0 {
-        RS_TSR.store((tsr as u16) & 0xFF, Ordering::Relaxed);
+        tsr_reg.store(tsr as u8 | TSR_BUFFER_EMPTY, Ordering::Relaxed);
     }
-    // ULONG return, zero-extended into x0.
-    old as i64
+    // ULONG return, sign-extended into x0 (the m68k `d0` read as a LONG).
+    i64::from(old as i32)
 }
 
 /// `dumpflg` (`$4EE`), the screen-dump flag: a `WORD` in the system-variable area
@@ -382,5 +382,140 @@ mod tests {
             assert_eq!(r, i64::from((n >> 8) & 0xFF_FFFF));
             s = n;
         }
+    }
+}
+
+#[cfg(test)]
+mod rsconf_tests {
+    //! `Rsconf` against `docs/api/xbios/0f-rsconf.md` (XBIOS06 decision):
+    //! the oracle tt column of the rsprobe run
+    //! (`measurements/measurement-2026-10-30-xbios06-rsprobe/RUNINFO.TXT`),
+    //! line by line, on a local register image and a local device-0 record.
+    use core::sync::atomic::{AtomicU8, Ordering};
+
+    use super::{rsconf_on, RS_RSR, RS_TSR, RS_UCR};
+    use crate::trap::TrapArgs;
+    use crate::xbios::iorec::{AuxLine, EXT_IOREC_SIZE, OFF_BAUDRATE, OFF_FLOWCTRL};
+
+    /// A register image `[ucr, rsr, tsr]`.
+    type Mfp = [AtomicU8; 3];
+
+    /// A copy of the kernel's image as it starts (no host test calls the
+    /// global `rsconf`, so the statics hold their power-up values).
+    fn power_up() -> Mfp {
+        [&RS_UCR, &RS_RSR, &RS_TSR].map(|r| AtomicU8::new(r.load(Ordering::Relaxed)))
+    }
+
+    /// Device 0's record after `init_serport` (`bios/serport.c:86-89`):
+    /// the line bytes `1, 0, 0x88, 0xFF, 0xEA` from `baudrate` on.
+    #[repr(C, align(8))]
+    struct Record([u8; EXT_IOREC_SIZE]);
+
+    fn record() -> Box<Record> {
+        let mut r = Box::new(Record([0; EXT_IOREC_SIZE]));
+        r.0[OFF_BAUDRATE..OFF_BAUDRATE + 5].copy_from_slice(&[1, 0, 0x88, 0xFF, 0xEA]);
+        r
+    }
+
+    /// `Rsconf(speed, ctrl, ucr, rsr, tsr, scr)` on `mfp` and `rec`.
+    fn call(mfp: &Mfp, rec: &mut Record, a: [i16; 6]) -> i64 {
+        let line = AuxLine { base: rec.0.as_mut_ptr() };
+        let r = a.map(|v| v as i64 as u64);
+        let args = TrapArgs::kernel([r[0], r[1], r[2], r[3], r[4], r[5], 0, 0], 0x0F, 14);
+        rsconf_on([&mfp[0], &mfp[1], &mfp[2]], &line, &args)
+    }
+
+    /// `Rsconf(-1 x6)`, the probe's `g` column.
+    fn g(mfp: &Mfp, rec: &mut Record) -> i64 {
+        call(mfp, rec, [-1; 6])
+    }
+
+    /// `Rsconf(-2, ..)`, the probe's `q` column.
+    fn q(mfp: &Mfp, rec: &mut Record) -> i64 {
+        call(mfp, rec, [-2, -1, -1, -1, -1, -1])
+    }
+
+    /// The upper half `ffffffff` with the low 32 bits `lo` (bit 31 set).
+    const fn neg(lo: u32) -> i64 {
+        lo as i32 as i64
+    }
+
+    #[test]
+    fn power_up_answer_is_the_tt_mfp_image_sign_extended() {
+        let (mfp, mut rec) = (power_up(), record());
+        assert_eq!(g(&mfp, &mut rec), neg(0x8801_8100), "P00");
+        assert_eq!(g(&mfp, &mut rec) as u64, 0xFFFF_FFFF_8801_8100, "bios-r1 105, xbios-chardev-r1 31");
+        assert_eq!(q(&mfp, &mut rec), 1, "B9600 from the record");
+        assert_eq!(rec.0[OFF_BAUDRATE..OFF_BAUDRATE + 5], [1, 0, 0x88, 0xFF, 0xEA], "-1/-2 write nothing");
+    }
+
+    #[test]
+    fn a_tsr_write_reads_back_with_bit_7_set() {
+        let (mfp, mut rec) = (power_up(), record());
+        let t = |tsr: i16| [-1, -1, -1, -1, tsr, -1];
+        assert_eq!(call(&mfp, &mut rec, t(0x00)), neg(0x8801_8100), "S19 ret");
+        assert_eq!(g(&mfp, &mut rec), neg(0x8801_8000), "S19 g");
+        assert_eq!(call(&mfp, &mut rec, t(0x81)), neg(0x8801_8000), "S19r ret");
+        assert_eq!(g(&mfp, &mut rec), neg(0x8801_8100), "S19r g");
+        assert_eq!(call(&mfp, &mut rec, t(0x08)), neg(0x8801_8100), "S20 ret");
+        assert_eq!(g(&mfp, &mut rec), neg(0x8801_8800), "S20 g");
+        assert_eq!(call(&mfp, &mut rec, t(0x81)), neg(0x8801_8800), "S20r ret");
+        assert_eq!(g(&mfp, &mut rec), neg(0x8801_8100), "S20r g");
+        assert_eq!(call(&mfp, &mut rec, t(0xFF)), neg(0x8801_8100), "S21 ret");
+        assert_eq!(g(&mfp, &mut rec), neg(0x8801_FF00), "S21 g");
+        assert_eq!(call(&mfp, &mut rec, t(0x81)), neg(0x8801_FF00), "S21r ret");
+        assert_eq!(g(&mfp, &mut rec), neg(0x8801_8100), "S21r g");
+        assert_eq!(call(&mfp, &mut rec, t(0x0108)), neg(0x8801_8100), "only the low byte");
+        assert_eq!(g(&mfp, &mut rec), neg(0x8801_8800));
+        assert_eq!(rec.0[OFF_BAUDRATE..OFF_BAUDRATE + 5], [1, 0, 0x88, 0xFF, 0xEA], "record untouched");
+    }
+
+    #[test]
+    fn baud_and_flow_go_to_the_record_in_range_only() {
+        let (mfp, mut rec) = (power_up(), record());
+        let b = |baud: i16| [baud, -1, -1, -1, -1, -1];
+        for (line, baud, ib) in
+            [("P01", 0, 0), ("P02", 1, 1), ("P03", 4, 4), ("P04", 15, 15), ("P05", 16, 15), ("P06", -3, 15)]
+        {
+            assert_eq!(call(&mfp, &mut rec, b(baud)), neg(0x8801_8100), "{line} ret");
+            assert_eq!(rec.0[OFF_BAUDRATE], ib, "{line} ib");
+            assert_eq!(q(&mfp, &mut rec), i64::from(ib), "{line} q");
+        }
+        let f = |flow: i16| [-1, flow, -1, -1, -1, -1];
+        for (line, flow, fc) in
+            [("P07", 0, 0), ("P08", 1, 1), ("P09", 2, 2), ("P10", 3, 3), ("P11a", 4, 3), ("P11b", -2, 3)]
+        {
+            assert_eq!(call(&mfp, &mut rec, f(flow)), neg(0x8801_8100), "{line} ret");
+            assert_eq!(rec.0[OFF_FLOWCTRL], fc, "{line} if");
+            assert_eq!(rec.0[OFF_BAUDRATE], 15, "{line} ib kept");
+        }
+        assert_eq!(rec.0[OFF_BAUDRATE + 2..OFF_BAUDRATE + 5], [0x88, 0xFF, 0xEA], "ucr/datamask/wr5 kept");
+    }
+
+    #[test]
+    fn ucr_writes_keep_the_record_and_sign_follow_bit_31() {
+        let (mfp, mut rec) = (power_up(), record());
+        assert_eq!(call(&mfp, &mut rec, [4, 2, 0x98, -1, -1, -1]), neg(0x8801_8100), "P12 ret");
+        assert_eq!(g(&mfp, &mut rec), neg(0x9801_8100), "P12 g");
+        assert_eq!(call(&mfp, &mut rec, [-1, -1, 0x28, -1, -1, -1]), neg(0x9801_8100), "P13 ret");
+        assert_eq!(g(&mfp, &mut rec), 0x2801_8100, "P13 g: bit 31 clear, upper half 0");
+        assert_eq!(call(&mfp, &mut rec, [-1, -1, 0x48, -1, -1, -1]), 0x2801_8100, "P14 ret");
+        assert_eq!(call(&mfp, &mut rec, [-1, -1, 0x68, -1, -1, -1]), 0x4801_8100, "P15 ret");
+        assert_eq!(g(&mfp, &mut rec), 0x6801_8100, "P15 g");
+        assert_eq!(rec.0[OFF_BAUDRATE..OFF_BAUDRATE + 5], [4, 2, 0x88, 0xFF, 0xEA], "P12-P15 record");
+    }
+
+    #[test]
+    fn the_query_answers_from_the_record_and_a_restore_writes_it() {
+        let (mfp, mut rec) = (power_up(), record());
+        call(&mfp, &mut rec, [4, 2, 0x68, -1, -1, -1]);
+        rec.0[OFF_BAUDRATE] = 7; // P16: the program's own write
+        assert_eq!(q(&mfp, &mut rec), 7, "P16");
+        assert_eq!(g(&mfp, &mut rec), 0x6801_8100, "P16 g");
+        assert_eq!(call(&mfp, &mut rec, [1, 0, 0x88, 0x01, 0x81, 0]), 0x6801_8100, "P17 ret");
+        assert_eq!(g(&mfp, &mut rec), neg(0x8801_8100), "P17 g = Z01");
+        assert_eq!(rec.0[OFF_BAUDRATE..OFF_BAUDRATE + 5], [1, 0, 0x88, 0xFF, 0xEA], "P18: no restore needed");
+        rec.0[OFF_BAUDRATE] = 0xFF;
+        assert_eq!(q(&mfp, &mut rec), 0xFF, "the UBYTE is zero-extended");
     }
 }

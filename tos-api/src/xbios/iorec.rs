@@ -600,6 +600,56 @@ pub fn iorec(args: &TrapArgs) -> i64 {
     }
 }
 
+// ---------------------------------------------------------------------------
+// Device 0's line bytes (`Rsconf`, XBIOS06).
+// ---------------------------------------------------------------------------
+
+/// Device 0's `EXT_IOREC` as `Rsconf` reaches it: the `baudrate` and
+/// `flowctrl` bytes of the record `Iorec(0)` returns. EmuTOS' MFP handler
+/// writes exactly these two (`bios/serport.c:231-232,237-238`) and its `-2`
+/// query reads `baudrate` back (`:222-223`); `ucr`/`datamask`/`wr5` belong to
+/// the SCC handler and stay untouched (XBIOS06, decision point 4). The record
+/// is program data (E1): every read comes from the page, never from a copy.
+#[derive(Clone, Copy)]
+pub(super) struct AuxLine {
+    /// The record's first byte (`EXT_IOREC.in`).
+    pub(super) base: *mut u8,
+}
+
+impl AuxLine {
+    /// `EXT_IOREC.baudrate`.
+    pub(super) fn baudrate(&self) -> u8 {
+        // SAFETY: `base` is an `EXT_IOREC` of `EXT_IOREC_SIZE` bytes; the
+        // offset lies inside it.
+        unsafe { self.base.add(OFF_BAUDRATE).read_volatile() }
+    }
+
+    /// Store `EXT_IOREC.baudrate`.
+    pub(super) fn set_baudrate(&self, v: u8) {
+        // SAFETY: as in `baudrate`.
+        unsafe { self.base.add(OFF_BAUDRATE).write_volatile(v) }
+    }
+
+    /// Store `EXT_IOREC.flowctrl`.
+    pub(super) fn set_flowctrl(&self, v: u8) {
+        // SAFETY: as in `baudrate`.
+        unsafe { self.base.add(OFF_FLOWCTRL).write_volatile(v) }
+    }
+}
+
+/// Device 0's line bytes of page `p`.
+fn aux_line(p: &Page) -> AuxLine {
+    // SAFETY: `AUX_RECORD + EXT_IOREC_SIZE` lies inside the page (asserted
+    // above).
+    AuxLine { base: unsafe { p.base.add(AUX_RECORD) } }
+}
+
+/// Run `f` on device 0's line bytes of the real page (written first if it is
+/// not there yet), IRQs masked like every page access ([`AuxLine`]).
+pub(super) fn with_aux_line<R>(f: impl FnOnce(&AuxLine) -> R) -> R {
+    with_page(|p| (f(&aux_line(p)), 0))
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -807,6 +857,30 @@ mod tests {
         for d in [3i16, -1, 0x7FFF, -32768] {
             assert_eq!(record_va(d), None, "devno {d}");
         }
+    }
+
+    #[test]
+    fn rsconf_reaches_only_baudrate_and_flowctrl_of_device_0() {
+        // XBIOS06: the accessor reads the record's power-up `baudrate` and
+        // writes the two bytes at LP64 offsets 48/49; `ucr`/`datamask`/`wr5`
+        // and the rings stay as they were (`bios/serport.c:231-238`).
+        let (b, p) = fresh();
+        let before = b.0;
+        let line = aux_line(&p);
+        assert_eq!(line.baudrate(), 1, "B9600 after init_serport");
+        line.set_baudrate(4);
+        line.set_flowctrl(2);
+        assert_eq!(line.baudrate(), 4);
+        assert_eq!(b.0[AUX_RECORD + OFF_BAUDRATE..AUX_RECORD + OFF_WR5 + 1], [4, 2, 0x88, 0xFF, 0xEA]);
+        for (i, (x, y)) in before.iter().zip(b.0.iter()).enumerate() {
+            if i != AUX_RECORD + OFF_BAUDRATE && i != AUX_RECORD + OFF_FLOWCTRL {
+                assert_eq!(x, y, "byte {i:#x} changed");
+            }
+        }
+        // A program's own write to the record is what the next read sees.
+        // SAFETY: the test page is live and the offset is inside it.
+        unsafe { p.base.add(AUX_RECORD + OFF_BAUDRATE).write(7) };
+        assert_eq!(line.baudrate(), 7);
     }
 
     #[test]

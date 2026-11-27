@@ -1639,6 +1639,32 @@ entry (`map_index >= maptabsize`, `references/emutos/bios/bios.c:925-926`,
 `references/emutos/bios/serport.c:965`). The oracle's further ports make the
 rows above ACCEPTED.
 
+**`Rsconf` answers as the TT's MFP port** — user decision 2026-10-30
+(TASK/XBIOS06.md, option (a), matching `Bconmap` device 6 above;
+`docs/api/xbios/0f-rsconf.md`). The packed old-register return
+`(ucr << 24) | (rsr << 16) | (tsr << 8)` is the MFP handler's
+(`references/emutos/bios/serport.c:217-249`), from a software image of the
+three registers (no MFP on the Pi): power-up UCR `0x88`, RSR `0x01`, TSR
+`0x81`, and a written `tsr` reads back as `(tsr & 0xFF) | 0x80` (TSR bit 7
+"buffer empty", read 1 on the oracle tt after every write; a fit to four
+measured writes on Hatari's MFP, not a real 68901). `Rsconf` writes
+`baudrate` (0..15) and `flowctrl` (0..3) into the record `Iorec(0)` returns
+and answers `Rsconf(-2)` from that record's `baudrate` byte
+(`references/emutos/bios/serport.c:222-223,231-238`). The Falcon routes
+device 1 to SCC port B (`rsconf_scc`, `references/emutos/bios/serport.c:775-864`),
+a different register set — **ACCEPTED device parameters per profile**:
+
+| Case | Call | Oracle TT | Oracle Falcon | NewTOS | Status |
+|---|---|---|---|---|---|
+| `bios-r1` 105, `xbios-chardev-r1` 31 | `Rsconf(-1 x6)` | `0xFFFFFFFF_88018100` | `0xFFFFFFFF_88000000` (RSR 0, TSR 0) | `0xFFFFFFFF_88018100` | TT EQUAL; Falcon ACCEPTED |
+| (probe `tosdump/probes/rsprobe.c` S19-S21r) | `tsr` written, then `Rsconf(-1 x6)` | written `\| 0x80` | only bit 3 (`:788-790`) | written `\| 0x80` | TT EQUAL; Falcon ACCEPTED |
+| (probe P12-P15) | `ucr` written, then `Iorec(0)` `ucr`/`datamask`/`wr5` | unchanged `88/ff/ea` | follow `ucr` (`:811-832`) | unchanged | TT EQUAL; Falcon ACCEPTED |
+
+Probe lines measured on both sides:
+`measurements/measurement-2026-10-30-xbios06-rsprobe/RUNINFO.TXT`. The
+cases with a baud rate set stay probe-only while the dumper refuses them
+(TASK/TOOL27.md).
+
 **`_MCH` is `0xFFFFFFFF` ("no Atari hardware")** — ADR-012 amendment
 2026-10-28. The value is EmuTOS' `MCH_NOHARD`
 (`references/emutos/include/cookie.h:50`, assigned at
@@ -2259,13 +2285,15 @@ A TOS LONG result arrives in `x0` as a **sign-extended `i64`**
 (`tos-api/src/trap.rs:6@TrapArgs`; the one normal write of `x0` is
 `kernel/src/arch/aarch64/exceptions.rs:758@result`); pointers are full 64
 bit and lie below 2 GiB. This is the m68k `D0` read as a signed LONG. Known
-deviations, each with its fix ticket (user 2026-10-28;
-`docs/analysis/abi-assumptions-check-2026-10-28.md` §1): `Rsconf`
-zero-extends (TASK/XBIOS06.md),
-the pointer form of `Getcookie()` zero-extends
+deviation, with its fix ticket (user 2026-10-28;
+`docs/analysis/abi-assumptions-check-2026-10-28.md` §1): the pointer form of
+`Getcookie()` zero-extends
 in the SDK (TASK/SDK06.md). The `Pexec` child exit code is zero-extended on
 purpose, as in EmuTOS (`references/emutos/bdos/proc.c:601`, `:616`). `Gettime`
-sign-extends since TASK/XBIOS09.md (`tos-api/src/xbios/mod.rs:124@GETTIME`).
+sign-extends since TASK/XBIOS09.md (`tos-api/src/xbios/mod.rs:124@GETTIME`),
+`Rsconf` since TASK/XBIOS06.md (`tos-api/src/xbios/system.rs:286@old`:
+`0xFFFFFFFF_88018100` after power-up; its `-2` query is a `UBYTE`,
+zero-extended).
 
 ## Native vs m68k struct variants
 
