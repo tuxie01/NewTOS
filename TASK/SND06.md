@@ -105,3 +105,41 @@ returned GAPS. The owner followed every recommendation ("ok machen wir so wie em
   the lead enters it in `docs/MEMORY.md` when the developer starts.
 
 Next: the researcher works the decisions into the spec; the lead lands it; the developer starts.
+
+## ADR-012 amendment, wording as approved (lead, 2026-11-27)
+
+Entered in `docs/MEMORY.md` at the end of ADR-012 (after the amendment of 2026-11-18) by the developer in the SND06
+implementation commit, verbatim, together with the `docs/analysis/deps/mapping.tsv` rows whose `docs/MEMORY.md` line
+cites the insertion shifts (`cargo xtask deps --check-mapping --staged` must pass), as with the `_VDO` amendment in
+XBIOS22. Text:
+
+> *Amendment 2026-11-27 (owner decision on TASK/SND06, 2026-11-27, options A+E and O1-O8; applied with the SND06
+> implementation).* **The YM2149 is served at the call level, never at its bus address.** Spec:
+> `docs/api/xbios/_psg-group.md`; analysis `docs/analysis/snd06-spec-2026-11-27.md`.
+>
+> 1. `Giaccess`, `Ongibit`, `Offgibit` and `Dosound` (XBIOS 0x1C, 0x1E, 0x1D, 0x20) act on a **register image** held
+>    by `tos-api`: sixteen bytes, `sndtable`, `snddelay`, `sndtmp`, with the semantics of
+>    `references/emutos/bios/sound.c:94-213`, boot values as `snd_init` and `parport_init` leave them
+>    (`references/emutos/bios/sound.c:69-92`, `references/emutos/bios/parport.c:111-112`; port A bit 7 per the `_MCH`
+>    rule, `references/emutos/bios/sound.c:65`), and the 50 Hz script interpreter driven from the 200 Hz tick. The
+>    2026-11-12 sentence that `Dosound` and `Giaccess` stay plausible-zero no-ops is replaced by this. Chip values
+>    EmuTOS does not give are contract only after the permanent probe measured them on the pinned oracle.
+> 2. **No chip renderer.** A tone written into a register or a script is not played; the image is state. A renderer
+>    is a later decision, taken when a program needs chip tones; it needs a source for the chip's formulas that no
+>    tree holds today.
+> 3. **The bell and the key click play a native tone** through the sound backend (the jack's PWM output; later HDMI),
+>    triggered where EmuTOS triggers them (`conterm` bits 2 and 0). Its waveform, pitch, length and level are
+>    NewTOS's own and are recorded in `docs/DEVIATIONS.md`. The bell and the click are installed into the interpreter
+>    as on EmuTOS, so `Dosound(-1)` and the image conform.
+> 4. **No bus address, no chip model.** `$FFFF8800` stays unmapped; programs that write it directly belong to the
+>    m68k emulator after 1.0. The `CLAUDE.md` non-goal "no Shifter, MFP, YM2149 in the kernel" is unchanged: the
+>    image is call-level state in `tos-api`, not hardware emulation.
+> 5. **Port A and B bits are storage only**: they read back what was written and drive nothing.
+> 6. **`_SND` stays `0x14`**; `SND_PSG` (`0x01`) stays clear because no chip tone is rendered; the bit is set when a
+>    renderer exists.
+> 7. The ADR-031 row for `bell_hook`/`kcl_hook` keeps "not served" (the cells `$5AC`, `$5B0` stay ignored); its reason
+>    becomes "the bell and the click are native; a program's own hook is not called".
+>
+> Alternatives considered: the calls as "absent device" answers, as the hosted MagiC builds do (rejected: the
+> interface must conform, owner 2026-11-20); a renderer now (no source for the chip's formulas); a real YM2149 on the
+> GPIO header (no such board).
