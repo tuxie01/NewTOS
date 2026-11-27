@@ -1,0 +1,63 @@
+BIOS22 tester run, 2026-11-27. Agent a343902238b65f234 (tester). Phase test (branch not landed). Verdict: PASS (the items under COULD NOT VERIFY are not part of the harness list for this scope and none is red).
+Scope: developer commit 8f4a9b1e4 (branch bios22): the bcon*_vec tables served per process, against the acceptance of TASK/BIOS22.md and the decided contract docs/api/bios/_bcon-vec-contract.md (sections 9-12).
+Machine: Ingo's Mac mini; macOS 27.0.1; Claude Code 2.1.332; host_clang Apple clang version 21.0.0 (clang-2100.4.1.1).
+Clones (scratch, gitignored) under target-agents/agent-a343902238b65f234/ (whole dir 10G by du -sh): wt 6.2G detached 8f4a9b1e4 (commit under test, clean); base 1.9G detached 7179fd207 (main, parent: baseline for the tables and APITEST); inj 1.8G detached 8f4a9b1e4 + scratch IKBD injector (tools/inject-arm.py, kernel/src only in this tree, never committed); scratch, bin, out, logs: built kernels, cards, probes.
+
+COMMANDS (board, outcome)
+ 1. cargo xtask build --board qemu-virt and --board rpi4 (wt): both OK; "tos-api 64 / kernel 93" warning groups, 159 warning lines each (serial/build/build-virt.txt, build-rpi4.txt) = the developer's baseline. cargo clippy -p kernel --features board-rpi4 in wt and base: 196 warning lines each, tos-api 73 / kernel 121 each (serial/build/clippy-wt.txt, clippy-base.txt): new = 0. (qemu-virt clippy and clippy --tests not rerun.) Also built: rpi4 debug with --features bios-arg-trace, rpi4 release, injector release.
+ 2. cargo xtask test (full, wt): exit 0, 2649 passed / 0 failed / 7 ignored (serial/build/xtask-test.txt; sum over all "test result" lines). Baseline docs/STATUS.md 2625/0/7; the developer reports 2649/0/7 (+24: tests/bios22_bcon_vec.rs and the unit tests): equal. emutos_resolves_at_the_pin is inside and green.
+ 3. Probe tosdump/probes/bvprobe.c cases B01-B14 via tosdump/probes/run-bvprobe.sh, one emulator at a time (serial/probe/<side>/BVPROBE.LOG + run.txt):
+    oracle tt (Hatari, pinned ROM) bv-tt; oracle falcontc bv-falcontc; NewTOS raspi4b, rpi4 debug kernel --features bios-arg-trace, #Z autorun, bv-newtos (BOOT-SERIAL.txt).
+    oracle tt and oracle falcontc logs are byte-identical (diff empty).
+    NewTOS vs oracle: 3 lines differ, all others (B01-B08, B09, B10, B11, B13) equal:
+      B09b  oracle "n/a (EmuTOS has no nesting bound)"  NewTOS "child rc=64538" (= 0xFC1A, Pterm(-998) zero-extended by the parent's Pexec)  -> acceptance "B09b Pterm(-998)": met.
+      B12   oracle "calls=1 result=0 (5,0x42)"  NewTOS "calls=0 result=0"  documented difference (contract section 11).
+      B14   oracle "calls=6 ... (2,0x1b) (2,0x48) (2,0x1b) (2,0x66) (2,0x1b) (2,0x45)"  NewTOS "calls=0"; BOOT-SERIAL.txt has exactly ONE "[hook] warning: slot 0 (PD 0x01a07000) patched bconout_vec = 0x1a090f8; the VDI VT52 escape writer passes it natively ..." line  -> documented difference with one bconout_vec warning: met.
+    B01 (equality classes): oracle and NewTOS print the same line "nonzero=32 eq=0 1 2 3 0 0 0 0 | 8 9 10 11 0 0 0 0 | 16 17 18 19 20 0 0 0 | 24 25 26 27 28 29 30 30" -> classes as specified. B02 "calls=1 result=7 (5,0x41)" and B04 "calls=3 result=0 (2,0x61) (2,0x62) (2,0x63)" equal the oracle on both profiles.
+    BOOT-SERIAL: 54 "[biostrace]" lines, 0 EXC/PANIC, "BVPROBE.NAP' exited with rc=0", "desktop up".
+ 4. Retest tables via cargo xtask tosdump bios <table> against both frozen references (method/run-tables.sh), on wt AND on base 7179fd207, raspi4b, one QEMU at a time, all "ended normally ... desktop up after DUMPBIOS.NAP, rc=0" (serial/tables, serial/tables-base):
+      bios-r1          tt 34/147 differ, falcontc 29/147  (base: identical)
+      bios-core-r1     tt 2/44, falcontc 1/44             (base: identical)
+      xbios-chardev-r1 tt 1/23, falcontc 2/23             (base: identical)
+      xbios-system-r1  tt 9/43, falcontc 9/43             (base: identical)
+      bios-sysvars-r1  tt 0/54, falcontc 0/54             (base: identical)
+    The tosdiff-*.txt of wt and base are byte-identical in all ten pairs (diff empty): no case newly differs. git diff 7179fd207..8f4a9b1e4 -- tosdump/reference is empty: frozen references unchanged.
+ 5. New table bios-bconvec-r1.tsv (32 peek cases): its references produced by me: make -C tosdump dumpbios-m68k, tools/hatari-oracle.sh tt|falcontc tosdump/build/DUMPBIOS.PRG tosdump/cases/bios-bconvec-r1.tsv <out> (serial/references/). Then cargo xtask tosdump bios on wt against both: "0 of 32 cases differ" for tt and for falcontc (serial/tables/newtos-bios-bconvec-r1.out).
+ 6. APITEST (sdk/apps/apitest/build-apitest.sh rebuilt in wt, PTERMCH.NCP by sdk/build.sh sdk/examples/ptermch.c; card tools/mkcard.sh, #Z autorun; method/runapi2.sh), rpi4 release kernel, raspi4b (serial/apitest):
+      default, memprot=off, memprot=strict: TOTAL 110 / 0 / 6 each; base kernel 7179fd207: 110 / 0 / 6; the PASS/FAIL/SKIP lines of branch and base are identical (diff empty). 0 EXC/PANIC; the 2 "[hook] warning" lines per log are APITEST's deliberate IKBD and vector-0x20 writes (as on base).
+      (First attempt without PTERMCH.NCP on the card gave 107/0/9 on branch AND base: three T33 SKIPs, a card omission of mine, redone; those logs are not kept.)
+ 7. TeraDesk start and quit [raspi4b, release kernel + scratch injector up:DESKTOP=method/td2.script]: screendumps teradesk-s0.png (TeraDesk desktop: menu Desk File View Options Window, four drive icons, trash, pointer), teradesk-s1.png (Quit / Shutdown Options dialog), teradesk-s2.png (EmuTOS desktop after Quit). Serial (serial/desk/td-serial.log): "'C:\Apps\TERADESK\DESKTOP.NAP' exited with rc=0", "[desk] desktop up (1 drives)", 0 EXC/PANIC.
+ 8. QED start and quit [raspi4b, same injector kernel, up:QED=method/qed.script, Ctrl-Q]: qed-run-s1.png (QED menu bar: qed Datei Bearbeiten Fenster Suchen Spezial Optionen Shell, pointer), qed-run-s0.png (same, at 1 s), qed-after-exit-s0.png (EmuTOS desktop after exit, from an earlier run of the same setup). Serial (serial/desk/qed-serial.log, the run of qed-run-s*): "'C:\Apps\QED\QED.NAP' exited with rc=0", "[desk] desktop up (1 drives)", 0 EXC/PANIC.
+ 9. Boot qemu-virt, cargo xtask run --board qemu-virt --headless (wt, files touched before for a fresh build, board-target footgun), 60 s [qemu-virt]: ends "[desk] desktop up (0 drives)", 0 EXC/PANIC (serial/boot/virt.log). Boot raspi4b, cargo xtask run --board rpi4 --headless, 70 s [raspi4b]: "[desk] desktop up (0 drives)", 0 EXC/PANIC (serial/boot/rpi4.log). The default boot prints no PASS lines.
+
+ACCEPTANCE LINES (verdict each)
+ - A probe patches a Bconout slot and sees its routine called; unpatched tables read as specified; same probe on the oracle: PASS (B02, B04, B01; bios-bconvec-r1 32/32 equal on both profiles).
+ - B02, B04 equal oracle: PASS. B01 classes as specified: PASS. B12 and B14 documented differences (B14 with one bconout_vec warning): PASS. B09b Pterm(-998): PASS.
+ - No equal case in bios-r1, bios-core-r1, xbios-chardev-r1, xbios-system-r1 (and bios-sysvars-r1) differs newly: PASS (identical to base). Frozen references unchanged: PASS.
+ - cargo xtask test green (2649/0/7): PASS. Both boards build and boot: PASS. APITEST x3, QED, TeraDesk: PASS.
+ - doc-check 0 failures: NOT RUN by me (the developer's receipt reports 0 introduced; the worktree lacks gitignored inputs that cause unrelated doc-check failures, see the SND06 run). Listed as not driven.
+
+FAILURES: none.
+
+DROVE: builds both boards, clippy delta (kernel, rpi4), full host tests, probe on 3 sides, five retest tables x2 profiles x (branch, base), the new table with references produced here, APITEST x3 (+base), TeraDesk and QED start/quit with screendumps (looked at), both boot paths.
+COULD NOT VERIFY: doc-check and deps --check-mapping (not run); the developer's open point 8 of the contract (a bconin routine chaining to its stub while a kbdvec hook has bytes queued) and a served GEMDOS read that gives way (Request::GiveWay): the receipt says no case exercises them, and I added none; clippy --tests and qemu-virt clippy.
+REAL-PI4-ONLY (not claimed): cache coherence, QUIRK-001 TTBR0 wedge, interactive input (the injector feeds synthetic IKBD bytes), HDMI, USB-HID. The upcall path is board-independent trap code (developer's statement); QEMU is not silicon.
+
+OUT-OF-SCOPE OBSERVATIONS: (1) the new table's references are not in tosdump/reference yet: the two BINs produced here are in serial/references/ (names proposed by the developer: EMUTOS-1a7484ab-BIOS-bconvec*, tt and -falcontc); the lead must have them frozen under tosdump/reference. (2) tools/make-sd-image.sh not used; all cards by tools/mkcard.sh.
+
+NOTES: the injector kernel (inj tree) was used for items 7 and 8 only; same code otherwise. Slot 1 of the tables holds a different ROM address per oracle profile; the table compares by PTR_RAM class, 0 cases differ on either profile.
+
+IMAGE MANIFESTS (host_clang Apple clang version 21.0.0 (clang-2100.4.1.1) in each; optional_missing verbatim: "optional_missing none" in every one)
+  serial/probe/bv-newtos/card.img.manifest; serial/tables/*/card.img.manifest (6) and serial/tables-base/*/card.img.manifest (5); serial/apitest/apicard.img.manifest; serial/desk/td.img.manifest, serial/desk/qed.img.manifest.
+  Booted-clone hash after the probe run: be1bf9b1752c718a6f0beef8a0b2a8333cc7d3108a2247ab9dfa8d6128d30b6d (card before fd999ba69bd57c90c995461b1f7d9a316bbf45bd2b8a5e7363c58bb732008f1a; serial/probe/bv-newtos/run.txt).
+
+GITIGNORED OUTPUTS CITED (under /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a343902238b65f234/, size, sha256)
+  scratch/kernel8-rpi4-trace.img   1.7M 3957a26476e2d2060d1da0ac8130596dc4b336f029df12d95ea5c712316342a3 (rpi4 debug, 8f4a9b1e4, bios-arg-trace; probe)
+  scratch/kernel8-rpi4-plain.img   1.7M 62ac70574eee72a60fa3418c16da47a613ebc19af21bdb099f3e56d6855b1b87 (rpi4 debug, 8f4a9b1e4)
+  scratch/kernel8-rpi4-release.img 1.6M b9e379bbd57941086f57c3896f3552d5b878394157eb5edb846eb4158c263b4c (rpi4 release, 8f4a9b1e4; APITEST)
+  scratch/kernel8-base-release.img 1.6M 2539ff49a49b79a5e6a045153701cc8d9df30debbabb1740c64143d8041bdbdc (rpi4 release, 7179fd207; APITEST base)
+  scratch/kernel8-inj-release.img  1.6M 4c083835ecc5cd660b5fb0ca9ca3fec318e4648998840c81fab7377ef46d6883 (8f4a9b1e4 + injector, release; TeraDesk, QED)
+  bin/APITEST.NCP 160K 7a96841ae7996608128c19440a9944edc9ffc4bf1f345645dc2548da116437d5 ; bin/PTERMCH.NCP 8K 30fa331eb3a5a5355664a3f6c7c4c1b8c68d9e1c642281db0a18c11acb64194e
+  wt/tosdump/build/BVPROBE.PRG 124K 3fd24896fc2f4cf90e184fa35e9a49e94aedf88e5716e895651d24e0205ec787 ; BVPROBE.NAP 148K 57a4beb96a6e1e61fc3d4f72bdc0bf4fbfae9ea7ca0bcb7f67cdcca048a56346 ; DUMPBIOS.PRG 236K bbbcb47c4adfeca2154124414a097a45c836c37d47a7999b3a336766eec73536
+  new oracle references (copies committed in serial/references/, 10272 bytes each): EMUTOS-1a7484ab-BIOS-bconvec.BIN (tt) 7ee85e569c38f6629c751537f4b30b9d783c4df80a5ba8163b3b9b0e241becf0 ; EMUTOS-1a7484ab-BIOS-bconvec-falcontc.BIN a70ab34ae333f91e86b3be7909b4fd1bc5fe1ec1b2c04128bfdbe3fd4f0254f5
+  The kernels of the cargo xtask tosdump runs are in each serial/tables*/<t>/tosdump-run.txt (sha256 inside).

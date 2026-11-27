@@ -1,0 +1,12 @@
+# NewTOS SD image manifest v1 -- written by tools/mkcard.sh
+image /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a343902238b65f234/wt/../scratch/bvprobe.1kEsIo/card.img
+image_sha256 fd999ba69bd57c90c995461b1f7d9a316bbf45bd2b8a5e7363c58bb732008f1a
+size_mib 64
+created 2026-11-27T19:35:25Z
+host_clang Apple clang version 21.0.0 (clang-2100.4.1.1)
+host_cflow /opt/homebrew/bin/cflow (GNU cflow) 1.8
+switch n/a
+optional_missing none
+# file <sha256> <bytes> <path on the card> / metadata <path> (macOS, not hashed)
+file 57a4beb96a6e1e61fc3d4f72bdc0bf4fbfae9ea7ca0bcb7f67cdcca048a56346 149800 C:\BVPROBE.NAP
+file e2884e31a311d8d62cee45b28558ebe3c54221be66f4724002620a10d51e9c18 30 C:\NEWDESK.INF

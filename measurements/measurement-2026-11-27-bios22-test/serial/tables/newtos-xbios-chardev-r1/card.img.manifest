@@ -1,0 +1,13 @@
+# NewTOS SD image manifest v1 -- written by tools/mkcard.sh
+image /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a343902238b65f234/out/tables/scratch-xbios-chardev-r1/tosdump-64034/card.img
+image_sha256 edb8e65a91147cae3996fe5c413ff505d90e8bda8f0f3c987039794907a07b25
+size_mib 64
+created 2026-11-27T19:38:08Z
+host_clang Apple clang version 21.0.0 (clang-2100.4.1.1)
+host_cflow /opt/homebrew/bin/cflow (GNU cflow) 1.8
+switch n/a
+optional_missing none
+# file <sha256> <bytes> <path on the card> / metadata <path> (macOS, not hashed)
+file a028a4ab46621d3cbdb52acf8f91b4ccf3380348d22cb47e9dcd767d10efad84 3200 C:\BIOS.TSV
+file 189e3d681ce9a381fbaf1742cb87f119896ce9703863d81f231d92d4e80511e1 259432 C:\DUMPBIOS.NAP
+file da0f252d994e66bb4164aeaa604769765e5c297a67bd22b1a76b64e99df1acac 31 C:\NEWDESK.INF

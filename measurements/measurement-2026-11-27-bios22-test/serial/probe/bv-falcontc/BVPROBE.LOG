@@ -1,0 +1,22 @@
+BVPROBE TASK/BIOS22
+B01 nonzero=32 eq=0 1 2 3 0 0 0 0 | 8 9 10 11 0 0 0 0 | 16 17 18 19 20 0 0 0 | 24 25 26 27 28 29 30 30
+B02 calls=1 result=7 (5,0x41)
+B03 calls=1 result=1 (5,0x41)
+B04 calls=3 result=0 (2,0x61) (2,0x62) (2,0x63)
+B05 calls=1 result=0 (2,0x164)
+B06a calls=3 result=3 (0,0x61) (0,0x62) (0,0x63)
+B06b calls=1 result=0 (0,0x61)
+B07a calls=2 result=5 (-1,0xffff) (-1,0xffff)
+B07a cprnos=5
+B07b calls=2 result=-1 (-1,0xffff) (-1,0xffff)
+B07b cconis=-1
+B08 calls=0 result=0
+B09 calls=4 result=1 (5,0x41) (5,0x42) (5,0x43) (5,0x44)
+B09b n/a (EmuTOS has no nesting bound)
+B10 calls=1 result=1 (5,0x41)
+B10 super1=0
+B11 calls=1 low32=80000001 neg=1
+B12 calls=1 result=0 (5,0x42)
+B13 calls=0 result=0
+B14 calls=6 result=0 (2,0x1b) (2,0x48) (2,0x1b) (2,0x66) (2,0x1b) (2,0x45)
+end

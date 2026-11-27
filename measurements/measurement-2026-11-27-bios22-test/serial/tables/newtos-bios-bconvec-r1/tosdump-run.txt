@@ -1,0 +1,35 @@
+command   cargo xtask tosdump bios tosdump/cases/bios-bconvec-r1.tsv --out ../out/tables/newtos-bios-bconvec-r1 --reference ../out/ref-bconvec-tt.BIN --reference ../out/ref-bconvec-falcontc.BIN --scratch ../out/tables/scratch-bconvec
+cwd       /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a343902238b65f234/wt
+tree      /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a343902238b65f234/wt (measured: kernel, dumper)
+harness   /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a343902238b65f234/wt (instruments: mkcard, mktestdisk, tosdiff, biostrace-check)
+commit    8f4a9b1e495a77cce70175733b7150c735d13673
+dirty     0 path(s) in git status --porcelain
+harness commit 8f4a9b1e495a77cce70175733b7150c735d13673
+features  (none)
+bootargs  serial=on (the default; no --bootargs)
+table     /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a343902238b65f234/wt/tosdump/cases/bios-bconvec-r1.tsv sha256 39fb1b9a2e5e60ea927c98be4208f480dbece2526a993de28a5bdec2216669dd
+table     names the unit token u:0: no; a program path x:<path>: no
+profile   none (no disk round): no DISKUNIT.TXT, no PROGEXT.TXT (the table needs neither)
+target/   own (7 artifact dep-info files checked before the build)
+building  kernel (cargo xtask build --board rpi4 --release) in the measured tree …
+target/   own (7 artifact dep-info files checked after the build)
+kernel8.img /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a343902238b65f234/wt/target/aarch64-unknown-none-softfloat/release/kernel8.img
+kernel8.img sha256 b9e379bbd57941086f57c3896f3552d5b878394157eb5edb846eb4158c263b4c
+kernel ELF  sha256 321ed2c3e8a1374e645889d0b6500eaf78bf2aeec5ae10038d4275a46e7b5ee0 (/Volumes/Daten/Development/PiRusTOS/target-agents/agent-a343902238b65f234/wt/target/aarch64-unknown-none-softfloat/release/kernel)
+building  DUMPBIOS.NAP (tosdump/build-dumpbios-newtos.sh) in the measured tree …
+dumper build id 8f4a
+DUMPBIOS.NAP sha256 189e3d681ce9a381fbaf1742cb87f119896ce9703863d81f231d92d4e80511e1
+card.img.manifest: image_sha256 7678cea41f3f62da049b470daeeab85b70ea15686d59c53dd84bf78e63d11bbd
+card.img.manifest: optional_missing none
+card      /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a343902238b65f234/out/tables/scratch-bconvec/tosdump-66779/card.img sha256 7678cea41f3f62da049b470daeeab85b70ea15686d59c53dd84bf78e63d11bbd (booted as an APFS clone)
+qemu      raspi4b, -append serial=on, time limit 480 s
+run       ended normally after 19 s: desktop up after DUMPBIOS.NAP, rc=0
+card after the run sha256 2282dadb6cba2cfdce9b3ce82e51342e9391f55f6745171b7eb598ea484154d2
+BIOS.BIN 10272 bytes, sha256 4547014e2f5d9ad85189d7ed7abf4329cb9c7a0237030b76455b156e4fb2eed6
+BIOS.LOG 168 bytes, sha256 420569c2245ba9dfad8e62f30029a9d11ea813b340aa55d863d73da681161970
+tosdiff   /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a343902238b65f234/wt/tosdump/host/build/tosdiff sha256 a7a6b09b2cfeff57b19e6621c52f4b2e18705e898dd1464a790107c9c7667a25
+tosdiff --validate: exit 0 BIOS.BIN: area BIOS, 32 records of 320 bytes, build 8f4a, case CRC C691FAF3
+tosdiff ref-bconvec-tt.BIN vs NEWTOS.BIN: exit 0, 0 of 32 cases differ
+tosdiff ref-bconvec-falcontc.BIN vs NEWTOS.BIN: exit 0, 0 of 32 cases differ
+total     34 s
+result    run complete (differences above are findings, not failures)

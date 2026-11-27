@@ -1,0 +1,4 @@
+bvprobe run, side emutos (2026-11-27T19:35:13Z)
+tree      8f4a9b1e495a77cce70175733b7150c735d13673 0 dirty paths in kernel tos-api tos-types tosdump/probes
+probes    BVPROBE.PRG 3fd24896fc2f4cf90e184fa35e9a49e94aedf88e5716e895651d24e0205ec787 BVPROBE.NAP 57a4beb96a6e1e61fc3d4f72bdc0bf4fbfae9ea7ca0bcb7f67cdcca048a56346
+oracle    tools/hatari-oracle.sh falcontc (pinned ROM, tools/oracle/hatari.cfg)

@@ -1,0 +1,5 @@
+# Ctrl-Q in QED, 15 s after its first evnt_multi
+600 0x1D
+610 0x10
+620 0x90
+630 0x9D

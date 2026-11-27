@@ -1,0 +1,7 @@
+bvprobe run, side newtos (2026-11-27T19:35:22Z)
+tree      8f4a9b1e495a77cce70175733b7150c735d13673 0 dirty paths in kernel tos-api tos-types tosdump/probes
+probes    BVPROBE.PRG 3fd24896fc2f4cf90e184fa35e9a49e94aedf88e5716e895651d24e0205ec787 BVPROBE.NAP 57a4beb96a6e1e61fc3d4f72bdc0bf4fbfae9ea7ca0bcb7f67cdcca048a56346
+kernel    3957a26476e2d2060d1da0ac8130596dc4b336f029df12d95ea5c712316342a3 ../scratch/kernel8-rpi4-trace.img
+card      fd999ba69bd57c90c995461b1f7d9a316bbf45bd2b8a5e7363c58bb732008f1a (tools/mkcard.sh, C:\BVPROBE.NAP, #Z autorun)
+qemu      done
+card      after be1bf9b1752c718a6f0beef8a0b2a8333cc7d3108a2247ab9dfa8d6128d30b6d (the booted clone)
