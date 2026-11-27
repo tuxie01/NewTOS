@@ -3288,6 +3288,34 @@ never calls through it. Spec: `docs/api/bios/_sysvars-counters-contract.md`.
    sense of rule S10 (`docs/api/_super-state.md`), which lists the cell, and
    an exception to rule 4 ("for warnings only").
 
+**Amendment (2026-11-27, owner; TASK/BIOS22.md).** The character-device tables
+`bconstat_vec`, `bconin_vec`, `bcostat_vec`, `bconout_vec` (`$51E`-`$59D`, 4 x 8
+LONGs) are **served**: a program redirects a device by patching a cell, as on
+EmuTOS. Spec: `docs/api/bios/_bcon-vec-contract.md`.
+
+1. **Table row.** `bcon*_vec`: served for the BIOS trap and the GEMDOS console
+   and device calls of the **running process's own** page 0; a patched routine
+   runs in super state, arguments in `x0`/`x1`, result the low 32 bits
+   sign-extended. Not served, with a warning: the AES form-dialog bell, the VDI
+   VT52 writer and `v_curtext`, the VDI key polls (as far as the developer does
+   not make them resumable). `Midiws` and the kernel's own diagnostics never
+   passed the slot on EmuTOS and stay native.
+2. **Stub row (amends the stub row of 2026-11-20, item 1).** The 32 cells hold
+   executable stubs, one per distinct EmuTOS routine (20); equal EmuTOS cells
+   hold equal values; a program that chains to the value it read reaches the
+   native behaviour of that routine. The addresses cannot be EmuTOS ROM
+   addresses.
+3. **Rule 4 exception (the second after `_vblsem`).** The kernel reads these
+   cells **to call them**. It compares the 32-bit value with the cell's default
+   stub, never dereferences it, and hands a different value to an EL0 upcall;
+   an unusable value faults the program at EL0.
+4. **Rule 5, one more detection point.** The call itself reads the cell. A
+   patched cell that a call passes natively (class K) is warned there, **once
+   per table and process** (four keys).
+5. **Rule 3 (ownership).** Not applicable: each process has its own table; a
+   patch is invisible to every other process, a difference to EmuTOS recorded
+   in `docs/DEVIATIONS.md`.
+
 
 ## ADR-032: XHDI and the SCSI driver API are not provided
 
@@ -3415,7 +3443,7 @@ wants to see how TOS 4.04 builds DMA sound and VDI functions and to compare them
 ## ADR-035: MagiC and fVDI as read-only comparisons for raster technique
 
 **Date:** 2026-11-07
-**Status:** **Accepted** (2026-11-07, user: "wir haben als Referenz die MagiC-Sourcen und auch fVDI, also auch die Sourcen von TOS 4, wir koennten ja dort schauen wie die das gemacht haben"; translated from German: "we have the MagiC sources and also fVDI as a reference, so also the sources of TOS 4, we could look there at how they did it"). Amended by ADR-038 point 12 (2026-11-18): at 32 planes, a depth EmuTOS does not have, ADR-038 is the contract.
+**Status:** **Accepted** (2026-11-07, user: "wir haben als Referenz die MagiC-Sourcen und auch fVDI, also auch die Sourcen von TOS 4, wir koennten ja dort schauen wie die das gemacht haben"; translated from German: "we have the MagiC sources and also fVDI as a reference, so also the sources of TOS 4, we could look there at how they did it"). Amended by ADR-038 point 12 (2026-11-18): at 32 planes, a depth EmuTOS does not have, ADR-038 is the contract. Amended 2026-11-27 (owner, TASK/SND06.md): MagiC may also be read outside raster technique.
 **Phase:** cross-cutting (VDI raster performance; first use [V49](../TASK/V49.md)).
 
 ### Context
@@ -3440,6 +3468,11 @@ driver in C and the SAGA driver of the V4SA. Pins in `references/README.md`.
 
 - Tickets record where these trees were read. `references/tos4x` stays under ADR-034.
 - No legal assessment was made; point 3 is the safety margin.
+
+*Amendment 2026-11-27 (owner, TASK/SND06).* MagiC (`references/magicmac`) may also be read outside raster
+technique, as a comparison for how a hosted TOS serves a call without the Atari hardware behind it (first use:
+SND06, the PSG calls). Points 1–3 are unchanged: EmuTOS and the oracle stay the specification, the tree is read
+only where a ticket names it, and nothing is copied, translated or quoted.
 
 ---
 
