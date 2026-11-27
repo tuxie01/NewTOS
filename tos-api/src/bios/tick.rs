@@ -37,7 +37,7 @@
 //!   timer's free-running counter lets the driver tell *how many* periods
 //!   elapsed, so a late interrupt credits all of them. The counter therefore
 //!   equals "5 ms periods since boot" and cannot drift away from wall time.
-//! * **The 50 Hz half of the sieve is not run in this interrupt.**
+//! * **The 50 Hz half of the sieve is not run inside [`advance`].**
 //!   - *Keyboard repeat* (`kb_timerc_int`) runs **polled**, in the input pump
 //!     (`kernel::ikbd::poll_repeat`, `kernel::key_repeat`): it derives the
 //!     50 Hz steps from this counter (every multiple of 4, the sieve's
@@ -49,10 +49,12 @@
 //!     (KEYS01, 2026-10-03). INPUT01's pump in this interrupt (while a
 //!     program runs at EL0, `kernel::input_gate`) moves the pointer only:
 //!     key bytes stay held for the trap-side pump, and the repeat with them.
-//!   - `dosound` (no YM2149) and the `etv_timer` dispatch (`bios::vectors`
-//!     holds the shared cell but never calls it; ADR-031, BIOS-CORE-002
-//!     ACCEPTED) have no NewTOS counterpart (`dosound`: not yet). Tracked as a gap in
-//!     `docs/api/bios/_state.md`, not silently absorbed.
+//!   - `sndirq`, the `Dosound` interpreter, runs from the kernel's timer
+//!     interrupt on the same multiples of 4 (`xbios::psg::tick`, TASK/SND06).
+//!   - The `etv_timer` dispatch (`bios::vectors` holds the shared cell but
+//!     never calls it; ADR-031, BIOS-CORE-002 ACCEPTED) has no NewTOS
+//!     counterpart. Tracked as a gap in `docs/api/bios/_state.md`, not
+//!     silently absorbed.
 
 use core::sync::atomic::{AtomicU32, AtomicU64, Ordering};
 

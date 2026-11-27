@@ -223,6 +223,11 @@ pub extern "C" fn rust_irq_handler(frame: &mut crate::arch::aarch64::exceptions:
     gic.end_of_interrupt(intid);
 
     if tick {
+        // The `Dosound` interpreter (TASK/SND06): EmuTOS' `sndirq` on every
+        // 4th Timer C interrupt (`bios/vectors.S:521-538`), here on the
+        // multiples of 4 of `_hz_200`, crediting late steps. Every board: the
+        // register image and the script run without a sound backend too.
+        tos_api::xbios::psg::tick(tos_api::bios::tick::hz_200());
         // DMA sound (TASK/SND05): refill the PWM jack's staging ring first,
         // on every tick — not behind the frame tick's EL0 gate below
         // (`docs/hardware/pwm-audio.md` §12.8); a no-op without a backend.

@@ -459,6 +459,37 @@ TeraDesk's Falcon branch with it (the `vid-vdo` scenario of `measurements/measur
 a wrong dialog state or an alert there sends the value back to the owner. `docs/COMPATIBILITY.md` row 45 (`_VDO`)
 is then EQUAL on `falcontc` and still differs from `tt` (`0x00020000`); row 41 (the jar's tag list) gains `_VDO`.
 
+*Amendment 2026-11-27 (owner decision on TASK/SND06, 2026-11-27, options A+E and O1-O8; applied with the SND06
+implementation).* **The YM2149 is served at the call level, never at its bus address.** Spec:
+`docs/api/xbios/_psg-group.md`; analysis `docs/analysis/snd06-spec-2026-11-27.md`.
+
+1. `Giaccess`, `Ongibit`, `Offgibit` and `Dosound` (XBIOS 0x1C, 0x1E, 0x1D, 0x20) act on a **register image** held
+   by `tos-api`: sixteen bytes, `sndtable`, `snddelay`, `sndtmp`, with the semantics of
+   `references/emutos/bios/sound.c:94-213`, boot values as `snd_init` and `parport_init` leave them
+   (`references/emutos/bios/sound.c:69-92`, `references/emutos/bios/parport.c:111-112`; port A bit 7 per the `_MCH`
+   rule, `references/emutos/bios/sound.c:65`), and the 50 Hz script interpreter driven from the 200 Hz tick. The
+   2026-11-12 sentence that `Dosound` and `Giaccess` stay plausible-zero no-ops is replaced by this. Chip values
+   EmuTOS does not give are contract only after the permanent probe measured them on the pinned oracle.
+2. **No chip renderer.** A tone written into a register or a script is not played; the image is state. A renderer
+   is a later decision, taken when a program needs chip tones; it needs a source for the chip's formulas that no
+   tree holds today.
+3. **The bell and the key click play a native tone** through the sound backend (the jack's PWM output; later HDMI),
+   triggered where EmuTOS triggers them (`conterm` bits 2 and 0). Its waveform, pitch, length and level are
+   NewTOS's own and are recorded in `docs/DEVIATIONS.md`. The bell and the click are installed into the interpreter
+   as on EmuTOS, so `Dosound(-1)` and the image conform.
+4. **No bus address, no chip model.** `$FFFF8800` stays unmapped; programs that write it directly belong to the
+   m68k emulator after 1.0. The `CLAUDE.md` non-goal "no Shifter, MFP, YM2149 in the kernel" is unchanged: the
+   image is call-level state in `tos-api`, not hardware emulation.
+5. **Port A and B bits are storage only**: they read back what was written and drive nothing.
+6. **`_SND` stays `0x14`**; `SND_PSG` (`0x01`) stays clear because no chip tone is rendered; the bit is set when a
+   renderer exists.
+7. The ADR-031 row for `bell_hook`/`kcl_hook` keeps "not served" (the cells `$5AC`, `$5B0` stay ignored); its reason
+   becomes "the bell and the click are native; a program's own hook is not called".
+
+Alternatives considered: the calls as "absent device" answers, as the hosted MagiC builds do (rejected: the
+interface must conform, owner 2026-11-20); a renderer now (no source for the chip's formulas); a real YM2149 on the
+GPIO header (no such board).
+
 ### Alternatives considered
 
 - **Map a `$5A0` (or any fixed) sysvar page so apps read+scan it**
@@ -3168,7 +3199,7 @@ which is served.
 | `etv_critic` | not served, warning | NewTOS `Rwabs` has no retry/critical-error path | the error code is returned directly (TeraDesk's handler returns it anyway) |
 | `etv_timer` | not served, warning | no program in the survey; NewTOS keeps time natively. In EmuTOS the OS itself sits on the chain: BIOS installs `just_rts`, GEMDOS sets `tikfrk` (`references/emutos/bdos/time.c:167`), the VDI chains `tick_int` via `Setexc(0x100)` keeping the old value as `tim_chain` (`references/emutos/vdi/vdi_misc.c:131-132`, `:88`); Timer C calls it every 20 ms (`references/emutos/bios/vectors.S:540-544`) | BIOS-CORE-002 is an **ACCEPTED deviation** (proof: this ADR). `Setexc(0x100, -1)` cannot equal EmuTOS's value: EmuTOS returns its own chain head, NewTOS has no OS-internal chain (added 2026-10-28) |
 | `Kbdvbase` `mousevec`, `statvec`, `clockvec`, `joyvec`, `midivec`, `vkbderr`, `vmiderr`, `ikbdsys`, `midisys` | not served, warning | no program in the survey; no MIDI/ACIA | XBIOS-CHARDEV-003 is an **ACCEPTED deviation** (proof: this ADR). The `kbdvec` mechanism (chain with a default stub, upcall) can be reused once a user appears. |
-| `bell_hook`, `kcl_hook` | not served, warning | no sound device yet | no bell/click hook |
+| `bell_hook`, `kcl_hook` | not served, warning | the bell and the click are native; a program's own hook is not called (ADR-012 amendment 2026-11-27, point 7; TASK/SND06) | no bell/click hook |
 | `dump_vec`, `swv_vec`, `exec_os`, `resvector`/`resvalid`, `vblqueue` | not served, warning | no program in the survey needs them called | the hook is never called |
 | trap and CPU vectors via `Setexc` (< 0x100), `Mfpint`, `Xbtimer`, `Jdisint`, `Jenabint` | not served, warning | AArch64 has no m68k trap/autovector; no MFP (as ADR-030 decision 1) | the vector is stored, nothing dispatches it |
 | `vex_butv`, `vex_motv`, `vex_curv`, `vex_timv` | not served, **warning added** | stored but never called (today a silent violation of rule 1) | the vector round-trips, the handler is never called |

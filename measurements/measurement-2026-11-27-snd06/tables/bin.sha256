@@ -1,0 +1,8 @@
+6fb2bbd93366179ba78c626e3501fd7fa4a840e80428f342a6d311a85091a46c  tables/newtos-bios-r1/BIOS.BIN
+4dd03b34b9a8b06caecf98098203c093ed9e41a892e22f1e77c0fb42428c73cf  tables/newtos-bios-r1/DUMPBIOS.NAP
+f73591ccae7d9f6d407089d4a9cd25c48a2c69f07253496e37dbd11b6240bf88  tables/newtos-bios-core-r1/BIOS.BIN
+4dd03b34b9a8b06caecf98098203c093ed9e41a892e22f1e77c0fb42428c73cf  tables/newtos-bios-core-r1/DUMPBIOS.NAP
+19b6d6ec9746e07523a9976961d2ed2eacb51746a32366090e50a22f91de8e97  tables/newtos-xbios-chardev-r1/BIOS.BIN
+4dd03b34b9a8b06caecf98098203c093ed9e41a892e22f1e77c0fb42428c73cf  tables/newtos-xbios-chardev-r1/DUMPBIOS.NAP
+7ec9218ce7a5c98b380a6102e160949205dedf2a3622cb611d41c0215c803767  tables/newtos-xbios-system-r1/BIOS.BIN
+4dd03b34b9a8b06caecf98098203c093ed9e41a892e22f1e77c0fb42428c73cf  tables/newtos-xbios-system-r1/DUMPBIOS.NAP

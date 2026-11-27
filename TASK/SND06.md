@@ -1,6 +1,6 @@
 # SND06 — Sound: the PSG calls (`Giaccess`, `Dosound`, `Ongibit`, `Offgibit`) play through the sound backend
 
-Status: OPEN (2026-11-20) | Priority: P2
+Status: IMPLEMENTED (2026-11-27) | Priority: P2 | Commit: self | Missing: tester run (APITEST, QED, TeraDesk, retest tables, probe), bell and click tone on the real Pi 4 (owner's ear)
 
 Type: researcher (analysis and ADR draft), then developer, tester. Owner decision 2026-11-20.
 

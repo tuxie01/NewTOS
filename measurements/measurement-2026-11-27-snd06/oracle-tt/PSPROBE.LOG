@@ -1,0 +1,61 @@
+PSPROBE TASK/SND06
+A01 boot regs 0..15: 0000 0000 0000 0000 0000 0000 0000 00c0 0000 0000 0000 0000 0000 0000 00a7 0000
+A02 Dosound(-1) at boot: null
+B00 r0 ff:ret=00ff,read=00ff 55:ret=0055,read=0055 aa:ret=00aa,read=00aa 00:ret=0000,read=0000 restored=0000
+B01 r1 ff:ret=00ff,read=000f 55:ret=0055,read=0005 aa:ret=00aa,read=000a 00:ret=0000,read=0000 restored=0000
+B02 r2 ff:ret=00ff,read=00ff 55:ret=0055,read=0055 aa:ret=00aa,read=00aa 00:ret=0000,read=0000 restored=0000
+B03 r3 ff:ret=00ff,read=000f 55:ret=0055,read=0005 aa:ret=00aa,read=000a 00:ret=0000,read=0000 restored=0000
+B04 r4 ff:ret=00ff,read=00ff 55:ret=0055,read=0055 aa:ret=00aa,read=00aa 00:ret=0000,read=0000 restored=0000
+B05 r5 ff:ret=00ff,read=000f 55:ret=0055,read=0005 aa:ret=00aa,read=000a 00:ret=0000,read=0000 restored=0000
+B06 r6 ff:ret=00ff,read=001f 55:ret=0055,read=0015 aa:ret=00aa,read=000a 00:ret=0000,read=0000 restored=0000
+B07 r7 ff:ret=00ff,read=00ff 55:ret=0055,read=0055 aa:ret=00aa,read=00aa 00:ret=0000,read=0000 restored=00c0
+B08 r8 ff:ret=00ff,read=001f 55:ret=0055,read=0015 aa:ret=00aa,read=000a 00:ret=0000,read=0000 restored=0000
+B09 r9 ff:ret=00ff,read=001f 55:ret=0055,read=0015 aa:ret=00aa,read=000a 00:ret=0000,read=0000 restored=0000
+B10 r10 ff:ret=00ff,read=001f 55:ret=0055,read=0015 aa:ret=00aa,read=000a 00:ret=0000,read=0000 restored=0000
+B11 r11 ff:ret=00ff,read=00ff 55:ret=0055,read=0055 aa:ret=00aa,read=00aa 00:ret=0000,read=0000 restored=0000
+B12 r12 ff:ret=00ff,read=00ff 55:ret=0055,read=0055 aa:ret=00aa,read=00aa 00:ret=0000,read=0000 restored=0000
+B13 r13 ff:ret=00ff,read=000f 55:ret=0055,read=0005 aa:ret=00aa,read=000a 00:ret=0000,read=0000 restored=0000
+B15 r15 ff:ret=00ff,read=00ff 55:ret=0055,read=0055 aa:ret=00aa,read=00aa 00:ret=0000,read=0000 restored=0000
+C01 Giaccess(0xff12, 0x80) ret=0012 read r0=0012
+C02 Giaccess(0x0021, 0x90) ret=0021 read r0=0021
+C03 Giaccess(0x0043, 0xf2) ret=0043 read r2=0043
+C04 reads: 0x17=00c0 r7=00c0 0x47=00c0 0x7E=00a7 r14=00a7 0x30=0021 r0=0021
+C05 Giaccess(0x005a, 0x00) ret=0021 read r0=0021
+D01 Ongibit(0) r14=00a7 (before 00a7)
+D02 Offgibit(0xFFFF) r14=00a7
+D03 Ongibit(0x40) r14=00e7
+D04 Offgibit(~0x40) r14=00a7
+D05 Ongibit(0x0140) r14=00e7
+D06 Offgibit(0x00BF) r14=00a7
+D07 Offgibit(0xFF00|before) r14=00a7
+D08 restored r14=00a7
+E01 conterm=07
+E02 Bconout(2,7) then Dosound(-1): nonnull
+E03 regs after 3 steps: 34 00 00 00 00 00 00 fe 10 00 00 00 10 09 a7 00
+E04 Dosound(-1): null
+E05 bell off: Dosound(-1): null
+E06 bell off: r0=0000 r7=00c0 r8=0000
+E07 script running: r0=0011 Dosound(-1)=+4
+E08 after the bell: r0=0034 Dosound(-1)=null
+E09 55 steps later: r0=0034 Dosound(-1)=null
+F01 n=0 start r0=00 ret=null now=+0: (first next-step) s0:5a/null end=null
+F02 n=1 start r0=00 ret=null now=+0: (first next-step) s0:5a/+4 s2:a5/null end=null
+F03 n=2 start r0=00 ret=null now=+0: (first next-step) s0:5a/+4 s3:a5/null end=null
+F04 n=5 start r0=00 ret=null now=+0: (first next-step) s0:5a/+4 s6:a5/null end=null
+F05 0xFE delay start r0=00 ret=null now=+0: (first next-step) s0:01/+4 s4:03/+10 s6:04/null end=null
+F06 ramp f0+8..10 start r0=00 ret=null now=+0: (first next-step) s0:f8/+2 s1:00/+2 s2:08/+2 s3:10/+6 s4:10/+8 s6:99/null end=null
+F07 ramp inc 0 start r0=00 ret=null now=+0: (first next-step) s0:05/+2 end=+2
+F08 ramp from last sndtmp start r0=00 ret=null now=+0: (first next-step) s0:06/+0 s1:07/+0 s2:08/+4 s3:08/null end=null
+F09 ramp r7 3e+1..40 start r7=c0 ret=null now=+0: (first next-step) s0:3f/+2 s1:40/+6 s2:40/null end=null
+F10 regs 10/7f/1f start r2=00 ret=null now=+0: (first next-step) s0:77/null end=null
+F11 regs after: 11 00 77 00 00 00 00 c0 00 00 00 00 00 00 a7 00
+F12 r7:=00 (was c0) start r7=c0 ret=null now=+0: (first next-step) s0:c0/null end=null
+F13 r7=00c0
+F14 r7:=ff (was 00) start r7=00 ret=null now=+0: (first next-step) s0:3f/null end=null
+F15 r7=003f
+F16 Dosound(tab) ret=null Dosound(-1)=+0 Dosound(-2)=+0 after 2 steps Dosound(-1)=+4 r0=11 Dosound(NULL) ret=+4 Dosound(-1)=null
+F17 after NULL, 2 steps: r0=11 Dosound(-1)=null
+F19 O3 Dosound(0x80000000) ret=+0 after 2 steps Dosound(-1)=+4 r0=11
+F20 edit tab[5]:=33 start r0=00 ret=null now=+0: (first next-step) s0:11/+4 s4:33/null end=null
+Z01 regs at the end: 00 00 00 00 00 00 00 c0 00 00 00 00 00 00 a7 00
+end

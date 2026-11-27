@@ -97,32 +97,32 @@ pub fn midiws(args: &TrapArgs) -> i64 {
 
 // ── YM2149 PSG group (0x1C/0x1D/0x1E/0x20) ────────────────────────────────
 //
-// The Pi/BCM2711 has no Yamaha YM2149. As on an EmuTOS build without
-// `CONF_WITH_YM2149`, these take the `#else` branch: `Giaccess`/`Dosound`
-// return `0`, `Ongibit`/`Offgibit` are no-ops. This is the contract's
-// plausible-zero value, **not** the `xbios_unimpl` function-number pattern
-// (callers probing `Giaccess(0, n) == 0` must see 0). Spec:
+// The Pi/BCM2711 has no Yamaha YM2149, and NewTOS models none. The four
+// calls act on the call-level register image of `super::psg` (TASK/SND06,
+// ADR-012 amendment 2026-11-27): sixteen register bytes, the `Dosound` script
+// pointer and the 50 Hz interpreter, with the oracle's answers; no chip tone
+// is rendered. These take the trap's WORD and pointer arguments. Spec:
 // `docs/api/xbios/_psg-group.md`.
 
-/// `Giaccess` (0x1C) — read/write a PSG register. No PSG → returns `0`.
-pub fn giaccess() -> i64 {
-    0
+/// `Giaccess(data, reg)` (0x1C) — the register byte read back, zero-extended.
+pub fn giaccess(args: &TrapArgs) -> i64 {
+    super::psg::giaccess(args.arg_u16(0), args.arg_u16(1))
 }
 
-/// `Offgibit` (0x1D) — AND-mask PSG Port A. No PSG → no-op (`void` → 0).
-pub fn offgibit() -> i64 {
-    0
+/// `Offgibit(mask)` (0x1D) — port A `&= mask` (`void` → 0).
+pub fn offgibit(args: &TrapArgs) -> i64 {
+    super::psg::offgibit(args.arg_u16(0))
 }
 
-/// `Ongibit` (0x1E) — OR-set PSG Port A. No PSG → no-op (`void` → 0).
-pub fn ongibit() -> i64 {
-    0
+/// `Ongibit(mask)` (0x1E) — port A `|= mask` (`void` → 0).
+pub fn ongibit(args: &TrapArgs) -> i64 {
+    super::psg::ongibit(args.arg_u16(0))
 }
 
-/// `Dosound` (0x20) — run a sound script. No PSG → returns `0`
-/// (`Dosound(NULL)` is a consistent no-op). Spec: `_psg-group.md`.
-pub fn dosound() -> i64 {
-    0
+/// `Dosound(table)` (0x20) — the previous script position; `table` is
+/// installed unless it is the query (spec §3.3, SND06 O3).
+pub fn dosound(args: &TrapArgs) -> i64 {
+    super::psg::dosound(args.arg_u64(0))
 }
 
 /// `Ikbdws` (0x19) — write `cnt + 1` bytes to the IKBD controller.

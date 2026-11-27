@@ -1,0 +1,101 @@
+    Finished `dev` profile [optimized + debuginfo] target(s) in 0.00s
+     Running `target/debug/xtask tosdump bios tosdump/cases/xbios-chardev-r1.tsv --out /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a251c51533d55c690/run/tables/newtos-xbios-chardev-r1 --reference /Volumes/Daten/Development/PiRusTOS/.claude/worktrees/agent-a251c51533d55c690/tosdump/reference/EMUTOS-1a7484ab-XBIOS-chardev.BIN --reference /Volumes/Daten/Development/PiRusTOS/.claude/worktrees/agent-a251c51533d55c690/tosdump/reference/EMUTOS-1a7484ab-XBIOS-chardev-falcontc.BIN --scratch /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a251c51533d55c690/run/tables/scratch-xbios-chardev-r1`
+tosdump: command   cargo xtask tosdump bios tosdump/cases/xbios-chardev-r1.tsv --out /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a251c51533d55c690/run/tables/newtos-xbios-chardev-r1 --reference /Volumes/Daten/Development/PiRusTOS/.claude/worktrees/agent-a251c51533d55c690/tosdump/reference/EMUTOS-1a7484ab-XBIOS-chardev.BIN --reference /Volumes/Daten/Development/PiRusTOS/.claude/worktrees/agent-a251c51533d55c690/tosdump/reference/EMUTOS-1a7484ab-XBIOS-chardev-falcontc.BIN --scratch /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a251c51533d55c690/run/tables/scratch-xbios-chardev-r1
+tosdump: cwd       /Volumes/Daten/Development/PiRusTOS/.claude/worktrees/agent-a251c51533d55c690
+tosdump: tree      /Volumes/Daten/Development/PiRusTOS/.claude/worktrees/agent-a251c51533d55c690 (measured: kernel, dumper)
+tosdump: harness   /Volumes/Daten/Development/PiRusTOS/.claude/worktrees/agent-a251c51533d55c690 (instruments: mkcard, mktestdisk, tosdiff, biostrace-check)
+tosdump: commit    1e5c626b78f7255b0481bdc02fc5cac1dd0b321c
+tosdump: dirty     64 path(s) in git status --porcelain
+tosdump:   MM docs/COMPATIBILITY.md
+tosdump:   M  docs/DEVIATIONS.md
+tosdump:   M  docs/HARDWARE-PROFILE.md
+tosdump:   M  docs/MEMORY.md
+tosdump:   M  docs/analysis/deps/mapping.tsv
+tosdump:   M  docs/api/xbios/_dmasound-group.md
+tosdump:   M  docs/api/xbios/_psg-group.md
+tosdump:   M  kernel/src/drivers/gic.rs
+tosdump:   M  kernel/src/ikbd.rs
+tosdump:   M  kernel/src/selftest_xbios.rs
+tosdump:   A  measurements/measurement-2026-11-27-snd06/canary.txt
+tosdump:   A  measurements/measurement-2026-11-27-snd06/method/run.sh
+tosdump:   A  measurements/measurement-2026-11-27-snd06/newtos/BOOT-SERIAL.txt
+tosdump:   A  measurements/measurement-2026-11-27-snd06/newtos/PSPROBE.LOG
+tosdump:   AM measurements/measurement-2026-11-27-snd06/newtos/card.img.manifest
+tosdump:   AM measurements/measurement-2026-11-27-snd06/newtos/run.txt
+tosdump:   A  measurements/measurement-2026-11-27-snd06/oracle-falcontc/PSPROBE.LOG
+tosdump:   AM measurements/measurement-2026-11-27-snd06/oracle-falcontc/hatari.log
+tosdump:   AM measurements/measurement-2026-11-27-snd06/oracle-falcontc/run.txt
+tosdump:   A  measurements/measurement-2026-11-27-snd06/oracle-tt/PSPROBE.LOG
+tosdump:   AM measurements/measurement-2026-11-27-snd06/oracle-tt/hatari.log
+tosdump:   AM measurements/measurement-2026-11-27-snd06/oracle-tt/run.txt
+tosdump:   AM measurements/measurement-2026-11-27-snd06/tables/bin.sha256
+tosdump:   A  measurements/measurement-2026-11-27-snd06/tables/newtos-bios-core-r1/BIOS.LOG
+tosdump:   AM measurements/measurement-2026-11-27-snd06/tables/newtos-bios-core-r1/card.img.manifest
+tosdump:   A  measurements/measurement-2026-11-27-snd06/tables/newtos-bios-core-r1/tosdiff-EMUTOS-1a7484ab-BIOS-core-falcontc.txt
+tosdump:   A  measurements/measurement-2026-11-27-snd06/tables/newtos-bios-core-r1/tosdiff-EMUTOS-1a7484ab-BIOS-core.txt
+tosdump:   A  measurements/measurement-2026-11-27-snd06/tables/newtos-bios-core-r1/tosdiff-validate.txt
+tosdump:   AM measurements/measurement-2026-11-27-snd06/tables/newtos-bios-core-r1/tosdump-run.txt
+tosdump:   AM measurements/measurement-2026-11-27-snd06/tables/newtos-bios-core-r1/xtask-tosdump.out
+tosdump:   A  measurements/measurement-2026-11-27-snd06/tables/newtos-bios-r1/BIOS.LOG
+tosdump:   AM measurements/measurement-2026-11-27-snd06/tables/newtos-bios-r1/card.img.manifest
+tosdump:   A  measurements/measurement-2026-11-27-snd06/tables/newtos-bios-r1/tosdiff-EMUTOS-1a7484ab-BIOS-falcontc.txt
+tosdump:   A  measurements/measurement-2026-11-27-snd06/tables/newtos-bios-r1/tosdiff-EMUTOS-1a7484ab-BIOS.txt
+tosdump:   A  measurements/measurement-2026-11-27-snd06/tables/newtos-bios-r1/tosdiff-validate.txt
+tosdump:   AM measurements/measurement-2026-11-27-snd06/tables/newtos-bios-r1/tosdump-run.txt
+tosdump:   AM measurements/measurement-2026-11-27-snd06/tables/newtos-bios-r1/xtask-tosdump.out
+tosdump:   AD measurements/measurement-2026-11-27-snd06/tables/newtos-xbios-chardev-r1/BIOS.LOG
+tosdump:   AD measurements/measurement-2026-11-27-snd06/tables/newtos-xbios-chardev-r1/card.img.manifest
+tosdump:   AD measurements/measurement-2026-11-27-snd06/tables/newtos-xbios-chardev-r1/tosdiff-EMUTOS-1a7484ab-XBIOS-chardev-falcontc.txt
+tosdump:   AD measurements/measurement-2026-11-27-snd06/tables/newtos-xbios-chardev-r1/tosdiff-EMUTOS-1a7484ab-XBIOS-chardev.txt
+tosdump:   AD measurements/measurement-2026-11-27-snd06/tables/newtos-xbios-chardev-r1/tosdiff-validate.txt
+tosdump:   AD measurements/measurement-2026-11-27-snd06/tables/newtos-xbios-chardev-r1/tosdump-run.txt
+tosdump:   AD measurements/measurement-2026-11-27-snd06/tables/newtos-xbios-chardev-r1/xtask-tosdump.out
+tosdump:   AD measurements/measurement-2026-11-27-snd06/tables/newtos-xbios-system-r1/BIOS.LOG
+tosdump:   AD measurements/measurement-2026-11-27-snd06/tables/newtos-xbios-system-r1/card.img.manifest
+tosdump:   AD measurements/measurement-2026-11-27-snd06/tables/newtos-xbios-system-r1/tosdiff-EMUTOS-1a7484ab-XBIOS-system-falcontc.txt
+tosdump:   AD measurements/measurement-2026-11-27-snd06/tables/newtos-xbios-system-r1/tosdiff-EMUTOS-1a7484ab-XBIOS-system.txt
+tosdump:   AD measurements/measurement-2026-11-27-snd06/tables/newtos-xbios-system-r1/tosdiff-validate.txt
+tosdump:   AD measurements/measurement-2026-11-27-snd06/tables/newtos-xbios-system-r1/tosdump-run.txt
+tosdump:   AD measurements/measurement-2026-11-27-snd06/tables/newtos-xbios-system-r1/xtask-tosdump.out
+tosdump:   M  tools/hatari-oracle.sh
+tosdump:   M  tos-api/src/bios/tick.rs
+tosdump:   M  tos-api/src/vdi/escape.rs
+tosdump:   M  tos-api/src/xbios/mod.rs
+tosdump:   A  tos-api/src/xbios/psg.rs
+tosdump:   A  tos-api/src/xbios/psg/tests.rs
+tosdump:   M  tos-api/src/xbios/sound.rs
+tosdump:   M  tos-api/src/xbios/sound/tests.rs
+tosdump:   M  tos-api/src/xbios/system.rs
+tosdump:   M  tosdump/Makefile
+tosdump:   A  tosdump/build-psprobe-newtos.sh
+tosdump:   A  tosdump/probes/psprobe.c
+tosdump:   A  tosdump/probes/run-psprobe.sh
+tosdump: harness commit 1e5c626b78f7255b0481bdc02fc5cac1dd0b321c
+tosdump: features  (none)
+tosdump: bootargs  serial=on (the default; no --bootargs)
+tosdump: table     /Volumes/Daten/Development/PiRusTOS/.claude/worktrees/agent-a251c51533d55c690/tosdump/cases/xbios-chardev-r1.tsv sha256 a028a4ab46621d3cbdb52acf8f91b4ccf3380348d22cb47e9dcd767d10efad84
+tosdump: table     names the unit token u:0: no; a program path x:<path>: no
+tosdump: profile   none (no disk round): no DISKUNIT.TXT, no PROGEXT.TXT (the table needs neither)
+tosdump: target/   own (8 artifact dep-info files checked before the build)
+tosdump: building  kernel (cargo xtask build --board rpi4 --release) in the measured tree …
+tosdump: target/   own (8 artifact dep-info files checked after the build)
+tosdump: kernel8.img /Volumes/Daten/Development/PiRusTOS/.claude/worktrees/agent-a251c51533d55c690/target/aarch64-unknown-none-softfloat/release/kernel8.img
+tosdump: kernel8.img sha256 54ea681de0a82957a603e23f71d21c0986e638f706af44c27250c5a82375203e
+tosdump: kernel ELF  sha256 29804dd1da99ce7d0db1b984a09d8ad3d7a610af5c25549183e1ef9b7fa80291 (/Volumes/Daten/Development/PiRusTOS/.claude/worktrees/agent-a251c51533d55c690/target/aarch64-unknown-none-softfloat/release/kernel)
+tosdump: building  DUMPBIOS.NAP (tosdump/build-dumpbios-newtos.sh) in the measured tree …
+tosdump: dumper build id 1e5c
+tosdump: DUMPBIOS.NAP sha256 4dd03b34b9a8b06caecf98098203c093ed9e41a892e22f1e77c0fb42428c73cf
+tosdump: card.img.manifest: image_sha256 7e3c4fe531dc605c20d84145cbbd088aaf177bfb9a9b7b289641ba5e7f175629
+tosdump: card.img.manifest: optional_missing none
+tosdump: card      /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a251c51533d55c690/run/tables/scratch-xbios-chardev-r1/tosdump-69285/card.img sha256 7e3c4fe531dc605c20d84145cbbd088aaf177bfb9a9b7b289641ba5e7f175629 (booted as an APFS clone)
+tosdump: qemu      raspi4b, -append serial=on, time limit 480 s
+tosdump: run       ended normally after 19 s: desktop up after DUMPBIOS.NAP, rc=0
+tosdump: card after the run sha256 75ef9e32a3f650c9e3e537bf26f616a11cdea3f9fd3f9e4fc776630ac36c5d04
+tosdump: BIOS.BIN 7392 bytes, sha256 19b6d6ec9746e07523a9976961d2ed2eacb51746a32366090e50a22f91de8e97
+tosdump: BIOS.LOG 167 bytes, sha256 fe037b58dc450162dac520c8b0d04ed650bfef7f43c8fb437d97a4cd7a881a51
+tosdump: tosdiff   /Volumes/Daten/Development/PiRusTOS/.claude/worktrees/agent-a251c51533d55c690/tosdump/host/build/tosdiff sha256 aebe3127a791f08597eb94e76aa7e68ea5aee9134ba40127a439c563f0346f37
+tosdump: tosdiff --validate: exit 0 BIOS.BIN: area BIOS, 23 records of 320 bytes, build 1e5c, case CRC 5C3A5F7A
+tosdump: tosdiff EMUTOS-1a7484ab-XBIOS-chardev.BIN vs NEWTOS.BIN: exit 1, 1 of 23 cases differ
+tosdump: tosdiff EMUTOS-1a7484ab-XBIOS-chardev-falcontc.BIN vs NEWTOS.BIN: exit 1, 2 of 23 cases differ
+tosdump: total     31 s
+tosdump: result    run complete (differences above are findings, not failures)

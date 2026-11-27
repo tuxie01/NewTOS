@@ -278,6 +278,8 @@ struct Regs {
     start_pending: bool,
     /// The converter must rewrite the ring ahead of the engine.
     dirty: bool,
+    /// A native tone waits for the next tick ([`tone`]).
+    tone_pending: Option<Tone>,
 }
 
 impl Regs {
@@ -307,6 +309,7 @@ impl Regs {
         epoch: 0,
         start_pending: false,
         dirty: false,
+        tone_pending: None,
     };
 
     /// The PWM range for the rate the registers select, at PWM clock
@@ -367,6 +370,13 @@ struct Engine {
     silent: usize,
     cursor: Cursor,
     slots: [Slot; SLOTS],
+    /// Slots the engine has read since the transport started: the absolute
+    /// number of slot [`Self::played`], the time base of [`Self::tone`].
+    abs_played: u64,
+    /// The sample rate the output runs at, `clock / range` in Hz.
+    rate: u32,
+    /// The native tone (bell or key click, TASK/SND06), if one was started.
+    tone: Option<Voice>,
 }
 
 impl Engine {
@@ -378,7 +388,15 @@ impl Engine {
         silent: 0,
         cursor: Cursor::Silence,
         slots: [Slot::SILENT; SLOTS],
+        abs_played: 0,
+        rate: 0,
+        tone: None,
     };
+
+    /// The absolute slot number of ring slot `i` at or ahead of the engine.
+    fn abs_of(&self, i: usize) -> u64 {
+        self.abs_played + dist(self.played, i) as u64
+    }
 }
 
 struct State {
@@ -772,6 +790,89 @@ pub fn duty(s: i16, range: u32) -> u32 {
     (((i32::from(s) + 32768) as u64 * u64::from(range)) >> 16) as u32
 }
 
+// ─── The native tone (TASK/SND06, option E) ──────────────────────────────
+
+/// The two native tones: the console bell and the key click. EmuTOS plays
+/// both as YM2149 chip tones (`references/emutos/bios/sound.c:215-247`); NewTOS
+/// renders no chip (ADR-012 amendment 2026-11-27, point 2) and plays a tone of
+/// its own instead, through this backend (point 3). Waveform, pitch, length
+/// and level are NewTOS's choice, recorded in `docs/DEVIATIONS.md`.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Tone {
+    /// The console bell (`conterm` bit 2).
+    Bell,
+    /// The key click (`conterm` bit 0).
+    Click,
+}
+
+/// Bell: a 1 000 Hz square wave of 250 ms.
+pub const BELL_HZ: u32 = 1000;
+/// Length of the bell tone in ms.
+pub const BELL_MS: u32 = 250;
+/// Click: a 2 000 Hz square wave of 8 ms (shorter than the bell, as on the
+/// oracle, `docs/api/xbios/_psg-group.md` §7.3).
+pub const CLICK_HZ: u32 = 2000;
+/// Length of the click tone in ms.
+pub const CLICK_MS: u32 = 8;
+/// Peak level of a tone as a signed 16-bit sample (a quarter of full scale);
+/// it falls linearly to 0 over the tone's length.
+pub const TONE_LEVEL: u16 = 8192;
+
+/// One sounding tone: what it is and the absolute slot it starts at.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+struct Voice {
+    start: u64,
+    hz: u32,
+    ms: u32,
+}
+
+impl Voice {
+    fn new(t: Tone, start: u64) -> Voice {
+        let (hz, ms) = match t {
+            Tone::Bell => (BELL_HZ, BELL_MS),
+            Tone::Click => (CLICK_HZ, CLICK_MS),
+        };
+        Voice { start, hz, ms }
+    }
+
+    /// Slots the tone lasts at sample rate `rate`.
+    fn len(self, rate: u32) -> u64 {
+        u64::from(rate) * u64::from(self.ms) / 1000
+    }
+
+    /// The tone's sample in absolute slot `abs` at sample rate `rate`: a square
+    /// wave, its level falling linearly from [`TONE_LEVEL`] to 0; 0 outside the
+    /// tone. A function of the slot number alone, so a rewrite of the ring
+    /// ahead of the engine writes the same samples again.
+    fn sample(self, abs: u64, rate: u32) -> i16 {
+        let len = self.len(rate);
+        if abs < self.start || abs - self.start >= len || rate == 0 {
+            return 0;
+        }
+        let n = abs - self.start;
+        let level = (u64::from(TONE_LEVEL) * (len - n) / len) as i16;
+        let half_periods = n * 2 * u64::from(self.hz) / u64::from(rate);
+        if half_periods.is_multiple_of(2) { level } else { -level }
+    }
+
+    /// The engine has read every slot of the tone.
+    fn ended(self, abs_played: u64, rate: u32) -> bool {
+        abs_played >= self.start + self.len(rate)
+    }
+}
+
+/// Start a native tone (TASK/SND06): the next tick writes it into the ring
+/// from the first slot ahead of the engine it may rewrite, summed with what
+/// plays (O4). A tone already sounding is replaced from there on. Without a
+/// sound backend (QEMU, `aarch64-virt`) nothing sounds. Called from a trap or
+/// from EL1 kernel code, never from the tick.
+pub fn tone(t: Tone) {
+    if !available() {
+        return;
+    }
+    with(|s| s.regs.tone_pending = Some(t));
+}
+
 /// Read one sample of `frame` at program address `at` as signed 16 bit.
 fn sample(frame: Frame, at: u64, wide: bool) -> i16 {
     if frame.kva == 0 {
@@ -803,23 +904,23 @@ impl Engine {
         };
     }
 
-    /// The next slot: its two words and its record.
-    fn produce(&mut self, r: &Regs) -> ([u32; 2], Slot) {
-        let mid = duty(0, self.range);
+    /// The next slot: its two samples (signed 16 bit, left and right) and its
+    /// record.
+    fn produce(&mut self, r: &Regs) -> ([i16; 2], Slot) {
         // A pass transition takes one turn; a new pass then always yields.
         for _ in 0..3 {
             match self.cursor {
-                Cursor::Silence => return ([mid, mid], Slot::SILENT),
+                Cursor::Silence => return ([0, 0], Slot::SILENT),
                 Cursor::Ending { epoch } => {
                     self.cursor = Cursor::Silence;
-                    return ([mid, mid], Slot { flags: S_END, epoch, ..Slot::SILENT });
+                    return ([0, 0], Slot { flags: S_END, epoch, ..Slot::SILENT });
                 }
                 Cursor::Play { frame, next, epoch } => {
                     let stop = frame.stop();
                     if stop == frame.start {
                         // An empty frame: one silent slot per pass.
                         self.end_of_pass(r, epoch);
-                        return ([mid, mid], Slot { frame, after: frame.end, epoch, flags: S_SAMPLE });
+                        return ([0, 0], Slot { frame, after: frame.end, epoch, flags: S_SAMPLE });
                     }
                     if next >= stop {
                         self.end_of_pass(r, epoch);
@@ -832,13 +933,12 @@ impl Engine {
                     let n = next + frame.bytes_per_frame();
                     self.cursor = Cursor::Play { frame, next: n, epoch };
                     let after = if n >= stop { frame.end } else { n };
-                    let words = [duty(left, self.range), duty(right, self.range)];
-                    return (words, Slot { frame, after, epoch, flags: S_SAMPLE });
+                    return ([left, right], Slot { frame, after, epoch, flags: S_SAMPLE });
                 }
             }
         }
         self.cursor = Cursor::Silence;
-        ([mid, mid], Slot::SILENT)
+        ([0, 0], Slot::SILENT)
     }
 
     /// Convert `n` slots from [`Self::written`] on into the ring.
@@ -850,10 +950,15 @@ impl Engine {
             let at = self.written;
             let k = left.min(CHUNK).min(SLOTS - at);
             for i in 0..k {
-                let (w, slot) = self.produce(r);
-                buf[2 * i] = w[0];
-                buf[2 * i + 1] = w[1];
-                self.silent = if slot.flags == 0 { self.silent.saturating_add(1) } else { 0 };
+                let ([left, right], slot) = self.produce(r);
+                // The native tone is summed into both channels with
+                // saturation, also over a playing frame (SND06 O4; no
+                // `Soundcmd` attenuation, as for the frame itself).
+                let t = self.tone.map_or(0, |v| v.sample(self.abs_of(at + i), self.rate));
+                buf[2 * i] = duty(left.saturating_add(t), self.range);
+                buf[2 * i + 1] = duty(right.saturating_add(t), self.range);
+                let quiet = slot.flags == 0 && t == 0;
+                self.silent = if quiet { self.silent.saturating_add(1) } else { 0 };
                 self.slots[at + i] = slot;
             }
             hw.write(2 * at, &buf[..2 * k]);
@@ -880,6 +985,7 @@ impl Engine {
             self.slots[i] = Slot::SILENT;
             i = (i + 1) % SLOTS;
         }
+        self.abs_played += dist(self.played, to) as u64;
         self.played = to;
     }
 
@@ -926,16 +1032,22 @@ pub fn tick(hw: &dyn SoundHw) {
 
 fn tick_locked(s: &mut State, hw: &dyn SoundHw) {
     let State { regs: r, engine: e } = s;
-    let range = r.range(hw.clock_hz());
+    let clock = hw.clock_hz();
+    let range = r.range(clock);
     if !e.running {
-        if !r.start_pending {
+        if !r.start_pending && r.tone_pending.is_none() {
             return;
         }
         // First start: the whole ring from word 0.
         e.range = range;
+        e.rate = clock / range;
         e.slots = [Slot::SILENT; SLOTS];
         e.played = 0;
         e.written = 0;
+        e.abs_played = 0;
+        if let Some(t) = r.tone_pending.take() {
+            e.tone = Some(Voice::new(t, 0));
+        }
         e.resume(r, None);
         r.start_pending = false;
         r.dirty = false;
@@ -956,10 +1068,20 @@ fn tick_locked(s: &mut State, hw: &dyn SoundHw) {
     if range != e.range {
         hw.set_range(range);
         e.range = range;
+        e.rate = clock / range;
         r.dirty = true;
     }
     let guard = (at + GUARD) % SLOTS;
     let ahead = dist(at, e.written);
+    if let Some(t) = r.tone_pending.take() {
+        // A new tone replaces the one sounding (one voice, SND06 spec
+        // §7.3 item 3) from the first slot the converter may rewrite.
+        e.tone = Some(Voice::new(t, e.abs_of(guard)));
+        r.dirty = true;
+    }
+    if e.tone.is_some_and(|v| v.ended(e.abs_played, e.rate)) {
+        e.tone = None;
+    }
     if r.dirty || r.start_pending {
         // Rewrite from just ahead of the engine; after an underrun (nothing
         // current is written there) from the live cursor.
@@ -994,4 +1116,4 @@ pub(crate) fn reset_for_test(available: bool) {
 }
 
 #[cfg(test)]
-mod tests;
+pub(crate) mod tests;

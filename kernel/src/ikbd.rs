@@ -270,11 +270,11 @@ fn decode_key(raw: u8) {
         tos_api::bios::vectors::mousexvec(raw);
         return;
     }
-    // The shift byte first, as `kbd_int` does: the modifier switches and the
-    // Alt+Home / Alt+Insert bits (`bios/ikbd.c:777-883`) come before the
-    // ASCII conversion and the queue entry, which therefore carry the new
-    // byte (`kb_last.k.shifty = shifty`, `:898`).
+    // The shift byte first, as `kbd_int` does: the modifier switches and the Alt+Home /
+    // Alt+Insert bits (`bios/ikbd.c:777-883`) come before the ASCII conversion, the key
+    // click (SND06) and the queue entry, which carry the new byte (`kb_last.k.shifty`, `:898`).
     let shifty = SHIFTY.key(raw);
+    click_on_make(code, make);
     match code {
         // Modifier makes and breaks only update the shift state; a running
         // key repeat continues (EmuTOS `bios/ikbd.c:777-798,830-870`). Alt
@@ -337,8 +337,7 @@ static REPEAT: SpinMutex<KeyRepeat> = SpinMutex::new(KeyRepeat::new());
 /// **after** draining the input source (`drivers::usb::poll`), so a break that
 /// arrived in the meantime has already stopped the repeat — no ghost keys
 /// after the release. Sanctioned deviation, spec `docs/api/xbios/_state.md`
-/// §"Key-repeat handler"; state machine and burst guard in
-/// [`crate::key_repeat`].
+/// §"Key-repeat handler"; state machine and burst guard in [`crate::key_repeat`].
 pub fn poll_repeat() {
     let now = tos_api::bios::tick::hz_200();
     let conterm = tos_api::bios::chardev::current_conterm();
@@ -349,6 +348,7 @@ pub fn poll_repeat() {
         .lock()
         .poll(now, conterm, shifty, repeat, ikbdsys, key_word);
     if let Some(word) = word {
+        click_if_enabled(conterm); // each repeat that fires clicks (SND06)
         // `poll` reconverted `word` under `shifty` if the modifiers changed,
         // so `shifty` is the repeat's `kb_last.k.shifty`.
         console::push_rx(tos_api::xbios::iorec::entry_from_word(word, shifty));
@@ -393,4 +393,27 @@ fn to_ascii(code: u8) -> Option<u8> {
         }
     }
     Some(ch)
+}
+
+// ── the key click (TASK/SND06) ────────────────────────────────────────
+
+/// The key click of a key byte, before the key is queued: a non-modifier
+/// make clicks (`push_value`, `bios/ikbd.c:893-895`), CapsLock's make clicks
+/// (`:844-847`), no other modifier and no break does (the release branch
+/// `:777-823` clicks only for an Alt-numpad completion, which NewTOS does
+/// not model). No dead keys here, so every non-modifier make clicks.
+fn click_on_make(code: u8, make: bool) {
+    if make && (code == shifty::KEY_CAPS || !shifty::is_modifier(code)) {
+        click_if_enabled(tos_api::bios::chardev::current_conterm());
+    }
+}
+
+/// `if (conterm & 1) keyclick(scancode)` (`bios/ikbd.c:494-495,845-846,
+/// 893-894`): the click script into the call-level PSG plus the native click
+/// tone (`tos_api::xbios::psg::keyclick`). Also each repeat that fires
+/// (`do_key_repeat`, `:493-496`), from [`poll_repeat`].
+fn click_if_enabled(conterm: u8) {
+    if conterm & tos_api::xbios::psg::CONTERM_KEY_CLICK != 0 {
+        tos_api::xbios::psg::keyclick();
+    }
 }

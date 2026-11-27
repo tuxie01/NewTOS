@@ -1421,13 +1421,19 @@ automaton.
   difference:** columns 224..239, and clamping instead of wrap-around for
   values outside the screen; also, a half-received escape sequence in the
   console is not disturbed by `vs_curaddress`.
-* **D4 — BEL makes no sound.** `do_bell` evaluates `conterm & 4` as EmuTOS
-  does (`vt52.c:213-218`); EmuTOS' `bell()` calls `bell_hook`, whose default
-  sounds only with a YM2149 (`bios/sound.c:251-261`). NewTOS has no audio
-  device and no `bell_hook` system variable, so nothing sounds — the same
-  result as an EmuTOS build without `CONF_WITH_YM2149`. **Observable
-  difference:** no bell, and a program cannot hook the bell through
-  `bell_hook` ($5AC).
+* **D4 — BEL plays NewTOS's own bell tone** (changed by TASK/SND06, ADR-012
+  amendment 2026-11-27). `do_bell` evaluates `conterm & 4` as EmuTOS does
+  (`vt52.c:213-218`); EmuTOS' `bell()` calls `bell_hook`, whose default
+  installs the bell script with `dosound` (`bios/sound.c:251-261`). NewTOS
+  installs the same script into its call-level PSG (so `Dosound(-1)` and the
+  `Giaccess` image after a bell equal the oracle's, measured by
+  `tosdump/probes/psprobe.c`) and plays a native tone through the sound
+  backend. **Conforms:** the trigger, the `conterm` gating, the image, the
+  pointer, the cut-off of a running script. **Differs:** the tone itself
+  (waveform, pitch, length, level; silent without a sound backend), and a
+  program cannot hook the bell through `bell_hook` ($5AC, ADR-031). The key
+  click (`conterm` bit 0) follows the same rule. Rows in `docs/DEVIATIONS.md`
+  ("XBIOS PSG calls, bell and key click").
 
 **OS hooks installed by programs: most are not served, never silently** —
 user decision 2026-10-28, ADR-031 (`docs/MEMORY.md`); built by TASK/BIOS15
@@ -2068,7 +2074,7 @@ with `cargo xtask tosdump ... --bootargs vdiplanes=32` and checked case by case 
 (2026-11-12: Q-N2 option D, Q-N3, Q-N4a-c, Q-N5, Q-N6) and 2026-11-17 (the
 five rules of the implementation step, "passt"). Spec
 `docs/api/xbios/_dmasound-group.md` (§9, §11); code
-`tos-api/src/xbios/sound.rs:454@dispatch`, backend
+`tos-api/src/xbios/sound.rs:472@dispatch`, backend
 `kernel/src/drivers/bcm2711/pwm_audio.rs:203@init`. Index of the differences
 by trigger: `docs/DEVIATIONS.md` ("XBIOS DMA sound").
 
@@ -2136,6 +2142,36 @@ by trigger: `docs/DEVIATIONS.md` ("XBIOS DMA sound").
   modelled, DMA playback always reaches the jack; the track count and the
   monitor track are stored, the buffer is read as one `L R` track. Rows in
   `docs/DEVIATIONS.md`.
+
+**XBIOS PSG calls 0x1C, 0x1D, 0x1E, 0x20, the bell and the key click** —
+TASK/SND06, owner decisions 2026-11-27 (options A + E, O1-O8), ADR-012
+amendment 2026-11-27. Spec `docs/api/xbios/_psg-group.md`; code
+`tos-api/src/xbios/psg.rs:307@giaccess`. Measured against the oracle by the
+permanent probe `tosdump/probes/psprobe.c`
+(`measurements/measurement-2026-11-27-snd06/RUNINFO.TXT`). Index of the
+differences by trigger: `docs/DEVIATIONS.md` ("XBIOS PSG calls").
+
+* **Conforms (EQUAL to the Falcon-TC oracle, probe parts A-F):** a 16-byte
+  register image — the boot values, a write returning the written byte, a
+  later read returning the bits the chip keeps, the ignored high byte of
+  `data` and bits 4..6 of `reg`; `Ongibit`/`Offgibit` on port A; the
+  `Dosound` pointer, query and `NULL`; the 50 Hz interpreter with its delays,
+  ramps, `sndtmp`, the register-7 mixer mask, dropped register numbers
+  16..0x7F, the in-place read of the table; the bell's script, image and
+  cut-off of a running script; `conterm` bits 2 and 0. `bios-r1` 128 and 132
+  are EQUAL on both profiles, 129 on Falcon-TC.
+* **Differs, sanctioned:** port A boots as `0x27` (TT: `0xA7`, `_MCH`; O6);
+  `Dosound` with `0x80000000..0xFFFFFFFE` installs a pointer (O3); a script
+  outside the pools or past a 1 024-byte step ends (O2); late 50 Hz steps are
+  credited, 16 per interrupt at most (O7); `_SND` keeps `SND_PSG` clear (O5);
+  the port bits drive nothing.
+* **Not served:** no chip tone is rendered from a register or a script (a
+  later decision, option B); `$FFFF8800` stays unmapped (programs that write
+  the chip directly belong to the m68k emulator after 1.0); `bell_hook` and
+  `kcl_hook` are not called (ADR-031).
+* **NewTOS's own:** the bell and click tones (D4 above): waveform, pitch,
+  length and level, summed into the jack's output with saturation also while
+  DMA sound plays; silent without a sound backend.
 
 ## EmuTOS is the reference, not the template
 

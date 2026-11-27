@@ -24,6 +24,8 @@
 #   make svprobe-newtos   SVPROBE.NAP, the same probe for NewTOS (AArch64)
 #   make snprobe-m68k     SNPROBE.PRG, the DMA sound group probe (probes/snprobe.c)
 #   make snprobe-newtos   SNPROBE.NAP, the same probe for NewTOS (AArch64)
+#   make psprobe-m68k     PSPROBE.PRG, the PSG call probe (probes/psprobe.c)
+#   make psprobe-newtos   PSPROBE.NAP, the same probe for NewTOS (AArch64)
 #   make axprobe-m68k     AXPROBE.PRG, a kbdvec hook during Bconin(1)
 #                         (probes/axprobe.c)
 #   make axprobe-newtos   AXPROBE.NAP, the same probe for NewTOS (AArch64)
@@ -102,7 +104,7 @@ BUILD := build
         axprobe-m68k axprobe-newtos awprobe-newtos mdprobe-m68k mdprobe-newtos \
         sxprobe-m68k sxprobe-newtos ksprobe-m68k ksprobe-newtos \
         vwprobe-m68k vwprobe-newtos rsprobe-m68k rsprobe-newtos \
-        akprobe-m68k akprobe-newtos sbprobe-m68k sbprobe-newtos vdprobe-m68k vdprobe-newtos icprobe-m68k icprobe-newtos dcprobe-m68k dcprobe-newtos xdprobe-m68k xdprobe-newtos snprobe-m68k snprobe-newtos hzprobe-newtos xsseed-m68k xsseed-newtos host-test clean
+        akprobe-m68k akprobe-newtos sbprobe-m68k sbprobe-newtos vdprobe-m68k vdprobe-newtos icprobe-m68k icprobe-newtos dcprobe-m68k dcprobe-newtos xdprobe-m68k xdprobe-newtos snprobe-m68k snprobe-newtos psprobe-m68k psprobe-newtos hzprobe-newtos xsseed-m68k xsseed-newtos host-test clean
 all: dumpvdi-m68k dumpvdi-newtos dumpaes-m68k dumpaes-newtos \
      dumprast-m68k dumprast-newtos dumpbios-m68k dumpbios-newtos \
      scrninfo-m68k scrninfo-newtos gcprobe-m68k gcprobe-newtos wfprobe-m68k wfprobe-newtos \
@@ -110,7 +112,7 @@ all: dumpvdi-m68k dumpvdi-newtos dumpaes-m68k dumpaes-newtos \
      axprobe-m68k axprobe-newtos awprobe-newtos mdprobe-m68k mdprobe-newtos \
      sxprobe-m68k sxprobe-newtos ksprobe-m68k ksprobe-newtos \
      vwprobe-m68k vwprobe-newtos rsprobe-m68k rsprobe-newtos \
-     akprobe-m68k akprobe-newtos sbprobe-m68k sbprobe-newtos vdprobe-m68k vdprobe-newtos icprobe-m68k icprobe-newtos dcprobe-m68k dcprobe-newtos xdprobe-m68k xdprobe-newtos snprobe-m68k snprobe-newtos hzprobe-newtos xsseed-m68k xsseed-newtos host-test
+     akprobe-m68k akprobe-newtos sbprobe-m68k sbprobe-newtos vdprobe-m68k vdprobe-newtos icprobe-m68k icprobe-newtos dcprobe-m68k dcprobe-newtos xdprobe-m68k xdprobe-newtos snprobe-m68k snprobe-newtos psprobe-m68k psprobe-newtos hzprobe-newtos xsseed-m68k xsseed-newtos host-test
 
 $(BUILD):
 	@mkdir -p $(BUILD)
@@ -241,6 +243,17 @@ $(BUILD)/SNPROBE.PRG: probes/snprobe.c | $(BUILD)
 snprobe-newtos: $(BUILD)/SNPROBE.NAP
 $(BUILD)/SNPROBE.NAP: probes/snprobe.c build-snprobe-newtos.sh | $(BUILD)
 	./build-snprobe-newtos.sh $@
+
+# The PSG call probe (TASK/SND06): no disk, profiles tt and falcontc.
+# Run by probes/run-psprobe.sh.
+psprobe-m68k: $(BUILD)/PSPROBE.PRG
+$(BUILD)/PSPROBE.PRG: probes/psprobe.c | $(BUILD)
+	$(M68K_CC) -O2 -Wall -Wextra -Werror probes/psprobe.c -o $@
+	@$(CROSS_MINT)size $@
+
+psprobe-newtos: $(BUILD)/PSPROBE.NAP
+$(BUILD)/PSPROBE.NAP: probes/psprobe.c build-psprobe-newtos.sh | $(BUILD)
+	./build-psprobe-newtos.sh $@
 
 # The kbdvec-hook-during-Bconin(1) probe (TASK/XBIOS18): no disk; needs a key
 # and a serial byte injected while it waits. Run by probes/run-axprobe.sh.

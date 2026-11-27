@@ -52,7 +52,7 @@ const SETTIME: u16 = 0x16; // clock group — shares the GEMDOS wall clock
 const GETTIME: u16 = 0x17;
 const BIOSKEYS: u16 = 0x18; // restore the power-up keyboard tables (XBIOS02)
 const IKBDWS: u16 = 0x19; // IKBD command write — documented no-op (void)
-const GIACCESS: u16 = 0x1C; // PSG group → 0 (no YM2149)
+const GIACCESS: u16 = 0x1C; // PSG group at the call level (`psg`, SND06)
 const OFFGIBIT: u16 = 0x1D;
 const ONGIBIT: u16 = 0x1E;
 const DOSOUND: u16 = 0x20;
@@ -125,12 +125,12 @@ pub fn dispatch(args: &TrapArgs) -> i64 {
         // IKBD command write: no ACIA transport → documented no-op (void),
         // warned once per process (XBIOS04). `docs/api/xbios/19-ikbdws.md`.
         IKBDWS => system::ikbdws(),
-        // YM2149 PSG group: no sound chip → plausible-zero / no-op values
-        // (not the function-number pattern). See `docs/api/xbios/_psg-group.md`.
-        GIACCESS => system::giaccess(),
-        OFFGIBIT => system::offgibit(),
-        ONGIBIT => system::ongibit(),
-        DOSOUND => system::dosound(),
+        // YM2149 PSG group: a call-level register image, no chip tone
+        // (TASK/SND06). See `docs/api/xbios/_psg-group.md`.
+        GIACCESS => system::giaccess(args),
+        OFFGIBIT => system::offgibit(args),
+        ONGIBIT => system::ongibit(args),
+        DOSOUND => system::dosound(args),
         // Desktop printer config word: pure software (parport.c:49-57),
         // independent of printer hardware. See `docs/api/xbios/_psg-group.md`
         // (Setprt entry).
@@ -200,4 +200,5 @@ fn note_installer(args: &TrapArgs) {
 /// DMA sound 0x80-0x8D (TASK/SND05): EmuTOS' Falcon branch once a sound
 /// backend has initialised, the function number before.
 /// `docs/api/xbios/_dmasound-group.md`.
+pub mod psg;
 pub mod sound;

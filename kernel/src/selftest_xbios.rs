@@ -107,9 +107,10 @@ pub fn run_audit() {
     let rs_old2 = xbios6(0x0F, [0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF]);
     check(rs_old2 == 0x8A01_0100, "Rsconf UCR round-trip = 0x8A010100");
 
-    // Giaccess (0x1C): no YM2149 → 0 (not the function number).
+    // Giaccess (0x1C): port A of the call-level register image after boot,
+    // 0x27 as on the oracle's Falcon-TC profile (TASK/SND06, O6).
     let gia = xbios6(0x1C, [0, 14, 0, 0, 0, 0]);
-    check(gia == 0, "Giaccess -> 0 (no PSG)");
+    check(gia == 0x27, "Giaccess(0,14) -> 0x27 (port A at boot)");
     // Ikbdws (0x19): void no-op → 0 (not func#).
     let ikw = xbios6(0x19, [0, ptr, 0, 0, 0, 0]);
     check(ikw == 0, "Ikbdws -> 0 (void no-op)");

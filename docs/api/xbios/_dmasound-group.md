@@ -181,15 +181,13 @@ the Falcon branch once one has (§11).
 
 Two consequences to record in the ticket:
 
-* The justification "no PSG" in `tos-api/src/xbios/system.rs:108@giaccess`
-  (PSG group 0x1C/0x1D/0x1E/0x20, plausible-zero values) stays **correct** —
-  the PSG is a different chip from DMA sound. Once DMA sound exists it is
-  **incomplete**: `docs/api/xbios/_psg-group.md` (end, "A future NewTOS audio
-  extension (`Dosound` stays a no-op) can expose PCM playback … at a reserved
-  XBIOS slot", `:109-110`) is superseded by this spec: the slot is not to be
-  reserved, it is taken by 0x80–0x8D. Sharpening the wording ("no PSG, but DMA
-  sound present") belongs in the code — **that is the Developer's job, not this
-  spec's.**
+* The PSG is a different chip from DMA sound. Since TASK/SND06 the PSG group
+  (0x1C/0x1D/0x1E/0x20) answers from a call-level register image
+  (`tos-api/src/xbios/psg.rs:307@giaccess`, spec `docs/api/xbios/_psg-group.md`),
+  no longer with plausible-zero values; the bell and the key click add a native
+  tone to this backend's output. The former closing sentence of
+  `_psg-group.md` ("a future NewTOS audio extension … at a reserved XBIOS
+  slot") is gone: playback took 0x80–0x8D.
 * `docs/api/xbios/_dispatcher.md §4` fixes `LAST_ENTRY = 0x57` for NewTOS
   (TT-shifter profile, 88 slots). With DMA sound the table grows to `0x8D` / 142
   slots — which also changes what `Xbios(N)` returns for **0x58…0x7F** (DSP
@@ -1281,8 +1279,8 @@ ticket's own text (since 2026-09-29).
 ### 10.3 Sharpening of `_psg-group.md`
 
 The closing sentence there ("a future NewTOS audio extension … at a reserved XBIOS
-slot", `docs/api/xbios/_psg-group.md:109-110`) is superseded: playback has its
-planned place at 0x80–0x8D. The PSG statement itself ("no YM2149") stays correct.
+slot") is superseded and removed: playback has its place at 0x80–0x8D. The PSG
+group itself is served at the call level since TASK/SND06 (no chip tone).
 
 ### 10.4 Conflict with the dispatcher profile
 
@@ -1344,11 +1342,11 @@ decisions quoted there; this section says where they live and what the code adds
 ### 11.1 Layers
 
 * **XBIOS side** — `tos-api/src/xbios/sound.rs`: the 14 functions
-  (`tos-api/src/xbios/sound.rs:454@dispatch`), the sound state kept as EmuTOS keeps
+  (`tos-api/src/xbios/sound.rs:472@dispatch`), the sound state kept as EmuTOS keeps
   its Falcon register image (only what a call reads back or playback uses), and the
   converter. The dispatcher's arm for 0x80–0x8D sits before the catch-all
   (`tos-api/src/xbios/mod.rs:148@LOCKSND`).
-* **Availability** — `tos-api/src/xbios/sound.rs:425@set_available`: until the
+* **Availability** — `tos-api/src/xbios/sound.rs:443@set_available`: until the
   kernel's sound driver calls it, every call answers its function number (§1.3, last
   row). The driver sets `_SND` = `0x14` through `cookie::set` in the same step
   (ADR-012 amendment 2026-11-12; `tos-api/src/cookie.rs:272@SND`), never
@@ -1389,7 +1387,7 @@ decisions quoted there; this section says where they live and what the code adds
   that does not lie wholly in a BDOS pool plays as silence at its length.
 * Conversion: signed 8-bit and 16-bit samples, the 16-bit byte order per frame
   (§9.3.1); duty word `((s + 32768) · RNG) >> 16`
-  (`tos-api/src/xbios/sound.rs:771@duty`); mono samples go to both channels.
+  (`tos-api/src/xbios/sound.rs:789@duty`); mono samples go to both channels.
 
 ### 11.3 Observable rules (the `falcontc` column of §9.1.6)
 

@@ -51,7 +51,7 @@ differ only in the peripheral drivers (`kernel/src/drivers/bcm2711/*` vs.
 | Interrupt controller | MFP / GLUE                 | GIC-400 (GICv2)                   | `drivers/gic.rs` |
 | DRAM                 | ST-RAM (+ TT-RAM board)    | LPDDR4 (uniform), split logically | `bios/machine/layout.rs`, `mm/*` |
 | RTC / clock          | IKBD RTC / MC146818        | **none on-board → seeded software epoch** (`BASE_SECS` + generic-timer delta, no persistence) | `gemdos/time.rs`, XBIOS `Settime`/`Gettime` |
-| Sound                | YM2149 PSG                 | **absent** (no PSG) → Dosound no-op | — |
+| Sound                | YM2149 PSG                 | **absent**; the PSG calls answer from a call-level register image, no chip tone; bell and key click play a native tone (TASK/SND06) | `xbios/psg.rs` |
 | Blitter              | BLiTTER                    | **absent** → Blitmode reports off | — |
 | Printer / MIDI       | Centronics / MIDI ACIA     | **absent** → EUNDEV / no-op stubs | — |
 
@@ -431,9 +431,10 @@ hardware (ADR-012 amendment 2026-11-18, TASK/XBIOS22).
   mislead ports. If architecture detection is ever needed, use the `NTOS`
   identity cookie or a **NewTOS-defined non-m68k `_CPU` value**, not an m68k
   number. Revisit only if a ported program demands `_CPU`.
-- **`_SND` — recommend keep omitted** (decision): no PSG/DMA/DSP (§3.9,
-  `Dosound` is a no-op); absence already signals "no sound features". A
-  `_SND = 0` cookie would be redundant.
+- **`_SND`** — superseded by the ADR-012 amendment 2026-11-12: `0x14` with a
+  sound backend (DMA sound, TASK/SND05), absent without one; `SND_PSG` stays
+  clear (amendment 2026-11-27, TASK/SND06: the PSG calls answer at the call
+  level, no chip tone).
 
 ### 3.8 System variables
 
@@ -461,7 +462,7 @@ three are Step-2 items (Y1/Y2/Y5).
 
 | Atari feature | NewTOS |
 |---------------|--------|
-| YM2149 PSG / DMA sound | absent → `Giaccess`/`Dosound`/`Ongibit` no-op |
+| YM2149 PSG / DMA sound | no PSG chip: `Giaccess`/`Dosound`/`Ongibit`/`Offgibit` answer from a call-level register image (TASK/SND06); DMA sound on the jack (TASK/SND05) |
 | BLiTTER | absent → `Blitmode` reports "no blitter" |
 | WD1772 FDC / floppy | absent → floppy XBIOS = `EUNDEV`; FAT12 out of scope |
 | MIDI ACIA | absent → `Midiws`/MIDI iorec no-op |

@@ -99,6 +99,25 @@ value `0x14` announces. Decisions and reasons: `docs/COMPATIBILITY.md` ("XBIOS D
 | `Setbuffer` frame outside GEMDOS memory | plays as silence at its length; pointer and end bit as for a real frame | DMA reads whatever lies there | read | [SND05](../TASK/SND05.md), spec §11 |
 | `Buffptr` after a single-shot frame or a stop (tt profile) | falcontc model: `end`, resp. frozen at the stop | tt: `start` | read (oracle measured, spec §9.1.6) | [SND05](../TASK/SND05.md): NewTOS claims the Falcon |
 
+## XBIOS PSG calls, bell and key click (0x1C, 0x1D, 0x1E, 0x20)
+
+The calls answer from a call-level register image (ADR-012 amendment 2026-11-27, [SND06](../TASK/SND06.md)); spec
+`docs/api/xbios/_psg-group.md`. EmuTOS column: the oracle's Falcon-TC profile (Hatari 2.6.1's chip model), measured by
+`tosdump/probes/psprobe.c` (`measurements/measurement-2026-11-27-snd06/RUNINFO.TXT`); every other probe line is equal.
+
+| Trigger | NewTOS | EmuTOS | Basis | Status |
+|---|---|---|---|---|
+| BEL (conterm bit 2) or a key press / CapsLock / repeat (conterm bit 0), with a sound backend | the bell or click script runs in the image as on EmuTOS, plus a native tone: square wave falling linearly from a quarter of full scale, bell 1 000 Hz 250 ms, click 2 000 Hz 8 ms, summed into the jack's output with saturation (also over DMA sound, no `Soundcmd` attenuation); silent without a backend (QEMU) | the chip tone of `bellsnd`/`keyclicksnd` (`references/emutos/bios/sound.c:215-247`) | read; the tone only by ear | sanctioned, ADR-012 amendment 2026-11-27 point 3 (SND06, O4, O8) |
+| A program writes a tone into a PSG register (`Giaccess`) or plays a `Dosound` script | the call answers as the oracle (image, pointer, timing); no tone | the chip sounds | measured (psprobe A-F) | sanctioned, amendment point 2 (renderer = option B, when a program needs it) |
+| A program writes the chip at `$FFFF8800` | bus error, as for any unmapped hardware address | the chip | read | sanctioned, amendment point 4 (m68k emulator after 1.0) |
+| `Dosound(p)` with `p` in `0x80000000..0xFFFFFFFE` (zero-extended) | installed as a script pointer (outside the pools, so it ends at its first byte) | `(LONG)p < 0`: a query, nothing installed | measured (psprobe F19) | sanctioned, SND06 O3 |
+| A script's table outside both BDOS pools, or a step that would read more than 1 024 bytes | the script ends (`Dosound(-1)` = NULL) | bus error in the interrupt / reads on into memory | read | sanctioned, SND06 O2 (`tos-api/src/xbios/psg.rs:76@STEP_READ_MAX`) |
+| The 200 Hz interrupt came late | every missed 50 Hz step is run, at most 16 per interrupt | a masked Timer C tick loses its step | read | sanctioned, SND06 O7 (`tos-api/src/xbios/psg.rs:79@MAX_STEPS_PER_TICK`) |
+| `Giaccess(0, 14)` / `Ongibit` / `Offgibit` on the TT profile | port A boots as `0x27` | `0xA7` (bit 7 set for the TT's LAN/serial select) | measured (psprobe A01, D01-D08; `bios-r1` 129) | sanctioned, SND06 O6 (`_MCH` is `0xFFFFFFFF`) |
+| Port A / B bits (floppy select, RTS, DTR, strobe, GPO, bit 7) | stored, read back, drive nothing | drive the hardware lines | read | sanctioned, amendment point 5 |
+| `_SND` bit 0 (`SND_PSG`) | clear (`0x14`) | set | read | sanctioned, SND06 O5 |
+| A program installs its own `bell_hook` (`$5AC`) or `kcl_hook` (`$5B0`) | not called; the native bell/click plays | called for the bell / each click | read | ADR-031 (amendment point 7) |
+
 ## GEMDOS, file system, SD card
 
 | Trigger | NewTOS | EmuTOS | Basis | Status |

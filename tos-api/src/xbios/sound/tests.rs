@@ -9,9 +9,9 @@ use std::cell::{Cell, RefCell};
 use std::sync::Mutex;
 
 /// One test at a time owns the global sound state (like the hardware).
-static SERIAL: Mutex<()> = Mutex::new(());
+pub(crate) static SERIAL: Mutex<()> = Mutex::new(());
 
-fn lock(available: bool) -> std::sync::MutexGuard<'static, ()> {
+pub(crate) fn lock(available: bool) -> std::sync::MutexGuard<'static, ()> {
     let g = SERIAL.lock().unwrap_or_else(|e| e.into_inner());
     reset_for_test(available);
     g
@@ -472,4 +472,97 @@ fn an_idle_ring_needs_no_writes() {
     hw.ring.borrow_mut().iter_mut().for_each(|w| *w = 7);
     hw.advance(100);
     assert!(hw.ring.borrow().iter().all(|&w| w == 7));
+}
+
+// ─── The native tone (TASK/SND06, option E) ──────────────────────────────
+
+/// The tone waiting for the next tick (for the PSG tests).
+pub(crate) fn pending_tone() -> Option<Tone> {
+    with(|s| s.regs.tone_pending)
+}
+
+/// The sample rate at the boot range on the Pi's clock.
+fn rate50k() -> u32 {
+    PI_CLOCK / RNG50K
+}
+
+#[test]
+fn without_a_backend_a_tone_is_not_queued() {
+    let _g = lock(false);
+    tone(Tone::Bell);
+    assert_eq!(pending_tone(), None);
+}
+
+#[test]
+fn a_tone_starts_the_transport_and_plays_a_decaying_square_wave() {
+    let _g = lock(true);
+    let hw = Mock::new();
+    tone(Tone::Bell);
+    tick(&hw);
+    assert_eq!(hw.started.get(), Some(RNG50K), "a tone alone starts the output");
+    assert_eq!(pending_tone(), None);
+    let half = (rate50k() / (2 * BELL_HZ)) as usize; // slots per half period
+    let peak = duty(TONE_LEVEL as i16, RNG50K);
+    assert_eq!(hw.word(0), (peak, peak));
+    let mid = RNG50K / 2;
+    assert!(hw.word(half - 1).0 > mid, "first half period above the middle");
+    assert!(hw.word(half + 1).0 < mid, "second half period below");
+    assert!(hw.word(2 * half + 2).0 > mid, "third half period above");
+    // The level falls: a later positive half period is lower than the first.
+    assert!(hw.word(4 * half + 2).0 < peak);
+    // Played to its end, the ring is silence again.
+    let len = (u64::from(rate50k()) * u64::from(BELL_MS) / 1000) as usize;
+    for _ in 0..(len / (SLOTS / 2) + 3) {
+        hw.advance(SLOTS / 2);
+    }
+    let at = hw.pos.get() / 2;
+    assert!((0..SLOTS - 2 * GUARD).all(|k| hw.word(at + GUARD + k) == (mid, mid)), "silence after the tone");
+}
+
+#[test]
+fn the_click_is_shorter_than_the_bell() {
+    const { assert!(CLICK_MS < BELL_MS) };
+    let (b, c) = (Voice::new(Tone::Bell, 0), Voice::new(Tone::Click, 0));
+    assert!(c.len(rate50k()) < b.len(rate50k()));
+    assert_eq!(c.sample(c.len(rate50k()), rate50k()), 0, "nothing after its end");
+}
+
+#[test]
+fn a_tone_is_summed_with_a_playing_frame_and_saturates() {
+    let _g = lock(true);
+    let hw = Mock::new();
+    // A loud 8-bit stereo frame (0x7F = 32512).
+    let loud = vec![0x7Fu8; 4000];
+    setbuffer(0, loud.as_ptr() as u64, loud.as_ptr() as u64 + 4000);
+    buffoper(3);
+    tick(&hw);
+    hw.advance(10);
+    tone(Tone::Click);
+    hw.advance(1);
+    // The tone begins at the first slot the converter rewrote (11 + GUARD):
+    // 32512 + 8192 saturates at 32767 (O4).
+    let first = 11 + GUARD;
+    assert_eq!(hw.word(first), (duty(i16::MAX, RNG50K), duty(i16::MAX, RNG50K)));
+    assert_eq!(hw.word(first - 1).0, duty(0x7F << 8, RNG50K), "before it the frame alone");
+    // The negative half period subtracts: below the frame's own level.
+    let half = (rate50k() / (2 * CLICK_HZ)) as usize;
+    assert!(hw.word(first + half + 1).0 < duty(0x7F << 8, RNG50K));
+    assert_eq!(buffoper(-1), 3, "the frame keeps playing");
+}
+
+#[test]
+fn a_new_tone_replaces_the_sounding_one() {
+    let _g = lock(true);
+    let hw = Mock::new();
+    tone(Tone::Bell);
+    tick(&hw);
+    hw.advance(100);
+    tone(Tone::Click);
+    hw.advance(1);
+    let first = 101 + GUARD;
+    let peak = duty(TONE_LEVEL as i16, RNG50K);
+    assert_eq!(hw.word(first).0, peak, "the click starts at full level");
+    // After the click's length the bell does not come back.
+    let len = (u64::from(rate50k()) * u64::from(CLICK_MS) / 1000) as usize;
+    assert_eq!(hw.word(first + len + 1).0, RNG50K / 2);
 }

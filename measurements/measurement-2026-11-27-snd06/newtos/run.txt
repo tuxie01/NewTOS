@@ -1,0 +1,7 @@
+psprobe run, side newtos (2026-11-27T16:27:03Z)
+tree      1e5c626b78f7255b0481bdc02fc5cac1dd0b321c 13 dirty paths in kernel tos-api tos-types tosdump/probes
+probes    PSPROBE.PRG 2cd90ada1ac4bf2d5b8ea59a2880ca9c3309589199b17d17922fe412fce50da9 PSPROBE.NAP 3b10707d3fd60a5c670f4ce7739aa470a0f73a5a61dde2f53b990d658241f737
+kernel    54ea681de0a82957a603e23f71d21c0986e638f706af44c27250c5a82375203e target/aarch64-unknown-none-softfloat/release/kernel8.img
+card      2865238f5867a0b3ad22d103a51ac5f4be0bfb9826236a38028d322631f7c354 (tools/mkcard.sh, C:\PSPROBE.NAP, #Z autorun)
+qemu      done
+card      after c60af1d1ed2e93fa616a93d92c2ab68c861042d4fc76cde414d9369507f32f7c (the booted clone)

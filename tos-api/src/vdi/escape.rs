@@ -698,12 +698,14 @@ fn do_bell() {
 }
 
 /// EmuTOS `bell()` (`bios/sound.c:251-254`) calls `bell_hook`, whose default
-/// `do_bell` plays the bell sound only with a YM2149 (`:256-261`). NewTOS
-/// has no audio device and no `bell_hook` system variable, so there is
-/// nothing to sound — the documented absence of the device (decision D4,
-/// `docs/COMPATIBILITY.md`), the same result as EmuTOS without
-/// `CONF_WITH_YM2149`.
-fn bell() {}
+/// `do_bell` installs the bell script with `dosound` (`:256-261`). NewTOS
+/// does the same through the call-level PSG and plays its own bell tone
+/// through the sound backend (TASK/SND06, ADR-012 amendment 2026-11-27;
+/// decision D4, `docs/COMPATIBILITY.md`); a program's `bell_hook` is not
+/// called (ADR-031).
+fn bell() {
+    crate::xbios::psg::bell();
+}
 
 // ── public entry points ────────────────────────────────────────────────
 

@@ -1,0 +1,81 @@
+measurement-2026-11-27-snd06 -- the PSG calls Giaccess/Offgibit/Ongibit/Dosound on the pinned oracle and on NewTOS (TASK/SND06)
+====================================================================================================================
+Developer run (agent a251c51533d55c690), 2026-11-27. The permanent probe tosdump/probes/psprobe.c (new in this
+change set) on the oracle FIRST (STOP-1 of docs/api/xbios/_psg-group.md section 11), then on NewTOS with the SND06
+implementation, then the four retest tables of the handover on NewTOS. Not the tester's acceptance run.
+
+WHY
+  TASK/SND06 option A+E (owner 2026-11-27): the four calls act on a call-level register image with the 50 Hz
+  Dosound interpreter. The chip values EmuTOS does not give (reset values, write return against a later read,
+  kept-bit masks, script register numbers 16..0x7F) are contract only after this probe measured them on the pinned
+  oracle (ADR-012 amendment 2026-11-27, point 1). Round-1 call tables refuse PSG writes, Ongibit/Offgibit and
+  scripts (docs/api/xbios/_psg-group.md section 9), hence a probe.
+  THE ORACLE IS HATARI'S YM2149 MODEL, NOT SILICON (Hatari 2.6.1, --sound off: the model runs, no host audio).
+
+PIN / ORACLE
+  EmuTOS 1a7484aba1bfba23e2c0899e243b6d8177fe41df, ROM tools/oracle/etos512de-1a7484ab.img sha256
+  323c87bbff65096e54a8dc00b474f6924a950ebf25cc9513bd53d495a2d2750c (checked by tools/hatari-oracle.sh), Hatari 2.6.1,
+  tools/oracle/hatari.cfg. Canary (docs/analysis/ORACLE.md section 6) on this tree before the final runs:
+  canary.txt -- "canary tt: OK", "canary falcontc: OK".
+
+TREE
+  Branch snd06 at base 1e5c626b7, worktree /Volumes/Daten/Development/PiRusTOS/.claude/worktrees/agent-a251c51533d55c690
+  (size 7.3G with its target/, du -sh), dirty with the SND06 change set (the "13 dirty paths" of run.txt; the commit
+  that carries this directory is that change set). Scratch and logs:
+  /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a251c51533d55c690 (2.0G, du -sh; run/, logs/).
+  host_clang: Apple clang version 21.0.0 (clang-2100.4.1.1) (host_clang line of newtos/card.img.manifest).
+
+METHOD (method/)
+  run.sh <worktree> <scratch>: tosdump/probes/run-psprobe.sh emutos tt, emutos falcontc, newtos (QEMU raspi4b,
+  -append serial=on, the tree's rpi4 release kernel8.img, card by tools/mkcard.sh with "#Z 01 C:\PSPROBE.NAP@");
+  then cargo xtask tosdump bios on bios-r1, bios-core-r1, xbios-chardev-r1, xbios-system-r1, each against its two
+  pinned references (EMUTOS-1a7484ab-<area>.BIN and -falcontc.BIN). Copies into oracle-tt/, oracle-falcontc/,
+  newtos/, tables/newtos-<table>/.
+  Earlier oracle runs of the same probe (TT twice, Falcon-TC once, scratch, not kept) gave logs byte-identical to
+  oracle-tt/PSPROBE.LOG and oracle-falcontc/PSPROBE.LOG: the timing lines are stable.
+
+GITIGNORED OUTPUTS CITED (sha256)
+  psprobe.c     22a30a25b342fa78f4d2e7d21b16ff9f3118bbfe4d9db9fb1ff3b7e5a5684ccc  (tracked; source of both binaries)
+  PSPROBE.PRG   2cd90ada1ac4bf2d5b8ea59a2880ca9c3309589199b17d17922fe412fce50da9  (tosdump/build, m68k)
+  PSPROBE.NAP   3b10707d3fd60a5c670f4ce7739aa470a0f73a5a61dde2f53b990d658241f737  (tosdump/build, AArch64)
+  kernel8.img   54ea681de0a82957a603e23f71d21c0986e638f706af44c27250c5a82375203e  (rpi4 --release, no features)
+  kernel ELF    29804dd1da99ce7d0db1b984a09d8ad3d7a610af5c25549183e1ef9b7fa80291
+  probe card    2865238f5867a0b3ad22d103a51ac5f4be0bfb9826236a38028d322631f7c354, after the run
+                c60af1d1ed2e93fa616a93d92c2ab68c861042d4fc76cde414d9369507f32f7c (newtos/run.txt); deleted
+  tables        tables/bin.sha256 (BIOS.BIN per table, DUMPBIOS.NAP); the cards per table in tosdump-run.txt
+  Manifests: newtos/card.img.manifest and tables/newtos-*/card.img.manifest; each says, verbatim:
+    optional_missing none
+
+RESULTS
+  1. Oracle (PSPROBE.LOG, both profiles; line ids are the probe's):
+     A01 boot: registers 0-6, 8-13, 15 read 0x00; 7 = 0xC0; 14 = 0xA7 (tt) / 0x27 (falcontc). A02 Dosound(-1) NULL.
+     B00-B15 a write returns the written byte; a later read keeps 0x0F of registers 1, 3, 5, 13, 0x1F of 6, 8, 9, 10,
+       all bits of 0, 2, 4, 7, 11, 12, 15.
+     C01-C05 high byte of data and reg bits 4..6 ignored; without bit 7 nothing is stored.
+     D01-D08 Ongibit ORs, Offgibit ANDs the low byte of port A.
+     E01-E10 BEL with conterm bit 2: Dosound(-1) non-NULL at once, NULL 3 steps later, registers 0-13 =
+       34 00 00 00 00 00 00 fe 10 00 00 00 10 09; with bit 2 clear nothing; a running script is cut off for good.
+     F01-F05 delay n: the next commands n+1 steps later; delay 0 ends the script. F06-F09 0x80/0x81 ramp with
+       8-bit wrap, an unreachable end repeats for ever, sndtmp survives the script, the 0x81 write to register 7 is
+       not masked. F10/F11 script register numbers 0x10, 0x1F, 0x7F change nothing. F12-F15 a script write of
+       register 7 keeps the port bits (mask 0xC0/0x3F). F16/F17 -1 and -2 query, NULL stops and returns the
+       position. F19 0x80000000 is a query on the oracle. F20 the table is read in place.
+     No oracle line contradicts a decided statement of docs/api/xbios/_psg-group.md; the H statements the probe
+     decides are now M there.
+  2. NewTOS (newtos/PSPROBE.LOG) against oracle-falcontc/PSPROBE.LOG: equal line by line except line 58 (F19), the
+     documented O3 difference (NewTOS installs 0x80000000 as a pointer; outside the pools the script ends at once).
+     Against oracle-tt: in addition the lines printing register 14 (A01, C04, D01-D08, E03, F11, Z01): port A bit 7,
+     O6 (_MCH). The bell's tone itself is not measured here (QEMU raspi4b has no sound backend).
+  3. Tables (cases that differ; before = measurements/measurement-2026-11-20-bios21-test runs for bios-r1 and
+     bios-core-r1):
+     bios-r1          tt: 70 87 105 129 178 179 189-194 200-208 211-215 219 220 230-235
+                      falcontc: 70 105 178 179 183 189-194 213 215 218-227 230-235
+                      = before minus 128 (both profiles) and 129 (falcontc); 132 EQUAL as before. No new difference.
+     bios-core-r1     tt: 65 66   falcontc: 65   (= before)
+     xbios-chardev-r1 tt: 31   falcontc: 31 43  (Rsconf, Bconmap; no PSG case)
+     xbios-system-r1  both: 68-76 (NVMaccess; no PSG case)
+     The chardev and system differences are no PSG or bell cases (case lines in tables/newtos-*/tosdiff-*.txt).
+
+NOT DONE HERE (tester / owner)
+  APITEST, QED and TeraDesk start and leave; the full boot / selftest / screendump run; the bell and click tone on
+  the real Pi 4 (owner's ear); the key-click side of the image (no key injection in the probe, part G).
