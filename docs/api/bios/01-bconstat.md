@@ -184,8 +184,14 @@ returns 0" guard is EmuTOS-specific and invisible to normal applications
 
 4. **Vector overwrite is the extension mechanism.** `bconstat_vec` sits at a
    fixed TOS address (`0x51e`); programs install custom drivers by writing
-   the slot. This is contract for m68k binaries (Phase 10); native NewTOS
-   ports use a NewTOS-native registration path.
+   the slot. **Decided 2026-11-27 (BIOS22):** NewTOS serves it as EmuTOS does:
+   the 32 cells of the four tables are in the process's own page 0, hold
+   stubs by default, and a patched cell is called as an EL0 upcall (super state,
+   `x0`/`x1`, result the low 32 bits sign-extended) by the BIOS trap and by the
+   GEMDOS console and device calls, per process (a patch is not seen by another
+   process: a DEVIATIONS row). Spec: `docs/api/bios/_bcon-vec-contract.md`
+   section 9. **Not built yet:** until BIOS22's work item 2 lands, the cells
+   read 0 and a patch is neither called nor warned.
 
 5. **`protect_v` does not catch faults.** A buggy handler crashes inside the
    BIOS call; there is no sandbox.

@@ -135,6 +135,13 @@ slots are swapped on purpose: `/* note that IKBD and MIDI bcostat() are
 swapped! */` (`bios/chardev.c:40`). Applications depend on this. The `bconout`
 and `bconin`/`bconstat` tables are **not** swapped.
 
+**Slot 1 and the ROM addresses:** slot 1 of the four tables is overwritten at boot by
+`init_bconmap` (`bios/serport.c:997-1001`) with the mapped device's entry
+(`bconstat1`... on `tt`, `bconstatB`... on `falcontc`; measured by BIOS21, see
+`_bcon-vec-contract.md` 1.3), so the table above is the state of `chardev_init`
+before that. Which callers pass the slots, the call convention and the NewTOS cell
+contents are in `_bcon-vec-contract.md` sections 2, 3, 9.
+
 Notes on the default handlers (all Atari-hardware / `CONF_*` gated —
 *behaviour reference*, not contract):
 - `char_dummy` / `charout_dummy` → `0L` (`bios/chardev.c:50,55`).
@@ -297,14 +304,14 @@ BIOS/XBIOS calls, not a poke:
 | `etv_timer/critic/term` (`$0400/04/08`) | one cell for every process, `VECTORS[0x100/0x101/0x102]`, carried in every page 0 at `$400/$404/$408` [BIOS07] | `Setexc` (0x05); read in page 0 | `tos-api/src/bios/vectors.rs:90@VECTORS`, `:39@ETV_TIMER` (see `05-setexc.md`) [BIOS13] |
 | `shifty` / `os_kbshift` | IKBD-decoder modifier byte from USB-HID | `host().keyboard_shift_state()` (EL1); `Kbshift` trap **not exposed** | `kernel/src/ikbd.rs`, `host_env.rs:231-233` (see `0b-kbshift.md`) |
 | `membot`/`memtop`/`phystop` | ST-RAM pool extent from the AArch64 memory map | (allocator internal; `Getmpb` vestigial) | `kernel/src/bios/machine/layout.rs` (see `00-getmpb.md`) |
-| `bconstat/in/out/cost_vec[8]` | kernel char-device dispatch, not a poked table | BIOS char calls | `tos-api/src/bios/chardev.rs` (see `_state.md §3`) |
+| `bconstat/in/out/cost_vec[8]` (`$51E`-`$59D`) | **served (owner 2026-11-27, BIOS22):** 32 LONG cells in the process's own page 0, each an executable stub of the shared stub page, one per distinct EmuTOS routine; a patched cell is called as an EL0 upcall (super state) by the BIOS trap and the GEMDOS console/device calls; per process, not global | read/patch in page 0 (super state); BIOS char calls | `tos-api/src/bios/chardev.rs` (see `_bcon-vec-contract.md` section 9 and `_state.md §3`); **not built yet** (BIOS22 work item 2) |
 | `hdv_bpb/rw/mediach/boot` | direct kernel calls into the block layer | `Getbpb`/`Rwabs`/`Mediach` | `tos-api/src/bios/` (see block specs) |
 | `dumpflg` (`0x4ee`) | the WORD in the process's own page 0, seeded `-1` by the loader; `Scrdmp` (and `v_hardcopy` through it) stores `-1`; no VBL dump, no Alt-Help `dumpflg++` | direct read/write at `$4EE` in super state | `tos-api/src/xbios/system.rs:61@scrdmp` (see `../xbios/14-scrdmp.md`) [V34] |
 
 | Atari reference | Pi-4 model today |
 |-----------------|------------------|
 | Program pokes `4*num` / `$4c2` / `$4ba` directly in low RAM | reached by name/call; no address is exposed to EL0 |
-| Overwriting a `bcon*_vec` slot installs a driver | native char-device registration (deferred); table not at a fixed VA |
+| Overwriting a `bcon*_vec` slot installs a driver | decided 2026-11-27 (BIOS22): the cells are at `$51E`-`$59D` of the process's own page 0 and are called as on EmuTOS, per process (`_bcon-vec-contract.md` section 9); **today (before BIOS22 work item 2) the cells read 0 and are not called** |
 | `hz_200` free-running at 200 Hz | free-running at 200 Hz, driven by a real periodic interrupt; readable at its classic address `$4BA` in the process's own low memory |
 
 ### Gaps vs. the contract (Step-2 candidates)
@@ -321,8 +328,11 @@ BIOS/XBIOS calls, not a poke:
   `Scrdmp` re-arms `dumpflg = -1`. Still absent: EmuTOS' two other `dumpflg`
   users, the VBL dump at `dumpflg == 0` (`bios/vectors.S:466-472`, it calls
   `dump_vec`, ADR-031) and Alt-Help's `dumpflg++` (`bios/ikbd.c:595-597`).
-- **char-device vector tables are not poke-installable** — native driver
-  registration is deferred; only the value-level contract is honoured today.
+- **char-device vector tables: not built yet.** Decided 2026-11-27 (BIOS22): served
+  per process, patched cells called by the BIOS trap and the GEMDOS console and
+  device calls, `docs/api/bios/_bcon-vec-contract.md` section 9. Until the
+  developer's work item 2 lands, a program reads 0 from every cell and a patch is
+  neither called nor warned (a gap of ADR-031 rule 1).
 
 ## Cross-references
 
