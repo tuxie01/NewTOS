@@ -63,16 +63,22 @@ Port A bit assignments (reference):
 |----:|----------|----:|----------|
 | 0 | Side 0/1 select | 4 | DTR (RS-232) |
 | 1 | Drive 0 select  | 5 | Parallel-port strobe |
-| 2 | Drive 1 select  | 6 | GPO (reserved) |
-| 3 | RTS (RS-232)    | 7 | GPO (reserved) |
+| 2 | Drive 1 select  | 6 | GPO (`GI_GPO`) |
+| 3 | RTS (RS-232)    | 7 | `GI_SCCPORT`: TT/Mega STe serial-vs-LAN select, Falcon IDE reset |
+
+Names: `include/biosdefs.h:199-206`; bit 7 meaning: `bios/sound.c:54-63`. Bit 4 is also the
+Falcon DSP reset line (`bios/dsp.c:704-719`, mask `0x10`). Source-corrected (SND06): the table
+previously called bit 7 "GPO (reserved)".
 
 ### `Dosound(table)` (0x20) — vector `xbios_vecs[32]`
 
 With `CONF_WITH_YM2149`: if `(LONG)table >= 0` install `table` as the active
 sound script (`sndtable = table`, `snddelay = 0`) and return the previous
-`sndtable`; the script is run by the sound IRQ from the VBL. `table == -1`
-is the query (returns current `sndtable` without changing it); `table ==
-NULL` stops playback. **NewTOS: returns `0`** (no chip; `Dosound(NULL)` is a
+`sndtable`; the script is run by `sndirq`, called from the Timer C handler on every
+4th 200 Hz tick (50 Hz; `bios/vectors.S:499-538`, sieve `0x1111` at `bios/bios.c:463`), not from the VBL
+(source-corrected, SND06). Any negative `table` (`(LONG)table < 0`, not only -1) is the query: it
+returns the current `sndtable` without changing it (`bios/sound.c:148-156`); `table ==
+NULL` is installed (`sndtable = NULL`, `snddelay = 0`) and stops playback. **NewTOS: returns `0`** (no chip; `Dosound(NULL)` is a
 consistent no-op). The script opcode format is a `bios/sound.c` reference,
 not part of the NewTOS contract.
 
@@ -122,6 +128,7 @@ expose PCM playback via the VideoCore audio block at a reserved XBIOS slot.
 
 ## Open points
 
+- Corrected (SND06, `docs/analysis/snd06-psg-calls-2026-11-20.md`): Port A bit 7 meaning, the Dosound timing source (Timer C 50 Hz, not VBL) and the query range (any negative table). The rest of this file was left as it was; the analysis holds the register-level account.
 - Corrected (SPEC07): "`CONF_WITH_YM2149` off / NewTOS profile takes the `#else` branch" (header and *Configuration*): the reference build has it on; NewTOS merely returns the `#else` values because the Pi has no PSG.
 - Cited from the source: the macro default and the linked symbols; inferred: that `make 512` sets no override (`Makefile:561` defines only `-DTARGET_512`; same inference as `_triage.md`).
 - For the lead: no `docs/DEVIATIONS.md` row covers `Giaccess`/`Ongibit`/`Offgibit`/`Dosound` against the oracle (only the ADR-012 amendment, `docs/MEMORY.md`, which names the `_SND` bit).
