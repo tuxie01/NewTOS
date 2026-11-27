@@ -1,6 +1,6 @@
 # SND03 — Sound: hardware probe on the Pi 4 for the PWM jack and the DMA ring (H1-H5)
 
-Status: IMPLEMENTED (2026-11-12) | Priority: P2 | Commit: self | Missing: owner run on the real Pi (H1-H4 numbers, tone heard), docs/hardware/pwm-audio.md update with the measured facts
+Status: DONE (2026-11-27) | Priority: P2 | Commit: e287b2c4f | Receipt: SND03-STATUS-DONE.MD
 
 Type: developer (probe as a debug feature), then a real-Pi run with the owner. Step 0 of [SND01](SND01.md)
 (decisions 2026-11-12: DMA path, jack first). Facts not in any pinned source are measured here, not assumed
