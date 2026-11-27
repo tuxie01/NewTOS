@@ -1,6 +1,6 @@
 # BIOS19 — System variables: per-variable contract table and the `nvmaccess` spec section
 
-Status: OPEN (2026-11-11) | Priority: P3
+Status: OBSOLETE (2026-11-27) | Priority: P3 | Reason: owner 2026-11-27: documentation-only ticket; acceptance met: contract table landed (71d0d925e), every served row has an oracle read case (BIOS21 3b3a27e9e, bios-sysvars-r1.tsv, 54 cases) | Target: BIOS21
 
 Type: research (reading), then docs and measurement. From the inventory snapshot docs/analysis/inventory-2026-11-11.md, gap G17 (T15).
 
@@ -44,3 +44,7 @@ served row (54 cases for 51 rows), frozen references for both oracle profiles, a
 them (`measurements/measurement-2026-11-20-bios21-test/RUNINFO.TXT`). TASK/BIOS20.md is DONE (`cdfb6a823`). With
 that both acceptance lines of this ticket are met; as a ticket without a `fix`/`feat` commit of its own it is
 brought to the owner for closing.
+
+## Status history
+
+- 2026-11-27: set to OBSOLETE by `cargo xtask set-status` (was "Status: OPEN (2026-11-11) | Priority: P3")
