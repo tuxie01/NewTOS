@@ -49,3 +49,18 @@ die funktionen abzudecken die der PI mit sich bringt. Allerdings dokumentiert").
 
 `Midiws` (no MIDI ACIA) and `Ikbdws` (no IKBD ACIA; ADR-031, TASK/XBIOS04.md) stay hardware-bound and get their rows
 in `docs/DEVIATIONS.md` with TASK/SPEC08.md.
+
+## Analysis returned GAPS; owner 2026-11-27: look at MagiC first
+
+The researcher's analysis (`96a8ea579`, file `snd06-psg-calls-2026-11-20.md` under `docs/analysis/` on branch
+`worktree-agent-aa3ad834de44b98ac`, not landed) gives options A-D and eight questions (§9); a renderer needs the
+chip's formulas, which no tree in `references/` holds. Owner 2026-11-27 ("lass uns doch mal Magxsound anschauen
+wie das dort gemacht wird, brauchen wir eine Yamaha emulation ? Das kommt wohl darauf an wie GEM Programme den Ton
+uebergeben"; translated: "let us look at how MagiC does it; do we need a Yamaha emulation? That depends on how GEM
+programs hand over the sound"). Before the options are decided:
+
+- How MagiC implements the four calls, the bell and the key click, in particular in its builds that run on a host
+  without a YM2149 (`references/magicmac`, read only, nothing copied or quoted; ADR-035 points 2 and 3, this ticket
+  names the tree).
+- Which sound interfaces the programs in the trees actually use to hand over sound (PSG calls, DMA sound, bell),
+  so that the need for a chip renderer follows from the programs.
