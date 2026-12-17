@@ -24,3 +24,9 @@ end of the queue.
 
 - `sdk/run-host-tests.sh` green at `main` on a clean build, the cause named with evidence in the receipt;
   `cargo xtask test` green.
+
+## Observation (lead, 2026-12-18)
+
+In a fresh worktree at `44ddc3517` (LIBC-TTY acceptance) `sdk/run-host-tests.sh` gave 33 / 0 / 5: `ldbl-host` and
+`rt-host` were skipped because `libm.a` was not built there, not failed. The failure of 2026-12-17 ran in a tree with
+a built `libm.a`; reproduce in both kinds of tree.
