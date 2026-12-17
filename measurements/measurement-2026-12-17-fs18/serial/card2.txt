@@ -1,0 +1,4 @@
+mkcard: /Volumes/Daten/Development/PiRusTOS/target-agents/agent-ac12d7889c6601411/scratch/cards/f18.img (64 MiB, MBR + FAT16, label FS18PRB)
+hdiutil: WARNING: 'hdiutil attach -nomount ...' is deprecated. Please use 'diskutil image attach --noMount ...' instead.
+
+diskutil: interrupted

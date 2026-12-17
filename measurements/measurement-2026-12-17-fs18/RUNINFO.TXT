@@ -1,0 +1,25 @@
+measurement-2026-12-17-fs18 -- tester acceptance attempt for FS18 (fix 5faf62de5) at main 0ca1da9fb. Verdict PARTIAL.
+Machine: Ingo’s Mac mini; macOS 27.3; Claude Code 2.1.351 (Claude Code); host_clang: Apple clang version 21.0.0 (clang-2100.5.3.3)
+Clone: /Volumes/Daten/Development/PiRusTOS/target-agents/agent-ac12d7889c6601411/wt (detached 0ca1da9fb); scratch /Volumes/Daten/Development/PiRusTOS/target-agents/agent-ac12d7889c6601411/scratch; size 9,7G total.
+
+Why not PASS: file.rs changed after 5faf62de5 (16bfa0046 HW08, 20f87d1d3 FS31, 43b5789a1 FS21, d6ff251ba FS20), so the existing QEMU evidence
+(measurement-2026-10-19-fs18, -fs18-test; both on pre-commit trees) does not cover main. The QEMU observation needs the F18 probe on a FAT16 card at main.
+
+Commands (board / outcome):
+1 cargo xtask test (wt, main)                       host: tos-api failed 1 in vdi_reference case_0167_op005_sub15_vq_curaddress (serial/hosttest-full.txt), run stopped there.
+2 cargo test --no-fail-fast -p tos-api -p tos-types -p xtask   host: 2656 passed / 0 failed / 7 ignored (serial/hosttest-nofailfast.txt). The earlier failure did not reproduce
+  (vdi_reference alone x3: 354/0/5 each). Flaky one-off, out of scope (vdi), reported; not a pass either way. STATUS.md Hosttests baseline not compared (not read in this run).
+3 cargo test -p tos-api --test fs18_frename --test fs18_frename_lfn   host: 12/0/0 and 1/0/0 at main (the tests of 5faf62de5).
+4 cargo xtask build --board rpi4 --release (wt)     rpi4: OK, kernel8.img sha256 b7d15f3d16c914f673f59deea5f72f65d7aa82f5c7ac7c8c7c7748b44993537e (gitignored, scratch/bin/kernel8-main-plain.img).
+5 F18 probe build (method/build-probe.sh)           OK, F18.NCP sha256 9e047577a65e53e9e95aaf4fb72d918c7a62cfee65f840e0533ed414662c79a0.
+6 tools/mkcard.sh via method/card.sh (x2)           FAILED both times: "diskutil: interrupted" -- diskutil partitionDisk (and once diskutil mount) hung with no output in the tester
+  environment; killed after 90-180 s (serial/card2.txt). No card, no QEMU boot, no fsck. Not worked around (no hdiutil/diskutil by hand, sandbox not overridden).
+  An earlier attempt used the old run's method/mkcard.sh (hand hdiutil/diskutil, not a project tool); discarded, its copy removed from method/.
+Not built: qemu-virt kernel (the scope's QEMU case is raspi4b with C:); clippy not run.
+Reproduce the failure: bash measurements/measurement-2026-12-17-fs18/method/card.sh <dir with F18.NCP> <img>   (needs working diskutil; then method/run-probe.sh main on|strict|off with env.sh S=...).
+
+Drove: host tests, rpi4 release build. Could not verify: QEMU raspi4b F18 probe (fails=0, fsck rc=0) at main; no screendumps.
+Real-Pi4-only: none added (owner 2026-11-12: Pi adds no observation).
+Out-of-scope observations: vdi_reference case_0167 vq_curaddress failed once in a full run (intout 1/5 vs 5/13), passed 4 further runs.
+Manifests: no image booted, none to cite; optional_missing: n/a.
+Gitignored outputs: see sha256 above; kernel and F18.NCP under target-agents/agent-ac12d7889c6601411/scratch.
