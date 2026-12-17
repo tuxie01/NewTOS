@@ -1,0 +1,21 @@
+building APITEST.NCP via sdk/libc/build-libc.sh
+  src = /Volumes/Daten/Development/PiRusTOS/target-agents/agent-adbf6be44a3d78d8a/wt/sdk/apps/apitest/apitest.c
+  out = ../card/APITEST.NCP
+
+clang : Apple clang version 21.0.0 (clang-2100.5.3.3)
+ar    : /opt/homebrew/opt/llvm/bin/llvm-ar
+lld   : /Users/ingouhlemann/.rustup/toolchains/nightly-2026-04-15-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/rust-lld
+
+compiled OK=627  skipped=4  (of 631)
+skipped (did not compile for AArch64/LP64):
+    gmp/support.c
+    mintlib/crtinit.c
+    mintlib/syscall.c
+    tz/dumpstate.c
+failures match libc/expected-failures.txt: 4 today, 4 recorded, 0 new
+archived -> /Volumes/Daten/Development/PiRusTOS/target-agents/agent-adbf6be44a3d78d8a/wt/sdk/libc/libc.a (1305954 bytes)
+
+LINK OK -> ../card/APITEST.NCP (161040 bytes)
+  Type: SharedObject (0x3)
+  Machine: EM_AARCH64 (0xB7)
+  Entry: 0x1000

@@ -1,0 +1,8 @@
+mkcard: ../card/api.img (64 MiB, MBR + FAT16, label NTCARD)
+hdiutil: WARNING: 'hdiutil attach -nomount ...' is deprecated. Please use 'diskutil image attach --noMount ...' instead.
+  + C:\APITEST.NCP <- ../card/APITEST.NCP
+  + C:\PTERMCH.NCP <- ../card/PTERMCH.NCP
+  + C:\NEWDESK.INF <- ../card/api.inf
+hdiutil: WARNING: 'hdiutil detach ...' is deprecated. Please use 'diskutil eject ...' instead.
+done: ../card/api.img
+manifest: ../card/api.img.manifest (3 files; copy it into the measurement run, RUNINFO.TXT cites it)

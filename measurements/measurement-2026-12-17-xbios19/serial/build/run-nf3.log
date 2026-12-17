@@ -1,0 +1,15 @@
+qemu-system-aarch64: terminating on signal 15 from pid 35126 (<unknown process>)
+BKPROBE TASK/XBIOS19
+P1 Keytbl(-1,-1,-1) ret=00000768 hi=00000000
+P1 Bioskeys() ret=000009a0 hi=00000000
+P1 c_nonnull=1 b_nonnull=1 b_ne_c=1
+P2 b2_eq_b=1 after_keytbl_eq_b=1 keytbl_eq_c=1
+P3 b ptrs_nonnull=111111 dead_null=1 features=0000
+P4 c'_eq_c=1 fields_eq_b=111111 dead_eq=1 features_eq=1
+P5 b crc norm=32c7513b shft=c73c5dda caps=47f5e93a
+P5 b alt len=0,0,0 crc=00000000,00000000,00000000
+P5 c'_bytes_eq_b=1
+P6 Keytbl(my) eq_c=1 b_norm_eq_n0=1 b_shft_eq_s0=1 b_caps_eq_c0=1 b_bytes_unchanged=1
+P6 c_norm_is_my=1 c_shft_is_my=1 c_caps_is_my=1 c_alt_eq_b=111 b_ne_c=1
+P7 b2_eq_b=1 c'_eq_c=1 fields_eq_b=111111 not_my=1 c'_bytes_eq_b=1
+end

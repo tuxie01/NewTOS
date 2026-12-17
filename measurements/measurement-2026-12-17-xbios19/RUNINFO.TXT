@@ -1,0 +1,67 @@
+RUNINFO -- tester run for XBIOS19 (Bioskeys returns a separate read-only default keytbl), 2026-12-17
+
+SCOPE   Branch xbios19 at c8fa9ccc0 (base main 870b7d273): Bioskeys returns the default struct keytbl in page 0 at 0x9A0,
+        Keytbl's struct points at the default tables until a program installs one, new permanent probe tosdump/probes/bkprobe.c (P1-P7).
+MACHINE Ingo’s Mac mini, macOS 27.3, Claude Code 2.1.351 (Claude Code)
+TREES   own detached worktrees (never the developer's, never the main tree): target-agents/agent-adbf6be44a3d78d8a/wt (c8fa9ccc0), target-agents/agent-adbf6be44a3d78d8a/wtmain (870b7d273, negative control).
+        Scratch dir target-agents/agent-adbf6be44a3d78d8a, size 9.5G (du -sh) at the end of the run; removed by accept/scratch-clean.
+HOST    host_clang Apple clang version 21.0.0 (clang-2100.5.3.3) (manifest line)
+
+COMMANDS (board / outcome)
+ 1. cargo xtask build --board rpi4 ; --board qemu-virt (wt, debug)                          rpi4 OK rc=0, qemu-virt OK rc=0 (kernel recompiled)  serial/build/build-{rpi4,virt}.log
+ 2. cargo xtask test (wt, full)                                                           exit 0: 2656 passed / 0 failed / 7 ignored, no SKIPPED line (baseline xbios16 test run 2656/0/7)   serial/build/test.log
+ 3. cargo xtask build --board rpi4 --release --features bios-arg-trace (wt and wtmain)    OK both   serial/build/build-{fix,main}-rel*.log
+ 4. make -C tosdump bkprobe-m68k bkprobe-newtos (wt)                                       OK, 0 undefined symbols
+ 5. tosdump/probes/run-bkprobe.sh emutos tt|falcontc <out>                                 oracle tt, falcontc   serial/probe/emutos-*
+ 6. tosdump/probes/run-bkprobe.sh newtos <out> <kernel>   x3 with the fix kernel, x1 with main 870b7d273 kernel (negative control)   raspi4b   serial/probe/newtos-fix{1,2,3}, newtos-main
+ 7. cargo xtask tosdump bios xbios-chardev-r1.tsv / bios-sysvars-r1.tsv, both frozen references (tt, falcontc), on wt and on wtmain   raspi4b, all exit 0   serial/tables/ ; method/run-tables.sh
+ 8. APITEST (card by tools/mkcard.sh with APITEST.NCP + PTERMCH.NCP built by sdk/apps/apitest/build-apitest.sh and sdk/build.sh), fix kernel: serial=on, memprot=off, memprot=strict; main kernel: serial=on   raspi4b   serial/apitest ; method/runapi2.sh
+ 9. Keytbl-using program: (a) the desktop NEWDESK (calls Keytbl(-1,-1,-1) at start, programs/desktop/src/main.rs:1414) boots in step 10; (b) layout switch: card with "#K de" in NEWDESK.INF + BKPROBE autorun, fix trace kernel   raspi4b   serial/probe/newtos-kde-*; method/k.inf
+10. cargo xtask run --headless --board qemu-virt ; --board rpi4 (wt, debug, ~150 s each, killed)   both "[desk] desktop up (0 drives)", 0 EXC/PANIC/exception lines   serial/boot/
+11. cargo xtask doc-check on docs/api/xbios/18-bioskeys.md, 10-keytbl.md, TASK/XBIOS19.md: 0 failures. Adding docs/COMPATIBILITY.md: 6 failures, all "missing" cites into vendored sdk sources my worktree lacks (same as XBIOS16 run); not from this change. cargo xtask deps --check-mapping: 2007 rows, all resolve.
+12. clippy: -p tos-api --all-targets 118 = 118 (wt = wtmain); -p kernel --no-default-features --features board-rpi4 196 = 196, board-qemu-virt 196 = 196 (warning lines, wt vs wtmain). (A first wtmain qemu-virt count of 74 was my setup: programs not yet built for that board, build error; redone after cargo xtask build.)
+
+RESULTS
+ Probe (BKPROBE.LOG, CR line ends stripped):
+  - tt and falcontc logs byte-identical, sha256 68709c44201290cccb6c93f0c63698a73a0353ab339826695e557043f772c7cf.
+  - NewTOS fix run 1, 2, 3 byte-identical, sha256 666f536ae98f0684022238840595cd312eec32cd523f00026bb076aa75b91e63.
+  - oracle tt vs NewTOS fix: the only differing lines are the two raw returns "P1 Keytbl(-1,-1,-1) ret=" (000040ae vs 00000768) and "P1 Bioskeys() ret=" (00e06e8c vs 000009a0) (the ret= address lines the acceptance excludes). All relation lines P1-P7 and all CRC lines (P5: norm=32c7513b shft=c73c5dda caps=47f5e93a, alt len 0,0,0) equal.
+  - Negative control, kernel of main 870b7d273: differs from the oracle in P1 b_ne_c=0 (Bioskeys == Keytbl) and in P6 b_norm_eq_n0=0 b_shft_eq_s0=0 b_caps_eq_c0=0 b_bytes_unchanged=0 b_ne_c=0: the probe sees the old defect. Fix removes it.
+  - Input trace check (bios-arg-trace, BOOT-SERIAL.txt of the three fix runs): 10 [biostrace] lines each, identical sequence across the runs (hash of normalised lines equal): Keytbl(-1,-1,-1), Bioskeys, Bioskeys, Keytbl(-1x3), Bioskeys, Keytbl(-1x3), Keytbl(probe tables p1,p2,p3), Keytbl(-1x3), Bioskeys, Keytbl(-1x3), i.e. the probe's calls with their arguments as the probe source issues them; returns Keytbl 0x768, Bioskeys 0x9a0 (main: Bioskeys 0x768). Checked by reading the lines, no script.
+  - Layout switch: card with "#K de": BKPROBE.LOG differs from the US card only in P5 (default struct carries the German tables: norm=f269a940 shft=ad90e084 caps=41dc3e75, alt len 6,6,6); all relation lines equal. So Bioskeys' default struct follows the boot layout selection, Keytbl keeps working. (Oracle comparison for de not run: the oracle ROM comparison is by relation.)
+ Tables (wt vs wtmain, both references): xbios-chardev-r1 tt 0/23 differ, falcontc 2/23 differ on both trees; tosdiff texts identical (diff, paths stripped). bios-sysvars-r1 0/54 on tt and falcontc on both trees. No new difference.
+ APITEST: fix kernel serial=on, memprot=off, memprot=strict: TOTAL 110 / 0 / 6 each; main kernel 110 / 0 / 6. The 2 "EXC/PANIC/hook" hits per run are the two deliberate "[hook] warning" lines (IKBD command bytes, vector 0x20); 0 EXC/PANIC. Kernels: the release kernels of wt/wtmain at that moment (plain, without bios-arg-trace: the tosdump step rebuilt target/.../release): fix ad7d710cc027ede3b02f9ab217f3efdbb4fada23bf79fda91a1e384cf4e77ada (read after the runs, before the trace rebuild), main ac38332fd3e820b91abd6560196b0102e7eddd1c3ea29a47990a3fd027dd6d65.
+ Host tests 2656/0/7 (baseline 2656/0/7). Both boards build and boot, 0 exceptions.
+
+FAILURES none.
+
+DROVE: probe on oracle tt+falcontc and NewTOS raspi4b (x3) + negative control; both tables vs both frozen refs, branch vs main; APITEST x3 modes; layout #K de; desktop boot of both boards (desktop is the Keytbl user, no other card program calls Keytbl/Bioskeys: grep of programs/ shows desktop and newtos-gem wrapper only); builds; host tests; clippy; doc-check; mapping check.
+COULD NOT VERIFY: Keytbl effect on real key strokes (no input on raspi4b; qemu-virt has input but no interactive run was made: translation after Bioskeys is unchanged code per the receipt); no screendump needed (no rendering change).
+REAL-PI4-ONLY: none specific (software tables); desktop keyboard behaviour with the new default area on silicon is part of the general real-Pi gate (1 item, listed for completeness).
+OUT-OF-SCOPE OBSERVATIONS
+ - Developer's note repeated: kernel/src/selftest_sleepwake_switch.rs (unwired) uses page-0 VAs 0x800-0x9C0, overlapping the Keytbl areas; stale since MEM12.
+ - cargo xtask tosdump rebuilds target/.../release/kernel8.img (plain), overwriting a kernel built beforehand with bios-arg-trace in the same tree: a kernel to be kept must be copied out first.
+
+MANIFESTS (booted images) -- copies in serial/probe/*/card.img.manifest, method/*.manifest
+ probe cards (fix1-3, main): optional_missing none ; host_clang Apple clang version 21.0.0 (clang-2100.5.3.3)
+ api card (method/api.img.manifest): optional_missing none
+ #K de card (method/k.img.manifest): optional_missing none
+ tables cards (serial/tables/*/card.img.manifest): see files
+
+GITIGNORED OUTPUTS (path under target-agents/agent-adbf6be44a3d78d8a, sha256)
+ wt/target/aarch64-unknown-none-softfloat/release/kernel8.img (fix, bios-arg-trace, copy kernel-fix-trace.img)  21c7c4d4c77955bd92db9a6626eb6d9e08421dd868b580a1a8ea4640225ccbeb
+ main bios-arg-trace kernel used in probe run newtos-main (since overwritten)                                    ea554d9a466651b318eb961c6fc609d1af6c8d1c6dc57bdf05c3c3bb56182f11
+ wt/tosdump/build/BKPROBE.NAP 4f84c3eb...163107c (146840 B) ; BKPROBE.PRG bd2c99a4415570469c4538330daab08a156b35c47f6ba07a2658bd118818a2f7
+ card/APITEST.NCP 9c5bf4f2fa65960975dc357c3b6cbb65bc1da05f98c9a2883b06b40f4e6ce7a9 ; card/PTERMCH.NCP 30fa331eb3a5a5355664a3f6c7c4c1b8c68d9e1c642281db0a18c11acb64194e
+ card/api.img 150f71e8ce436ad3dad392129609786eff88623bd6ffeaf0546c6790780cd9d4 ; card/k.img d5e54baedbd5f89e6041dd26b75a8c2a4b17b073d96eb4f7b9f0e7b9b843fd3c
+ (4 MiB-class card images are 64 MiB each; not kept in the run dir.)
+
+REPRODUCE: make -C tosdump bkprobe-m68k bkprobe-newtos ; tosdump/probes/run-bkprobe.sh emutos tt <out> ; ... falcontc ; ... newtos <out> <kernel8.img from cargo xtask build --board rpi4 --release --features bios-arg-trace>; compare grep -v 'ret=' of the BKPROBE.LOG files.
+
+VERDICT PER ACCEPTANCE LINE
+ - bkprobe relation and CRC lines equal on tt, falcontc and NewTOS (ret= lines excluded): PASS (also reproducible x3, negative control fails as expected)
+ - no new difference in xbios-chardev-r1 and bios-sysvars-r1: PASS
+ - APITEST unchanged 110/0/6: PASS
+ - host tests green 2656/0/7: PASS
+ - doc-check 0 failures on the ticket docs: PASS (COMPATIBILITY.md: only missing-vendor-tree cites of my worktree)
+OVERALL: PASS

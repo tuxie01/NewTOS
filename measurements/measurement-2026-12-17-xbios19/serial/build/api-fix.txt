@@ -1,0 +1,12 @@
+qemu-system-aarch64: terminating on signal 15 from pid 61483 (<unknown process>)
+== fix-serialon [serial=on]
+TOTAL      110   0     6     
+EXC/PANIC/hook: 2
+qemu-system-aarch64: terminating on signal 15 from pid 61776 (<unknown process>)
+== fix-serialonmemprotoff [serial=on memprot=off]
+TOTAL      110   0     6     
+EXC/PANIC/hook: 2
+qemu-system-aarch64: terminating on signal 15 from pid 61478 (<unknown process>)
+== fix-serialonmemprotstrict [serial=on memprot=strict]
+TOTAL      110   0     6     
+EXC/PANIC/hook: 2

@@ -1,0 +1,4 @@
+qemu-system-aarch64: terminating on signal 15 from pid 62671 (<unknown process>)
+== main-def [serial=on]
+TOTAL      110   0     6     
+EXC/PANIC/hook: 2

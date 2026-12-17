@@ -1,0 +1,12 @@
+/opt/cross-mint/bin/m68k-atari-mint-gcc -O2 -Wall -Wextra -Werror probes/bkprobe.c -o build/BKPROBE.PRG
+   text	   data	    bss	    dec	    hex	filename
+ 103452	   1584	   8440	 113476	  1bb44	build/BKPROBE.PRG
+./build-bkprobe-newtos.sh build/BKPROBE.NAP
+libc.a absent -- running build-libc.sh first…
+clang : Apple clang version 21.0.0 (clang-2100.5.3.3)
+lld   : /Users/ingouhlemann/.rustup/toolchains/nightly-2026-04-15-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/rust-lld
+
+  CC  probes/bkprobe.c
+
+LINK OK -> build/BKPROBE.NAP (146840 bytes)
+undefined symbols in the final image (goal 0): 0
