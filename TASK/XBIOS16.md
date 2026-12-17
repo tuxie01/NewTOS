@@ -58,6 +58,20 @@ code, no TOS-visible caller) are unmapped. `initmous` is no node of `docs/analys
 - Retest: probe `hkprobe` (Parts M and the new part), `xbios-system-r1.tsv`, `xbios-chardev-r1.tsv`, `bios-r1.tsv`;
   `mapping.tsv` rows for `jdisint`, `jenabint` (today class design) and `initmous`.
 
+## Owner decisions 2026-12-17 (`Initmous`)
+
+On the two open points of `docs/api/xbios/00-initmous.md` (branch `xbios16`, `d1ed4d731`), the owner followed both
+recommendations ("ja für beides"):
+
+1. **The `d0` residue is modelled:** `Initmous` returns `2` on every path where EmuTOS sends at least one IKBD byte
+   (type 0; types 1, 2, 4 with `param != NULL`) and `0` where it sends none, as measured on the oracle (I02-I05r). The
+   other status bits a real ACIA could leave are not contract.
+2. **`mousevec` becomes `just_rts` on type 0 and on an invalid type** (e.g. 3), as `bios/mouse.c:118-120`; the cell
+   gets the same stub the slot holds by default. ADR-031 is unchanged: the handler a program installs is still not
+   called.
+
+The spec's open points record these decisions in the developer's step 2 (spec correction to EmuTOS, then code).
+
 ## Status history
 
 - 2026-11-27: reopened (was "Status: PARKED (2026-11-11) | Priority: P3 | Reason: owner pre-start check 2026-10-31: no program calls Jdisint/Jenabint/Mfpint | Reopen: a program calls one of them"): owner 2026-11-20 (TASK/BIOS23.md queue order) and 2026-11-27: started
