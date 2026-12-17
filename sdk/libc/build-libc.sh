@@ -130,6 +130,21 @@ CLIENT="${1:-$LIBC/tests/libtest.c}"
 BUILD="$LIBC/build"
 OUT="${2:-$BUILD/$(basename "${CLIENT%.c}").NCP}"
 OBJ="$BUILD/obj"
+# The build directory and the mintlib tree must be this tree's own. A worktree
+# whose sdk/libc/build (or sdk/libc/mintlib) is a symlink into another tree
+# would write its build record (compile-commands.txt, obj/) into that tree
+# while libc.a goes into this one: the other tree's libc.a and its record then
+# no longer belong together, and tests/ldbl-host.sh finds no compile command
+# for any libc member there (TASK/SDK09). Refuse instead of writing through.
+for d in "$BUILD" "$TOP"; do
+  [ -e "$d" ] || [ -L "$d" ] || continue
+  want="$(cd -P "$LIBC" && pwd)/$(basename "$d")"
+  got="$(cd -P "$d" 2>/dev/null && pwd)"
+  [ "$got" = "$want" ] || {
+    echo "error: $d resolves to ${got:-a missing directory}, not to $want;" >&2
+    echo "       build-libc.sh would write into another tree. Remove the link and rerun." >&2
+    exit 1; }
+done
 mkdir -p "$OBJ"
 
 # Shared failure bookkeeping (lib_check_failures) -- see sdk/lib-stale.sh.

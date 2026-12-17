@@ -105,6 +105,14 @@ CRT_FLAGS=(-target aarch64-unknown-none-elf -ffreestanding -nostdlib -O2 -fPIE -
 OL_FLAGS=(-target aarch64-unknown-none-elf -ffreestanding -nostdlib -O2 -fPIE -fno-builtin -nostdinc
           -std=c99 -fno-strict-aliasing -D__BSD_VISIBLE
           -I"$OL_TOP" -I"$OL_TOP/include" -I"$OL_TOP/aarch64" -I"$OL_TOP/src" -I"$OL_TOP/ld128" -I"$MINT" -isystem "$RES")
+# The record must be this tree's: a build in another tree that wrote through a
+# symlinked sdk/libc/build leaves one whose objects name that tree, and no
+# libc member can be rebuilt from it (TASK/SDK09). Said once, before the
+# per-member lines it causes.
+grep -qF -- "-o $SDK/libc/build/obj/" "$CMDS" || {
+  other=$(grep -o -- ' -o [^ ]*/libc/build/obj/' "$CMDS" | head -1 | sed 's/^ -o //; s|/libc/build/obj/$||')
+  echo "FAIL: $CMDS is not this tree's build record (its objects go to ${other:-nowhere}/libc/build/obj); rerun sdk/libc/build-libc.sh"
+  fail=1; }
 mkdir -p "$WORK/ship" "$WORK/same" "$WORK/x18"
 nsame=0; nident=0; ndiff=0; nmem=0; probe=
 while IFS= read -r am; do
