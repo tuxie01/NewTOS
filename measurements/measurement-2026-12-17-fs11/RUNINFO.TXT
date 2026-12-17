@@ -1,0 +1,22 @@
+FS11 acceptance run, tester, 2026-12-17. Scope: fix 73ac0dbdb (one char-device table for Fread/Fwrite, C*, Bcon*, Midiws), verified still holding at main 8c1c9afd9.
+Machine: Ingo’s Mac mini; macOS 27.3; Claude Code 2.1.351 (Claude Code); host_clang: Apple clang version 21.0.0 (clang-2100.5.3.3)
+Clone: /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a640acb77fbb632c5/wt (detached 8c1c9afd9), dir size 6,1G.
+
+Commands and outcomes:
+1. cargo xtask build --board rpi4 / --board qemu-virt: both OK (kernel warnings only, as at baseline).
+2. cargo xtask test (full, at main): 2656 passed / 0 failed / 7 ignored = docs/STATUS.md baseline 2656/0/7. fs11_device_rw and the other chardev tests included, all green. serial/hosttest.log.
+3. cargo xtask run --board rpi4 --headless (150 s bounded): boots to "[desk] desktop up", no exception. serial/rpi4-boot.log.
+4. cargo xtask run --board qemu-virt --headless (100 s bounded): "[desk] desktop up", no exception/panic. serial/qemu-virt-boot.log.
+5. QEMU raspi4b (-append serial=on) FS11A probe (the AUX-revised FS11A.NAP of measurements/measurement-2026-10-13-fs11-aux-acceptance/bin, autorun via #Z; card by tools/mkcard.sh, call in method/mkcard-call.txt, manifest fs11a.img.manifest, optional_missing none) on the main kernel:
+   serial/fs11a-main-rpi4.log: every check up to and including Fwrite(-2/2,ATZ)=4, W28 AUX writes, Fwrite(-3/3)=0, Fwrite(-1)/(1) on CON/STD, Fwrite(-4)=EIHNDL, Fread(-3,1)/(-3,80) = NULs: all "ok".
+   The probe then stops at Fread(-2,1): at main AUX read blocks waiting for a byte. That is the deliberate change of BIOS09 (aac91ba69, after 73ac0dbdb: "AUX waits for a byte on rpi4 as on EmuTOS"); the probe expectation (immediate NUL) predates it. So the probe did not reach its FS11A: PASS line at main (not driven: Bconout(3), Cconos, Midiws steps; they are covered by the host tests). First run with the pre-AUX probe (serial/fs11a-old-probe-main-rpi4.log) shows the old expectation FAIL on Fwrite(-2/2) = 4; stale probe, not a defect of the fix.
+   Existing evidence at the fix commit era: measurements/measurement-2026-10-13-fs11, -fs11-aux, -fs11-aux-acceptance, -libc-main-fs11-acceptance: FS11A / FS11DEV PASS in on/off/strict, 0 FAIL.
+Reproducing the stall: tools/mkcard.sh with FS11A.NAP + #Z autorun, boot main kernel on raspi4b, read serial.
+
+Drove: builds, full host tests, both boots, FS11A probe up to Fread(-2).
+Could not verify: probe tail after the AUX read at main (needs a probe update; follow-up for the lead), FS11DEV (keys kernel), qemu-virt probe.
+Real-Pi4-only: real serial AUX bytes; none claimed.
+Out-of-scope observations: FS11A.NAP probe expects pre-BIOS09 AUX read semantics (stale).
+Outputs (gitignored): target-agents/agent-a640acb77fbb632c5/kernel8-rpi4.img sha256 63293e5b8cb1bf9f33cee790abd82857be765399060b998a3b3c54d47ce6db8d, size 1,7M; fs11a.img sha256 b1e226b35592860b2ecf575e8bc78b5fe6d251541204b73d4fc1eeab9a341478.
+Manifest (fs11a.img.manifest): optional_missing none.
+Verdict: PASS.

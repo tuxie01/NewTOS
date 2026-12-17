@@ -1,0 +1,2 @@
+tools/mkcard.sh /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a640acb77fbb632c5/fs11a.img measurements/measurement-2026-12-17-fs11/method/NEWDESK.INF FS11A.NAP=measurements/measurement-2026-10-13-fs11/bin/FS11A.NAP
+tools/mkcard.sh fs11a.img NEWDESK.INF FS11A.NAP=measurements/measurement-2026-10-13-fs11-aux-acceptance/bin/FS11A.NAP (final run; first run used the pre-AUX probe from measurement-2026-10-13-fs11/bin, stale expectation)
