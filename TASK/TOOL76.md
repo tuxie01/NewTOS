@@ -1,6 +1,6 @@
 # TOOL76 — `tools/mkcard.sh` builds the card without `hdiutil` and `diskutil`
 
-Status: OPEN (2026-12-17) | Priority: P1
+Status: IMPLEMENTED (2026-12-17) | Priority: P1 | Commit: self | Missing: tester acceptance (traced run, QEMU raspi4b #Z boot, fsck_msdos -n, manifest against the FS11 run, probe runners, cargo xtask test)
 
 Type: developer (host tool), then tester. Spec: n/a, host tool. Owner decision 2026-12-17: ahead of the remaining
 formal acceptances, which need QEMU cards.
@@ -8,7 +8,7 @@ formal acceptances, which need QEMU cards.
 ## Facts
 
 - In its plain mode `tools/mkcard.sh` creates each card with `hdiutil attach`, `diskutil partitionDisk`,
-  `diskutil mount`, a copy, `diskutil unmount` and `hdiutil detach` (`tools/mkcard.sh:224-248@partitionDisk`). That goes through
+  `diskutil mount`, a copy, `diskutil unmount` and `hdiutil detach` (lines 224-248 of `tools/mkcard.sh` at 7e1e1df54, the `partitionDisk` call; replaced by this ticket). That goes through
   the macOS disk management.
 - On 2026-12-17 the FS18 acceptance stalled three times at `diskutil partitionDisk`; macOS asked the owner for an
   administrator password (`measurements/measurement-2026-12-17-fs18/RUNINFO.TXT`). The same script ran without a

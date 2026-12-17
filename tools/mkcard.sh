@@ -17,7 +17,7 @@
 #
 #   Environment (all optional; a run states the ones it sets in its call):
 #     MKCARD_LABEL     FAT volume label, at most 11 characters (default NTCARD)
-#     MKCARD_SIZE_MIB  card size in MiB (default 64)
+#     MKCARD_SIZE_MIB  card size in MiB, 17..2031 in plain mode (default 64)
 #     MKCARD_DIRS      empty folders to create on C:\, space-separated
 #                      (default: none)
 #     MKCARD_STAMP     FAT time stamp of every copied file, `touch -t` form
@@ -45,17 +45,35 @@
 # SD_* switches (those belong to tools/make-sd-image.sh), so its manifest says
 # `switch n/a`; it has no optional parts, so `optional_missing none`.
 #
-# The whole card is built on the system disk, in a fresh `mktemp -d`
-# directory under $TMPDIR (TASK/TOOL67): the image is created, attached with
-# hdiutil as a user-owned raw device, its partition mounted on a private
-# mount point in that directory (never under /Volumes/<label>), filled,
-# unmounted and detached there, and its manifest written there. As the last
-# step the finished image and its manifest move to <image> and
-# <image>.manifest; nothing is written to <image>'s directory before. The
-# reason: diskutil refuses a mount point on the external data volume
-# /Volumes/Daten, where the workers' scratch lies (TOOL46). The cleanup trap
-# unmounts, detaches and removes the temporary directory on success and on
-# any failure. QEMU images only -- never a real card.
+# The card is written by mtools alone (mformat, mmd, mcopy; TASK/TOOL76): no
+# disk image is attached, nothing is mounted, the macOS disk management is not
+# involved, so no step can ask for an administrator password. It is built in
+# a fresh `mktemp -d` directory beside <image> (the earlier detour over the
+# system disk, TASK/TOOL67, existed only for a mount point and is gone): the
+# image, a staging copy of exactly the files written (the manifest's `file`
+# lines come from it, as in tools/mktestdisk.sh) and the manifest. As the last
+# step image and manifest are renamed to <image> and <image>.manifest; nothing
+# named <image> is written before. The trap removes the temporary directory
+# on success and on any failure. QEMU images only -- never a real card.
+#
+# The plain card: an MBR with one primary partition, entry 1, not active,
+# from LBA 63 to the end of the last whole cylinder of 16 heads x 63 sectors
+# (CHS in the entry for that geometry), type 0x06 (0x04 below 32 MiB), no
+# boot code, signature 0x55 0xAA. The partition is FAT16 written by mformat:
+# 512-byte sectors, 512 root entries, cluster size 4 sectors, doubled until
+# the partition has fewer than 65000 clusters (at most 64 sectors), hidden
+# sectors 63, volume serial 4E54-4344, label MKCARD_LABEL. At the 64 MiB
+# default this is the geometry of the earlier cards and of
+# tools/mktestdisk.sh: 130977 sectors, 4 sectors per cluster, 2 FATs of 128
+# sectors, 32672 clusters. Hermetic as tools/mktestdisk.sh (MTOOLSRC=/dev/null,
+# TZ=UTC, SOURCE_DATE_EPOCH = MKCARD_STAMP): folders and the label carry
+# MKCARD_STAMP, files MKCARD_STAMP or their own stamp, and the same inputs
+# give the same image bytes (with the same mtools version, whose name
+# mformat writes into the boot sector). Names follow mtools: an 8.3 name in
+# lower case gets the upper-case short name, a longer one a short `~1` name
+# plus a long-name entry. MKCARD_SIZE_MIB from 17 to 2031: at least 16 MiB
+# in the partition (as D: of the test-disk mode, far above the 4085 clusters
+# FAT16 needs), at most 65000 clusters of 64 sectors.
 #
 # Test-disk mode (MKCARD_TESTDISK; TASK/TOOL07): the card for disk cases on
 # NewTOS. The test partition is the oracle's test image (profile disk,
@@ -102,28 +120,50 @@ for spec in "$@"; do
   esac
   [ -f "$s" ] || { echo "mkcard: host file $s (for C:\\$d) not found" >&2; bad=$((bad + 1)); }
 done
-case "$SIZE_MB" in ''|*[!0-9]*) echo "mkcard: MKCARD_SIZE_MIB '$SIZE_MB' is not a number" >&2; bad=$((bad + 1)) ;; esac
-if [ -n "$TESTDISK" ]; then
-  if [ ! -f "$TESTDISK" ]; then
-    echo "mkcard: MKCARD_TESTDISK $TESTDISK not found" >&2; bad=$((bad + 1))
-  else
-    for t in mformat mcopy mmd; do
-      command -v "$t" >/dev/null || { echo "mkcard: $t (mtools) not found, MKCARD_TESTDISK needs it" >&2; bad=$((bad + 1)); }
-    done
-  fi
+case "$SIZE_MB" in
+  ''|*[!0-9]*) echo "mkcard: MKCARD_SIZE_MIB '$SIZE_MB' is not a number" >&2; bad=$((bad + 1)) ;;
+  *) if [ -z "$TESTDISK" ] && { [ "$SIZE_MB" -lt 17 ] || [ "$SIZE_MB" -gt 2031 ]; }; then
+       echo "mkcard: MKCARD_SIZE_MIB $SIZE_MB is outside 17..2031, the FAT16 sizes of this card (see the header)" >&2
+       bad=$((bad + 1))
+     fi ;;
+esac
+if [ -n "$TESTDISK" ] && [ ! -f "$TESTDISK" ]; then
+  echo "mkcard: MKCARD_TESTDISK $TESTDISK not found" >&2; bad=$((bad + 1))
 fi
+for t in mformat mcopy mmd; do
+  command -v "$t" >/dev/null || { echo "mkcard: $t (mtools) not found" >&2; bad=$((bad + 1)); }
+done
 [ -d "$(dirname "$IMG")" ] || { echo "mkcard: directory of $IMG not found" >&2; bad=$((bad + 1)); }
 if [ "$bad" -ne 0 ]; then
   echo "mkcard: $bad problem(s); no image written" >&2
   exit 1
 fi
 
-# The build directory on the system disk (see the header) and the image in
-# it; MANIFEST is the caller's <image>.manifest.
+# The build directory beside <image> (see the header) and the image in it;
+# MANIFEST is the caller's <image>.manifest. On a failure the trap deletes
+# <image> and its manifest too, so a manifest always belongs to its image.
 MANIFEST="${IMG}.manifest"
-WORK=$(mktemp -d "${TMPDIR:-/tmp}/mkcard.XXXXXX")
+WORK=$(mktemp -d "$(dirname "$IMG")/.mkcard.XXXXXX")
 BIMG="$WORK/$(basename "$IMG")"
-trap 'rm -rf "$WORK"' EXIT
+STAGE="$WORK/stage"
+trap 'rc=$?; rm -rf "$WORK"; [ "$rc" -eq 0 ] || rm -f "$IMG" "$MANIFEST"' EXIT
+
+# Hermetic mtools, as tools/mktestdisk.sh: no configuration file, 8.3 names,
+# every time stamp UTC and, where mtools takes "now", SOURCE_DATE_EPOCH =
+# MKCARD_STAMP (seconds given explicitly: BSD date -f takes every field it
+# does not parse from the current clock).
+export MTOOLSRC=/dev/null MTOOLS_NO_VFAT=1 MTOOLS_SKIP_CHECK=1 TZ=UTC
+SOURCE_DATE_EPOCH=$(date -j -u -f %Y%m%d%H%M%S "${STAMP}00" +%s)
+export SOURCE_DATE_EPOCH
+
+# MBR entry fields: CHS for 16 heads x 63 sectors, little-endian 32 bits.
+chs() { local l=$1 c h s; c=$((l / 1008)); h=$(((l / 63) % 16)); s=$((l % 63 + 1))
+        [ "$c" -le 1023 ] || { c=1023; h=254; s=63; }
+        printf '\\%03o\\%03o\\%03o' "$h" $((s | ((c >> 8) & 3) << 6)) $((c & 255)); }
+le() { printf '\\%03o\\%03o\\%03o\\%03o' $(($1 & 255)) $((($1 >> 8) & 255)) $((($1 >> 16) & 255)) $((($1 >> 24) & 255)); }
+
+# mmd every missing level of the folder $2 (`/`-separated) on the partition $1.
+mkdirs() { local p= c; IFS=/; for c in $2; do p="${p:+$p/}$c"; mmd -D s -i "$1" "::$p" 2>/dev/null || true; done; unset IFS; }
 
 # The last step: the manifest names <image> as given (its `image` line said
 # the build path), then image and manifest move to the caller's path.
@@ -138,11 +178,6 @@ finish() {
 
 # ---- test-disk mode (MKCARD_TESTDISK): see the header ----------------------
 if [ -n "$TESTDISK" ]; then
-  export MTOOLSRC=/dev/null MTOOLS_NO_VFAT=1 MTOOLS_SKIP_CHECK=1 TZ=UTC
-  SOURCE_DATE_EPOCH=$(date -j -u -f %Y%m%d%H%M%S "${STAMP}00" +%s)
-  export SOURCE_DATE_EPOCH
-  STAGE="$WORK/stage"
-  trap 'rc=$?; rm -rf "$WORK"; [ "$rc" -eq 0 ] || rm -f "$IMG" "$MANIFEST"' EXIT
   le32() { od -An -t u4 -j "$2" -N 4 "$1" | tr -d ' '; }
   byte() { od -An -t u1 -j "$2" -N 1 "$1" | tr -d ' '; }
   # The test image: an MBR with entry 1 only (the layout of tools/mktestdisk.sh).
@@ -168,10 +203,6 @@ if [ -n "$TESTDISK" ]; then
   dd if=/dev/zero of="$BIMG" bs=1m count="$SIZE_MB" status=none
   dd if="$TESTDISK" of="$BIMG" bs=512 conv=notrunc status=none
   # MBR entry 2: CHS for 16 heads x 63 sectors (as the test image's entry 1).
-  chs() { local l=$1 c h s; c=$((l / 1008)); h=$(((l / 63) % 16)); s=$((l % 63 + 1))
-          [ "$c" -le 1023 ] || { c=1023; h=254; s=63; }
-          printf '\\%03o\\%03o\\%03o' "$h" $((s | ((c >> 8) & 3) << 6)) $((c & 255)); }
-  le() { printf '\\%03o\\%03o\\%03o\\%03o' $(($1 & 255)) $((($1 >> 8) & 255)) $((($1 >> 16) & 255)) $((($1 >> 24) & 255)); }
   printf "\\000$(chs "$PSTART")\\006$(chs $((CARD - 1)))$(le "$PSTART")$(le "$PCOUNT")" |
     dd of="$BIMG" bs=1 seek=462 conv=notrunc status=none
   # FAT16 on D:, the cluster size the smallest that keeps it below 65525 clusters.
@@ -209,45 +240,42 @@ if [ -n "$TESTDISK" ]; then
   exit 0
 fi
 
-MNT="$WORK/mnt"
-DEV=
-cleanup() {
-  [ -d "$MNT" ] && { diskutil unmount "$MNT" >/dev/null 2>&1 || true; rmdir "$MNT" 2>/dev/null || true; }
-  [ -z "$DEV" ] || hdiutil detach "$DEV" >/dev/null 2>&1 || true
-  DEV=
-  rm -rf "$WORK"
-}
-trap 'rc=$?; cleanup; [ "$rc" -eq 0 ] || rm -f "$IMG" "$MANIFEST"' EXIT
-
+# ---- plain mode: see the header --------------------------------------------
+CARD=$((SIZE_MB * 2048)); PSTART=63; PCOUNT=$(((CARD / 1008) * 1008 - PSTART))
+if [ "$PCOUNT" -lt 65536 ]; then PTYPE=4; else PTYPE=6; fi
+spc=4; while [ $((PCOUNT / spc)) -ge 65000 ]; do spc=$((spc * 2)); done
 echo "mkcard: ${IMG} (${SIZE_MB} MiB, MBR + FAT16, label ${LABEL})"
 dd if=/dev/zero of="$BIMG" bs=1m count="$SIZE_MB" status=none
-DEV=$(hdiutil attach -imagekey diskimage-class=CRawDiskImage -nomount "$BIMG" | head -1 | awk '{print $1}')
-diskutil partitionDisk "$DEV" 1 MBR "MS-DOS FAT16" "$LABEL" 100% >/dev/null
-diskutil unmount "${DEV}s1" >/dev/null
-mkdir "$MNT"; diskutil mount -mountPoint "$MNT" "${DEV}s1" >/dev/null
-export COPYFILE_DISABLE=1; mdutil -i off "$MNT" >/dev/null 2>&1 || true
+printf "\\000$(chs "$PSTART")\\00${PTYPE}$(chs $((PSTART + PCOUNT - 1)))$(le "$PSTART")$(le "$PCOUNT")" |
+  dd of="$BIMG" bs=1 seek=446 conv=notrunc status=none
+printf '\125\252' | dd of="$BIMG" bs=1 seek=510 conv=notrunc status=none
+PART="${BIMG}@@$((PSTART * 512))"
+mformat -i "$PART" -T "$PCOUNT" -h 16 -s 63 -H "$PSTART" -c "$spc" -r 32 -N 4E544344 -v "$LABEL" ::
 
-for d in $DIRS; do mkdir -p "$MNT/$d"; echo "  + C:\\$(printf '%s' "$d" | tr '/' '\\')\\ (empty folder)"; done
+mkdir -p "$STAGE/C"
+for d in $DIRS; do
+  mkdir -p "$STAGE/C/$d"; mkdirs "$PART" "$d"
+  echo "  + C:\\$(printf '%s' "$d" | tr '/' '\\')\\ (empty folder)"
+done
+# -D o: a later file with the same destination replaces the earlier one
+# (NEWDESK.INF comes last, so it wins over a pair with its name).
+put() {
+  local d="$1" s="$2" ts="$3" dir
+  dir="$(dirname "$d")"
+  if [ "$dir" != . ]; then mkdir -p "$STAGE/C/$dir"; mkdirs "$PART" "$dir"; fi
+  cp -X "$s" "$STAGE/C/$d"; touch -t "$ts" "$STAGE/C/$d"
+  mcopy -m -D o -i "$PART" "$STAGE/C/$d" "::$d"
+}
 for spec in "$@"; do
   d="${spec%%=*}"; s="${spec#*=}"; ts="$STAMP"
   case "$s" in *@$STAMP_RE) ts="${s##*@}"; s="${s%@*}" ;; esac
-  mkdir -p "$MNT/$(dirname "$d")"; cp -X "$s" "$MNT/$d"; touch -t "$ts" "$MNT/$d"
+  put "$d" "$s" "$ts"
   echo "  + C:\\$(printf '%s' "$d" | tr '/' '\\') <- $s"
 done
-cp -X "$INF" "$MNT/NEWDESK.INF"; touch -t "$STAMP" "$MNT/NEWDESK.INF"
+put NEWDESK.INF "$INF" "$STAMP"
 echo "  + C:\\NEWDESK.INF <- $INF"
 
-# Strip macOS metadata (AppleDouble files, volume directories) before hashing.
-find "$MNT" -name '._*' -delete 2>/dev/null || true; dot_clean -m "$MNT" 2>/dev/null || true
-rm -rf "$MNT/.fseventsd" "$MNT/.Spotlight-V100" "$MNT/.Trashes" "$MNT/.TemporaryItems" 2>/dev/null || true
-sync
-
-"$SCRIPT_DIR/sd-manifest.sh" files "$MNT" C "$BIMG"
-diskutil unmount "$MNT" >/dev/null
-rmdir "$MNT"
-hdiutil detach "$DEV" >/dev/null
-DEV=
-
+"$SCRIPT_DIR/sd-manifest.sh" files "$STAGE/C" C "$BIMG"
 "$SCRIPT_DIR/sd-manifest.sh" write "$BIMG" "$SIZE_MB" tools/mkcard.sh --switches n/a
 finish
 echo "done: ${IMG}"
