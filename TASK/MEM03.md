@@ -1,6 +1,6 @@
 # MEM03 — Der Umgebungsblock eines Kindes ist in EL0 nicht abgebildet; `p_env` traegt eine physische Adresse
 
-Status: IMPLEMENTED (2026-11-11) | Priority: P2 | Commit: 7d19c0559 | Missing: tester acceptance through cargo xtask accept
+Status: DONE (2026-12-17) | Priority: P2 | Commit: c6280342e | Receipt: MEM03-STATUS-DONE.MD
 
 Migrated (owner batch 17, 2026-11-11, to IMPLEMENTED), evidence: commit 7d19c0559 (fix(libc): printf %f, 64-bit intptr_t and the spawn family under LP64), VERIFIED: 7d19c0559 (fix(libc): printf %f, 64-bit intptr_t and the spawn family u) names the id by body, its message names the ticket-title identifier p_env, touches code (40 files), legacy line: ERLEDIGT 2026-10-05 (mit ARCH03 Stufe 1 `c6280342`, Sonde ENVKID/MEM03 PASS in Q
 
