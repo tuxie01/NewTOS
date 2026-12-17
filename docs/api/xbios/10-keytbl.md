@@ -263,3 +263,16 @@ sentinel and the returned pointer are preserved.
     pointers are dropped and the translator's power-up layout is put back
     (`tos-api/src/xbios/keytbl.rs:237@bioskeys`, `18-bioskeys.md`).
 - **Datasheet.** No peripheral register (software table).
+
+---
+
+## Open points
+
+- **XBIOS19 pointer identity (planned, not built).** On EmuTOS right after
+  `Bioskeys()` the six table pointers of `Keytbl(-1,-1,-1)` equal those of the
+  ROM default struct `Bioskeys()` leaves in `d0` (`bios/ikbd.c:139`;
+  `18-bioskeys.md`, "To build"). The recommended NewTOS change makes `Keytbl`
+  point every non-installed table at the default image's copy instead of the
+  current area's own copy; the "Where the tables live on the Pi" text above
+  describes today's code. Owner decision Q2 in `18-bioskeys.md`.
+- Inferred: nothing else in this file changed in this pass; the cited text above is as of XBIOS02.
