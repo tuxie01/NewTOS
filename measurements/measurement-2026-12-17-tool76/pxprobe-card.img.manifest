@@ -1,0 +1,14 @@
+# NewTOS SD image manifest v1 -- written by tools/mkcard.sh, MKCARD_TESTDISK e615c3daf89801625aec2253db70cb44cb5e750efc421124cfcb7cbee46c8bb9 /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a230e6b8210440447/scratch/px/pxprobe.JVf509/test.img
+image /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a230e6b8210440447/scratch/px/pxprobe.JVf509/card.img
+image_sha256 d524bf9d4ca3ed63d5d621e6c710e0fdddb083213f69d473fa308c21c627fc39
+size_mib 128
+created 2026-12-17T22:58:33Z
+host_clang Apple clang version 21.0.0 (clang-2100.5.3.3)
+host_cflow /opt/homebrew/bin/cflow (GNU cflow) 1.8
+switch n/a
+optional_missing none
+# file <sha256> <bytes> <path on the card> / metadata <path> (macOS, not hashed)
+file bdedaccb1e6261d7b2d2933a4e06d6802fd5a5ab2578b82b5a68c623e23773da 30 C:\NEWDESK.INF
+file 0d75e8465a72e4acb086410ec3336459b9f9d8998023c2730351b5db1c7c8de2 145072 C:\PXPROBE.NAP
+file 8bd35ceedf00b9590f9c0c7083049569409cd7bc67c73c9a45af72a6425408f2 122863 C:\PXPROBE.PRG
+file 0d75e8465a72e4acb086410ec3336459b9f9d8998023c2730351b5db1c7c8de2 145072 D:\PXPROBE.NAP

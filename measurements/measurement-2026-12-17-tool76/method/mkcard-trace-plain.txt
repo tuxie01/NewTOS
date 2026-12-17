@@ -1,0 +1,179 @@
++ set -euo pipefail
++++ dirname tools/mkcard.sh
+++ cd tools
+++ pwd
++ SCRIPT_DIR=/Volumes/Daten/Development/PiRusTOS/target-agents/agent-a230e6b8210440447/wt/tools
++ '[' 3 -ge 2 ']'
++ IMG=../scratch/fs11a.img
++ INF=measurements/measurement-2026-12-17-fs11/method/NEWDESK.INF
++ shift 2
++ LABEL=NTCARD
++ TESTDISK=
++ '[' -n '' ']'
++ SIZE_MB=64
++ DIRS=
++ STAMP=202610171200
++ STAMP_RE='[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]'
++ bad=0
++ '[' -f measurements/measurement-2026-12-17-fs11/method/NEWDESK.INF ']'
++ for spec in '"$@"'
++ case "$spec" in
++ d=FS11A.NAP
++ s=measurements/measurement-2026-10-13-fs11-aux-acceptance/bin/FS11A.NAP
++ case "$s" in
++ case "$d" in
++ '[' -f measurements/measurement-2026-10-13-fs11-aux-acceptance/bin/FS11A.NAP ']'
++ case "$SIZE_MB" in
++ '[' -z '' ']'
++ '[' 64 -lt 17 ']'
++ '[' 64 -gt 2031 ']'
++ '[' -n '' ']'
++ for t in mformat mcopy mmd
++ command -v mformat
++ for t in mformat mcopy mmd
++ command -v mcopy
++ for t in mformat mcopy mmd
++ command -v mmd
+++ dirname ../scratch/fs11a.img
++ '[' -d ../scratch ']'
++ '[' 0 -ne 0 ']'
++ MANIFEST=../scratch/fs11a.img.manifest
++++ dirname ../scratch/fs11a.img
+++ mktemp -d ../scratch/.mkcard.XXXXXX
++ WORK=../scratch/.mkcard.yRoJRv
+++ basename ../scratch/fs11a.img
++ BIMG=../scratch/.mkcard.yRoJRv/fs11a.img
++ STAGE=../scratch/.mkcard.yRoJRv/stage
++ trap 'rc=$?; rm -rf "$WORK"; [ "$rc" -eq 0 ] || rm -f "$IMG" "$MANIFEST"' EXIT
++ export MTOOLSRC=/dev/null MTOOLS_NO_VFAT=1 MTOOLS_SKIP_CHECK=1 TZ=UTC
++ MTOOLSRC=/dev/null
++ MTOOLS_NO_VFAT=1
++ MTOOLS_SKIP_CHECK=1
++ TZ=UTC
+++ date -j -u -f %Y%m%d%H%M%S 20261017120000 +%s
++ SOURCE_DATE_EPOCH=1792238400
++ export SOURCE_DATE_EPOCH
++ '[' -n '' ']'
++ CARD=131072
++ PSTART=63
++ PCOUNT=130977
++ '[' 130977 -lt 65536 ']'
++ PTYPE=6
++ spc=4
++ '[' 32744 -ge 65000 ']'
++ echo 'mkcard: ../scratch/fs11a.img (64 MiB, MBR + FAT16, label NTCARD)'
++ dd if=/dev/zero of=../scratch/.mkcard.yRoJRv/fs11a.img bs=1m count=64 status=none
++ dd of=../scratch/.mkcard.yRoJRv/fs11a.img bs=1 seek=446 conv=notrunc status=none
+++ chs 63
+++ local l=63 c h s
+++ c=0
+++ h=1
+++ s=1
+++ '[' 0 -le 1023 ']'
+++ printf '\\%03o\\%03o\\%03o' 1 1 0
+++ chs 131039
+++ local l=131039 c h s
+++ c=129
+++ h=15
+++ s=63
+++ '[' 129 -le 1023 ']'
+++ printf '\\%03o\\%03o\\%03o' 15 63 129
+++ le 63
+++ printf '\\%03o\\%03o\\%03o\\%03o' 63 0 0 0
+++ le 130977
+++ printf '\\%03o\\%03o\\%03o\\%03o' 161 255 1 0
++ printf '\000\001\001\000\006\017\077\201\077\000\000\000\241\377\001\000'
++ printf '\125\252'
++ dd of=../scratch/.mkcard.yRoJRv/fs11a.img bs=1 seek=510 conv=notrunc status=none
++ PART=../scratch/.mkcard.yRoJRv/fs11a.img@@32256
++ mformat -i ../scratch/.mkcard.yRoJRv/fs11a.img@@32256 -T 130977 -h 16 -s 63 -H 63 -c 4 -r 32 -N 4E544344 -v NTCARD ::
++ mkdir -p ../scratch/.mkcard.yRoJRv/stage/C
++ for spec in '"$@"'
++ d=FS11A.NAP
++ s=measurements/measurement-2026-10-13-fs11-aux-acceptance/bin/FS11A.NAP
++ ts=202610171200
++ case "$s" in
++ put FS11A.NAP measurements/measurement-2026-10-13-fs11-aux-acceptance/bin/FS11A.NAP 202610171200
++ local d=FS11A.NAP s=measurements/measurement-2026-10-13-fs11-aux-acceptance/bin/FS11A.NAP ts=202610171200 dir
+++ dirname FS11A.NAP
++ dir=.
++ '[' . '!=' . ']'
++ cp -X measurements/measurement-2026-10-13-fs11-aux-acceptance/bin/FS11A.NAP ../scratch/.mkcard.yRoJRv/stage/C/FS11A.NAP
++ touch -t 202610171200 ../scratch/.mkcard.yRoJRv/stage/C/FS11A.NAP
++ mcopy -m -D o -i ../scratch/.mkcard.yRoJRv/fs11a.img@@32256 ../scratch/.mkcard.yRoJRv/stage/C/FS11A.NAP ::FS11A.NAP
+++ printf %s FS11A.NAP
+++ tr / '\\'
++ echo '  + C:\FS11A.NAP <- measurements/measurement-2026-10-13-fs11-aux-acceptance/bin/FS11A.NAP'
++ put NEWDESK.INF measurements/measurement-2026-12-17-fs11/method/NEWDESK.INF 202610171200
++ local d=NEWDESK.INF s=measurements/measurement-2026-12-17-fs11/method/NEWDESK.INF ts=202610171200 dir
+++ dirname NEWDESK.INF
++ dir=.
++ '[' . '!=' . ']'
++ cp -X measurements/measurement-2026-12-17-fs11/method/NEWDESK.INF ../scratch/.mkcard.yRoJRv/stage/C/NEWDESK.INF
++ touch -t 202610171200 ../scratch/.mkcard.yRoJRv/stage/C/NEWDESK.INF
++ mcopy -m -D o -i ../scratch/.mkcard.yRoJRv/fs11a.img@@32256 ../scratch/.mkcard.yRoJRv/stage/C/NEWDESK.INF ::NEWDESK.INF
++ echo '  + C:\NEWDESK.INF <- measurements/measurement-2026-12-17-fs11/method/NEWDESK.INF'
++ /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a230e6b8210440447/wt/tools/sd-manifest.sh files ../scratch/.mkcard.yRoJRv/stage/C C ../scratch/.mkcard.yRoJRv/fs11a.img
++ /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a230e6b8210440447/wt/tools/sd-manifest.sh write ../scratch/.mkcard.yRoJRv/fs11a.img 64 tools/mkcard.sh --switches n/a
++ finish
++ local line
++ IFS=
++ read -r line
++ '[' '# NewTOS SD image manifest v1 -- written by tools/mkcard.sh' = 'image ../scratch/.mkcard.yRoJRv/fs11a.img' ']'
++ printf '%s\n' '# NewTOS SD image manifest v1 -- written by tools/mkcard.sh'
++ IFS=
++ read -r line
++ '[' 'image ../scratch/.mkcard.yRoJRv/fs11a.img' = 'image ../scratch/.mkcard.yRoJRv/fs11a.img' ']'
++ printf 'image %s\n' ../scratch/fs11a.img
++ IFS=
++ read -r line
++ '[' 'image_sha256 eefa2d2bc9834eb41fa68e7d07b3322807c6ebfa6cae4ff5d0e07e0b3db91116' = 'image ../scratch/.mkcard.yRoJRv/fs11a.img' ']'
++ printf '%s\n' 'image_sha256 eefa2d2bc9834eb41fa68e7d07b3322807c6ebfa6cae4ff5d0e07e0b3db91116'
++ IFS=
++ read -r line
++ '[' 'size_mib 64' = 'image ../scratch/.mkcard.yRoJRv/fs11a.img' ']'
++ printf '%s\n' 'size_mib 64'
++ IFS=
++ read -r line
++ '[' 'created 2026-12-17T22:54:32Z' = 'image ../scratch/.mkcard.yRoJRv/fs11a.img' ']'
++ printf '%s\n' 'created 2026-12-17T22:54:32Z'
++ IFS=
++ read -r line
++ '[' 'host_clang Apple clang version 21.0.0 (clang-2100.5.3.3)' = 'image ../scratch/.mkcard.yRoJRv/fs11a.img' ']'
++ printf '%s\n' 'host_clang Apple clang version 21.0.0 (clang-2100.5.3.3)'
++ IFS=
++ read -r line
++ '[' 'host_cflow /opt/homebrew/bin/cflow (GNU cflow) 1.8' = 'image ../scratch/.mkcard.yRoJRv/fs11a.img' ']'
++ printf '%s\n' 'host_cflow /opt/homebrew/bin/cflow (GNU cflow) 1.8'
++ IFS=
++ read -r line
++ '[' 'switch n/a' = 'image ../scratch/.mkcard.yRoJRv/fs11a.img' ']'
++ printf '%s\n' 'switch n/a'
++ IFS=
++ read -r line
++ '[' 'optional_missing none' = 'image ../scratch/.mkcard.yRoJRv/fs11a.img' ']'
++ printf '%s\n' 'optional_missing none'
++ IFS=
++ read -r line
++ '[' '# file <sha256> <bytes> <path on the card> / metadata <path> (macOS, not hashed)' = 'image ../scratch/.mkcard.yRoJRv/fs11a.img' ']'
++ printf '%s\n' '# file <sha256> <bytes> <path on the card> / metadata <path> (macOS, not hashed)'
++ IFS=
++ read -r line
++ '[' 'file a8d62d872b67019525c4a95f18b746a722b22196dbafe49fbeebe64c5a71820d 51000 C:\FS11A.NAP' = 'image ../scratch/.mkcard.yRoJRv/fs11a.img' ']'
++ printf '%s\n' 'file a8d62d872b67019525c4a95f18b746a722b22196dbafe49fbeebe64c5a71820d 51000 C:\FS11A.NAP'
++ IFS=
++ read -r line
++ '[' 'file 427a24b27355d1ea97c4612dba561e7879994f6c692fb2d9122be9966af4f65c 394 C:\NEWDESK.INF' = 'image ../scratch/.mkcard.yRoJRv/fs11a.img' ']'
++ printf '%s\n' 'file 427a24b27355d1ea97c4612dba561e7879994f6c692fb2d9122be9966af4f65c 394 C:\NEWDESK.INF'
++ IFS=
++ read -r line
++ mv -f ../scratch/.mkcard.yRoJRv/fs11a.img ../scratch/fs11a.img
++ mv -f ../scratch/.mkcard.yRoJRv/fs11a.img.manifest.final ../scratch/fs11a.img.manifest
++ echo 'done: ../scratch/fs11a.img'
+++ sed -n '/^file /p' ../scratch/fs11a.img.manifest
+++ wc -l
+++ tr -d ' '
++ echo 'manifest: ../scratch/fs11a.img.manifest (2 files; copy it into the measurement run, RUNINFO.TXT cites it)'
++ rc=0
++ rm -rf ../scratch/.mkcard.yRoJRv
++ '[' 0 -eq 0 ']'

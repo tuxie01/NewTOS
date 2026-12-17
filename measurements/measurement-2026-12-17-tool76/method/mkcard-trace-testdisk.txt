@@ -1,0 +1,213 @@
++ set -euo pipefail
++++ dirname tools/mkcard.sh
+++ cd tools
+++ pwd
++ SCRIPT_DIR=/Volumes/Daten/Development/PiRusTOS/target-agents/agent-a230e6b8210440447/wt/tools
++ '[' 3 -ge 2 ']'
++ IMG=/Volumes/Daten/Development/PiRusTOS/target-agents/agent-a230e6b8210440447/scratch/td.img
++ INF=/Volumes/Daten/Development/PiRusTOS/target-agents/agent-a230e6b8210440447/scratch/nd.inf
++ shift 2
++ LABEL=NTCARD
++ TESTDISK=/Volumes/Daten/Development/PiRusTOS/target-agents/agent-a230e6b8210440447/scratch/test.img
++ '[' -n /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a230e6b8210440447/scratch/test.img ']'
++ SIZE_MB=128
++ DIRS=
++ STAMP=202610171200
++ STAMP_RE='[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]'
++ bad=0
++ '[' -f /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a230e6b8210440447/scratch/nd.inf ']'
++ for spec in '"$@"'
++ case "$spec" in
++ d=X.TXT
++ s=/Volumes/Daten/Development/PiRusTOS/target-agents/agent-a230e6b8210440447/scratch/x.txt
++ case "$s" in
++ case "$d" in
++ '[' -f /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a230e6b8210440447/scratch/x.txt ']'
++ case "$SIZE_MB" in
++ '[' -z /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a230e6b8210440447/scratch/test.img ']'
++ '[' -n /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a230e6b8210440447/scratch/test.img ']'
++ '[' '!' -f /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a230e6b8210440447/scratch/test.img ']'
++ for t in mformat mcopy mmd
++ command -v mformat
++ for t in mformat mcopy mmd
++ command -v mcopy
++ for t in mformat mcopy mmd
++ command -v mmd
+++ dirname /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a230e6b8210440447/scratch/td.img
++ '[' -d /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a230e6b8210440447/scratch ']'
++ '[' 0 -ne 0 ']'
++ MANIFEST=/Volumes/Daten/Development/PiRusTOS/target-agents/agent-a230e6b8210440447/scratch/td.img.manifest
++++ dirname /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a230e6b8210440447/scratch/td.img
+++ mktemp -d /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a230e6b8210440447/scratch/.mkcard.XXXXXX
++ WORK=/Volumes/Daten/Development/PiRusTOS/target-agents/agent-a230e6b8210440447/scratch/.mkcard.DF0dwQ
+++ basename /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a230e6b8210440447/scratch/td.img
++ BIMG=/Volumes/Daten/Development/PiRusTOS/target-agents/agent-a230e6b8210440447/scratch/.mkcard.DF0dwQ/td.img
++ STAGE=/Volumes/Daten/Development/PiRusTOS/target-agents/agent-a230e6b8210440447/scratch/.mkcard.DF0dwQ/stage
++ trap 'rc=$?; rm -rf "$WORK"; [ "$rc" -eq 0 ] || rm -f "$IMG" "$MANIFEST"' EXIT
++ export MTOOLSRC=/dev/null MTOOLS_NO_VFAT=1 MTOOLS_SKIP_CHECK=1 TZ=UTC
++ MTOOLSRC=/dev/null
++ MTOOLS_NO_VFAT=1
++ MTOOLS_SKIP_CHECK=1
++ TZ=UTC
+++ date -j -u -f %Y%m%d%H%M%S 20261017120000 +%s
++ SOURCE_DATE_EPOCH=1792238400
++ export SOURCE_DATE_EPOCH
++ '[' -n /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a230e6b8210440447/scratch/test.img ']'
+++ stat -f %z /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a230e6b8210440447/scratch/test.img
++ tbytes=67108864
++ '[' 0 -eq 0 ']'
+++ byte /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a230e6b8210440447/scratch/test.img 510
+++ od -An -t u1 -j 510 -N 1 /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a230e6b8210440447/scratch/test.img
+++ tr -d ' '
++ '[' 85 = 85 ']'
+++ byte /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a230e6b8210440447/scratch/test.img 511
+++ od -An -t u1 -j 511 -N 1 /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a230e6b8210440447/scratch/test.img
+++ tr -d ' '
++ '[' 170 = 170 ']'
+++ byte /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a230e6b8210440447/scratch/test.img 450
+++ od -An -t u1 -j 450 -N 1 /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a230e6b8210440447/scratch/test.img
+++ tr -d ' '
++ '[' 6 '!=' 0 ']'
++ for e in 1 2 3
+++ byte /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a230e6b8210440447/scratch/test.img 466
+++ od -An -t u1 -j 466 -N 1 /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a230e6b8210440447/scratch/test.img
+++ tr -d ' '
++ '[' 0 = 0 ']'
++ for e in 1 2 3
+++ byte /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a230e6b8210440447/scratch/test.img 482
+++ od -An -t u1 -j 482 -N 1 /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a230e6b8210440447/scratch/test.img
+++ tr -d ' '
++ '[' 0 = 0 ']'
++ for e in 1 2 3
+++ byte /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a230e6b8210440447/scratch/test.img 498
+++ od -An -t u1 -j 498 -N 1 /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a230e6b8210440447/scratch/test.img
+++ tr -d ' '
++ '[' 0 = 0 ']'
+++ le32 /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a230e6b8210440447/scratch/test.img 454
+++ od -An -t u4 -j 454 -N 4 /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a230e6b8210440447/scratch/test.img
+++ tr -d ' '
++ TSTART=63
+++ le32 /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a230e6b8210440447/scratch/test.img 458
+++ od -An -t u4 -j 458 -N 4 /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a230e6b8210440447/scratch/test.img
+++ tr -d ' '
++ TCOUNT=130977
++ '[' 67092480 -le 67108864 ']'
++ mkdir -p /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a230e6b8210440447/scratch/.mkcard.DF0dwQ/stage/C /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a230e6b8210440447/scratch/.mkcard.DF0dwQ/stage/D
++ mcopy -s -m -n -i /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a230e6b8210440447/scratch/test.img@@32256 '::*' /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a230e6b8210440447/scratch/.mkcard.DF0dwQ/stage/C/
++ cmp -s /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a230e6b8210440447/scratch/.mkcard.DF0dwQ/stage/C/NEWDESK.INF /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a230e6b8210440447/scratch/nd.inf
++ CARD=262144
++ PSTART=131072
++ PCOUNT=131072
++ '[' 131072 -ge 32768 ']'
++ echo 'mkcard: /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a230e6b8210440447/scratch/td.img (128 MiB, test image /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a230e6b8210440447/scratch/test.img as C:, program partition D: LBA 131072+131072, label NTCARD)'
++ dd if=/dev/zero of=/Volumes/Daten/Development/PiRusTOS/target-agents/agent-a230e6b8210440447/scratch/.mkcard.DF0dwQ/td.img bs=1m count=128 status=none
++ dd if=/Volumes/Daten/Development/PiRusTOS/target-agents/agent-a230e6b8210440447/scratch/test.img of=/Volumes/Daten/Development/PiRusTOS/target-agents/agent-a230e6b8210440447/scratch/.mkcard.DF0dwQ/td.img bs=512 conv=notrunc status=none
++ dd of=/Volumes/Daten/Development/PiRusTOS/target-agents/agent-a230e6b8210440447/scratch/.mkcard.DF0dwQ/td.img bs=1 seek=462 conv=notrunc status=none
+++ chs 131072
+++ local l=131072 c h s
+++ c=130
+++ h=0
+++ s=33
+++ '[' 130 -le 1023 ']'
+++ printf '\\%03o\\%03o\\%03o' 0 33 130
+++ chs 262143
+++ local l=262143 c h s
+++ c=260
+++ h=1
+++ s=1
+++ '[' 260 -le 1023 ']'
+++ printf '\\%03o\\%03o\\%03o' 1 65 4
+++ le 131072
+++ printf '\\%03o\\%03o\\%03o\\%03o' 0 0 2 0
+++ le 131072
+++ printf '\\%03o\\%03o\\%03o\\%03o' 0 0 2 0
++ printf '\000\000\041\202\006\001\101\004\000\000\002\000\000\000\002\000'
++ spc=4
++ '[' 32768 -ge 65000 ']'
++ DPART=/Volumes/Daten/Development/PiRusTOS/target-agents/agent-a230e6b8210440447/scratch/.mkcard.DF0dwQ/td.img@@67108864
++ mformat -i /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a230e6b8210440447/scratch/.mkcard.DF0dwQ/td.img@@67108864 -T 131072 -h 16 -s 63 -H 131072 -c 4 -N 4E544344 -v NTCARD ::
++ for spec in '"$@"'
++ d=X.TXT
++ s=/Volumes/Daten/Development/PiRusTOS/target-agents/agent-a230e6b8210440447/scratch/x.txt
++ ts=202610171200
++ case "$s" in
+++ dirname X.TXT
++ dir=.
++ '[' . '!=' . ']'
++ cp -X /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a230e6b8210440447/scratch/x.txt /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a230e6b8210440447/scratch/.mkcard.DF0dwQ/stage/D/X.TXT
++ touch -t 202610171200 /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a230e6b8210440447/scratch/.mkcard.DF0dwQ/stage/D/X.TXT
++ mcopy -m -i /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a230e6b8210440447/scratch/.mkcard.DF0dwQ/td.img@@67108864 /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a230e6b8210440447/scratch/.mkcard.DF0dwQ/stage/D/X.TXT ::X.TXT
+++ printf %s X.TXT
+++ tr / '\\'
++ echo '  + D:\X.TXT <- /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a230e6b8210440447/scratch/x.txt'
+++ dd if=/Volumes/Daten/Development/PiRusTOS/target-agents/agent-a230e6b8210440447/scratch/.mkcard.DF0dwQ/td.img bs=512 skip=63 count=130977 status=none
++ cmp -s /dev/fd/63 /dev/fd/62
+++ dd if=/Volumes/Daten/Development/PiRusTOS/target-agents/agent-a230e6b8210440447/scratch/test.img bs=512 skip=63 count=130977 status=none
++ /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a230e6b8210440447/wt/tools/sd-manifest.sh files /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a230e6b8210440447/scratch/.mkcard.DF0dwQ/stage/C C /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a230e6b8210440447/scratch/.mkcard.DF0dwQ/td.img
++ /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a230e6b8210440447/wt/tools/sd-manifest.sh files /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a230e6b8210440447/scratch/.mkcard.DF0dwQ/stage/D D /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a230e6b8210440447/scratch/.mkcard.DF0dwQ/td.img
+++ shasum -a 256 /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a230e6b8210440447/scratch/test.img
+++ awk '{print $1}'
++ /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a230e6b8210440447/wt/tools/sd-manifest.sh write /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a230e6b8210440447/scratch/.mkcard.DF0dwQ/td.img 128 'tools/mkcard.sh, MKCARD_TESTDISK 57c621c3559696bf4f2adb3cdc4301ddd6f6b8b07071510541cdf8b06f14d96e /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a230e6b8210440447/scratch/test.img' --switches n/a
++ finish
++ local line
++ IFS=
++ read -r line
++ '[' '# NewTOS SD image manifest v1 -- written by tools/mkcard.sh, MKCARD_TESTDISK 57c621c3559696bf4f2adb3cdc4301ddd6f6b8b07071510541cdf8b06f14d96e /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a230e6b8210440447/scratch/test.img' = 'image /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a230e6b8210440447/scratch/.mkcard.DF0dwQ/td.img' ']'
++ printf '%s\n' '# NewTOS SD image manifest v1 -- written by tools/mkcard.sh, MKCARD_TESTDISK 57c621c3559696bf4f2adb3cdc4301ddd6f6b8b07071510541cdf8b06f14d96e /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a230e6b8210440447/scratch/test.img'
++ IFS=
++ read -r line
++ '[' 'image /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a230e6b8210440447/scratch/.mkcard.DF0dwQ/td.img' = 'image /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a230e6b8210440447/scratch/.mkcard.DF0dwQ/td.img' ']'
++ printf 'image %s\n' /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a230e6b8210440447/scratch/td.img
++ IFS=
++ read -r line
++ '[' 'image_sha256 b3dc8f8de61e54bd14522e82d05b9db4cb5d3eacf7e0e9e2af21a6016d5dbd81' = 'image /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a230e6b8210440447/scratch/.mkcard.DF0dwQ/td.img' ']'
++ printf '%s\n' 'image_sha256 b3dc8f8de61e54bd14522e82d05b9db4cb5d3eacf7e0e9e2af21a6016d5dbd81'
++ IFS=
++ read -r line
++ '[' 'size_mib 128' = 'image /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a230e6b8210440447/scratch/.mkcard.DF0dwQ/td.img' ']'
++ printf '%s\n' 'size_mib 128'
++ IFS=
++ read -r line
++ '[' 'created 2026-12-17T22:58:23Z' = 'image /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a230e6b8210440447/scratch/.mkcard.DF0dwQ/td.img' ']'
++ printf '%s\n' 'created 2026-12-17T22:58:23Z'
++ IFS=
++ read -r line
++ '[' 'host_clang Apple clang version 21.0.0 (clang-2100.5.3.3)' = 'image /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a230e6b8210440447/scratch/.mkcard.DF0dwQ/td.img' ']'
++ printf '%s\n' 'host_clang Apple clang version 21.0.0 (clang-2100.5.3.3)'
++ IFS=
++ read -r line
++ '[' 'host_cflow /opt/homebrew/bin/cflow (GNU cflow) 1.8' = 'image /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a230e6b8210440447/scratch/.mkcard.DF0dwQ/td.img' ']'
++ printf '%s\n' 'host_cflow /opt/homebrew/bin/cflow (GNU cflow) 1.8'
++ IFS=
++ read -r line
++ '[' 'switch n/a' = 'image /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a230e6b8210440447/scratch/.mkcard.DF0dwQ/td.img' ']'
++ printf '%s\n' 'switch n/a'
++ IFS=
++ read -r line
++ '[' 'optional_missing none' = 'image /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a230e6b8210440447/scratch/.mkcard.DF0dwQ/td.img' ']'
++ printf '%s\n' 'optional_missing none'
++ IFS=
++ read -r line
++ '[' '# file <sha256> <bytes> <path on the card> / metadata <path> (macOS, not hashed)' = 'image /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a230e6b8210440447/scratch/.mkcard.DF0dwQ/td.img' ']'
++ printf '%s\n' '# file <sha256> <bytes> <path on the card> / metadata <path> (macOS, not hashed)'
++ IFS=
++ read -r line
++ '[' 'file ed663d2b921308b1194fd2d5efd9a9997ba88b9c3450cbc57d74d54e21dc5353 7 C:\NEWDESK.INF' = 'image /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a230e6b8210440447/scratch/.mkcard.DF0dwQ/td.img' ']'
++ printf '%s\n' 'file ed663d2b921308b1194fd2d5efd9a9997ba88b9c3450cbc57d74d54e21dc5353 7 C:\NEWDESK.INF'
++ IFS=
++ read -r line
++ '[' 'file 73cb3858a687a8494ca3323053016282f3dad39d42cf62ca4e79dda2aac7d9ac 2 D:\X.TXT' = 'image /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a230e6b8210440447/scratch/.mkcard.DF0dwQ/td.img' ']'
++ printf '%s\n' 'file 73cb3858a687a8494ca3323053016282f3dad39d42cf62ca4e79dda2aac7d9ac 2 D:\X.TXT'
++ IFS=
++ read -r line
++ mv -f /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a230e6b8210440447/scratch/.mkcard.DF0dwQ/td.img /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a230e6b8210440447/scratch/td.img
++ mv -f /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a230e6b8210440447/scratch/.mkcard.DF0dwQ/td.img.manifest.final /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a230e6b8210440447/scratch/td.img.manifest
++ echo 'done: /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a230e6b8210440447/scratch/td.img'
+++ sed -n '/^file /p' /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a230e6b8210440447/scratch/td.img.manifest
+++ wc -l
+++ tr -d ' '
++ echo 'manifest: /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a230e6b8210440447/scratch/td.img.manifest (2 files; copy it into the measurement run, RUNINFO.TXT cites it)'
++ exit 0
++ rc=0
++ rm -rf /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a230e6b8210440447/scratch/.mkcard.DF0dwQ
++ '[' 0 -eq 0 ']'

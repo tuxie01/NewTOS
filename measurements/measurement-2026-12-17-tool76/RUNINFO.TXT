@@ -1,0 +1,23 @@
+TOOL76 tester run (phase test), 2026-12-17/18. Scope: commit aa14203f2 (branch tool76): tools/mkcard.sh builds cards with mtools only, no hdiutil/diskutil.
+Machine: Ingo’s Mac mini; macOS 27.3; Claude Code 2.1.351 (Claude Code); host_clang: Apple clang version 21.0.0 (clang-2100.5.3.3)
+Clone: /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a230e6b8210440447/wt (detached aa14203f2), size 6,0G. No macOS prompt of any kind appeared; I never called hdiutil/diskutil.
+
+Commands and outcomes:
+1. cargo xtask build --board rpi4 --release / --board qemu-virt: both OK (kernel warnings only, no Rust file changed).
+2. grep -c 'hdiutil\|diskutil' tools/mkcard.sh = 0.
+3. Traced plain run (bash -x, FS11 call, method/mkcard-call.txt): rc 0, 179 trace lines, 0 matches for hdiutil|diskutil|mount (method/mkcard-trace-plain.txt).
+4. Traced test-disk run (MKCARD_TESTDISK from tools/mktestdisk.sh with NEWDESK.INF, bash -x): rc 0, 105 trace lines, 0 matches (method/mkcard-trace-testdisk.txt); fsck_msdos -n on its dd-extracted partition exit 0, "1 files, 65342 KiB free". (First attempt rc 1 was my usage error: test image lacked an equal C:\NEWDESK.INF; the script correctly refused.)
+5. fsck_msdos -n on dd if=fs11a.img bs=512 skip=63 count=130977: exit 0, "2 files, 65292 KiB free (32646 clusters)".
+6. Manifest fs11a.img.manifest vs measurements/measurement-2026-12-17-fs11/fs11a.img.manifest: file lines identical (FS11A.NAP a8d62d87... 51000, NEWDESK.INF 427a24b2... 394); only image, image_sha256, created differ. optional_missing none (verbatim line in both).
+7. QEMU raspi4b (-append serial=on, release kernel, APFS clone of the new card, 80 s bound): "sh_ldapp: starting C:\FS11A.NAP" via #Z, every FS11A check ok up to Fread(-3,80); identical to the FS11 run's serial (stops there; the probe's later Fread(-2) expectation is stale since BIOS09, as recorded in the FS11 run). serial/fs11a-rpi4.log.
+8. tosdump/probes/run-awprobe.sh (plain mode, unchanged): probe ran, W1/R1/W2 lines (serial/awprobe.log). tosdump/probes/run-pxprobe.sh newtos (MKCARD_TESTDISK mode, unchanged): ran to END (serial/pxprobe.log, pxprobe-card.img.manifest).
+9. cargo xtask test (full): 2656 passed / 0 failed / 7 ignored = baseline 2656/0/7 (serial/hosttest.log).
+10. Full boot: cargo xtask run --board rpi4 --headless (150 s) and --board qemu-virt --headless (100 s): "[desk] desktop up", 0 exception/panic.
+
+Drove: all of the retest list. Could not verify: nothing outstanding; dcprobe 512 MiB not re-run by me (awprobe + pxprobe cover plain and test-disk callers); no screendump needed (no rendering change).
+Real-Pi4-only: none claimed (a card built without a mount is not a real-card test).
+Out-of-scope observations: none.
+
+Manifests booted: fs11a.img.manifest (host_clang line 1 above; switch n/a; optional_missing none), td.img.manifest, pxprobe-card.img.manifest (optional_missing lines as in the files, none).
+Gitignored outputs (under target-agents/agent-a230e6b8210440447/scratch): kernel8-rpi4.img sha256 118d7956cedb0a731043110bf92eefe13c9bb084225ffc8da89d5280ac394275 (1,6M); fs11a.img sha256 eefa2d2bc9834eb41fa68e7d07b3322807c6ebfa6cae4ff5d0e07e0b3db91116 ( 64M); td.img sha256 b3dc8f8de61e54bd14522e82d05b9db4cb5d3eacf7e0e9e2af21a6016d5dbd81 (128M).
+Verdict: PASS

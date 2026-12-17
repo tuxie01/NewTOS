@@ -1,0 +1,1 @@
+tools/mkcard.sh target-agents/agent-a230e6b8210440447/scratch/fs11a.img measurements/measurement-2026-12-17-fs11/method/NEWDESK.INF FS11A.NAP=measurements/measurement-2026-10-13-fs11-aux-acceptance/bin/FS11A.NAP  (run with bash -x)
