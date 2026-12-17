@@ -1,0 +1,19 @@
+import sys
+px=py=None;out=[]
+def mv(t,dx,dy,b=0xF8): out.append(f"{t} {b} {dx&255} {dy&255}")
+for l in open(sys.argv[1]):
+    a=l.split()
+    if not a or a[0].startswith('#'): continue
+    t=int(a[0]);op=a[1]
+    if op=='parkbr':
+        for k in range(6): mv(t+k,127,127)
+        px,py=639,479
+    elif op=='move':
+        x,y=int(a[2]),int(a[3]);dx,dy=x-px,y-py;k=0
+        while dx or dy:
+            sx=max(-127,min(127,dx));sy=max(-127,min(127,dy));mv(t+k,sx,sy);dx-=sx;dy-=sy;k+=1
+        px,py=x,y
+    elif op=='down': out.append(f"{t} 0xFA 0 0")
+    elif op=='up': out.append(f"{t} 0xF8 0 0")
+    elif op=='key': out.append(f"{t} 0x{a[2]}")
+print("\n".join(out))

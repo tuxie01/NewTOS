@@ -1,0 +1,26 @@
+    NTCARD                0  attr=0x28 date=0x5d91 time=0x8cf8
+    README.TXT           64  attr=0x21 date=0x5d51 time=0x5800
+DIR SUB                   0  attr=0x10 date=0x5d91 time=0x8cf8
+    NEWDESK.INF         605  attr=0x20 date=0x5d51 time=0x5800
+    NTCARD                0  attr=0x28 date=0x5d91 time=0x8cf8
+    README.DAT           64  attr=0x20 date=0x5d51 time=0x5800
+DIR SUB                   0  attr=0x10 date=0x5d91 time=0x8cf8
+    NEWDESK.INF         605  attr=0x20 date=0x5d51 time=0x5800
+== run/d2.img (start 63, 130977 sectors)
+   ** run/d2.img.part
+   ** Phase 1 - Preparing FAT
+   ** Phase 2 - Checking Directories
+   ** Phase 3 - Checking for Orphan Clusters
+   Warning: 7 files, 65330 KiB free (32665 clusters)
+== run/e.img (start 63, 130977 sectors)
+   ** run/e.img.part
+   ** Phase 1 - Preparing FAT
+   ** Phase 2 - Checking Directories
+   ** Phase 3 - Checking for Orphan Clusters
+   Warning: 7 files, 65330 KiB free (32665 clusters)
+== run/f.img (start 63, 130977 sectors)
+   ** run/f.img.part
+   ** Phase 1 - Preparing FAT
+   ** Phase 2 - Checking Directories
+   ** Phase 3 - Checking for Orphan Clusters
+   Warning: 7 files, 65330 KiB free (32665 clusters)

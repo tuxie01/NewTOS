@@ -1,0 +1,28 @@
+100 parkbr
+600 move 230 125
+1000 down
+1003 up
+1400 move 88 9
+1800 down
+1803 up
+2200 move 135 43
+2600 down
+2603 up
+3000 key 0E
+3020 key 8E
+3040 key 0E
+3060 key 8E
+3080 key 0E
+3100 key 8E
+3200 key 20
+3220 key A0
+3240 key 1E
+3260 key 9E
+3280 key 14
+3300 key 94
+3600 move 600 240
+4000 mark TYPED
+4200 move 216 353
+4600 down
+4603 up
+5200 move 600 240

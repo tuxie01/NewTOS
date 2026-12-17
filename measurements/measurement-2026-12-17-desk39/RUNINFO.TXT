@@ -1,0 +1,35 @@
+DESK39 tester run -- acceptance of f7c61f863 (inf_file_folder renames by itself, writes the attribute back, counts folders), re-driven at main 24af712a2
+=========================================================================================================================================
+Scope: re-measure at main 24af712a2 the three points of TASK/DESK39.md (STRENAME retry loop with the rename inside inf_file_folder; Read-Only attribute written back; folder count in the folder box), plus build/host-test/boot baseline. The code moved from kernel/src/desk to programs/desktop/src/inf.rs since f7c61f863, so the developer's run measurements/measurement-2026-09-25-desk42/RUNINFO.TXT (sections 3-5) is consulted but does not alone prove main.
+Machine: Ingo's Mac mini (scutil ComputerName); macOS 27.0.1; Claude Code 2.1.348; host_clang Apple clang version 21.0.0 (clang-2100.5.3.3)
+Clones (gitignored, scratch): target-agents/agent-a39e9e8e41dce4687/ 8.3G total; wt = detached 24af712a2 (clean), inj = detached 24af712a2 + scratch IKBD injector patch via tools/inject-arm.py (never committed, reset after each build by method/arm.sh)
+
+Commands (board; outcome)
+ 1. cargo xtask build --board qemu-virt (wt)   qemu-virt OK (warnings only, pre-existing)
+ 2. cargo xtask build --board rpi4 (wt)        rpi4 OK
+ 3. cargo xtask test (wt)                      host 2656 passed / 0 failed / 7 ignored (serial/xtask-test.log) = baseline of the DESK47 run on 2026-12-17 (2656/0/7)
+ 4. cargo xtask run --board rpi4 --headless, 90 s, no card (wt): "[desk] desktop up (0 drives)", 0 EXC/PANIC (serial/boot-rpi4.log). No card = no fixed PASS lines in this configuration.
+ 5. QEMU raspi4b, card p.img (tools/mkcard.sh, method/p.img.manifest: C:\README.TXT 64 bytes, C:\SUB\{A,B}.TXT, C:\SUB\INNER\D.TXT, NEWDESK.INF opening C:\), scripted IKBD injector, screendumps through method/shots.py (QMP):
+    d1  select README.TXT, File > Info/Rename: FILE INFORMATION box (screendumps/d1-dialog.png), 0 EXC/PANIC.
+    d2  Read-Only clicked + one Backspace in the name, OK. screendumps/d2-short.png: Name "README  .TX_", Read-Only selected. screendumps/d2-strename.png: alert "Rename error!" [Retry][Cancel] (point 1: the failure is reported inside the box's loop). Retry: screendumps/d2-retry.png: the SAME box again, name still "README  .TX", Read-Only selected, i.e. the attribute was written on the first pass (point 2). Cancel leaves it. Card after the run (serial/lsimg-fsck.txt): README.TXT attr=0x21 (was 0x20), name unchanged; fsck_msdos -n clean.
+    e   select SUB, File > Info/Rename: FOLDER INFORMATION (screendumps/e-folderinfo.png): Size 14, Number of folders 1, Number of files 3 (C:\SUB holds A.TXT, B.TXT, INNER\D.TXT; 14 = 6+6+2 bytes), both attribute buttons greyed (point 3). fsck clean.
+    f   select README.TXT, Info, three Backspaces + "DAT", OK (screendumps/f-typed.png, f-after.png): the window shows README.DAT, card shows README.DAT 64 bytes attr=0x20 (rename done by the function itself, success path); fsck_msdos -n clean.
+    probe/m1: coordinate probes (serial/probe-serial.log, m1-serial.log), no claim.
+ All serial logs: 0 EXC / 0 PANIC (grep of "EXC]" and "PANIC").
+Failures: none.
+Drove: points 1, 2, 3 of DESK39 and the success path of the rename, on QEMU raspi4b with the IKBD injector (events enter through crate::ikbd::feed).
+Not driven / could not verify: the failure branch's second pass ending in success (Retry after the cause is removed) was not run; qemu-virt was built, not booted (desktop-only change, board-independent); count_ffs over the four real partitions of the Pi card.
+Real-Pi4-only (not claimed): real mouse/keyboard (VL805 USB-HID) in the box, HDMI, count_ffs on the real card partitions (Pi checklist), cache coherence/QUIRK-001.
+Out-of-scope observations: none. (Folder box Date/Time of the folder are the card's creation time, as expected.)
+
+Images booted: method/p.img.manifest (card p.img, cloned per run as d1/d2/e/f.img): optional_missing none; host_clang Apple clang version 21.0.0 (clang-2100.5.3.3).
+Gitignored outputs (size, sha256), under target-agents/agent-a39e9e8e41dce4687/:
+ bin/d2.img 6278cf25de4111e2d1e1243ec42c0d15495a9986cf1936152b020aed205e3662 (kernel with the injector script d2)
+ bin/e.img  c0e78c9c3a506bb2c68a18dbaa5ea0b763a7f44dff89d6bdeef447093bab24e9
+ bin/f.img  592b56b3c67c40c45b57688d4d100d77592203f0d7664695debae75bf616cd8a
+ bin/d1.img 68ca4d2afa1ef6dc5359dcd02626e727f52a12d58931755a33e6590c7b3a20b9
+ (kernel images ~1.7M each; run/*.img cards 64M each, post-run state recorded in serial/lsimg-fsck.txt)
+Verdict: PASS.
+ run/d2.img 13e699325973bdb6760d92925e389a9d62db9a592aa76a22823755a8b47b77aa (post-run)
+ run/e.img  aeea40977d46a033a254afdb6f8756c5b635f30a6c873de1d8a9769feb4650a0
+ run/f.img  7f36b7da6ac0d7cd7ad34f11cb99f991d01d4f33dcf98fa102ee7a56027a5453 (post-run)

@@ -1,0 +1,31 @@
+100 parkbr
+600 move 230 125
+1000 down
+1003 up
+1400 move 88 9
+1800 down
+1803 up
+2200 move 135 43
+2600 down
+2603 up
+3000 move 396 305
+3400 down
+3403 up
+3800 key 0E
+3820 key 8E
+4200 mark SHORT
+4400 move 216 353
+4800 down
+4803 up
+5400 move 600 240
+5800 mark STRENAME
+6000 move 272 269
+6400 down
+6403 up
+7000 move 600 240
+7400 mark RETRY
+7600 move 424 353
+8000 down
+8003 up
+8600 move 600 240
+9000 mark END
