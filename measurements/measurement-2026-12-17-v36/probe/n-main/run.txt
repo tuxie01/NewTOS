@@ -1,0 +1,7 @@
+vdprobe run, side newtos (2026-12-17T18:07:52Z)
+tree      870b7d27358a311fbbad8498984919b94e654d69 0 dirty paths in kernel tos-api tos-types tosdump/probes
+probes    VDPROBE.PRG 8db78dcc13b5c364df8ccb73bbe78e6c8b44cf523893f21457f9eaf1275b664b VDPROBE.NAP 856214ad726ca1f5d7278b7d03420fa47cefe847e6bf8cd949ad7184b50790d2
+kernel    ac38332fd3e820b91abd6560196b0102e7eddd1c3ea29a47990a3fd027dd6d65 target/aarch64-unknown-none-softfloat/release/kernel8.img
+card      82b34cd10d9981dfe6b48b3207eee8f0f8bddf76c416b026ae5be2020cea8581 (tools/mkcard.sh, C:\VDPROBE.NAP, #Z autorun)
+qemu      done
+card      after 7d75956fbbe88d3f0feb9af7f8fb96ed000f360de627cedccd8a58781aa5516c (the booted clone)

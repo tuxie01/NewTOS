@@ -1,0 +1,8 @@
+git worktree add --detach target-agents/agent-a5f8230386b2b3ec1/wt 870b7d273 ; cargo xtask worktree-setup
+cargo xtask build --board rpi4 --release   (rc 0)
+cargo xtask build --board qemu-virt        (rc 0, method/build-virt.log)
+VDPROBE_SCRATCH=<agent dir>/scratch tosdump/probes/run-vdprobe.sh emutos falcontc probe/oracle
+VDPROBE_SCRATCH=... tosdump/probes/run-vdprobe.sh newtos probe/n-main <wt>/target/aarch64-unknown-none-softfloat/release/kernel8.img
+python3 -I tosdump/probes/vdprobe-compare.py probe/oracle probe/n-main > analysis/compare.txt
+cargo xtask test  (rc 0, method/cargo-xtask-test.txt)
+cargo xtask run --board qemu-virt --headless (~100 s, serial/boot-virt.txt)

@@ -1,0 +1,18 @@
+V36 re-measure at main 870b7d273 -- scope: does the overlapping memory-form copy (probes TRA-TRM, mem_to_mem start-pointer rule) equal the pinned oracle at main. No accept (lead's instruction).
+Machine: Ingo’s Mac mini; macOS 27.3; Claude Code 2.1.351 (Claude Code); host_clang Apple clang version 21.0.0 (clang-2100.5.3.3) (manifest).
+Clone: target-agents/agent-a5f8230386b2b3ec1/wt (+ target, scratch), du -sh 5.9G (approx; 5,9G at measuring time), detached at 870b7d273.
+
+RESULT: PASS for the scope. Probes vdprobe, oracle = pinned EmuTOS 1a7484ab falcontc (Hatari, fresh run, not reused e1 because vdprobe.c changed since eba4122a), NewTOS = rpi4 release kernel8.img built at main, QEMU raspi4b.
+  TRAb TRBb TRCb TRDb TREb TRFb TRGb TRHb TRIb (records, probes TRA..TRI): all EQUAL (analysis/compare.txt lines 351..367)
+  TRJ TRK TRL TRM (screen to screen): all EQUAL
+  => TRA-TRM 13 of 13 equal to the oracle at main (base before f10065887 differed: TRA 93, TRC 16, TRD 16, TRG 72, TRH 64, TRI 63 px, per V28 run).
+Commands: method/commands.txt. All rc 0.
+Host tests (cargo xtask test, main 870b7d273): 2656 passed / 0 failed / 7 ignored (summed "test result" lines; STATUS.md names no current Hosttests baseline I could find, the V28 run had 2096/0/1).
+Boot: rpi4 (probe run) BOOT-SERIAL 0 exception/panic lines (serial/boot-rpi4-probe.txt); qemu-virt headless ~100 s "[desk] desktop up (0 drives)", 0 exception/panic (serial/boot-virt.txt). Fixed full-boot PASS lines were not separately enumerated.
+Manifest probe/n-main (card.img.manifest copy in method/): optional_missing none.
+sha256: kernel8.img (rpi4 release, gitignored, in the clone) ac38332fd3e820b91abd6560196b0102e7eddd1c3ea29a47990a3fd027dd6d65;
+  probe/oracle/VDPROBE.BIN fb3735440973c7a37ebf1e88944588591e74d0831d0599fffd29af29d4501942; probe/n-main/VDPROBE.BIN 0a13c757b5e97842d7fadd50d832e445f3b43488ca4bf323d3b520ec8cda6ae7 (both tracked here).
+Drove: build both boards, probe both sides, compare, host tests, qemu-virt boot. Could not verify / not run: clippy delta, tosdump raster tables, tt profile, real Pi.
+Real-Pi4-only: none for this pure memory arithmetic.
+Out-of-scope observations: vdprobe-compare reports "cases 986, differing 332" overall oracle vs main (K5D, TUE, TUEw, TV*, TXIs, TXQ, Y0xx, ZA0xx ...): other tickets' territory (V29-V35 text, later series), none in TRA-TRM. Earlier V28 run had 29 differing of 348.
+Note: mem_to_mem was touched after the fix by V64/V65/V67 (5cfc95c8b, 2ef2d6c6e, 53e2b2859); the probes still equal.
