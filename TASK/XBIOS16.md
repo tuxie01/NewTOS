@@ -1,6 +1,6 @@
 # XBIOS16 — `Jdisint`/`Jenabint`: measure the return value against the oracle
 
-Status: IMPLEMENTED (2026-12-17) | Priority: P3 | Commit: self | Missing: tester run of hkprobe (I06-I09r new) on NewTOS (bios-arg-trace) against the oracle tt/falcontc and the xbios-system-r1, xbios-chardev-r1, bios-r1 retest
+Status: DONE (2026-12-17) | Priority: P3 | Commit: a43033ea4 | Receipt: XBIOS16-STATUS-DONE.MD
 
 Migrated (owner batch 12, 2026-11-11), evidence: TASK/XBIOS16.md status line: GEPARKT 2026-10-31 (Anwender, Vor-Start-Pruefung: kein Programm ruft Jdisint/Jenabint/Mfpint)
 
