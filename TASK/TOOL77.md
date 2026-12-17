@@ -1,6 +1,6 @@
 # TOOL77 — `tools/make-sd-image.sh` builds the QEMU image without `hdiutil` and `diskutil`
 
-Status: IMPLEMENTED (2026-12-18) | Priority: P2 | Commit: self | Missing: tester acceptance (traced run, QEMU raspi4b boot to the desktop, fsck_msdos -n per partition, manifest against an existing make-sd-image run, cargo xtask test)
+Status: DONE (2026-12-18) | Priority: P2 | Commit: 082d88b2d | Receipt: TOOL77-STATUS-DONE.MD
 
 Type: developer (host tool), then tester. Spec: n/a, host tool. Follow-up of TASK/TOOL76.md; owner decision
 2026-12-17 (no worker may need administrator rights).
