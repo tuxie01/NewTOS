@@ -1,6 +1,6 @@
 # XBIOS19 — `Bioskeys` returns a pointer to the default structure, not to the current one
 
-Status: IMPLEMENTED (2026-12-17) | Priority: P3 | Commit: self | Missing: tester run of bkprobe P1-P7 on oracle tt, falcontc and NewTOS raspi4b, retest of xbios-chardev-r1.tsv and bios-sysvars-r1.tsv
+Status: DONE (2026-12-17) | Priority: P3 | Commit: d09b817ac | Receipt: XBIOS19-STATUS-DONE.MD
 
 Migrated (owner batch 12, 2026-11-11), evidence: TASK/XBIOS19.md status line: GEPARKT 2026-10-31 (Anwender, Vor-Start-Pruefung: kein Programm ruft Bioskeys)
 
