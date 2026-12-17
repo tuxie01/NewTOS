@@ -46,3 +46,14 @@ This ticket runs after BIOS20, so the table it points to is the one after the fi
 Two more rows for `docs/DEVIATIONS.md`, hardware-bound by the owner's word: `Midiws` (the oracle transmits through
 the MIDI ACIA, NewTOS drops the bytes) and `Ikbdws` (no IKBD ACIA; the warning of TASK/XBIOS04.md). The PSG calls
 are not listed as accepted: they are TASK/SND06.md; until it lands their row says so.
+
+## Landed (2026-12-17)
+
+`a819f443d` (researcher `4cd2c876c`, `16587a2aa`): six `docs/DEVIATIONS.md` rows (`_nflops`, `_seekrate`/`_fverify`,
+`_sshiftmod`, `_longframe`, `Midiws`, `Ikbdws`); `docs/api/bios/_boot-init.md` section 7 a pointer; the approved
+`docs/COMPATIBILITY.md` paragraph; `NVMaccess` type 2 a reset; the contract table current after BIOS22. The four
+hardware-class values are read from source only; their oracle read cases are TASK/BIOS25.md.
+
+Proposal for the owner (acceptance item 2, ADR not edited): ADR-031 rule 1 names the `bcon*_vec` tables as watched
+hooks (served since BIOS22), with the class K exception of TASK/BIOS24.md (warned once, `docs/DEVIATIONS.md` row), so
+"never silent" holds. Documentation-only ticket: stays OPEN until the owner decides the proposal and closes it.
