@@ -1,0 +1,30 @@
+A83 tester run, 2026-12-17. Verdict: PASS.
+Scope: acceptance of a46e5873b (wind_set WF_NAME/WF_INFO keep the caller's pointer, read at draw), tested at main bad2bb23e (a46e5873b is an ancestor): host tests plus the QEMU window-title scene the 2026-11-12 run (measurements/measurement-2026-11-12-a83, PARTIAL) could not drive.
+Machine: Ingo's Mac mini (scutil ComputerName); macOS 27.3; Claude Code 2.1.351; host_clang Apple clang version 21.0.0 (clang-2100.5.3.3)
+Clone: /Volumes/Daten/Development/PiRusTOS/target-agents/agent-afece2c31d7a79485/ (8.2G): wt (5.9G, detached bad2bb23e, clean) and inj (2.0G, detached bad2bb23e + scratch IKBD injector from tools/inject-arm.py, kernel/src only, reverted with git checkout, never committed; method/injector-scratch.diff).
+Code now lives in tos-api/src/aes/window.rs (LiveStr, live_title_tests) and the desktop's WNode buffers in programs/desktop (moved from kernel/src/desk by DESK43 U10).
+
+COMMANDS (board / outcome)
+ 1 cargo xtask build --board qemu-virt (wt)  qemu-virt OK (build/build-virt.log)
+ 2 cargo xtask build --board rpi4 (wt)       rpi4 OK (build/build-rpi4.log)
+ 3 cargo xtask test (wt)                     host: 2656 passed / 0 failed / 7 ignored (summed "test result") = STATUS baseline 2656/0/7. build/xtask-test.log includes aes::window::live_title_tests (5 + label_walk) ok and tests/aes_window_name_pointer.rs (null pointer, title > 79 chars, T10 in-place rewrite on repaint) ok.
+ 4 cargo xtask run --board qemu-virt --headless (wt, 100 s bound)  qemu-virt boots to "[desk] desktop up (0 drives)", 0 EXC/PANIC (serial/virt-serial.log). No fixed PASS lines exist in this configuration; not claimed.
+ 5 raspi4b QEMU, headless, -append serial=on, card tools/mkcard.sh (MKCARD_DIRS="ACC SUB", NEWDESK.INF method/newdesk-a83.inf opens a C:\ window, README.TXT), method/run.sh + 2026-09-30 qmp_multi.py screendump:
+   a) idle, kernel8 of wt:  screendumps/idle.png (inspected visually): window titled "C:\", info "10222 bytes used in 4 items.", icons ACC SUB NEWDESK.INF README.TXT. 0 EXC/PANIC (serial/idle-serial.log).
+   b) injected double-click on the ACC icon (62,128): screendumps/s1-open.png (inspected): same window now titled "C:\ACC\" with info "0 bytes used in 0 items." -> title and info lines of the EL0 desktop's window re-read live after wind_set; 0 EXC/PANIC.
+   c) same, then click on the window closer (27,75): screendumps/s2-closed.png (inspected): title back to "C:\", info "10222 bytes used in 4 items.", icons as in idle (navigate in place, no stale text); 0 EXC/PANIC (serial/s1-serial.log, s2-serial.log).
+   Scripts: method/s1.actions, s2.actions -> .script via the desk47 gen.py; armed with python3 tools/inject-arm.py $PWD desktop=<script>.
+
+DROVE: both board builds, full host tests incl. the receipt's test files, qemu-virt boot, raspi4b boot, window title/info rewrite and rewrite back through an injected double-click and closer click at main.
+COULD NOT VERIFY: the receipt's 79+ character title on screen (host test covers it); TeraDesk window titles from an EL0 owner via QEMU (not re-run; covered by host tests of the owner-mapping read). The 2026-09-20 pixel identity with the A79 dumps was not re-measured (desktop changed since).
+REAL-Pi4-ONLY: none required (owner 2026-11-12: Pi adds no observation).
+OUT-OF-SCOPE OBSERVATIONS: none.
+
+IMAGE MANIFEST: method/a83.img.manifest: host_clang Apple clang version 21.0.0 (clang-2100.5.3.3); optional_missing none; image_sha256 89efaeb1c4d1ea2ea232fd1d09eafb78c4b04ef18534d7a18aba2ba939a6dcf5 (the three runs booted per-run copies, run-idle/s1/s2.img, of it).
+GITIGNORED OUTPUTS (under target-agents/agent-afece2c31d7a79485/out/):
+ k-base.img (kernel8, wt, 1.7M) 4715c99208367eee708c51459ea2d5d39e9e7d9e036137ad06a31a4529a61408
+ k-s1.img (injected) 4f1a86556806dc51c8be8de95983d3a140208e4f558f881933ca467c1733e2fb
+ k-s2.img (injected) f159f57a66559df8489d2717450418826b0a2904372fe8d955918de756dac978
+ a83.img (64M) 89efaeb1c4d1ea2ea232fd1d09eafb78c4b04ef18534d7a18aba2ba939a6dcf5
+ kernel-virt.elf 50661a84a3bc89496136f9cf51f1dd1bf10573eb0226b0ee96b8bc7361364e76
+PNG sha256: idle 4cbb56ef2b8c9ccac3d0c449a75b3599dd6763466dc3a753b4df7f262e1c8fc5; s1-open a62db29d05d6c4ede3214932505e4129d7ad74caf6e2c168c97c0dc891e5af55; s2-closed 9db1ecf9ed7dbd448b21b88e522bf2b821793e483d0a18ce2dc7b4d030567ff5

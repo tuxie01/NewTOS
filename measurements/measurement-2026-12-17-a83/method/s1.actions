@@ -1,0 +1,8 @@
+# A83: park, then double-click the ACC folder icon in the C:\ window -> new dir window
+100 parkbr
+900 move 62 128
+1100 down
+1103 up
+1108 down
+1111 up
+1300 parkbr
