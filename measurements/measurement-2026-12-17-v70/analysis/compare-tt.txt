@@ -1,0 +1,989 @@
+pens EmuTOS: 0=5a5a 0=ffff
+pens NewTOS: 0=ffdf 0=ffff 1=0000 2=f800 3=07c0 4=001f 5=07df 6=ffc0 7=f81f 8=bdd7 9=8c51 10=a800 11=0540 12=0015 13=0555 14=ad40 15=a815
+01 CAL   DIFF   1088 px raw, 960 px by pen (136x8 at 0,0): (0,0) E=5a5a N=ffdf, (1,0) E=5a5a N=ffdf, (2,0) E=5a5a N=ffdf, (3,0) E=5a5a N=ffdf, (4,0) E=5a5a N=ffdf, (5,0) E=5a5a N=ffdf
+02 K1A   DIFF   2400 px raw, 40 px by pen (60x40 at 10,10): (10,10) E=5a5a N=ffff, (11,10) E=5a5a N=ffff, (12,10) E=5a5a N=ffff, (13,10) E=5a5a N=ffff, (14,10) E=5a5a N=ffff, (15,10) E=5a5a N=ffff
+03 K1B   DIFF   2400 px raw, 60 px by pen (60x40 at 10,10): (10,10) E=5a5a N=ffff, (11,10) E=5a5a N=ffff, (12,10) E=5a5a N=ffff, (13,10) E=5a5a N=ffff, (14,10) E=5a5a N=ffff, (15,10) E=5a5a N=ffff
+04 K1C   DIFF   2400 px raw, 40 px by pen (60x40 at 10,10): (10,10) E=5a5a N=ffff, (11,10) E=5a5a N=ffff, (12,10) E=5a5a N=ffff, (13,10) E=5a5a N=ffff, (14,10) E=5a5a N=ffff, (15,10) E=5a5a N=ffff
+05 K1D   DIFF   2400 px raw, 78 px by pen (60x40 at 10,10): (10,10) E=5a5a N=ffff, (11,10) E=5a5a N=ffff, (12,10) E=5a5a N=ffff, (13,10) E=5a5a N=ffff, (14,10) E=5a5a N=ffff, (15,10) E=5a5a N=ffff
+06 K1E   DIFF   2400 px raw, 41 px by pen (60x40 at 10,10): (10,10) E=5a5a N=ffff, (11,10) E=5a5a N=ffff, (12,10) E=5a5a N=ffff, (13,10) E=5a5a N=ffff, (14,10) E=5a5a N=ffff, (15,10) E=5a5a N=ffff
+07 K1F   DIFF   2400 px raw, 21 px by pen (60x40 at 10,10): (10,10) E=5a5a N=ffff, (11,10) E=5a5a N=ffff, (12,10) E=5a5a N=ffff, (13,10) E=5a5a N=ffff, (14,10) E=5a5a N=ffff, (15,10) E=5a5a N=ffff
+08 K1G   DIFF   2400 px raw, 11 px by pen (60x40 at 10,10): (10,10) E=5a5a N=ffff, (11,10) E=5a5a N=ffff, (12,10) E=5a5a N=ffff, (13,10) E=5a5a N=ffff, (14,10) E=5a5a N=ffff, (15,10) E=5a5a N=ffff
+09 K2A   DIFF   16384 px raw, 295 px by pen (128x128 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+10 K2B   DIFF   16384 px raw, 192 px by pen (128x128 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+11 K2C   DIFF   16384 px raw, 188 px by pen (128x128 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+12 K2D   DIFF   16384 px raw, 117 px by pen (128x128 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+13 K2E   DIFF   8960 px raw, 81 px by pen (640x14 at 0,96): (0,96) E=5a5a N=ffff, (1,96) E=5a5a N=ffff, (2,96) E=5a5a N=ffff, (3,96) E=5a5a N=ffff, (4,96) E=5a5a N=ffff, (5,96) E=5a5a N=ffff
+14 K2F   DIFF   3200 px raw, 101 px by pen (640x5 at 0,118): (0,118) E=5a5a N=ffff, (1,118) E=5a5a N=ffff, (2,118) E=5a5a N=ffff, (3,118) E=5a5a N=ffff, (4,118) E=5a5a N=ffff, (5,118) E=5a5a N=ffff
+15 K2G   DIFF   11520 px raw, 61 px by pen (640x18 at 0,136): (0,136) E=5a5a N=ffff, (1,136) E=5a5a N=ffff, (2,136) E=5a5a N=ffff, (3,136) E=5a5a N=ffff, (4,136) E=5a5a N=ffff, (5,136) E=5a5a N=ffff
+16 K2H   DIFF   2560 px raw, 51 px by pen (640x4 at 0,168): (0,168) E=5a5a N=ffff, (1,168) E=5a5a N=ffff, (2,168) E=5a5a N=ffff, (3,168) E=5a5a N=ffff, (4,168) E=5a5a N=ffff, (5,168) E=5a5a N=ffff
+17 K2I   DIFF   11520 px raw, 80 px by pen (640x18 at 0,196): (0,196) E=5a5a N=ffff, (1,196) E=5a5a N=ffff, (2,196) E=5a5a N=ffff, (3,196) E=5a5a N=ffff, (4,196) E=5a5a N=ffff, (5,196) E=5a5a N=ffff
+18 K3A   DIFF   299520 px raw, 2056 px by pen (624x480 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+19 K3B   DIFF   299520 px raw, 2056 px by pen (624x480 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+20 K3C   DIFF   299520 px raw, 1144 px by pen (624x480 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+21 K3D   DIFF   299520 px raw, 1384 px by pen (624x480 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+22 K4A   DIFF   6400 px raw, 1 px by pen (80x80 at 30,30): (30,30) E=5a5a N=ffff, (31,30) E=5a5a N=ffff, (32,30) E=5a5a N=ffff, (33,30) E=5a5a N=ffff, (34,30) E=5a5a N=ffff, (35,30) E=5a5a N=ffff
+23 K4B   DIFF   6400 px raw, 41 px by pen (80x80 at 30,30): (30,30) E=5a5a N=ffff, (31,30) E=5a5a N=ffff, (32,30) E=5a5a N=ffff, (33,30) E=5a5a N=ffff, (34,30) E=5a5a N=ffff, (35,30) E=5a5a N=ffff
+24 K4C   DIFF   6400 px raw, 19 px by pen (80x80 at 30,30): (30,30) E=5a5a N=ffff, (31,30) E=5a5a N=ffff, (32,30) E=5a5a N=ffff, (33,30) E=5a5a N=ffff, (34,30) E=5a5a N=ffff, (35,30) E=5a5a N=ffff
+25 K4D   DIFF   6400 px raw, 29 px by pen (80x80 at 30,30): (30,30) E=5a5a N=ffff, (31,30) E=5a5a N=ffff, (32,30) E=5a5a N=ffff, (33,30) E=5a5a N=ffff, (34,30) E=5a5a N=ffff, (35,30) E=5a5a N=ffff
+26 K4E   DIFF   6400 px raw, 20 px by pen (80x80 at 30,30): (30,30) E=5a5a N=ffff, (31,30) E=5a5a N=ffff, (32,30) E=5a5a N=ffff, (33,30) E=5a5a N=ffff, (34,30) E=5a5a N=ffff, (35,30) E=5a5a N=ffff
+27 K4F   DIFF   6400 px raw, 0 px by pen (80x80 at 30,30): (30,30) E=5a5a N=ffff, (31,30) E=5a5a N=ffff, (32,30) E=5a5a N=ffff, (33,30) E=5a5a N=ffff, (34,30) E=5a5a N=ffff, (35,30) E=5a5a N=ffff
+28 K4G   DIFF   6400 px raw, 51 px by pen (80x80 at 30,30): (30,30) E=5a5a N=ffff, (31,30) E=5a5a N=ffff, (32,30) E=5a5a N=ffff, (33,30) E=5a5a N=ffff, (34,30) E=5a5a N=ffff, (35,30) E=5a5a N=ffff
+29 K4H   DIFF   6400 px raw, 741 px by pen (80x80 at 30,30): (30,30) E=5a5a N=ffff, (31,30) E=5a5a N=ffff, (32,30) E=5a5a N=ffff, (33,30) E=5a5a N=ffff, (34,30) E=5a5a N=ffff, (35,30) E=5a5a N=ffff
+30 K5A   DIFF   4800 px raw, 15 px by pen (120x40 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+31 K5B   DIFF   4800 px raw, 15 px by pen (120x40 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+32 K5C   DIFF   6400 px raw, 21 px by pen (160x40 at 0,50): (0,50) E=5a5a N=ffff, (1,50) E=5a5a N=ffff, (2,50) E=5a5a N=ffff, (3,50) E=5a5a N=ffff, (4,50) E=5a5a N=ffff, (5,50) E=5a5a N=ffff
+33 K5D   DIFF   30600 px raw, 651 px by pen (180x170 at 90,90): (90,90) E=5a5a N=ffff, (91,90) E=5a5a N=ffff, (92,90) E=5a5a N=ffff, (93,90) E=5a5a N=ffff, (94,90) E=5a5a N=ffff, (95,90) E=5a5a N=ffff
+34 K6A   DIFF   2880 px raw, 617 px by pen (72x40 at 16,16): (16,16) E=5a5a N=ffff, (17,16) E=5a5a N=ffff, (18,16) E=5a5a N=ffff, (19,16) E=5a5a N=ffff, (20,16) E=5a5a N=ffff, (21,16) E=5a5a N=ffff
+35 K6B   DIFF   2880 px raw, 617 px by pen (72x40 at 16,16): (16,16) E=5a5a N=ffff, (17,16) E=5a5a N=ffff, (18,16) E=5a5a N=ffff, (19,16) E=5a5a N=ffff, (20,16) E=5a5a N=ffff, (21,16) E=5a5a N=ffff
+36 K6C   DIFF   2880 px raw, 188 px by pen (72x40 at 16,16): (16,16) E=5a5a N=ffff, (17,16) E=5a5a N=ffff, (18,16) E=5a5a N=ffff, (19,16) E=5a5a N=ffff, (20,16) E=5a5a N=ffff, (21,16) E=5a5a N=ffff
+37 K6D   DIFF   2880 px raw, 617 px by pen (72x40 at 16,16): (16,16) E=5a5a N=ffff, (17,16) E=5a5a N=ffff, (18,16) E=5a5a N=ffff, (19,16) E=5a5a N=ffff, (20,16) E=5a5a N=ffff, (21,16) E=5a5a N=ffff
+38 K6E   DIFF   2880 px raw, 329 px by pen (72x40 at 16,16): (16,16) E=5a5a N=ffff, (17,16) E=5a5a N=ffff, (18,16) E=5a5a N=ffff, (19,16) E=5a5a N=ffff, (20,16) E=5a5a N=ffff, (21,16) E=5a5a N=ffff
+39 K6F   DIFF   2880 px raw, 617 px by pen (72x40 at 16,16): (16,16) E=5a5a N=ffff, (17,16) E=5a5a N=ffff, (18,16) E=5a5a N=ffff, (19,16) E=5a5a N=ffff, (20,16) E=5a5a N=ffff, (21,16) E=5a5a N=ffff
+40 K8A   DIFF   12000 px raw, 8181 px by pen (120x100 at 10,10): (10,10) E=5a5a N=ffff, (11,10) E=5a5a N=ffff, (12,10) E=5a5a N=ffff, (13,10) E=5a5a N=ffff, (14,10) E=5a5a N=ffff, (15,10) E=5a5a N=ffff
+41 K8B   DIFF   12000 px raw, 360 px by pen (120x100 at 10,10): (10,10) E=5a5a N=ffff, (11,10) E=5a5a N=ffff, (12,10) E=5a5a N=ffff, (13,10) E=5a5a N=ffff, (14,10) E=5a5a N=ffff, (15,10) E=5a5a N=ffff
+42 K8C   DIFF   12000 px raw, 6136 px by pen (120x100 at 10,10): (10,10) E=5a5a N=ffff, (11,10) E=5a5a N=ffff, (12,10) E=5a5a N=ffff, (13,10) E=5a5a N=ffff, (14,10) E=5a5a N=ffff, (15,10) E=5a5a N=ffff
+43 K8D   DIFF   12000 px raw, 621 px by pen (120x100 at 10,10): (10,10) E=5a5a N=ffff, (11,10) E=5a5a N=ffff, (12,10) E=5a5a N=ffff, (13,10) E=5a5a N=ffff, (14,10) E=5a5a N=ffff, (15,10) E=5a5a N=ffff
+44 K8E   DIFF   102400 px raw, 102400 px by pen (640x160 at 0,190): (0,190) E=5a5a N=f800, (1,190) E=5a5a N=f800, (2,190) E=5a5a N=f800, (3,190) E=5a5a N=f800, (4,190) E=5a5a N=f800, (5,190) E=5a5a N=f800
+45 K8F   DIFF   12000 px raw, 2451 px by pen (120x100 at 10,10): (10,10) E=5a5a N=ffff, (11,10) E=5a5a N=ffff, (12,10) E=5a5a N=ffff, (13,10) E=5a5a N=ffff, (14,10) E=5a5a N=ffff, (15,10) E=5a5a N=ffff
+46 K8G   DIFF   12000 px raw, 360 px by pen (120x100 at 10,10): (10,10) E=5a5a N=ffff, (11,10) E=5a5a N=ffff, (12,10) E=5a5a N=ffff, (13,10) E=5a5a N=ffff, (14,10) E=5a5a N=ffff, (15,10) E=5a5a N=ffff
+47 K8H   DIFF   12000 px raw, 2314 px by pen (120x100 at 10,10): (10,10) E=5a5a N=ffff, (11,10) E=5a5a N=ffff, (12,10) E=5a5a N=ffff, (13,10) E=5a5a N=ffff, (14,10) E=5a5a N=ffff, (15,10) E=5a5a N=ffff
+48 K8I   DIFF   12000 px raw, 360 px by pen (120x100 at 10,10): (10,10) E=5a5a N=ffff, (11,10) E=5a5a N=ffff, (12,10) E=5a5a N=ffff, (13,10) E=5a5a N=ffff, (14,10) E=5a5a N=ffff, (15,10) E=5a5a N=ffff
+49 K8J   DIFF   12000 px raw, 360 px by pen (120x100 at 10,10): (10,10) E=5a5a N=ffff, (11,10) E=5a5a N=ffff, (12,10) E=5a5a N=ffff, (13,10) E=5a5a N=ffff, (14,10) E=5a5a N=ffff, (15,10) E=5a5a N=ffff
+50 K10   DIFF   2560 px raw, 3 px by pen (640x4 at 0,9): (0,9) E=5a5a N=ffff, (1,9) E=5a5a N=ffff, (2,9) E=5a5a N=ffff, (3,9) E=5a5a N=ffff, (4,9) E=5a5a N=ffff, (5,9) E=5a5a N=ffff
+51 K11A  DIFF   6400 px raw, 0 px by pen (80x80 at 60,60): (60,60) E=5a5a N=ffff, (61,60) E=5a5a N=ffff, (62,60) E=5a5a N=ffff, (63,60) E=5a5a N=ffff, (64,60) E=5a5a N=ffff, (65,60) E=5a5a N=ffff
+52 K11B  DIFF   8000 px raw, 0 px by pen (100x80 at 50,60): (50,60) E=5a5a N=ffff, (51,60) E=5a5a N=ffff, (52,60) E=5a5a N=ffff, (53,60) E=5a5a N=ffff, (54,60) E=5a5a N=ffff, (55,60) E=5a5a N=ffff
+53 K11C  DIFF   6400 px raw, 330 px by pen (80x80 at 60,60): (60,60) E=5a5a N=ffff, (61,60) E=5a5a N=ffff, (62,60) E=5a5a N=ffff, (63,60) E=5a5a N=ffff, (64,60) E=5a5a N=ffff, (65,60) E=5a5a N=ffff
+54 K11D  DIFF   6400 px raw, 0 px by pen (80x80 at 60,60): (60,60) E=5a5a N=ffff, (61,60) E=5a5a N=ffff, (62,60) E=5a5a N=ffff, (63,60) E=5a5a N=ffff, (64,60) E=5a5a N=ffff, (65,60) E=5a5a N=ffff
+55 P1a00p EQUAL  (320x1 at 0,0)
+56 P1a00f EQUAL  (320x1 at 0,0)
+57 P1a01p EQUAL  (320x1 at 0,0)
+58 P1a01f EQUAL  (320x1 at 0,0)
+59 P1a03p EQUAL  (320x1 at 0,0)
+60 P1a03f EQUAL  (320x1 at 0,0)
+61 P1a04p EQUAL  (320x1 at 0,0)
+62 P1a04f EQUAL  (320x1 at 0,0)
+63 P1a06p EQUAL  (320x1 at 0,0)
+64 P1a06f EQUAL  (320x1 at 0,0)
+65 P1a07p EQUAL  (320x1 at 0,0)
+66 P1a07f EQUAL  (320x1 at 0,0)
+67 P1a0Ap EQUAL  (320x1 at 0,0)
+68 P1a0Af EQUAL  (320x1 at 0,0)
+69 P1a0Cp EQUAL  (320x1 at 0,0)
+70 P1a0Cf EQUAL  (320x1 at 0,0)
+71 P1a0Fp EQUAL  (320x1 at 0,0)
+72 P1a0Ff EQUAL  (320x1 at 0,0)
+73 P1b00p EQUAL  (320x1 at 0,0)
+74 P1b00f EQUAL  (320x1 at 0,0)
+75 P1b01p EQUAL  (320x1 at 0,0)
+76 P1b01f EQUAL  (320x1 at 0,0)
+77 P1b03p EQUAL  (320x1 at 0,0)
+78 P1b03f EQUAL  (320x1 at 0,0)
+79 P1b04p EQUAL  (320x1 at 0,0)
+80 P1b04f EQUAL  (320x1 at 0,0)
+81 P1b06p EQUAL  (320x1 at 0,0)
+82 P1b06f EQUAL  (320x1 at 0,0)
+83 P1b07p EQUAL  (320x1 at 0,0)
+84 P1b07f EQUAL  (320x1 at 0,0)
+85 P1b0Ap EQUAL  (320x1 at 0,0)
+86 P1b0Af EQUAL  (320x1 at 0,0)
+87 P1b0Cp EQUAL  (320x1 at 0,0)
+88 P1b0Cf EQUAL  (320x1 at 0,0)
+89 P1b0Fp EQUAL  (320x1 at 0,0)
+90 P1b0Ff EQUAL  (320x1 at 0,0)
+91 P2a00p EQUAL  (320x1 at 0,0)
+92 P2a00f EQUAL  (320x1 at 0,0)
+93 P2a01p EQUAL  (320x1 at 0,0)
+94 P2a01f EQUAL  (320x1 at 0,0)
+95 P2a03p EQUAL  (320x1 at 0,0)
+96 P2a03f EQUAL  (320x1 at 0,0)
+97 P2a04p EQUAL  (320x1 at 0,0)
+98 P2a04f EQUAL  (320x1 at 0,0)
+99 P2a06p EQUAL  (320x1 at 0,0)
+100 P2a06f EQUAL  (320x1 at 0,0)
+101 P2a07p EQUAL  (320x1 at 0,0)
+102 P2a07f EQUAL  (320x1 at 0,0)
+103 P2a0Ap EQUAL  (320x1 at 0,0)
+104 P2a0Af EQUAL  (320x1 at 0,0)
+105 P2a0Cp EQUAL  (320x1 at 0,0)
+106 P2a0Cf EQUAL  (320x1 at 0,0)
+107 P2a0Fp EQUAL  (320x1 at 0,0)
+108 P2a0Ff EQUAL  (320x1 at 0,0)
+109 P2b00p EQUAL  (320x1 at 0,0)
+110 P2b00f EQUAL  (320x1 at 0,0)
+111 P2b01p EQUAL  (320x1 at 0,0)
+112 P2b01f EQUAL  (320x1 at 0,0)
+113 P2b03p EQUAL  (320x1 at 0,0)
+114 P2b03f EQUAL  (320x1 at 0,0)
+115 P2b04p EQUAL  (320x1 at 0,0)
+116 P2b04f EQUAL  (320x1 at 0,0)
+117 P2b06p EQUAL  (320x1 at 0,0)
+118 P2b06f EQUAL  (320x1 at 0,0)
+119 P2b07p EQUAL  (320x1 at 0,0)
+120 P2b07f EQUAL  (320x1 at 0,0)
+121 P2b0Ap EQUAL  (320x1 at 0,0)
+122 P2b0Af EQUAL  (320x1 at 0,0)
+123 P2b0Cp EQUAL  (320x1 at 0,0)
+124 P2b0Cf EQUAL  (320x1 at 0,0)
+125 P2b0Fp EQUAL  (320x1 at 0,0)
+126 P2b0Ff EQUAL  (320x1 at 0,0)
+127 P4a00p EQUAL  (320x1 at 0,0)
+128 P4a00f EQUAL  (320x1 at 0,0)
+129 P4a01p EQUAL  (320x1 at 0,0)
+130 P4a01f EQUAL  (320x1 at 0,0)
+131 P4a03p EQUAL  (320x1 at 0,0)
+132 P4a03f EQUAL  (320x1 at 0,0)
+133 P4a04p EQUAL  (320x1 at 0,0)
+134 P4a04f EQUAL  (320x1 at 0,0)
+135 P4a06p EQUAL  (320x1 at 0,0)
+136 P4a06f EQUAL  (320x1 at 0,0)
+137 P4a07p EQUAL  (320x1 at 0,0)
+138 P4a07f EQUAL  (320x1 at 0,0)
+139 P4a0Ap EQUAL  (320x1 at 0,0)
+140 P4a0Af EQUAL  (320x1 at 0,0)
+141 P4a0Cp EQUAL  (320x1 at 0,0)
+142 P4a0Cf EQUAL  (320x1 at 0,0)
+143 P4a0Fp EQUAL  (320x1 at 0,0)
+144 P4a0Ff EQUAL  (320x1 at 0,0)
+145 P4b00p EQUAL  (320x1 at 0,0)
+146 P4b00f EQUAL  (320x1 at 0,0)
+147 P4b01p EQUAL  (320x1 at 0,0)
+148 P4b01f EQUAL  (320x1 at 0,0)
+149 P4b03p EQUAL  (320x1 at 0,0)
+150 P4b03f EQUAL  (320x1 at 0,0)
+151 P4b04p EQUAL  (320x1 at 0,0)
+152 P4b04f EQUAL  (320x1 at 0,0)
+153 P4b06p EQUAL  (320x1 at 0,0)
+154 P4b06f EQUAL  (320x1 at 0,0)
+155 P4b07p EQUAL  (320x1 at 0,0)
+156 P4b07f EQUAL  (320x1 at 0,0)
+157 P4b0Ap EQUAL  (320x1 at 0,0)
+158 P4b0Af EQUAL  (320x1 at 0,0)
+159 P4b0Cp EQUAL  (320x1 at 0,0)
+160 P4b0Cf EQUAL  (320x1 at 0,0)
+161 P4b0Fp EQUAL  (320x1 at 0,0)
+162 P4b0Ff EQUAL  (320x1 at 0,0)
+163 P8a00p EQUAL  (320x1 at 0,0)
+164 P8a00f EQUAL  (320x1 at 0,0)
+165 P8a01p EQUAL  (320x1 at 0,0)
+166 P8a01f EQUAL  (320x1 at 0,0)
+167 P8a03p EQUAL  (320x1 at 0,0)
+168 P8a03f EQUAL  (320x1 at 0,0)
+169 P8a04p EQUAL  (320x1 at 0,0)
+170 P8a04f EQUAL  (320x1 at 0,0)
+171 P8a06p EQUAL  (320x1 at 0,0)
+172 P8a06f EQUAL  (320x1 at 0,0)
+173 P8a07p EQUAL  (320x1 at 0,0)
+174 P8a07f EQUAL  (320x1 at 0,0)
+175 P8a0Ap EQUAL  (320x1 at 0,0)
+176 P8a0Af EQUAL  (320x1 at 0,0)
+177 P8a0Cp EQUAL  (320x1 at 0,0)
+178 P8a0Cf EQUAL  (320x1 at 0,0)
+179 P8a0Fp EQUAL  (320x1 at 0,0)
+180 P8a0Ff EQUAL  (320x1 at 0,0)
+181 P8b00p EQUAL  (320x1 at 0,0)
+182 P8b00f EQUAL  (320x1 at 0,0)
+183 P8b01p EQUAL  (320x1 at 0,0)
+184 P8b01f EQUAL  (320x1 at 0,0)
+185 P8b03p EQUAL  (320x1 at 0,0)
+186 P8b03f EQUAL  (320x1 at 0,0)
+187 P8b04p EQUAL  (320x1 at 0,0)
+188 P8b04f EQUAL  (320x1 at 0,0)
+189 P8b06p EQUAL  (320x1 at 0,0)
+190 P8b06f EQUAL  (320x1 at 0,0)
+191 P8b07p EQUAL  (320x1 at 0,0)
+192 P8b07f EQUAL  (320x1 at 0,0)
+193 P8b0Ap EQUAL  (320x1 at 0,0)
+194 P8b0Af EQUAL  (320x1 at 0,0)
+195 P8b0Cp EQUAL  (320x1 at 0,0)
+196 P8b0Cf EQUAL  (320x1 at 0,0)
+197 P8b0Fp EQUAL  (320x1 at 0,0)
+198 P8b0Ff EQUAL  (320x1 at 0,0)
+200 Wa03d EQUAL  (128x1 at 0,0)
+201 Wa03s EQUAL  (256x1 at 0,0)
+203 Wa06d EQUAL  (128x1 at 0,0)
+204 Wa06s EQUAL  (256x1 at 0,0)
+206 Wa13d EQUAL  (144x1 at 0,0)
+207 Wa13s EQUAL  (256x1 at 0,0)
+209 Wa16d EQUAL  (144x1 at 0,0)
+210 Wa16s EQUAL  (256x1 at 0,0)
+212 Wb3d  EQUAL  (112x1 at 0,0)
+213 Wb3s  EQUAL  (128x1 at 0,0)
+215 Wb6d  EQUAL  (112x1 at 0,0)
+216 Wb6s  EQUAL  (128x1 at 0,0)
+218 Wc3d  EQUAL  (96x1 at 0,0)
+219 Wc3s  EQUAL  (96x1 at 0,0)
+221 Wc6d  EQUAL  (96x1 at 0,0)
+222 Wc6s  EQUAL  (96x1 at 0,0)
+224 Wd01d DIFF   40 px raw, 40 px by pen (128x1 at 0,0): (48,0) E=602e N=ffdf, (49,0) E=077e N=0000, (50,0) E=077e N=0000, (51,0) E=077e N=0000, (52,0) E=077e N=0000, (53,0) E=077e N=0000
+225 Wd01s EQUAL  (76x1 at 0,0)
+227 Wd03d EQUAL  (128x1 at 0,0)
+228 Wd03s EQUAL  (76x1 at 0,0)
+230 Wd11d DIFF   40 px raw, 40 px by pen (144x1 at 0,0): (60,0) E=602e N=ffdf, (61,0) E=077e N=0000, (62,0) E=077e N=0000, (63,0) E=077e N=0000, (64,0) E=077e N=0000, (65,0) E=077e N=0000
+231 Wd11s EQUAL  (76x1 at 0,0)
+233 Wd13d EQUAL  (144x1 at 0,0)
+234 Wd13s EQUAL  (76x1 at 0,0)
+236 We103d EQUAL  (76x1 at 0,0)
+237 We103s EQUAL  (76x1 at 0,0)
+239 We106d EQUAL  (76x1 at 0,0)
+240 We106s EQUAL  (76x1 at 0,0)
+242 We113d EQUAL  (76x1 at 0,0)
+243 We113s EQUAL  (76x1 at 0,0)
+245 We116d EQUAL  (76x1 at 0,0)
+246 We116s EQUAL  (76x1 at 0,0)
+248 We403d EQUAL  (112x1 at 0,0)
+249 We403s EQUAL  (112x1 at 0,0)
+251 We406d EQUAL  (112x1 at 0,0)
+252 We406s EQUAL  (112x1 at 0,0)
+254 We413d EQUAL  (112x1 at 0,0)
+255 We413s EQUAL  (112x1 at 0,0)
+257 We416d EQUAL  (112x1 at 0,0)
+258 We416s EQUAL  (112x1 at 0,0)
+259 K14A  DIFF   51200 px raw, 40423 px by pen (640x80 at 0,40): (0,40) E=5a5a N=f800, (1,40) E=5a5a N=f800, (2,40) E=5a5a N=f800, (3,40) E=5a5a N=f800, (4,40) E=5a5a N=f800, (5,40) E=5a5a N=f800
+260 K14B  DIFF   204800 px raw, 119980 px by pen (640x320 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+261 K14C  DIFF   179200 px raw, 179200 px by pen (640x280 at 0,40): (0,40) E=5a5a N=f800, (1,40) E=5a5a N=f800, (2,40) E=5a5a N=f800, (3,40) E=5a5a N=f800, (4,40) E=5a5a N=f800, (5,40) E=5a5a N=f800
+262 K15A  DIFF   6400 px raw, 1 px by pen (80x80 at 30,30): (30,30) E=5a5a N=ffff, (31,30) E=5a5a N=ffff, (32,30) E=5a5a N=ffff, (33,30) E=5a5a N=ffff, (34,30) E=5a5a N=ffff, (35,30) E=5a5a N=ffff
+263 K15B  DIFF   6400 px raw, 9 px by pen (80x80 at 30,30): (30,30) E=5a5a N=ffff, (31,30) E=5a5a N=ffff, (32,30) E=5a5a N=ffff, (33,30) E=5a5a N=ffff, (34,30) E=5a5a N=ffff, (35,30) E=5a5a N=ffff
+264 K15C  DIFF   6400 px raw, 21 px by pen (80x80 at 30,30): (30,30) E=5a5a N=ffff, (31,30) E=5a5a N=ffff, (32,30) E=5a5a N=ffff, (33,30) E=5a5a N=ffff, (34,30) E=5a5a N=ffff, (35,30) E=5a5a N=ffff
+265 K15D  DIFF   6400 px raw, 0 px by pen (80x80 at 30,30): (30,30) E=5a5a N=ffff, (31,30) E=5a5a N=ffff, (32,30) E=5a5a N=ffff, (33,30) E=5a5a N=ffff, (34,30) E=5a5a N=ffff, (35,30) E=5a5a N=ffff
+266 K15E  DIFF   6400 px raw, 3 px by pen (80x80 at 30,30): (30,30) E=5a5a N=ffff, (31,30) E=5a5a N=ffff, (32,30) E=5a5a N=ffff, (33,30) E=5a5a N=ffff, (34,30) E=5a5a N=ffff, (35,30) E=5a5a N=ffff
+267 K15F  DIFF   6400 px raw, 11 px by pen (80x80 at 30,30): (30,30) E=5a5a N=ffff, (31,30) E=5a5a N=ffff, (32,30) E=5a5a N=ffff, (33,30) E=5a5a N=ffff, (34,30) E=5a5a N=ffff, (35,30) E=5a5a N=ffff
+268 K15G  DIFF   6400 px raw, 11 px by pen (80x80 at 30,30): (30,30) E=5a5a N=ffff, (31,30) E=5a5a N=ffff, (32,30) E=5a5a N=ffff, (33,30) E=5a5a N=ffff, (34,30) E=5a5a N=ffff, (35,30) E=5a5a N=ffff
+269 K15H  DIFF   6400 px raw, 9 px by pen (80x80 at 30,30): (30,30) E=5a5a N=ffff, (31,30) E=5a5a N=ffff, (32,30) E=5a5a N=ffff, (33,30) E=5a5a N=ffff, (34,30) E=5a5a N=ffff, (35,30) E=5a5a N=ffff
+270 K15I  DIFF   6400 px raw, 0 px by pen (80x80 at 30,30): (30,30) E=5a5a N=ffff, (31,30) E=5a5a N=ffff, (32,30) E=5a5a N=ffff, (33,30) E=5a5a N=ffff, (34,30) E=5a5a N=ffff, (35,30) E=5a5a N=ffff
+271 K15J  DIFF   6400 px raw, 33 px by pen (80x80 at 30,30): (30,30) E=5a5a N=ffff, (31,30) E=5a5a N=ffff, (32,30) E=5a5a N=ffff, (33,30) E=5a5a N=ffff, (34,30) E=5a5a N=ffff, (35,30) E=5a5a N=ffff
+272 K15K  DIFF   6400 px raw, 1 px by pen (80x80 at 30,30): (30,30) E=5a5a N=ffff, (31,30) E=5a5a N=ffff, (32,30) E=5a5a N=ffff, (33,30) E=5a5a N=ffff, (34,30) E=5a5a N=ffff, (35,30) E=5a5a N=ffff
+273 K15L  DIFF   6400 px raw, 6 px by pen (80x80 at 30,30): (30,30) E=5a5a N=ffff, (31,30) E=5a5a N=ffff, (32,30) E=5a5a N=ffff, (33,30) E=5a5a N=ffff, (34,30) E=5a5a N=ffff, (35,30) E=5a5a N=ffff
+274 K15M  DIFF   6400 px raw, 10 px by pen (80x80 at 30,30): (30,30) E=5a5a N=ffff, (31,30) E=5a5a N=ffff, (32,30) E=5a5a N=ffff, (33,30) E=5a5a N=ffff, (34,30) E=5a5a N=ffff, (35,30) E=5a5a N=ffff
+275 K15N  DIFF   6400 px raw, 1 px by pen (80x80 at 30,30): (30,30) E=5a5a N=ffff, (31,30) E=5a5a N=ffff, (32,30) E=5a5a N=ffff, (33,30) E=5a5a N=ffff, (34,30) E=5a5a N=ffff, (35,30) E=5a5a N=ffff
+276 K15O  DIFF   6400 px raw, 6 px by pen (80x80 at 30,30): (30,30) E=5a5a N=ffff, (31,30) E=5a5a N=ffff, (32,30) E=5a5a N=ffff, (33,30) E=5a5a N=ffff, (34,30) E=5a5a N=ffff, (35,30) E=5a5a N=ffff
+277 K15P  DIFF   6400 px raw, 0 px by pen (80x80 at 30,30): (30,30) E=5a5a N=ffff, (31,30) E=5a5a N=ffff, (32,30) E=5a5a N=ffff, (33,30) E=5a5a N=ffff, (34,30) E=5a5a N=ffff, (35,30) E=5a5a N=ffff
+278 K15Q  DIFF   6400 px raw, 489 px by pen (80x80 at 30,30): (30,30) E=5a5a N=ffff, (31,30) E=5a5a N=ffff, (32,30) E=5a5a N=ffff, (33,30) E=5a5a N=ffff, (34,30) E=5a5a N=ffff, (35,30) E=5a5a N=ffff
+279 K16A  DIFF   128 px raw, 3 px by pen (16x8 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+280 K16B  DIFF   128 px raw, 0 px by pen (16x8 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+281 K17A  DIFF   12000 px raw, 144 px by pen (120x100 at 40,50): (40,50) E=5a5a N=ffff, (41,50) E=5a5a N=ffff, (42,50) E=5a5a N=ffff, (43,50) E=5a5a N=ffff, (44,50) E=5a5a N=ffff, (45,50) E=5a5a N=ffff
+282 K17B  DIFF   12000 px raw, 0 px by pen (120x100 at 40,50): (40,50) E=5a5a N=ffff, (41,50) E=5a5a N=ffff, (42,50) E=5a5a N=ffff, (43,50) E=5a5a N=ffff, (44,50) E=5a5a N=ffff, (45,50) E=5a5a N=ffff
+283 K17C  DIFF   12000 px raw, 0 px by pen (120x100 at 40,50): (40,50) E=5a5a N=ffff, (41,50) E=5a5a N=ffff, (42,50) E=5a5a N=ffff, (43,50) E=5a5a N=ffff, (44,50) E=5a5a N=ffff, (45,50) E=5a5a N=ffff
+284 K17D  DIFF   12000 px raw, 0 px by pen (120x100 at 40,50): (40,50) E=5a5a N=ffff, (41,50) E=5a5a N=ffff, (42,50) E=5a5a N=ffff, (43,50) E=5a5a N=ffff, (44,50) E=5a5a N=ffff, (45,50) E=5a5a N=ffff
+285 K17E  DIFF   12000 px raw, 117 px by pen (120x100 at 40,50): (40,50) E=5a5a N=ffff, (41,50) E=5a5a N=ffff, (42,50) E=5a5a N=ffff, (43,50) E=5a5a N=ffff, (44,50) E=5a5a N=ffff, (45,50) E=5a5a N=ffff
+286 K17F  DIFF   12000 px raw, 0 px by pen (120x100 at 40,50): (40,50) E=5a5a N=ffff, (41,50) E=5a5a N=ffff, (42,50) E=5a5a N=ffff, (43,50) E=5a5a N=ffff, (44,50) E=5a5a N=ffff, (45,50) E=5a5a N=ffff
+287 K17G  DIFF   12000 px raw, 25 px by pen (120x100 at 40,50): (40,50) E=5a5a N=ffff, (41,50) E=5a5a N=ffff, (42,50) E=5a5a N=ffff, (43,50) E=5a5a N=ffff, (44,50) E=5a5a N=ffff, (45,50) E=5a5a N=ffff
+288 K17H  DIFF   12000 px raw, 0 px by pen (120x100 at 40,50): (40,50) E=5a5a N=ffff, (41,50) E=5a5a N=ffff, (42,50) E=5a5a N=ffff, (43,50) E=5a5a N=ffff, (44,50) E=5a5a N=ffff, (45,50) E=5a5a N=ffff
+289 K17I  DIFF   12000 px raw, 25 px by pen (120x100 at 40,50): (40,50) E=5a5a N=ffff, (41,50) E=5a5a N=ffff, (42,50) E=5a5a N=ffff, (43,50) E=5a5a N=ffff, (44,50) E=5a5a N=ffff, (45,50) E=5a5a N=ffff
+290 K17J  DIFF   12000 px raw, 0 px by pen (120x100 at 40,50): (40,50) E=5a5a N=ffff, (41,50) E=5a5a N=ffff, (42,50) E=5a5a N=ffff, (43,50) E=5a5a N=ffff, (44,50) E=5a5a N=ffff, (45,50) E=5a5a N=ffff
+291 K17K  DIFF   12000 px raw, 209 px by pen (120x100 at 40,50): (40,50) E=5a5a N=ffff, (41,50) E=5a5a N=ffff, (42,50) E=5a5a N=ffff, (43,50) E=5a5a N=ffff, (44,50) E=5a5a N=ffff, (45,50) E=5a5a N=ffff
+292 K17L  DIFF   12000 px raw, 0 px by pen (120x100 at 40,50): (40,50) E=5a5a N=ffff, (41,50) E=5a5a N=ffff, (42,50) E=5a5a N=ffff, (43,50) E=5a5a N=ffff, (44,50) E=5a5a N=ffff, (45,50) E=5a5a N=ffff
+293 K17M  DIFF   12000 px raw, 72 px by pen (120x100 at 40,50): (40,50) E=5a5a N=ffff, (41,50) E=5a5a N=ffff, (42,50) E=5a5a N=ffff, (43,50) E=5a5a N=ffff, (44,50) E=5a5a N=ffff, (45,50) E=5a5a N=ffff
+294 K17N  DIFF   12000 px raw, 0 px by pen (120x100 at 40,50): (40,50) E=5a5a N=ffff, (41,50) E=5a5a N=ffff, (42,50) E=5a5a N=ffff, (43,50) E=5a5a N=ffff, (44,50) E=5a5a N=ffff, (45,50) E=5a5a N=ffff
+295 K17O  DIFF   12000 px raw, 5 px by pen (120x100 at 40,50): (40,50) E=5a5a N=ffff, (41,50) E=5a5a N=ffff, (42,50) E=5a5a N=ffff, (43,50) E=5a5a N=ffff, (44,50) E=5a5a N=ffff, (45,50) E=5a5a N=ffff
+296 K17P  DIFF   12000 px raw, 0 px by pen (120x100 at 40,50): (40,50) E=5a5a N=ffff, (41,50) E=5a5a N=ffff, (42,50) E=5a5a N=ffff, (43,50) E=5a5a N=ffff, (44,50) E=5a5a N=ffff, (45,50) E=5a5a N=ffff
+297 K17Q  DIFF   12000 px raw, 0 px by pen (120x100 at 40,50): (40,50) E=5a5a N=ffff, (41,50) E=5a5a N=ffff, (42,50) E=5a5a N=ffff, (43,50) E=5a5a N=ffff, (44,50) E=5a5a N=ffff, (45,50) E=5a5a N=ffff
+298 K17R  DIFF   12000 px raw, 0 px by pen (120x100 at 40,50): (40,50) E=5a5a N=ffff, (41,50) E=5a5a N=ffff, (42,50) E=5a5a N=ffff, (43,50) E=5a5a N=ffff, (44,50) E=5a5a N=ffff, (45,50) E=5a5a N=ffff
+299 K17S  DIFF   12000 px raw, 1340 px by pen (120x100 at 40,50): (40,50) E=5a5a N=ffff, (41,50) E=5a5a N=ffff, (42,50) E=5a5a N=ffff, (43,50) E=5a5a N=ffff, (44,50) E=5a5a N=ffff, (45,50) E=5a5a N=ffff
+300 K17T  DIFF   12000 px raw, 0 px by pen (120x100 at 40,50): (40,50) E=5a5a N=ffff, (41,50) E=5a5a N=ffff, (42,50) E=5a5a N=ffff, (43,50) E=5a5a N=ffff, (44,50) E=5a5a N=ffff, (45,50) E=5a5a N=ffff
+301 K17U  DIFF   12000 px raw, 1340 px by pen (120x100 at 40,50): (40,50) E=5a5a N=ffff, (41,50) E=5a5a N=ffff, (42,50) E=5a5a N=ffff, (43,50) E=5a5a N=ffff, (44,50) E=5a5a N=ffff, (45,50) E=5a5a N=ffff
+302 T19A  DIFF   1600 px raw, 103 px by pen (40x40 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+303 T13A  DIFF   6000 px raw, 52 px by pen (120x50 at 0,30): (0,30) E=5a5a N=ffff, (1,30) E=5a5a N=ffff, (2,30) E=5a5a N=ffff, (3,30) E=5a5a N=ffff, (4,30) E=5a5a N=ffff, (5,30) E=5a5a N=ffff
+304 T13B  DIFF   6000 px raw, 52 px by pen (120x50 at 0,30): (0,30) E=5a5a N=ffff, (1,30) E=5a5a N=ffff, (2,30) E=5a5a N=ffff, (3,30) E=5a5a N=ffff, (4,30) E=5a5a N=ffff, (5,30) E=5a5a N=ffff
+305 T14A  DIFF   12000 px raw, 904 px by pen (200x60 at 0,20): (0,20) E=5a5a N=ffff, (1,20) E=5a5a N=ffff, (2,20) E=5a5a N=ffff, (3,20) E=5a5a N=ffff, (4,20) E=5a5a N=ffff, (5,20) E=5a5a N=ffff
+306 T14B  DIFF   38400 px raw, 7452 px by pen (640x60 at 0,160): (0,160) E=5a5a N=ffdf, (1,160) E=5a5a N=ffdf, (2,160) E=5a5a N=ffdf, (3,160) E=5a5a N=ffdf, (4,160) E=5a5a N=ffdf, (5,160) E=5a5a N=ffdf
+307 T14C  DIFF   19200 px raw, 4594 px by pen (640x30 at 0,40): (0,40) E=5a5a N=ffff, (1,40) E=5a5a N=ffff, (2,40) E=5a5a N=ffff, (3,40) E=5a5a N=ffff, (4,40) E=5a5a N=ffff, (5,40) E=5a5a N=ffff
+308 T14D  DIFF   16000 px raw, 1696 px by pen (400x40 at 0,30): (0,30) E=5a5a N=ffff, (1,30) E=5a5a N=ffff, (2,30) E=5a5a N=ffff, (3,30) E=5a5a N=ffff, (4,30) E=5a5a N=ffff, (5,30) E=5a5a N=ffff
+309 T14E  DIFF   16000 px raw, 1311 px by pen (400x40 at 0,30): (0,30) E=5a5a N=ffff, (1,30) E=5a5a N=ffff, (2,30) E=5a5a N=ffff, (3,30) E=5a5a N=ffff, (4,30) E=5a5a N=ffff, (5,30) E=5a5a N=ffff
+310 T14F  DIFF   16000 px raw, 2316 px by pen (400x40 at 0,30): (0,30) E=5a5a N=ffff, (1,30) E=5a5a N=ffff, (2,30) E=5a5a N=ffff, (3,30) E=5a5a N=ffff, (4,30) E=5a5a N=ffff, (5,30) E=5a5a N=ffff
+311 T14G  DIFF   25600 px raw, 3744 px by pen (640x40 at 0,30): (0,30) E=5a5a N=ffff, (1,30) E=5a5a N=ffff, (2,30) E=5a5a N=ffff, (3,30) E=5a5a N=ffff, (4,30) E=5a5a N=ffff, (5,30) E=5a5a N=ffff
+312 T14H  DIFF   25600 px raw, 0 px by pen (640x40 at 0,170): (0,170) E=5a5a N=ffff, (1,170) E=5a5a N=ffff, (2,170) E=5a5a N=ffff, (3,170) E=5a5a N=ffff, (4,170) E=5a5a N=ffff, (5,170) E=5a5a N=ffff
+313 T14I  DIFF   16000 px raw, 1949 px by pen (400x40 at 0,30): (0,30) E=5a5a N=ffff, (1,30) E=5a5a N=ffff, (2,30) E=5a5a N=ffff, (3,30) E=5a5a N=ffff, (4,30) E=5a5a N=ffff, (5,30) E=5a5a N=ffff
+314 T14J  DIFF   9000 px raw, 1326 px by pen (300x30 at 0,40): (0,40) E=5a5a N=ffff, (1,40) E=5a5a N=ffff, (2,40) E=5a5a N=ffff, (3,40) E=5a5a N=ffff, (4,40) E=5a5a N=ffff, (5,40) E=5a5a N=ffff
+315 T14K  DIFF   3200 px raw, 778 px by pen (64x50 at 0,160): (0,160) E=5a5a N=ffdf, (1,160) E=5a5a N=ffdf, (2,160) E=5a5a N=ffdf, (3,160) E=5a5a N=ffdf, (4,160) E=5a5a N=ffdf, (5,160) E=5a5a N=ffdf
+316 T14L  DIFF   3200 px raw, 656 px by pen (64x50 at 0,160): (0,160) E=5a5a N=ffdf, (1,160) E=5a5a N=ffdf, (2,160) E=5a5a N=ffdf, (3,160) E=5a5a N=ffdf, (4,160) E=5a5a N=ffdf, (5,160) E=5a5a N=ffdf
+317 T14M  DIFF   3200 px raw, 804 px by pen (64x50 at 0,160): (0,160) E=5a5a N=ffff, (1,160) E=5a5a N=ffff, (2,160) E=5a5a N=ffff, (3,160) E=5a5a N=ffff, (4,160) E=5a5a N=ffff, (5,160) E=5a5a N=ffff
+318 T15A  DIFF   8000 px raw, 710 px by pen (200x40 at 0,30): (0,30) E=5a5a N=ffff, (1,30) E=5a5a N=ffff, (2,30) E=5a5a N=ffff, (3,30) E=5a5a N=ffff, (4,30) E=5a5a N=ffff, (5,30) E=5a5a N=ffff
+319 T15B  DIFF   8000 px raw, 620 px by pen (200x40 at 0,30): (0,30) E=5a5a N=ffff, (1,30) E=5a5a N=ffff, (2,30) E=5a5a N=ffff, (3,30) E=5a5a N=ffff, (4,30) E=5a5a N=ffff, (5,30) E=5a5a N=ffff
+320 T15C  DIFF   8000 px raw, 620 px by pen (200x40 at 0,30): (0,30) E=5a5a N=ffff, (1,30) E=5a5a N=ffff, (2,30) E=5a5a N=ffff, (3,30) E=5a5a N=ffff, (4,30) E=5a5a N=ffff, (5,30) E=5a5a N=ffff
+321 T15D  DIFF   8000 px raw, 58 px by pen (200x40 at 0,30): (0,30) E=5a5a N=ffff, (1,30) E=5a5a N=ffff, (2,30) E=5a5a N=ffff, (3,30) E=5a5a N=ffff, (4,30) E=5a5a N=ffff, (5,30) E=5a5a N=ffff
+322 T15E  DIFF   8000 px raw, 289 px by pen (200x40 at 0,30): (0,30) E=5a5a N=ffff, (1,30) E=5a5a N=ffff, (2,30) E=5a5a N=ffff, (3,30) E=5a5a N=ffff, (4,30) E=5a5a N=ffff, (5,30) E=5a5a N=ffff
+323 T1600 DIFF   57600 px raw, 83 px by pen (240x240 at 200,120): (200,120) E=5a5a N=ffff, (201,120) E=5a5a N=ffff, (202,120) E=5a5a N=ffff, (203,120) E=5a5a N=ffff, (204,120) E=5a5a N=ffff, (205,120) E=5a5a N=ffff
+324 T1601 DIFF   57600 px raw, 83 px by pen (240x240 at 200,120): (200,120) E=5a5a N=ffff, (201,120) E=5a5a N=ffff, (202,120) E=5a5a N=ffff, (203,120) E=5a5a N=ffff, (204,120) E=5a5a N=ffff, (205,120) E=5a5a N=ffff
+325 T1602 DIFF   57600 px raw, 83 px by pen (240x240 at 200,120): (200,120) E=5a5a N=ffff, (201,120) E=5a5a N=ffff, (202,120) E=5a5a N=ffff, (203,120) E=5a5a N=ffff, (204,120) E=5a5a N=ffff, (205,120) E=5a5a N=ffff
+326 T160g DIFF   57600 px raw, 83 px by pen (240x240 at 200,120): (200,120) E=5a5a N=ffff, (201,120) E=5a5a N=ffff, (202,120) E=5a5a N=ffff, (203,120) E=5a5a N=ffff, (204,120) E=5a5a N=ffff, (205,120) E=5a5a N=ffff
+327 T1610 DIFF   57600 px raw, 83 px by pen (240x240 at 200,120): (200,120) E=5a5a N=ffff, (201,120) E=5a5a N=ffff, (202,120) E=5a5a N=ffff, (203,120) E=5a5a N=ffff, (204,120) E=5a5a N=ffff, (205,120) E=5a5a N=ffff
+328 T1611 DIFF   57600 px raw, 83 px by pen (240x240 at 200,120): (200,120) E=5a5a N=ffff, (201,120) E=5a5a N=ffff, (202,120) E=5a5a N=ffff, (203,120) E=5a5a N=ffff, (204,120) E=5a5a N=ffff, (205,120) E=5a5a N=ffff
+329 T1612 DIFF   57600 px raw, 83 px by pen (240x240 at 200,120): (200,120) E=5a5a N=ffff, (201,120) E=5a5a N=ffff, (202,120) E=5a5a N=ffff, (203,120) E=5a5a N=ffff, (204,120) E=5a5a N=ffff, (205,120) E=5a5a N=ffff
+330 T161g DIFF   57600 px raw, 83 px by pen (240x240 at 200,120): (200,120) E=5a5a N=ffff, (201,120) E=5a5a N=ffff, (202,120) E=5a5a N=ffff, (203,120) E=5a5a N=ffff, (204,120) E=5a5a N=ffff, (205,120) E=5a5a N=ffff
+331 T1620 DIFF   57600 px raw, 83 px by pen (240x240 at 200,120): (200,120) E=5a5a N=ffff, (201,120) E=5a5a N=ffff, (202,120) E=5a5a N=ffff, (203,120) E=5a5a N=ffff, (204,120) E=5a5a N=ffff, (205,120) E=5a5a N=ffff
+332 T1621 DIFF   57600 px raw, 83 px by pen (240x240 at 200,120): (200,120) E=5a5a N=ffff, (201,120) E=5a5a N=ffff, (202,120) E=5a5a N=ffff, (203,120) E=5a5a N=ffff, (204,120) E=5a5a N=ffff, (205,120) E=5a5a N=ffff
+333 T1622 DIFF   57600 px raw, 83 px by pen (240x240 at 200,120): (200,120) E=5a5a N=ffff, (201,120) E=5a5a N=ffff, (202,120) E=5a5a N=ffff, (203,120) E=5a5a N=ffff, (204,120) E=5a5a N=ffff, (205,120) E=5a5a N=ffff
+334 T162g DIFF   57600 px raw, 83 px by pen (240x240 at 200,120): (200,120) E=5a5a N=ffff, (201,120) E=5a5a N=ffff, (202,120) E=5a5a N=ffff, (203,120) E=5a5a N=ffff, (204,120) E=5a5a N=ffff, (205,120) E=5a5a N=ffff
+335 T1630 DIFF   57600 px raw, 83 px by pen (240x240 at 200,120): (200,120) E=5a5a N=ffff, (201,120) E=5a5a N=ffff, (202,120) E=5a5a N=ffff, (203,120) E=5a5a N=ffff, (204,120) E=5a5a N=ffff, (205,120) E=5a5a N=ffff
+336 T1631 DIFF   57600 px raw, 83 px by pen (240x240 at 200,120): (200,120) E=5a5a N=ffff, (201,120) E=5a5a N=ffff, (202,120) E=5a5a N=ffff, (203,120) E=5a5a N=ffff, (204,120) E=5a5a N=ffff, (205,120) E=5a5a N=ffff
+337 T1632 DIFF   57600 px raw, 83 px by pen (240x240 at 200,120): (200,120) E=5a5a N=ffff, (201,120) E=5a5a N=ffff, (202,120) E=5a5a N=ffff, (203,120) E=5a5a N=ffff, (204,120) E=5a5a N=ffff, (205,120) E=5a5a N=ffff
+338 T163g DIFF   57600 px raw, 83 px by pen (240x240 at 200,120): (200,120) E=5a5a N=ffff, (201,120) E=5a5a N=ffff, (202,120) E=5a5a N=ffff, (203,120) E=5a5a N=ffff, (204,120) E=5a5a N=ffff, (205,120) E=5a5a N=ffff
+339 TUA   DIFF   3200 px raw, 133 px by pen (80x40 at 560,80): (560,80) E=5a5a N=ffff, (561,80) E=5a5a N=ffff, (562,80) E=5a5a N=ffff, (563,80) E=5a5a N=ffff, (564,80) E=5a5a N=ffff, (565,80) E=5a5a N=ffff
+339 TUAw  DIFF   3200 px raw, 26 px by pen (80x40 at 0,80): (0,80) E=5a5a N=ffff, (1,80) E=5a5a N=ffff, (2,80) E=5a5a N=ffff, (3,80) E=5a5a N=ffff, (4,80) E=5a5a N=ffff, (5,80) E=5a5a N=ffff
+340 TUB   DIFF   3200 px raw, 58 px by pen (80x40 at 0,130): (0,130) E=5a5a N=ffff, (1,130) E=5a5a N=ffff, (2,130) E=5a5a N=ffff, (3,130) E=5a5a N=ffff, (4,130) E=5a5a N=ffff, (5,130) E=5a5a N=ffff
+340 TUBw  DIFF   1600 px raw, 101 px by pen (40x40 at 600,130): (600,130) E=5a5a N=ffff, (601,130) E=5a5a N=ffff, (602,130) E=5a5a N=ffff, (603,130) E=5a5a N=ffff, (604,130) E=5a5a N=ffff, (605,130) E=5a5a N=ffff
+341 TUC   DIFF   7200 px raw, 1164 px by pen (120x60 at 520,160): (520,160) E=5a5a N=ffff, (521,160) E=5a5a N=ffff, (522,160) E=5a5a N=ffff, (523,160) E=5a5a N=ffff, (524,160) E=5a5a N=ffff, (525,160) E=5a5a N=ffff
+341 TUCw  DIFF   7200 px raw, 662 px by pen (120x60 at 0,160): (0,160) E=5a5a N=ffff, (1,160) E=5a5a N=ffff, (2,160) E=5a5a N=ffff, (3,160) E=5a5a N=ffff, (4,160) E=5a5a N=ffff, (5,160) E=5a5a N=ffff
+342 TUD   DIFF   3200 px raw, 133 px by pen (80x40 at 560,80): (560,80) E=5a5a N=ffff, (561,80) E=5a5a N=ffff, (562,80) E=5a5a N=ffff, (563,80) E=5a5a N=ffff, (564,80) E=5a5a N=ffff, (565,80) E=5a5a N=ffff
+342 TUDw  DIFF   3200 px raw, 0 px by pen (80x40 at 0,80): (0,80) E=5a5a N=ffff, (1,80) E=5a5a N=ffff, (2,80) E=5a5a N=ffff, (3,80) E=5a5a N=ffff, (4,80) E=5a5a N=ffff, (5,80) E=5a5a N=ffff
+343 TUE   DIFF   3200 px raw, 60 px by pen (80x40 at 560,280): (560,280) E=5a5a N=ffff, (561,280) E=5a5a N=ffff, (562,280) E=5a5a N=ffff, (563,280) E=5a5a N=ffff, (564,280) E=5a5a N=ffff, (565,280) E=5a5a N=ffff
+343 TUEw  DIFF   3200 px raw, 14 px by pen (80x40 at 0,280): (0,280) E=5a5a N=ffff, (1,280) E=5a5a N=ffff, (2,280) E=5a5a N=ffff, (3,280) E=5a5a N=ffff, (4,280) E=5a5a N=ffff, (5,280) E=5a5a N=ffff
+344 TUF   DIFF   4800 px raw, 159 px by pen (120x40 at 80,80): (80,80) E=5a5a N=ffff, (81,80) E=5a5a N=ffff, (82,80) E=5a5a N=ffff, (83,80) E=5a5a N=ffff, (84,80) E=5a5a N=ffff, (85,80) E=5a5a N=ffff
+345 TPA   DIFF   75000 px raw, 5151 px by pen (300x250 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+346 TPB   DIFF   75000 px raw, 26931 px by pen (300x250 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+347 TPC   DIFF   8800 px raw, 1629 px by pen (220x40 at 0,280): (0,280) E=5a5a N=ffff, (1,280) E=5a5a N=ffff, (2,280) E=5a5a N=ffff, (3,280) E=5a5a N=ffff, (4,280) E=5a5a N=ffff, (5,280) E=5a5a N=ffff
+348 TPD   DIFF   5000 px raw, 612 px by pen (100x50 at 0,340): (0,340) E=5a5a N=ffff, (1,340) E=5a5a N=ffff, (2,340) E=5a5a N=ffff, (3,340) E=5a5a N=ffff, (4,340) E=5a5a N=ffff, (5,340) E=5a5a N=ffff
+349 TPE   DIFF   75000 px raw, 1782 px by pen (300x250 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+351 TRAb  EQUAL  (208x1 at 0,0)
+353 TRBb  EQUAL  (208x1 at 0,0)
+355 TRCb  EQUAL  (144x1 at 0,0)
+357 TRDb  EQUAL  (144x1 at 0,0)
+359 TREb  EQUAL  (208x1 at 0,0)
+361 TRFb  EQUAL  (208x1 at 0,0)
+363 TRGb  EQUAL  (208x1 at 0,0)
+365 TRHb  EQUAL  (208x1 at 0,0)
+367 TRIb  EQUAL  (144x1 at 0,0)
+368 TRJ   DIFF   28800 px raw, 14400 px by pen (180x160 at 80,80): (80,80) E=5a5a N=ffff, (81,80) E=5a5a N=ffff, (82,80) E=5a5a N=ffff, (83,80) E=5a5a N=ffff, (84,80) E=5a5a N=ffff, (85,80) E=5a5a N=ffff
+369 TRK   DIFF   28800 px raw, 14400 px by pen (180x160 at 80,80): (80,80) E=5a5a N=ffff, (81,80) E=5a5a N=ffff, (82,80) E=5a5a N=ffff, (83,80) E=5a5a N=ffff, (84,80) E=5a5a N=ffff, (85,80) E=5a5a N=ffff
+370 TRL   DIFF   28800 px raw, 14400 px by pen (180x160 at 80,80): (80,80) E=5a5a N=ffff, (81,80) E=5a5a N=ffff, (82,80) E=5a5a N=ffff, (83,80) E=5a5a N=ffff, (84,80) E=5a5a N=ffff, (85,80) E=5a5a N=ffff
+371 TRM   DIFF   28800 px raw, 14400 px by pen (180x160 at 80,80): (80,80) E=5a5a N=ffff, (81,80) E=5a5a N=ffff, (82,80) E=5a5a N=ffff, (83,80) E=5a5a N=ffff, (84,80) E=5a5a N=ffff, (85,80) E=5a5a N=ffff
+372 T18A  DIFF   64 px raw, 0 px by pen (8x8 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+373 TVA   DIFF   7200 px raw, 159 px by pen (60x120 at 70,200): (70,200) E=5a5a N=ffff, (71,200) E=5a5a N=ffff, (72,200) E=5a5a N=ffff, (73,200) E=5a5a N=ffff, (74,200) E=5a5a N=ffff, (75,200) E=5a5a N=ffff
+374 TVB   DIFF   4800 px raw, 43 px by pen (40x120 at 600,200): (600,200) E=5a5a N=ffff, (601,200) E=5a5a N=ffff, (602,200) E=5a5a N=ffff, (603,200) E=5a5a N=ffff, (604,200) E=5a5a N=ffff, (605,200) E=5a5a N=ffff
+374 TVBw  DIFF   4800 px raw, 116 px by pen (40x120 at 0,200): (0,200) E=5a5a N=ffff, (1,200) E=5a5a N=ffff, (2,200) E=5a5a N=ffff, (3,200) E=5a5a N=ffff, (4,200) E=5a5a N=ffff, (5,200) E=5a5a N=ffff
+375 TVC   DIFF   3000 px raw, 72 px by pen (60x50 at 0,170): (0,170) E=5a5a N=ffff, (1,170) E=5a5a N=ffff, (2,170) E=5a5a N=ffff, (3,170) E=5a5a N=ffff, (4,170) E=5a5a N=ffff, (5,170) E=5a5a N=ffff
+375 TVCw  DIFF   2500 px raw, 87 px by pen (50x50 at 590,170): (590,170) E=5a5a N=ffff, (591,170) E=5a5a N=ffff, (592,170) E=5a5a N=ffff, (593,170) E=5a5a N=ffff, (594,170) E=5a5a N=ffff, (595,170) E=5a5a N=ffff
+376 TVD   DIFF   3200 px raw, 71 px by pen (40x80 at 0,180): (0,180) E=5a5a N=ffff, (1,180) E=5a5a N=ffff, (2,180) E=5a5a N=ffff, (3,180) E=5a5a N=ffff, (4,180) E=5a5a N=ffff, (5,180) E=5a5a N=ffff
+376 TVDw  DIFF   3200 px raw, 88 px by pen (40x80 at 600,180): (600,180) E=5a5a N=ffff, (601,180) E=5a5a N=ffff, (602,180) E=5a5a N=ffff, (603,180) E=5a5a N=ffff, (604,180) E=5a5a N=ffff, (605,180) E=5a5a N=ffff
+377 TVE   DIFF   7200 px raw, 52 px by pen (60x120 at 70,200): (70,200) E=5a5a N=ffff, (71,200) E=5a5a N=ffff, (72,200) E=5a5a N=ffff, (73,200) E=5a5a N=ffff, (74,200) E=5a5a N=ffff, (75,200) E=5a5a N=ffff
+378 TVF   DIFF   22000 px raw, 912 px by pen (100x220 at 150,100): (150,100) E=5a5a N=ffff, (151,100) E=5a5a N=ffff, (152,100) E=5a5a N=ffff, (153,100) E=5a5a N=ffff, (154,100) E=5a5a N=ffff, (155,100) E=5a5a N=ffff
+379 TVG   DIFF   22000 px raw, 912 px by pen (100x220 at 250,80): (250,80) E=5a5a N=ffff, (251,80) E=5a5a N=ffff, (252,80) E=5a5a N=ffff, (253,80) E=5a5a N=ffff, (254,80) E=5a5a N=ffff, (255,80) E=5a5a N=ffff
+380 TVH   DIFF   22000 px raw, 913 px by pen (220x100 at 300,40): (300,40) E=5a5a N=ffff, (301,40) E=5a5a N=ffff, (302,40) E=5a5a N=ffff, (303,40) E=5a5a N=ffff, (304,40) E=5a5a N=ffff, (305,40) E=5a5a N=ffff
+381 TVI   DIFF   9600 px raw, 913 px by pen (160x60 at 80,260): (80,260) E=5a5a N=ffff, (81,260) E=5a5a N=ffff, (82,260) E=5a5a N=ffff, (83,260) E=5a5a N=ffff, (84,260) E=5a5a N=ffff, (85,260) E=5a5a N=ffff
+382 TVJ   DIFF   4800 px raw, 159 px by pen (120x40 at 80,80): (80,80) E=5a5a N=ffff, (81,80) E=5a5a N=ffff, (82,80) E=5a5a N=ffff, (83,80) E=5a5a N=ffff, (84,80) E=5a5a N=ffff, (85,80) E=5a5a N=ffff
+383 TVK   DIFF   4800 px raw, 158 px by pen (120x40 at 80,80): (80,80) E=5a5a N=ffff, (81,80) E=5a5a N=ffff, (82,80) E=5a5a N=ffff, (83,80) E=5a5a N=ffff, (84,80) E=5a5a N=ffff, (85,80) E=5a5a N=ffff
+384 TVL   DIFF   5200 px raw, 291 px by pen (130x40 at 80,80): (80,80) E=5a5a N=ffff, (81,80) E=5a5a N=ffff, (82,80) E=5a5a N=ffff, (83,80) E=5a5a N=ffff, (84,80) E=5a5a N=ffff, (85,80) E=5a5a N=ffff
+385 TVM   DIFF   9600 px raw, 284 px by pen (240x40 at 80,80): (80,80) E=5a5a N=ffff, (81,80) E=5a5a N=ffff, (82,80) E=5a5a N=ffff, (83,80) E=5a5a N=ffff, (84,80) E=5a5a N=ffff, (85,80) E=5a5a N=ffff
+386 TVN   DIFF   9600 px raw, 369 px by pen (240x40 at 80,80): (80,80) E=5a5a N=ffff, (81,80) E=5a5a N=ffff, (82,80) E=5a5a N=ffff, (83,80) E=5a5a N=ffff, (84,80) E=5a5a N=ffff, (85,80) E=5a5a N=ffff
+387 TVO   DIFF   12800 px raw, 284 px by pen (320x40 at 150,80): (150,80) E=5a5a N=ffff, (151,80) E=5a5a N=ffff, (152,80) E=5a5a N=ffff, (153,80) E=5a5a N=ffff, (154,80) E=5a5a N=ffff, (155,80) E=5a5a N=ffff
+388 TVP   DIFF   12800 px raw, 284 px by pen (320x40 at 80,80): (80,80) E=5a5a N=ffff, (81,80) E=5a5a N=ffff, (82,80) E=5a5a N=ffff, (83,80) E=5a5a N=ffff, (84,80) E=5a5a N=ffff, (85,80) E=5a5a N=ffff
+389 TVQ   DIFF   4800 px raw, 37 px by pen (120x40 at 60,80): (60,80) E=5a5a N=ffff, (61,80) E=5a5a N=ffff, (62,80) E=5a5a N=ffff, (63,80) E=5a5a N=ffff, (64,80) E=5a5a N=ffff, (65,80) E=5a5a N=ffff
+390 TVR   DIFF   3200 px raw, 133 px by pen (80x40 at 560,80): (560,80) E=5a5a N=ffff, (561,80) E=5a5a N=ffff, (562,80) E=5a5a N=ffff, (563,80) E=5a5a N=ffff, (564,80) E=5a5a N=ffff, (565,80) E=5a5a N=ffff
+390 TVRw  DIFF   3200 px raw, 26 px by pen (80x40 at 0,80): (0,80) E=5a5a N=ffff, (1,80) E=5a5a N=ffff, (2,80) E=5a5a N=ffff, (3,80) E=5a5a N=ffff, (4,80) E=5a5a N=ffff, (5,80) E=5a5a N=ffff
+391 TVS   DIFF   3200 px raw, 133 px by pen (80x40 at 560,80): (560,80) E=5a5a N=ffff, (561,80) E=5a5a N=ffff, (562,80) E=5a5a N=ffff, (563,80) E=5a5a N=ffff, (564,80) E=5a5a N=ffff, (565,80) E=5a5a N=ffff
+391 TVSw  DIFF   3200 px raw, 26 px by pen (80x40 at 0,80): (0,80) E=5a5a N=ffff, (1,80) E=5a5a N=ffff, (2,80) E=5a5a N=ffff, (3,80) E=5a5a N=ffff, (4,80) E=5a5a N=ffff, (5,80) E=5a5a N=ffff
+392 TVT   DIFF   3200 px raw, 147 px by pen (80x40 at 560,80): (560,80) E=5a5a N=ffff, (561,80) E=5a5a N=ffff, (562,80) E=5a5a N=ffff, (563,80) E=5a5a N=ffff, (564,80) E=5a5a N=ffff, (565,80) E=5a5a N=ffff
+392 TVTw  DIFF   3200 px raw, 31 px by pen (80x40 at 0,80): (0,80) E=5a5a N=ffff, (1,80) E=5a5a N=ffff, (2,80) E=5a5a N=ffff, (3,80) E=5a5a N=ffff, (4,80) E=5a5a N=ffff, (5,80) E=5a5a N=ffff
+393 TVU   DIFF   3200 px raw, 123 px by pen (80x40 at 560,80): (560,80) E=5a5a N=ffff, (561,80) E=5a5a N=ffff, (562,80) E=5a5a N=ffff, (563,80) E=5a5a N=ffff, (564,80) E=5a5a N=ffff, (565,80) E=5a5a N=ffff
+393 TVUw  DIFF   3200 px raw, 83 px by pen (80x40 at 0,80): (0,80) E=5a5a N=ffff, (1,80) E=5a5a N=ffff, (2,80) E=5a5a N=ffff, (3,80) E=5a5a N=ffff, (4,80) E=5a5a N=ffff, (5,80) E=5a5a N=ffff
+394 TVV   DIFF   4800 px raw, 405 px by pen (80x60 at 560,60): (560,60) E=5a5a N=ffff, (561,60) E=5a5a N=ffff, (562,60) E=5a5a N=ffff, (563,60) E=5a5a N=ffff, (564,60) E=5a5a N=ffff, (565,60) E=5a5a N=ffff
+394 TVVw  DIFF   4800 px raw, 555 px by pen (80x60 at 0,60): (0,60) E=5a5a N=ffff, (1,60) E=5a5a N=ffff, (2,60) E=5a5a N=ffff, (3,60) E=5a5a N=ffff, (4,60) E=5a5a N=ffff, (5,60) E=5a5a N=ffff
+395 TVW   DIFF   3200 px raw, 62 px by pen (80x40 at 0,130): (0,130) E=5a5a N=ffff, (1,130) E=5a5a N=ffff, (2,130) E=5a5a N=ffff, (3,130) E=5a5a N=ffff, (4,130) E=5a5a N=ffff, (5,130) E=5a5a N=ffff
+395 TVWw  DIFF   3200 px raw, 97 px by pen (80x40 at 560,130): (560,130) E=5a5a N=ffff, (561,130) E=5a5a N=ffff, (562,130) E=5a5a N=ffff, (563,130) E=5a5a N=ffff, (564,130) E=5a5a N=ffff, (565,130) E=5a5a N=ffff
+396 TVX   DIFF   4800 px raw, 392 px by pen (120x40 at 80,80): (80,80) E=5a5a N=ffff, (81,80) E=5a5a N=ffff, (82,80) E=5a5a N=ffff, (83,80) E=5a5a N=ffff, (84,80) E=5a5a N=ffff, (85,80) E=5a5a N=ffff
+397 TVY   DIFF   3200 px raw, 251 px by pen (80x40 at 560,80): (560,80) E=5a5a N=ffff, (561,80) E=5a5a N=ffff, (562,80) E=5a5a N=ffff, (563,80) E=5a5a N=ffff, (564,80) E=5a5a N=ffff, (565,80) E=5a5a N=ffff
+397 TVYw  DIFF   3200 px raw, 141 px by pen (80x40 at 0,80): (0,80) E=5a5a N=ffff, (1,80) E=5a5a N=ffff, (2,80) E=5a5a N=ffff, (3,80) E=5a5a N=ffff, (4,80) E=5a5a N=ffff, (5,80) E=5a5a N=ffff
+398 TVZ   DIFF   89600 px raw, 3966 px by pen (640x140 at 0,20): (0,20) E=5a5a N=ffff, (1,20) E=5a5a N=ffff, (2,20) E=5a5a N=ffff, (3,20) E=5a5a N=ffff, (4,20) E=5a5a N=ffff, (5,20) E=5a5a N=ffff
+399 TWA   DIFF   23000 px raw, 996 px by pen (100x230 at 150,90): (150,90) E=5a5a N=ffff, (151,90) E=5a5a N=ffff, (152,90) E=5a5a N=ffff, (153,90) E=5a5a N=ffff, (154,90) E=5a5a N=ffff, (155,90) E=5a5a N=ffff
+402 TXB   DIFF   9800 px raw, 1280 px by pen (140x70 at 0,60): (0,60) E=5a5a N=ffff, (1,60) E=5a5a N=ffff, (2,60) E=5a5a N=ffff, (3,60) E=5a5a N=ffff, (4,60) E=5a5a N=ffff, (5,60) E=5a5a N=ffff
+403 TXC   DIFF   7200 px raw, 718 px by pen (120x60 at 0,60): (0,60) E=5a5a N=ffff, (1,60) E=5a5a N=ffff, (2,60) E=5a5a N=ffff, (3,60) E=5a5a N=ffff, (4,60) E=5a5a N=ffff, (5,60) E=5a5a N=ffff
+404 TXD   DIFF   4800 px raw, 161 px by pen (120x40 at 0,80): (0,80) E=5a5a N=ffff, (1,80) E=5a5a N=ffff, (2,80) E=5a5a N=ffff, (3,80) E=5a5a N=ffff, (4,80) E=5a5a N=ffff, (5,80) E=5a5a N=ffff
+411 TXG   DIFF   4800 px raw, 52 px by pen (120x40 at 0,80): (0,80) E=5a5a N=ffff, (1,80) E=5a5a N=ffff, (2,80) E=5a5a N=ffff, (3,80) E=5a5a N=ffff, (4,80) E=5a5a N=ffff, (5,80) E=5a5a N=ffff
+413 TXI   DIFF   8000 px raw, 508 px by pen (200x40 at 0,80): (0,80) E=5a5a N=ffff, (1,80) E=5a5a N=ffff, (2,80) E=5a5a N=ffff, (3,80) E=5a5a N=ffff, (4,80) E=5a5a N=ffff, (5,80) E=5a5a N=ffff
+414 TXIb  DIFF   8000 px raw, 752 px by pen (200x40 at 0,80): (0,80) E=5a5a N=ffff, (1,80) E=5a5a N=ffff, (2,80) E=5a5a N=ffff, (3,80) E=5a5a N=ffff, (4,80) E=5a5a N=ffff, (5,80) E=5a5a N=ffff
+415 TXIs  DIFF   8000 px raw, 282 px by pen (200x40 at 0,80): (0,80) E=5a5a N=ffff, (1,80) E=5a5a N=ffff, (2,80) E=5a5a N=ffff, (3,80) E=5a5a N=ffff, (4,80) E=5a5a N=ffff, (5,80) E=5a5a N=ffff
+416 TXIo  DIFF   8000 px raw, 730 px by pen (200x40 at 0,80): (0,80) E=5a5a N=ffff, (1,80) E=5a5a N=ffff, (2,80) E=5a5a N=ffff, (3,80) E=5a5a N=ffff, (4,80) E=5a5a N=ffff, (5,80) E=5a5a N=ffff
+417 TXIu  DIFF   8000 px raw, 536 px by pen (200x40 at 0,80): (0,80) E=5a5a N=ffff, (1,80) E=5a5a N=ffff, (2,80) E=5a5a N=ffff, (3,80) E=5a5a N=ffff, (4,80) E=5a5a N=ffff, (5,80) E=5a5a N=ffff
+418 TXR1  DIFF   12800 px raw, 508 px by pen (80x160 at 60,60): (60,60) E=5a5a N=ffff, (61,60) E=5a5a N=ffff, (62,60) E=5a5a N=ffff, (63,60) E=5a5a N=ffff, (64,60) E=5a5a N=ffff, (65,60) E=5a5a N=ffff
+419 TXR2  DIFF   10000 px raw, 508 px by pen (200x50 at 120,70): (120,70) E=5a5a N=ffff, (121,70) E=5a5a N=ffff, (122,70) E=5a5a N=ffff, (123,70) E=5a5a N=ffff, (124,70) E=5a5a N=ffff, (125,70) E=5a5a N=ffff
+420 TXR3  DIFF   12800 px raw, 508 px by pen (80x160 at 60,40): (60,40) E=5a5a N=ffff, (61,40) E=5a5a N=ffff, (62,40) E=5a5a N=ffff, (63,40) E=5a5a N=ffff, (64,40) E=5a5a N=ffff, (65,40) E=5a5a N=ffff
+421 TXS1  DIFF   15000 px raw, 2032 px by pen (300x50 at 0,70): (0,70) E=5a5a N=ffff, (1,70) E=5a5a N=ffff, (2,70) E=5a5a N=ffff, (3,70) E=5a5a N=ffff, (4,70) E=5a5a N=ffff, (5,70) E=5a5a N=ffff
+422 TXS2  DIFF   15000 px raw, 1143 px by pen (300x50 at 0,70): (0,70) E=5a5a N=ffff, (1,70) E=5a5a N=ffff, (2,70) E=5a5a N=ffff, (3,70) E=5a5a N=ffff, (4,70) E=5a5a N=ffff, (5,70) E=5a5a N=ffff
+423 TXS3  DIFF   15000 px raw, 152 px by pen (300x50 at 0,70): (0,70) E=5a5a N=ffff, (1,70) E=5a5a N=ffff, (2,70) E=5a5a N=ffff, (3,70) E=5a5a N=ffff, (4,70) E=5a5a N=ffff, (5,70) E=5a5a N=ffff
+424 TXJ   DIFF   10400 px raw, 508 px by pen (260x40 at 0,80): (0,80) E=5a5a N=ffff, (1,80) E=5a5a N=ffff, (2,80) E=5a5a N=ffff, (3,80) E=5a5a N=ffff, (4,80) E=5a5a N=ffff, (5,80) E=5a5a N=ffff
+425 TXO   DIFF   4800 px raw, 124 px by pen (120x40 at 0,80): (0,80) E=5a5a N=ffff, (1,80) E=5a5a N=ffff, (2,80) E=5a5a N=ffff, (3,80) E=5a5a N=ffff, (4,80) E=5a5a N=ffff, (5,80) E=5a5a N=ffff
+426 TXM   DIFF   16000 px raw, 1312 px by pen (200x80 at 0,40): (0,40) E=5a5a N=ffff, (1,40) E=5a5a N=ffff, (2,40) E=5a5a N=ffff, (3,40) E=5a5a N=ffff, (4,40) E=5a5a N=ffff, (5,40) E=5a5a N=ffff
+427 TXC2  DIFF   30000 px raw, 1379 px by pen (300x100 at 0,40): (0,40) E=5a5a N=ffff, (1,40) E=5a5a N=ffff, (2,40) E=5a5a N=ffff, (3,40) E=5a5a N=ffff, (4,40) E=5a5a N=ffff, (5,40) E=5a5a N=ffff
+428 TXH2  DIFF   9600 px raw, 508 px by pen (240x40 at 0,80): (0,80) E=5a5a N=ffff, (1,80) E=5a5a N=ffff, (2,80) E=5a5a N=ffff, (3,80) E=5a5a N=ffff, (4,80) E=5a5a N=ffff, (5,80) E=5a5a N=ffff
+429 TXK   DIFF   8400 px raw, 1840 px by pen (120x70 at 0,50): (0,50) E=5a5a N=ffff, (1,50) E=5a5a N=ffff, (2,50) E=5a5a N=ffff, (3,50) E=5a5a N=ffff, (4,50) E=5a5a N=ffff, (5,50) E=5a5a N=ffff
+429 TXK2  DIFF   26000 px raw, 7360 px by pen (200x130 at 0,200): (0,200) E=5a5a N=ffff, (1,200) E=5a5a N=ffff, (2,200) E=5a5a N=ffff, (3,200) E=5a5a N=ffff, (4,200) E=5a5a N=ffff, (5,200) E=5a5a N=ffff
+430 TXL   DIFF   7200 px raw, 1284 px by pen (120x60 at 0,80): (0,80) E=5a5a N=ffff, (1,80) E=5a5a N=ffff, (2,80) E=5a5a N=ffff, (3,80) E=5a5a N=ffff, (4,80) E=5a5a N=ffff, (5,80) E=5a5a N=ffff
+431 TXN   DIFF   7200 px raw, 700 px by pen (120x60 at 0,60): (0,60) E=5a5a N=ffff, (1,60) E=5a5a N=ffff, (2,60) E=5a5a N=ffff, (3,60) E=5a5a N=ffff, (4,60) E=5a5a N=ffff, (5,60) E=5a5a N=ffff
+433 TXQ   DIFF   8000 px raw, 283 px by pen (200x40 at 0,80): (0,80) E=5a5a N=ffff, (1,80) E=5a5a N=ffff, (2,80) E=5a5a N=ffff, (3,80) E=5a5a N=ffff, (4,80) E=5a5a N=ffff, (5,80) E=5a5a N=ffff
+434 TXQ2  DIFF   8000 px raw, 433 px by pen (200x40 at 0,80): (0,80) E=5a5a N=ffff, (1,80) E=5a5a N=ffff, (2,80) E=5a5a N=ffff, (3,80) E=5a5a N=ffff, (4,80) E=5a5a N=ffff, (5,80) E=5a5a N=ffff
+435 TXQ3  DIFF   8000 px raw, 508 px by pen (200x40 at 0,80): (0,80) E=5a5a N=ffff, (1,80) E=5a5a N=ffff, (2,80) E=5a5a N=ffff, (3,80) E=5a5a N=ffff, (4,80) E=5a5a N=ffff, (5,80) E=5a5a N=ffff
+437 Y000  DIFF   9462 px raw, 1260 px by pen (166x57 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+438 Y001  DIFF   24528 px raw, 5040 px by pen (292x84 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+439 Y002  DIFF   9462 px raw, 1705 px by pen (166x57 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+440 Y003  DIFF   24528 px raw, 6820 px by pen (292x84 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+441 Y004  DIFF   9462 px raw, 1223 px by pen (166x57 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+442 Y005  DIFF   24528 px raw, 4893 px by pen (292x84 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+443 Y006  DIFF   9462 px raw, 1066 px by pen (166x57 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+444 Y007  DIFF   24528 px raw, 3416 px by pen (292x84 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+445 Y008  DIFF   9462 px raw, 365 px by pen (166x57 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+446 Y009  DIFF   24528 px raw, 1125 px by pen (292x84 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+447 Y010  DIFF   9576 px raw, 1284 px by pen (168x57 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+448 Y011  DIFF   24864 px raw, 5136 px by pen (296x84 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+449 Y012  DIFF   9576 px raw, 1733 px by pen (168x57 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+450 Y013  DIFF   24864 px raw, 6932 px by pen (296x84 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+451 Y014  DIFF   9576 px raw, 1243 px by pen (168x57 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+452 Y015  DIFF   24864 px raw, 4969 px by pen (296x84 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+453 Y016  DIFF   9576 px raw, 1079 px by pen (168x57 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+454 Y017  DIFF   24864 px raw, 3484 px by pen (296x84 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+455 Y018  DIFF   9576 px raw, 366 px by pen (168x57 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+456 Y019  DIFF   24864 px raw, 1142 px by pen (296x84 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+457 Y020  DIFF   9690 px raw, 1308 px by pen (170x57 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+458 Y021  DIFF   25200 px raw, 5232 px by pen (300x84 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+459 Y022  DIFF   9690 px raw, 1757 px by pen (170x57 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+460 Y023  DIFF   25200 px raw, 7028 px by pen (300x84 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+461 Y024  DIFF   9690 px raw, 1261 px by pen (170x57 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+462 Y025  DIFF   25200 px raw, 5044 px by pen (300x84 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+463 Y026  DIFF   9690 px raw, 1090 px by pen (170x57 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+464 Y027  DIFF   25200 px raw, 3508 px by pen (300x84 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+465 Y028  DIFF   9690 px raw, 376 px by pen (170x57 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+466 Y029  DIFF   25200 px raw, 1162 px by pen (300x84 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+467 Y030  DIFF   10080 px raw, 1259 px by pen (72x140 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+468 Y031  DIFF   26000 px raw, 5036 px by pen (104x250 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+469 Y032  DIFF   10080 px raw, 1702 px by pen (72x140 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+470 Y033  DIFF   26000 px raw, 6808 px by pen (104x250 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+471 Y034  DIFF   10080 px raw, 791 px by pen (72x140 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+472 Y035  DIFF   26000 px raw, 2630 px by pen (104x250 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+473 Y036  DIFF   10080 px raw, 1080 px by pen (72x140 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+474 Y037  DIFF   26000 px raw, 3560 px by pen (104x250 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+475 Y038  DIFF   10080 px raw, 251 px by pen (72x140 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+476 Y039  DIFF   26000 px raw, 597 px by pen (104x250 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+477 Y040  DIFF   10152 px raw, 1278 px by pen (72x141 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+478 Y041  DIFF   26208 px raw, 5112 px by pen (104x252 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+479 Y042  DIFF   10152 px raw, 1727 px by pen (72x141 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+480 Y043  DIFF   26208 px raw, 6908 px by pen (104x252 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+481 Y044  DIFF   10152 px raw, 802 px by pen (72x141 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+482 Y045  DIFF   26208 px raw, 2639 px by pen (104x252 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+483 Y046  DIFF   10152 px raw, 1094 px by pen (72x141 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+484 Y047  DIFF   26208 px raw, 3604 px by pen (104x252 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+485 Y048  DIFF   10152 px raw, 257 px by pen (72x141 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+486 Y049  DIFF   26208 px raw, 595 px by pen (104x252 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+487 Y050  DIFF   10296 px raw, 1301 px by pen (72x143 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+488 Y051  DIFF   26624 px raw, 5204 px by pen (104x256 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+489 Y052  DIFF   10296 px raw, 1756 px by pen (72x143 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+490 Y053  DIFF   26624 px raw, 7024 px by pen (104x256 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+491 Y054  DIFF   10296 px raw, 816 px by pen (72x143 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+492 Y055  DIFF   26624 px raw, 2653 px by pen (104x256 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+493 Y056  DIFF   10296 px raw, 1111 px by pen (72x143 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+494 Y057  DIFF   26624 px raw, 3664 px by pen (104x256 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+495 Y058  DIFF   10296 px raw, 268 px by pen (72x143 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+496 Y059  DIFF   26624 px raw, 599 px by pen (104x256 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+497 Y060  DIFF   5814 px raw, 618 px by pen (102x57 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+498 Y061  DIFF   13776 px raw, 2472 px by pen (164x84 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+499 Y062  DIFF   5814 px raw, 840 px by pen (102x57 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+500 Y063  DIFF   13776 px raw, 3360 px by pen (164x84 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+501 Y064  DIFF   5814 px raw, 585 px by pen (102x57 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+502 Y065  DIFF   13776 px raw, 2338 px by pen (164x84 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+503 Y066  DIFF   5814 px raw, 562 px by pen (102x57 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+504 Y067  DIFF   13776 px raw, 1752 px by pen (164x84 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+505 Y068  DIFF   5814 px raw, 195 px by pen (102x57 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+506 Y069  DIFF   13776 px raw, 572 px by pen (164x84 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+507 Y070  DIFF   5928 px raw, 642 px by pen (104x57 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+508 Y071  DIFF   14112 px raw, 2568 px by pen (168x84 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+509 Y072  DIFF   5928 px raw, 868 px by pen (104x57 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+510 Y073  DIFF   14112 px raw, 3472 px by pen (168x84 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+511 Y074  DIFF   5928 px raw, 602 px by pen (104x57 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+512 Y075  DIFF   14112 px raw, 2412 px by pen (168x84 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+513 Y076  DIFF   5928 px raw, 576 px by pen (104x57 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+514 Y077  DIFF   14112 px raw, 1820 px by pen (168x84 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+515 Y078  DIFF   5928 px raw, 198 px by pen (104x57 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+516 Y079  DIFF   14112 px raw, 593 px by pen (168x84 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+517 Y080  DIFF   6042 px raw, 666 px by pen (106x57 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+518 Y081  DIFF   14448 px raw, 2664 px by pen (172x84 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+519 Y082  DIFF   6042 px raw, 892 px by pen (106x57 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+520 Y083  DIFF   14448 px raw, 3568 px by pen (172x84 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+521 Y084  DIFF   6042 px raw, 621 px by pen (106x57 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+522 Y085  DIFF   14448 px raw, 2484 px by pen (172x84 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+523 Y086  DIFF   6042 px raw, 586 px by pen (106x57 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+524 Y087  DIFF   14448 px raw, 1844 px by pen (172x84 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+525 Y088  DIFF   6042 px raw, 209 px by pen (106x57 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+526 Y089  DIFF   14448 px raw, 615 px by pen (172x84 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+527 Y090  DIFF   6048 px raw, 620 px by pen (72x84 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+528 Y091  DIFF   14352 px raw, 2480 px by pen (104x138 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+529 Y092  DIFF   6048 px raw, 839 px by pen (72x84 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+530 Y093  DIFF   14352 px raw, 3356 px by pen (104x138 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+531 Y094  DIFF   6048 px raw, 472 px by pen (72x84 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+532 Y095  DIFF   14352 px raw, 1885 px by pen (104x138 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+533 Y096  DIFF   6048 px raw, 568 px by pen (72x84 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+534 Y097  DIFF   14352 px raw, 1804 px by pen (104x138 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+535 Y098  DIFF   6048 px raw, 167 px by pen (72x84 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+536 Y099  DIFF   14352 px raw, 476 px by pen (104x138 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+537 Y100  DIFF   6120 px raw, 639 px by pen (72x85 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+538 Y101  DIFF   14560 px raw, 2556 px by pen (104x140 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+539 Y102  DIFF   6120 px raw, 864 px by pen (72x85 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+540 Y103  DIFF   14560 px raw, 3456 px by pen (104x140 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+541 Y104  DIFF   6120 px raw, 480 px by pen (72x85 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+542 Y105  DIFF   14560 px raw, 1922 px by pen (104x140 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+543 Y106  DIFF   6120 px raw, 581 px by pen (72x85 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+544 Y107  DIFF   14560 px raw, 1848 px by pen (104x140 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+545 Y108  DIFF   6120 px raw, 176 px by pen (72x85 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+546 Y109  DIFF   14560 px raw, 485 px by pen (104x140 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+547 Y110  DIFF   6264 px raw, 659 px by pen (72x87 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+548 Y111  DIFF   14976 px raw, 2636 px by pen (104x144 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+549 Y112  DIFF   6264 px raw, 890 px by pen (72x87 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+550 Y113  DIFF   14976 px raw, 3560 px by pen (104x144 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+551 Y114  DIFF   6264 px raw, 491 px by pen (72x87 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+552 Y115  DIFF   14976 px raw, 1962 px by pen (104x144 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+553 Y116  DIFF   6264 px raw, 599 px by pen (72x87 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+554 Y117  DIFF   14976 px raw, 1904 px by pen (104x144 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+555 Y118  DIFF   6264 px raw, 183 px by pen (72x87 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+556 Y119  DIFF   14976 px raw, 495 px by pen (104x144 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+557 Y120  DIFF   8840 px raw, 1281 px by pen (104x85 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+558 Y121  DIFF   23520 px raw, 5124 px by pen (168x140 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+559 Y122  DIFF   8840 px raw, 1730 px by pen (104x85 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+560 Y123  DIFF   23520 px raw, 6920 px by pen (168x140 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+561 Y124  DIFF   8840 px raw, 1119 px by pen (104x85 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+562 Y125  DIFF   23520 px raw, 4476 px by pen (168x140 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+563 Y126  DIFF   8840 px raw, 1025 px by pen (104x85 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+564 Y127  DIFF   23520 px raw, 3440 px by pen (168x140 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+565 Y128  DIFF   8840 px raw, 299 px by pen (104x85 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+566 Y129  DIFF   23520 px raw, 918 px by pen (168x140 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+567 Y130  DIFF   9222 px raw, 1371 px by pen (106x87 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+568 Y131  DIFF   24768 px raw, 5484 px by pen (172x144 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+569 Y132  DIFF   9222 px raw, 1834 px by pen (106x87 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+570 Y133  DIFF   24768 px raw, 7336 px by pen (172x144 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+571 Y134  DIFF   9222 px raw, 1187 px by pen (106x87 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+572 Y135  DIFF   24768 px raw, 4749 px by pen (172x144 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+573 Y136  DIFF   9222 px raw, 1072 px by pen (106x87 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+574 Y137  DIFF   24768 px raw, 3588 px by pen (172x144 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+575 Y138  DIFF   9222 px raw, 310 px by pen (106x87 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+576 Y139  DIFF   24768 px raw, 971 px by pen (172x144 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+577 Y140  DIFF   22632 px raw, 4805 px by pen (164x138 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+578 Y141  DIFF   70848 px raw, 19220 px by pen (288x246 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+579 Y142  DIFF   22632 px raw, 6482 px by pen (164x138 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+580 Y143  DIFF   70848 px raw, 25928 px by pen (288x246 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+581 Y144  DIFF   22632 px raw, 4220 px by pen (164x138 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+582 Y145  DIFF   70848 px raw, 16388 px by pen (288x246 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+583 Y146  DIFF   22632 px raw, 3371 px by pen (164x138 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+584 Y147  DIFF   70848 px raw, 11940 px by pen (288x246 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+585 Y148  DIFF   22632 px raw, 802 px by pen (164x138 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+586 Y149  DIFF   70848 px raw, 2647 px by pen (288x246 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+587 Y150  DIFF   7688 px raw, 1608 px by pen (124x62 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+588 Y151  DIFF   7688 px raw, 1490 px by pen (124x62 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+589 Y152  DIFF   7688 px raw, 451 px by pen (124x62 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+590 Y153  DIFF   7812 px raw, 1643 px by pen (126x62 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+591 Y154  DIFF   7812 px raw, 1519 px by pen (126x62 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+592 Y155  DIFF   7812 px raw, 462 px by pen (126x62 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+593 Y156  DIFF   8496 px raw, 1800 px by pen (72x118 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+594 Y157  DIFF   8496 px raw, 1123 px by pen (72x118 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+595 Y158  DIFF   8496 px raw, 371 px by pen (72x118 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+596 Y159  DIFF   8712 px raw, 1921 px by pen (72x121 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+597 Y160  DIFF   8712 px raw, 1159 px by pen (72x121 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+598 Y161  DIFF   8712 px raw, 380 px by pen (72x121 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+599 Y162  DIFF   15656 px raw, 1260 px by pen (76x206 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+600 Y163  DIFF   15656 px raw, 1705 px by pen (76x206 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+601 Y164  DIFF   15808 px raw, 1284 px by pen (76x208 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+602 Y165  DIFF   15808 px raw, 1733 px by pen (76x208 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+603 Y166  DIFF   15960 px raw, 1308 px by pen (76x210 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+604 Y167  DIFF   15960 px raw, 1757 px by pen (76x210 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+605 Y168  DIFF   13776 px raw, 919 px by pen (123x112 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+606 Y169  DIFF   13776 px raw, 1242 px by pen (123x112 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+607 Y170  DIFF   13888 px raw, 938 px by pen (124x112 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+608 Y171  DIFF   13888 px raw, 1267 px by pen (124x112 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+609 Y172  DIFF   14000 px raw, 943 px by pen (125x112 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+610 Y173  DIFF   14000 px raw, 1272 px by pen (125x112 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+611 ZA000 DIFF   8000 px raw, 7052 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+612 ZA001 DIFF   8000 px raw, 8000 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+613 ZA002 DIFF   8000 px raw, 8000 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+614 ZA003 DIFF   8000 px raw, 8000 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+615 ZA004 DIFF   8000 px raw, 6619 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+616 ZA005 DIFF   8000 px raw, 8000 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+617 ZA006 DIFF   8000 px raw, 8000 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+618 ZA007 DIFF   8000 px raw, 8000 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+619 ZA008 DIFF   8000 px raw, 6339 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+620 ZA009 DIFF   8000 px raw, 8000 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+621 ZA010 DIFF   8000 px raw, 8000 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+622 ZA011 DIFF   8000 px raw, 8000 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+623 ZA012 DIFF   8000 px raw, 6683 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+624 ZA013 DIFF   8000 px raw, 8000 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+625 ZA014 DIFF   8000 px raw, 8000 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+626 ZA015 DIFF   8000 px raw, 8000 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+627 ZA016 DIFF   8000 px raw, 6314 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+628 ZA017 DIFF   8000 px raw, 8000 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+629 ZA018 DIFF   8000 px raw, 8000 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+630 ZA019 DIFF   8000 px raw, 8000 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+631 ZA020 DIFF   8000 px raw, 6105 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+632 ZA021 DIFF   8000 px raw, 8000 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+633 ZA022 DIFF   8000 px raw, 8000 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+634 ZA023 DIFF   8000 px raw, 8000 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+635 ZA024 DIFF   8000 px raw, 6048 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+636 ZA025 DIFF   8000 px raw, 8000 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+637 ZA026 DIFF   8000 px raw, 8000 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+638 ZA027 DIFF   8000 px raw, 8000 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+639 ZA028 DIFF   8000 px raw, 6716 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+640 ZA029 DIFF   8000 px raw, 8000 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+641 ZA030 DIFF   8000 px raw, 8000 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+642 ZA031 DIFF   8000 px raw, 8000 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+643 ZA032 DIFF   8000 px raw, 6682 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+644 ZA033 DIFF   8000 px raw, 8000 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+645 ZA034 DIFF   8000 px raw, 8000 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+646 ZA035 DIFF   8000 px raw, 8000 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+647 ZA036 DIFF   8000 px raw, 6476 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+648 ZA037 DIFF   8000 px raw, 8000 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+649 ZA038 DIFF   8000 px raw, 8000 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+650 ZA039 DIFF   8000 px raw, 8000 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+651 ZA040 DIFF   8000 px raw, 7558 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+652 ZA041 DIFF   8000 px raw, 8000 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+653 ZA042 DIFF   8000 px raw, 8000 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+654 ZA043 DIFF   8000 px raw, 8000 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+655 ZA044 DIFF   8000 px raw, 7400 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+656 ZA045 DIFF   8000 px raw, 8000 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+657 ZA046 DIFF   8000 px raw, 8000 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+658 ZA047 DIFF   8000 px raw, 8000 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+659 ZA048 DIFF   8000 px raw, 7165 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+660 ZA049 DIFF   8000 px raw, 8000 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+661 ZA050 DIFF   8000 px raw, 8000 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+662 ZA051 DIFF   8000 px raw, 8000 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+663 ZA052 DIFF   8000 px raw, 7455 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+664 ZA053 DIFF   8000 px raw, 8000 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+665 ZA054 DIFF   8000 px raw, 8000 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+666 ZA055 DIFF   8000 px raw, 8000 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+667 ZA056 DIFF   8000 px raw, 7159 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+668 ZA057 DIFF   8000 px raw, 8000 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+669 ZA058 DIFF   8000 px raw, 8000 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+670 ZA059 DIFF   8000 px raw, 8000 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+671 ZA060 DIFF   8000 px raw, 7111 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+672 ZA061 DIFF   8000 px raw, 8000 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+673 ZA062 DIFF   8000 px raw, 8000 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+674 ZA063 DIFF   8000 px raw, 8000 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+675 ZA064 DIFF   8000 px raw, 7067 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+676 ZA065 DIFF   8000 px raw, 8000 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+677 ZA066 DIFF   8000 px raw, 8000 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+678 ZA067 DIFF   8000 px raw, 8000 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+679 ZA068 DIFF   8000 px raw, 7497 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+680 ZA069 DIFF   8000 px raw, 8000 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+681 ZA070 DIFF   8000 px raw, 8000 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+682 ZA071 DIFF   8000 px raw, 8000 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+683 ZA072 DIFF   8000 px raw, 7351 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+684 ZA073 DIFF   8000 px raw, 8000 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+685 ZA074 DIFF   8000 px raw, 8000 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+686 ZA075 DIFF   8000 px raw, 8000 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+687 ZA076 DIFF   8000 px raw, 7298 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+688 ZA077 DIFF   8000 px raw, 8000 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+689 ZA078 DIFF   8000 px raw, 8000 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+690 ZA079 DIFF   8000 px raw, 8000 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+691 ZA080 DIFF   8000 px raw, 7750 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+692 ZA081 DIFF   8000 px raw, 8000 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+693 ZA082 DIFF   8000 px raw, 8000 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+694 ZA083 DIFF   8000 px raw, 8000 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+695 ZA084 DIFF   8000 px raw, 7652 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+696 ZA085 DIFF   8000 px raw, 8000 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+697 ZA086 DIFF   8000 px raw, 8000 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+698 ZA087 DIFF   8000 px raw, 8000 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+699 ZA088 DIFF   8000 px raw, 7518 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+700 ZA089 DIFF   8000 px raw, 8000 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+701 ZA090 DIFF   8000 px raw, 8000 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+702 ZA091 DIFF   8000 px raw, 8000 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+703 ZA092 DIFF   8000 px raw, 7687 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+704 ZA093 DIFF   8000 px raw, 8000 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+705 ZA094 DIFF   8000 px raw, 8000 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+706 ZA095 DIFF   8000 px raw, 8000 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+707 ZA096 DIFF   8000 px raw, 7530 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+708 ZA097 DIFF   8000 px raw, 8000 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+709 ZA098 DIFF   8000 px raw, 8000 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+710 ZA099 DIFF   8000 px raw, 8000 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+711 ZA100 DIFF   8000 px raw, 7478 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+712 ZA101 DIFF   8000 px raw, 8000 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+713 ZA102 DIFF   8000 px raw, 8000 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+714 ZA103 DIFF   8000 px raw, 8000 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+715 ZA104 DIFF   8000 px raw, 7453 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+716 ZA105 DIFF   8000 px raw, 8000 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+717 ZA106 DIFF   8000 px raw, 8000 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+718 ZA107 DIFF   8000 px raw, 8000 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+719 ZA108 DIFF   8000 px raw, 7716 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+720 ZA109 DIFF   8000 px raw, 8000 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+721 ZA110 DIFF   8000 px raw, 8000 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+722 ZA111 DIFF   8000 px raw, 8000 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+723 ZA112 DIFF   8000 px raw, 7622 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+724 ZA113 DIFF   8000 px raw, 8000 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+725 ZA114 DIFF   8000 px raw, 8000 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+726 ZA115 DIFF   8000 px raw, 8000 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+727 ZA116 DIFF   8000 px raw, 7600 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+728 ZA117 DIFF   8000 px raw, 8000 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+729 ZA118 DIFF   8000 px raw, 8000 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+730 ZA119 DIFF   8000 px raw, 8000 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+731 ZA120 DIFF   8000 px raw, 7804 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+732 ZA121 DIFF   8000 px raw, 8000 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+733 ZA122 DIFF   8000 px raw, 8000 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+734 ZA123 DIFF   8000 px raw, 8000 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+735 ZA124 DIFF   8000 px raw, 7406 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+736 ZA125 DIFF   8000 px raw, 8000 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+737 ZA126 DIFF   8000 px raw, 8000 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+738 ZA127 DIFF   8000 px raw, 8000 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+739 ZA128 DIFF   8000 px raw, 7456 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+740 ZA129 DIFF   8000 px raw, 8000 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+741 ZA130 DIFF   8000 px raw, 8000 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+742 ZA131 DIFF   8000 px raw, 8000 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+743 ZA132 DIFF   8000 px raw, 7438 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+744 ZA133 DIFF   8000 px raw, 8000 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+745 ZA134 DIFF   8000 px raw, 8000 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+746 ZA135 DIFF   8000 px raw, 8000 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+747 ZA136 DIFF   8000 px raw, 7215 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+748 ZA137 DIFF   8000 px raw, 8000 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+749 ZA138 DIFF   8000 px raw, 8000 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+750 ZA139 DIFF   8000 px raw, 8000 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+751 ZA140 DIFF   8000 px raw, 7121 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+752 ZA141 DIFF   8000 px raw, 8000 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+753 ZA142 DIFF   8000 px raw, 8000 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+754 ZA143 DIFF   8000 px raw, 8000 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+755 ZA144 DIFF   8000 px raw, 6929 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+756 ZA145 DIFF   8000 px raw, 8000 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+757 ZA146 DIFF   8000 px raw, 8000 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+758 ZA147 DIFF   8000 px raw, 8000 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+759 ZA148 DIFF   8000 px raw, 7439 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+760 ZA149 DIFF   8000 px raw, 8000 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+761 ZA150 DIFF   8000 px raw, 8000 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+762 ZA151 DIFF   8000 px raw, 8000 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+763 ZA152 DIFF   8000 px raw, 7446 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+764 ZA153 DIFF   8000 px raw, 8000 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+765 ZA154 DIFF   8000 px raw, 8000 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+766 ZA155 DIFF   8000 px raw, 8000 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+767 ZA156 DIFF   8000 px raw, 7263 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+768 ZA157 DIFF   8000 px raw, 8000 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+769 ZA158 DIFF   8000 px raw, 8000 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+770 ZA159 DIFF   8000 px raw, 8000 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+771 ZB000 DIFF   24000 px raw, 21384 px by pen (300x80 at 0,50): (0,50) E=5a5a N=f800, (1,50) E=5a5a N=f800, (2,50) E=5a5a N=f800, (3,50) E=5a5a N=f800, (4,50) E=5a5a N=f800, (5,50) E=5a5a N=f800
+772 ZB001 DIFF   24000 px raw, 24000 px by pen (300x80 at 0,50): (0,50) E=5a5a N=f800, (1,50) E=5a5a N=f800, (2,50) E=5a5a N=f800, (3,50) E=5a5a N=f800, (4,50) E=5a5a N=f800, (5,50) E=5a5a N=f800
+773 ZB002 DIFF   24000 px raw, 19837 px by pen (300x80 at 0,50): (0,50) E=5a5a N=f800, (1,50) E=5a5a N=f800, (2,50) E=5a5a N=f800, (3,50) E=5a5a N=f800, (4,50) E=5a5a N=f800, (5,50) E=5a5a N=f800
+774 ZB003 DIFF   24000 px raw, 24000 px by pen (300x80 at 0,50): (0,50) E=5a5a N=f800, (1,50) E=5a5a N=f800, (2,50) E=5a5a N=f800, (3,50) E=5a5a N=f800, (4,50) E=5a5a N=f800, (5,50) E=5a5a N=f800
+775 ZB004 DIFF   24000 px raw, 19304 px by pen (300x80 at 0,50): (0,50) E=5a5a N=f800, (1,50) E=5a5a N=f800, (2,50) E=5a5a N=f800, (3,50) E=5a5a N=f800, (4,50) E=5a5a N=f800, (5,50) E=5a5a N=f800
+776 ZB005 DIFF   24000 px raw, 24000 px by pen (300x80 at 0,50): (0,50) E=5a5a N=f800, (1,50) E=5a5a N=f800, (2,50) E=5a5a N=f800, (3,50) E=5a5a N=f800, (4,50) E=5a5a N=f800, (5,50) E=5a5a N=f800
+777 ZB006 DIFF   24000 px raw, 18562 px by pen (300x80 at 0,50): (0,50) E=5a5a N=f800, (1,50) E=5a5a N=f800, (2,50) E=5a5a N=f800, (3,50) E=5a5a N=f800, (4,50) E=5a5a N=f800, (5,50) E=5a5a N=f800
+778 ZB007 DIFF   24000 px raw, 24000 px by pen (300x80 at 0,50): (0,50) E=5a5a N=f800, (1,50) E=5a5a N=f800, (2,50) E=5a5a N=f800, (3,50) E=5a5a N=f800, (4,50) E=5a5a N=f800, (5,50) E=5a5a N=f800
+779 ZB008 DIFF   24000 px raw, 22506 px by pen (300x80 at 0,50): (0,50) E=5a5a N=f800, (1,50) E=5a5a N=f800, (2,50) E=5a5a N=f800, (3,50) E=5a5a N=f800, (4,50) E=5a5a N=f800, (5,50) E=5a5a N=f800
+780 ZB009 DIFF   24000 px raw, 24000 px by pen (300x80 at 0,50): (0,50) E=5a5a N=f800, (1,50) E=5a5a N=f800, (2,50) E=5a5a N=f800, (3,50) E=5a5a N=f800, (4,50) E=5a5a N=f800, (5,50) E=5a5a N=f800
+781 ZB010 DIFF   24000 px raw, 21476 px by pen (300x80 at 0,50): (0,50) E=5a5a N=f800, (1,50) E=5a5a N=f800, (2,50) E=5a5a N=f800, (3,50) E=5a5a N=f800, (4,50) E=5a5a N=f800, (5,50) E=5a5a N=f800
+782 ZB011 DIFF   24000 px raw, 24000 px by pen (300x80 at 0,50): (0,50) E=5a5a N=f800, (1,50) E=5a5a N=f800, (2,50) E=5a5a N=f800, (3,50) E=5a5a N=f800, (4,50) E=5a5a N=f800, (5,50) E=5a5a N=f800
+783 ZB012 DIFF   24000 px raw, 21150 px by pen (300x80 at 0,50): (0,50) E=5a5a N=f800, (1,50) E=5a5a N=f800, (2,50) E=5a5a N=f800, (3,50) E=5a5a N=f800, (4,50) E=5a5a N=f800, (5,50) E=5a5a N=f800
+784 ZB013 DIFF   24000 px raw, 24000 px by pen (300x80 at 0,50): (0,50) E=5a5a N=f800, (1,50) E=5a5a N=f800, (2,50) E=5a5a N=f800, (3,50) E=5a5a N=f800, (4,50) E=5a5a N=f800, (5,50) E=5a5a N=f800
+785 ZB014 DIFF   24000 px raw, 20591 px by pen (300x80 at 0,50): (0,50) E=5a5a N=f800, (1,50) E=5a5a N=f800, (2,50) E=5a5a N=f800, (3,50) E=5a5a N=f800, (4,50) E=5a5a N=f800, (5,50) E=5a5a N=f800
+786 ZB015 DIFF   24000 px raw, 24000 px by pen (300x80 at 0,50): (0,50) E=5a5a N=f800, (1,50) E=5a5a N=f800, (2,50) E=5a5a N=f800, (3,50) E=5a5a N=f800, (4,50) E=5a5a N=f800, (5,50) E=5a5a N=f800
+787 ZC000 DIFF   40000 px raw, 39618 px by pen (200x200 at 100,50): (100,50) E=5a5a N=f800, (101,50) E=5a5a N=f800, (102,50) E=5a5a N=f800, (103,50) E=5a5a N=f800, (104,50) E=5a5a N=f800, (105,50) E=5a5a N=f800
+788 ZC001 DIFF   40000 px raw, 40000 px by pen (200x200 at 100,50): (100,50) E=5a5a N=f800, (101,50) E=5a5a N=f800, (102,50) E=5a5a N=f800, (103,50) E=5a5a N=f800, (104,50) E=5a5a N=f800, (105,50) E=5a5a N=f800
+789 ZC002 DIFF   40000 px raw, 39277 px by pen (200x200 at 100,50): (100,50) E=5a5a N=f800, (101,50) E=5a5a N=f800, (102,50) E=5a5a N=f800, (103,50) E=5a5a N=f800, (104,50) E=5a5a N=f800, (105,50) E=5a5a N=f800
+790 ZC003 DIFF   40000 px raw, 40000 px by pen (200x200 at 100,50): (100,50) E=5a5a N=f800, (101,50) E=5a5a N=f800, (102,50) E=5a5a N=f800, (103,50) E=5a5a N=f800, (104,50) E=5a5a N=f800, (105,50) E=5a5a N=f800
+791 ZC004 DIFF   40000 px raw, 39237 px by pen (200x200 at 100,50): (100,50) E=5a5a N=f800, (101,50) E=5a5a N=f800, (102,50) E=5a5a N=f800, (103,50) E=5a5a N=f800, (104,50) E=5a5a N=f800, (105,50) E=5a5a N=f800
+792 ZC005 DIFF   40000 px raw, 40000 px by pen (200x200 at 100,50): (100,50) E=5a5a N=f800, (101,50) E=5a5a N=f800, (102,50) E=5a5a N=f800, (103,50) E=5a5a N=f800, (104,50) E=5a5a N=f800, (105,50) E=5a5a N=f800
+793 ZC006 DIFF   40000 px raw, 39001 px by pen (200x200 at 100,50): (100,50) E=5a5a N=f800, (101,50) E=5a5a N=f800, (102,50) E=5a5a N=f800, (103,50) E=5a5a N=f800, (104,50) E=5a5a N=f800, (105,50) E=5a5a N=f800
+794 ZC007 DIFF   40000 px raw, 40000 px by pen (200x200 at 100,50): (100,50) E=5a5a N=f800, (101,50) E=5a5a N=f800, (102,50) E=5a5a N=f800, (103,50) E=5a5a N=f800, (104,50) E=5a5a N=f800, (105,50) E=5a5a N=f800
+795 ZC008 DIFF   40000 px raw, 39618 px by pen (200x200 at 100,50): (100,50) E=5a5a N=f800, (101,50) E=5a5a N=f800, (102,50) E=5a5a N=f800, (103,50) E=5a5a N=f800, (104,50) E=5a5a N=f800, (105,50) E=5a5a N=f800
+796 ZC009 DIFF   40000 px raw, 40000 px by pen (200x200 at 100,50): (100,50) E=5a5a N=f800, (101,50) E=5a5a N=f800, (102,50) E=5a5a N=f800, (103,50) E=5a5a N=f800, (104,50) E=5a5a N=f800, (105,50) E=5a5a N=f800
+797 ZC010 DIFF   40000 px raw, 39277 px by pen (200x200 at 100,50): (100,50) E=5a5a N=f800, (101,50) E=5a5a N=f800, (102,50) E=5a5a N=f800, (103,50) E=5a5a N=f800, (104,50) E=5a5a N=f800, (105,50) E=5a5a N=f800
+798 ZC011 DIFF   40000 px raw, 40000 px by pen (200x200 at 100,50): (100,50) E=5a5a N=f800, (101,50) E=5a5a N=f800, (102,50) E=5a5a N=f800, (103,50) E=5a5a N=f800, (104,50) E=5a5a N=f800, (105,50) E=5a5a N=f800
+799 ZC012 DIFF   40000 px raw, 39237 px by pen (200x200 at 100,50): (100,50) E=5a5a N=f800, (101,50) E=5a5a N=f800, (102,50) E=5a5a N=f800, (103,50) E=5a5a N=f800, (104,50) E=5a5a N=f800, (105,50) E=5a5a N=f800
+800 ZC013 DIFF   40000 px raw, 40000 px by pen (200x200 at 100,50): (100,50) E=5a5a N=f800, (101,50) E=5a5a N=f800, (102,50) E=5a5a N=f800, (103,50) E=5a5a N=f800, (104,50) E=5a5a N=f800, (105,50) E=5a5a N=f800
+801 ZC014 DIFF   40000 px raw, 39001 px by pen (200x200 at 100,50): (100,50) E=5a5a N=f800, (101,50) E=5a5a N=f800, (102,50) E=5a5a N=f800, (103,50) E=5a5a N=f800, (104,50) E=5a5a N=f800, (105,50) E=5a5a N=f800
+802 ZC015 DIFF   40000 px raw, 40000 px by pen (200x200 at 100,50): (100,50) E=5a5a N=f800, (101,50) E=5a5a N=f800, (102,50) E=5a5a N=f800, (103,50) E=5a5a N=f800, (104,50) E=5a5a N=f800, (105,50) E=5a5a N=f800
+803 ZC016 DIFF   40000 px raw, 39618 px by pen (200x200 at 100,50): (100,50) E=5a5a N=f800, (101,50) E=5a5a N=f800, (102,50) E=5a5a N=f800, (103,50) E=5a5a N=f800, (104,50) E=5a5a N=f800, (105,50) E=5a5a N=f800
+804 ZC017 DIFF   40000 px raw, 40000 px by pen (200x200 at 100,50): (100,50) E=5a5a N=f800, (101,50) E=5a5a N=f800, (102,50) E=5a5a N=f800, (103,50) E=5a5a N=f800, (104,50) E=5a5a N=f800, (105,50) E=5a5a N=f800
+805 ZC018 DIFF   40000 px raw, 39277 px by pen (200x200 at 100,50): (100,50) E=5a5a N=f800, (101,50) E=5a5a N=f800, (102,50) E=5a5a N=f800, (103,50) E=5a5a N=f800, (104,50) E=5a5a N=f800, (105,50) E=5a5a N=f800
+806 ZC019 DIFF   40000 px raw, 40000 px by pen (200x200 at 100,50): (100,50) E=5a5a N=f800, (101,50) E=5a5a N=f800, (102,50) E=5a5a N=f800, (103,50) E=5a5a N=f800, (104,50) E=5a5a N=f800, (105,50) E=5a5a N=f800
+807 ZC020 DIFF   40000 px raw, 39237 px by pen (200x200 at 100,50): (100,50) E=5a5a N=f800, (101,50) E=5a5a N=f800, (102,50) E=5a5a N=f800, (103,50) E=5a5a N=f800, (104,50) E=5a5a N=f800, (105,50) E=5a5a N=f800
+808 ZC021 DIFF   40000 px raw, 40000 px by pen (200x200 at 100,50): (100,50) E=5a5a N=f800, (101,50) E=5a5a N=f800, (102,50) E=5a5a N=f800, (103,50) E=5a5a N=f800, (104,50) E=5a5a N=f800, (105,50) E=5a5a N=f800
+809 ZC022 DIFF   40000 px raw, 39001 px by pen (200x200 at 100,50): (100,50) E=5a5a N=f800, (101,50) E=5a5a N=f800, (102,50) E=5a5a N=f800, (103,50) E=5a5a N=f800, (104,50) E=5a5a N=f800, (105,50) E=5a5a N=f800
+810 ZC023 DIFF   40000 px raw, 40000 px by pen (200x200 at 100,50): (100,50) E=5a5a N=f800, (101,50) E=5a5a N=f800, (102,50) E=5a5a N=f800, (103,50) E=5a5a N=f800, (104,50) E=5a5a N=f800, (105,50) E=5a5a N=f800
+811 ZD000 DIFF   8000 px raw, 7192 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+812 ZD001 DIFF   8000 px raw, 8000 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+813 ZD002 DIFF   8000 px raw, 6893 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+814 ZD003 DIFF   8000 px raw, 8000 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+815 ZD004 DIFF   8000 px raw, 6610 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+816 ZD005 DIFF   8000 px raw, 8000 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+817 ZD006 DIFF   8000 px raw, 6379 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+818 ZD007 DIFF   8000 px raw, 8000 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+819 ZD008 DIFF   8000 px raw, 7626 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+820 ZD009 DIFF   8000 px raw, 8000 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+821 ZD010 DIFF   8000 px raw, 7440 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+822 ZD011 DIFF   8000 px raw, 8000 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+823 ZD012 DIFF   8000 px raw, 7421 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+824 ZD013 DIFF   8000 px raw, 8000 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+825 ZD014 DIFF   8000 px raw, 7327 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+826 ZD015 DIFF   8000 px raw, 8000 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+827 ZD016 DIFF   8000 px raw, 7392 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+828 ZD017 DIFF   8000 px raw, 8000 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+829 ZD018 DIFF   8000 px raw, 7109 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+830 ZD019 DIFF   8000 px raw, 8000 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+831 ZD020 DIFF   8000 px raw, 6922 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+832 ZD021 DIFF   8000 px raw, 8000 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+833 ZD022 DIFF   8000 px raw, 6743 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+834 ZD023 DIFF   8000 px raw, 8000 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+835 ZD024 DIFF   8000 px raw, 7410 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+836 ZD025 DIFF   8000 px raw, 8000 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+837 ZD026 DIFF   8000 px raw, 7100 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+838 ZD027 DIFF   8000 px raw, 8000 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+839 ZD028 DIFF   8000 px raw, 6964 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+840 ZD029 DIFF   8000 px raw, 8000 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+841 ZD030 DIFF   8000 px raw, 6762 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+842 ZD031 DIFF   8000 px raw, 8000 px by pen (200x40 at 0,80): (0,80) E=5a5a N=f800, (1,80) E=5a5a N=f800, (2,80) E=5a5a N=f800, (3,80) E=5a5a N=f800, (4,80) E=5a5a N=f800, (5,80) E=5a5a N=f800
+843 ZE000 DIFF   2576 px raw, 121 px by pen (56x46 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+844 ZE001 DIFF   2576 px raw, 163 px by pen (56x46 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+845 ZE002 DIFF   2576 px raw, 181 px by pen (56x46 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+846 ZE003 DIFF   2576 px raw, 116 px by pen (56x46 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+847 ZE004 DIFF   2576 px raw, 156 px by pen (56x46 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+848 ZE005 DIFF   2576 px raw, 172 px by pen (56x46 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+849 ZE006 DIFF   2576 px raw, 134 px by pen (56x46 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+850 ZE007 DIFF   2576 px raw, 184 px by pen (56x46 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+851 ZE008 DIFF   2576 px raw, 180 px by pen (56x46 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+852 ZE009 DIFF   2576 px raw, 143 px by pen (56x46 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+853 ZE010 DIFF   2576 px raw, 195 px by pen (56x46 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+854 ZE011 DIFF   2576 px raw, 190 px by pen (56x46 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+855 ZE012 DIFF   2576 px raw, 99 px by pen (56x46 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+856 ZE013 DIFF   2576 px raw, 132 px by pen (56x46 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+857 ZE014 DIFF   2576 px raw, 167 px by pen (56x46 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+858 ZE015 DIFF   2576 px raw, 162 px by pen (56x46 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+859 ZE016 DIFF   2576 px raw, 218 px by pen (56x46 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+860 ZE017 DIFF   2576 px raw, 198 px by pen (56x46 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+861 ZE018 DIFF   2576 px raw, 139 px by pen (56x46 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+862 ZE019 DIFF   2576 px raw, 188 px by pen (56x46 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+863 ZE020 DIFF   2576 px raw, 186 px by pen (56x46 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+864 ZE021 DIFF   5520 px raw, 756 px by pen (120x46 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+865 ZE022 DIFF   5520 px raw, 1024 px by pen (120x46 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+866 ZE023 DIFF   5520 px raw, 687 px by pen (120x46 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+867 ZE024 DIFF   5520 px raw, 753 px by pen (120x46 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+868 ZE025 DIFF   5520 px raw, 1018 px by pen (120x46 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+869 ZE026 DIFF   5520 px raw, 681 px by pen (120x46 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+870 ZE027 DIFF   5520 px raw, 770 px by pen (120x46 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+871 ZE028 DIFF   5520 px raw, 1044 px by pen (120x46 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+872 ZE029 DIFF   5520 px raw, 687 px by pen (120x46 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+873 ZE030 DIFF   5520 px raw, 778 px by pen (120x46 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+874 ZE031 DIFF   5520 px raw, 1055 px by pen (120x46 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+875 ZE032 DIFF   5520 px raw, 695 px by pen (120x46 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+876 ZE033 DIFF   5520 px raw, 710 px by pen (120x46 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+877 ZE034 DIFF   5520 px raw, 962 px by pen (120x46 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+878 ZE035 DIFF   5520 px raw, 672 px by pen (120x46 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+879 ZE036 DIFF   5520 px raw, 798 px by pen (120x46 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+880 ZE037 DIFF   5520 px raw, 1079 px by pen (120x46 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+881 ZE038 DIFF   5520 px raw, 704 px by pen (120x46 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+882 ZE039 DIFF   5520 px raw, 773 px by pen (120x46 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+883 ZE040 DIFF   5520 px raw, 1047 px by pen (120x46 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+884 ZE041 DIFF   5520 px raw, 695 px by pen (120x46 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+885 ZE042 DIFF   2520 px raw, 116 px by pen (56x45 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+886 ZE043 DIFF   2520 px raw, 155 px by pen (56x45 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+887 ZE044 DIFF   2520 px raw, 172 px by pen (56x45 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+888 ZE045 DIFF   2632 px raw, 126 px by pen (56x47 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+889 ZE046 DIFF   2632 px raw, 170 px by pen (56x47 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+890 ZE047 DIFF   2632 px raw, 186 px by pen (56x47 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+891 ZE048 DIFF   5400 px raw, 713 px by pen (120x45 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+892 ZE049 DIFF   5400 px raw, 964 px by pen (120x45 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+893 ZE050 DIFF   5400 px raw, 656 px by pen (120x45 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+894 ZE051 DIFF   5640 px raw, 803 px by pen (120x47 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+895 ZE052 DIFF   5640 px raw, 1084 px by pen (120x47 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+896 ZE053 DIFF   5640 px raw, 717 px by pen (120x47 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+897 ZF000 DIFF   92000 px raw, 13380 px by pen (400x230 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+898 ZF001 DIFF   92000 px raw, 13380 px by pen (400x230 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+899 ZF002 DIFF   92000 px raw, 5045 px by pen (400x230 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+900 ZF003 DIFF   92000 px raw, 9680 px by pen (400x230 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+901 ZF004 DIFF   92000 px raw, 7707 px by pen (400x230 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+902 ZF005 DIFF   92000 px raw, 13761 px by pen (400x230 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+903 ZF006 DIFF   92000 px raw, 7503 px by pen (400x230 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+904 ZF007 DIFF   92000 px raw, 7503 px by pen (400x230 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+905 ZF008 DIFF   92000 px raw, 4423 px by pen (400x230 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+906 ZF009 DIFF   92000 px raw, 5427 px by pen (400x230 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+907 ZF010 DIFF   92000 px raw, 7145 px by pen (400x230 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+908 ZF011 DIFF   92000 px raw, 9762 px by pen (400x230 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+909 ZF012 DIFF   92000 px raw, 4904 px by pen (400x230 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+910 ZF013 DIFF   92000 px raw, 4904 px by pen (400x230 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+911 ZF014 DIFF   92000 px raw, 2529 px by pen (400x230 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+912 ZF015 DIFF   92000 px raw, 3287 px by pen (400x230 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+913 ZF016 DIFF   92000 px raw, 5478 px by pen (400x230 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+914 ZF017 DIFF   92000 px raw, 7586 px by pen (400x230 at 0,0): (0,0) E=5a5a N=ffff, (1,0) E=5a5a N=ffff, (2,0) E=5a5a N=ffff, (3,0) E=5a5a N=ffff, (4,0) E=5a5a N=ffff, (5,0) E=5a5a N=ffff
+915 ZG000 DIFF   25600 px raw, 24219 px by pen (320x80 at 0,60): (0,60) E=5a5a N=f800, (1,60) E=5a5a N=f800, (2,60) E=5a5a N=f800, (3,60) E=5a5a N=f800, (4,60) E=5a5a N=f800, (5,60) E=5a5a N=f800
+916 ZG001 DIFF   25600 px raw, 24219 px by pen (320x80 at 0,60): (0,60) E=5a5a N=f800, (1,60) E=5a5a N=f800, (2,60) E=5a5a N=f800, (3,60) E=5a5a N=f800, (4,60) E=5a5a N=f800, (5,60) E=5a5a N=f800
+917 ZG002 DIFF   25600 px raw, 24365 px by pen (320x80 at 0,60): (0,60) E=5a5a N=f800, (1,60) E=5a5a N=f800, (2,60) E=5a5a N=f800, (3,60) E=5a5a N=f800, (4,60) E=5a5a N=f800, (5,60) E=5a5a N=f800
+918 ZG003 DIFF   25600 px raw, 23841 px by pen (320x80 at 0,60): (0,60) E=5a5a N=f800, (1,60) E=5a5a N=f800, (2,60) E=5a5a N=f800, (3,60) E=5a5a N=f800, (4,60) E=5a5a N=f800, (5,60) E=5a5a N=f800
+919 ZG004 DIFF   25600 px raw, 24235 px by pen (320x80 at 0,60): (0,60) E=5a5a N=f800, (1,60) E=5a5a N=f800, (2,60) E=5a5a N=f800, (3,60) E=5a5a N=f800, (4,60) E=5a5a N=f800, (5,60) E=5a5a N=f800
+920 ZG005 DIFF   25600 px raw, 24235 px by pen (320x80 at 0,60): (0,60) E=5a5a N=f800, (1,60) E=5a5a N=f800, (2,60) E=5a5a N=f800, (3,60) E=5a5a N=f800, (4,60) E=5a5a N=f800, (5,60) E=5a5a N=f800
+921 ZG006 DIFF   25600 px raw, 23648 px by pen (320x80 at 0,60): (0,60) E=5a5a N=f800, (1,60) E=5a5a N=f800, (2,60) E=5a5a N=f800, (3,60) E=5a5a N=f800, (4,60) E=5a5a N=f800, (5,60) E=5a5a N=f800
+922 ZG007 DIFF   25600 px raw, 23648 px by pen (320x80 at 0,60): (0,60) E=5a5a N=f800, (1,60) E=5a5a N=f800, (2,60) E=5a5a N=f800, (3,60) E=5a5a N=f800, (4,60) E=5a5a N=f800, (5,60) E=5a5a N=f800
+923 ZG008 DIFF   25600 px raw, 23953 px by pen (320x80 at 0,60): (0,60) E=5a5a N=f800, (1,60) E=5a5a N=f800, (2,60) E=5a5a N=f800, (3,60) E=5a5a N=f800, (4,60) E=5a5a N=f800, (5,60) E=5a5a N=f800
+924 ZG009 DIFF   25600 px raw, 23370 px by pen (320x80 at 0,60): (0,60) E=5a5a N=f800, (1,60) E=5a5a N=f800, (2,60) E=5a5a N=f800, (3,60) E=5a5a N=f800, (4,60) E=5a5a N=f800, (5,60) E=5a5a N=f800
+925 ZG010 DIFF   25600 px raw, 23684 px by pen (320x80 at 0,60): (0,60) E=5a5a N=f800, (1,60) E=5a5a N=f800, (2,60) E=5a5a N=f800, (3,60) E=5a5a N=f800, (4,60) E=5a5a N=f800, (5,60) E=5a5a N=f800
+926 ZG011 DIFF   25600 px raw, 23684 px by pen (320x80 at 0,60): (0,60) E=5a5a N=f800, (1,60) E=5a5a N=f800, (2,60) E=5a5a N=f800, (3,60) E=5a5a N=f800, (4,60) E=5a5a N=f800, (5,60) E=5a5a N=f800
+927 ZG012 DIFF   25600 px raw, 912 px by pen (320x80 at 0,60): (0,60) E=5a5a N=ffff, (1,60) E=5a5a N=ffff, (2,60) E=5a5a N=ffff, (3,60) E=5a5a N=ffff, (4,60) E=5a5a N=ffff, (5,60) E=5a5a N=ffff
+928 ZG013 DIFF   25600 px raw, 959 px by pen (320x80 at 0,60): (0,60) E=5a5a N=ffff, (1,60) E=5a5a N=ffff, (2,60) E=5a5a N=ffff, (3,60) E=5a5a N=ffff, (4,60) E=5a5a N=ffff, (5,60) E=5a5a N=ffff
+929 T31A  DIFF   16000 px raw, 996 px by pen (400x40 at 0,30): (0,30) E=5a5a N=ffff, (1,30) E=5a5a N=ffff, (2,30) E=5a5a N=ffff, (3,30) E=5a5a N=ffff, (4,30) E=5a5a N=ffff, (5,30) E=5a5a N=ffff
+930 T31B  DIFF   18200 px raw, 649 px by pen (260x70 at 160,60): (160,60) E=5a5a N=ffff, (161,60) E=5a5a N=ffff, (162,60) E=5a5a N=ffff, (163,60) E=5a5a N=ffff, (164,60) E=5a5a N=ffff, (165,60) E=5a5a N=ffff
+931 T31C  DIFF   20800 px raw, 366 px by pen (80x260 at 60,80): (60,80) E=5a5a N=ffff, (61,80) E=5a5a N=ffff, (62,80) E=5a5a N=ffff, (63,80) E=5a5a N=ffff, (64,80) E=5a5a N=ffff, (65,80) E=5a5a N=ffff
+932 T31D  DIFF   20800 px raw, 821 px by pen (80x260 at 260,100): (260,100) E=5a5a N=ffff, (261,100) E=5a5a N=ffff, (262,100) E=5a5a N=ffff, (263,100) E=5a5a N=ffff, (264,100) E=5a5a N=ffff, (265,100) E=5a5a N=ffff
+933 T31E  DIFF   9000 px raw, 1273 px by pen (300x30 at 0,40): (0,40) E=5a5a N=ffff, (1,40) E=5a5a N=ffff, (2,40) E=5a5a N=ffff, (3,40) E=5a5a N=ffff, (4,40) E=5a5a N=ffff, (5,40) E=5a5a N=ffff
+934 TPF   DIFF   8800 px raw, 1267 px by pen (220x40 at 0,280): (0,280) E=5a5a N=ffff, (1,280) E=5a5a N=ffff, (2,280) E=5a5a N=ffff, (3,280) E=5a5a N=ffff, (4,280) E=5a5a N=ffff, (5,280) E=5a5a N=ffff
+935 TPG   DIFF   8800 px raw, 905 px by pen (220x40 at 0,280): (0,280) E=5a5a N=ffff, (1,280) E=5a5a N=ffff, (2,280) E=5a5a N=ffff, (3,280) E=5a5a N=ffff, (4,280) E=5a5a N=ffff, (5,280) E=5a5a N=ffff
+936 TPH   DIFF   8800 px raw, 1629 px by pen (220x40 at 0,280): (0,280) E=5a5a N=ffff, (1,280) E=5a5a N=ffff, (2,280) E=5a5a N=ffff, (3,280) E=5a5a N=ffff, (4,280) E=5a5a N=ffff, (5,280) E=5a5a N=ffff
+937 T3700 DIFF   33280 px raw, 83 px by pen (520x64 at 60,60): (60,60) E=5a5a N=ffff, (61,60) E=5a5a N=ffff, (62,60) E=5a5a N=ffff, (63,60) E=5a5a N=ffff, (64,60) E=5a5a N=ffff, (65,60) E=5a5a N=ffff
+938 T3701 DIFF   33280 px raw, 83 px by pen (520x64 at 60,60): (60,60) E=5a5a N=ffff, (61,60) E=5a5a N=ffff, (62,60) E=5a5a N=ffff, (63,60) E=5a5a N=ffff, (64,60) E=5a5a N=ffff, (65,60) E=5a5a N=ffff
+939 T3702 DIFF   33280 px raw, 185 px by pen (520x64 at 60,60): (60,60) E=5a5a N=ffff, (61,60) E=5a5a N=ffff, (62,60) E=5a5a N=ffff, (63,60) E=5a5a N=ffff, (64,60) E=5a5a N=ffff, (65,60) E=5a5a N=ffff
+940 T3703 DIFF   33280 px raw, 284 px by pen (520x64 at 60,60): (60,60) E=5a5a N=ffff, (61,60) E=5a5a N=ffff, (62,60) E=5a5a N=ffff, (63,60) E=5a5a N=ffff, (64,60) E=5a5a N=ffff, (65,60) E=5a5a N=ffff
+941 T3704 DIFF   33280 px raw, 281 px by pen (520x64 at 60,60): (60,60) E=5a5a N=ffff, (61,60) E=5a5a N=ffff, (62,60) E=5a5a N=ffff, (63,60) E=5a5a N=ffff, (64,60) E=5a5a N=ffff, (65,60) E=5a5a N=ffff
+942 T3705 DIFF   33280 px raw, 369 px by pen (520x64 at 60,60): (60,60) E=5a5a N=ffff, (61,60) E=5a5a N=ffff, (62,60) E=5a5a N=ffff, (63,60) E=5a5a N=ffff, (64,60) E=5a5a N=ffff, (65,60) E=5a5a N=ffff
+943 T3706 DIFF   33280 px raw, 83 px by pen (520x64 at 60,60): (60,60) E=5a5a N=ffff, (61,60) E=5a5a N=ffff, (62,60) E=5a5a N=ffff, (63,60) E=5a5a N=ffff, (64,60) E=5a5a N=ffff, (65,60) E=5a5a N=ffff
+944 T3707 DIFF   33280 px raw, 83 px by pen (520x64 at 60,60): (60,60) E=5a5a N=ffff, (61,60) E=5a5a N=ffff, (62,60) E=5a5a N=ffff, (63,60) E=5a5a N=ffff, (64,60) E=5a5a N=ffff, (65,60) E=5a5a N=ffff
+945 T3708 DIFF   33280 px raw, 185 px by pen (520x64 at 60,60): (60,60) E=5a5a N=ffff, (61,60) E=5a5a N=ffff, (62,60) E=5a5a N=ffff, (63,60) E=5a5a N=ffff, (64,60) E=5a5a N=ffff, (65,60) E=5a5a N=ffff
+946 T3709 DIFF   33280 px raw, 284 px by pen (520x64 at 60,60): (60,60) E=5a5a N=ffff, (61,60) E=5a5a N=ffff, (62,60) E=5a5a N=ffff, (63,60) E=5a5a N=ffff, (64,60) E=5a5a N=ffff, (65,60) E=5a5a N=ffff
+947 T3710 DIFF   33280 px raw, 281 px by pen (520x64 at 60,60): (60,60) E=5a5a N=ffff, (61,60) E=5a5a N=ffff, (62,60) E=5a5a N=ffff, (63,60) E=5a5a N=ffff, (64,60) E=5a5a N=ffff, (65,60) E=5a5a N=ffff
+948 T3711 DIFF   33280 px raw, 369 px by pen (520x64 at 60,60): (60,60) E=5a5a N=ffff, (61,60) E=5a5a N=ffff, (62,60) E=5a5a N=ffff, (63,60) E=5a5a N=ffff, (64,60) E=5a5a N=ffff, (65,60) E=5a5a N=ffff
+949 T3712 DIFF   33280 px raw, 83 px by pen (520x64 at 60,60): (60,60) E=5a5a N=ffff, (61,60) E=5a5a N=ffff, (62,60) E=5a5a N=ffff, (63,60) E=5a5a N=ffff, (64,60) E=5a5a N=ffff, (65,60) E=5a5a N=ffff
+950 T3713 DIFF   33280 px raw, 83 px by pen (520x64 at 60,60): (60,60) E=5a5a N=ffff, (61,60) E=5a5a N=ffff, (62,60) E=5a5a N=ffff, (63,60) E=5a5a N=ffff, (64,60) E=5a5a N=ffff, (65,60) E=5a5a N=ffff
+951 T3714 DIFF   33280 px raw, 185 px by pen (520x64 at 60,60): (60,60) E=5a5a N=ffff, (61,60) E=5a5a N=ffff, (62,60) E=5a5a N=ffff, (63,60) E=5a5a N=ffff, (64,60) E=5a5a N=ffff, (65,60) E=5a5a N=ffff
+952 T3715 DIFF   33280 px raw, 284 px by pen (520x64 at 60,60): (60,60) E=5a5a N=ffff, (61,60) E=5a5a N=ffff, (62,60) E=5a5a N=ffff, (63,60) E=5a5a N=ffff, (64,60) E=5a5a N=ffff, (65,60) E=5a5a N=ffff
+953 T3716 DIFF   33280 px raw, 281 px by pen (520x64 at 60,60): (60,60) E=5a5a N=ffff, (61,60) E=5a5a N=ffff, (62,60) E=5a5a N=ffff, (63,60) E=5a5a N=ffff, (64,60) E=5a5a N=ffff, (65,60) E=5a5a N=ffff
+954 T3717 DIFF   33280 px raw, 369 px by pen (520x64 at 60,60): (60,60) E=5a5a N=ffff, (61,60) E=5a5a N=ffff, (62,60) E=5a5a N=ffff, (63,60) E=5a5a N=ffff, (64,60) E=5a5a N=ffff, (65,60) E=5a5a N=ffff
+955 T3718 DIFF   33280 px raw, 83 px by pen (520x64 at 60,60): (60,60) E=5a5a N=ffff, (61,60) E=5a5a N=ffff, (62,60) E=5a5a N=ffff, (63,60) E=5a5a N=ffff, (64,60) E=5a5a N=ffff, (65,60) E=5a5a N=ffff
+956 T3719 DIFF   33280 px raw, 83 px by pen (520x64 at 60,60): (60,60) E=5a5a N=ffff, (61,60) E=5a5a N=ffff, (62,60) E=5a5a N=ffff, (63,60) E=5a5a N=ffff, (64,60) E=5a5a N=ffff, (65,60) E=5a5a N=ffff
+957 T3720 DIFF   33280 px raw, 83 px by pen (520x64 at 60,60): (60,60) E=5a5a N=ffff, (61,60) E=5a5a N=ffff, (62,60) E=5a5a N=ffff, (63,60) E=5a5a N=ffff, (64,60) E=5a5a N=ffff, (65,60) E=5a5a N=ffff
+958 T3721 DIFF   33280 px raw, 83 px by pen (520x64 at 60,60): (60,60) E=5a5a N=ffff, (61,60) E=5a5a N=ffff, (62,60) E=5a5a N=ffff, (63,60) E=5a5a N=ffff, (64,60) E=5a5a N=ffff, (65,60) E=5a5a N=ffff
+959 T3722 DIFF   33280 px raw, 83 px by pen (520x64 at 60,60): (60,60) E=5a5a N=ffff, (61,60) E=5a5a N=ffff, (62,60) E=5a5a N=ffff, (63,60) E=5a5a N=ffff, (64,60) E=5a5a N=ffff, (65,60) E=5a5a N=ffff
+960 T3723 DIFF   33280 px raw, 110 px by pen (520x64 at 60,60): (60,60) E=5a5a N=ffff, (61,60) E=5a5a N=ffff, (62,60) E=5a5a N=ffff, (63,60) E=5a5a N=ffff, (64,60) E=5a5a N=ffff, (65,60) E=5a5a N=ffff
+961 T3724 DIFF   33280 px raw, 110 px by pen (520x64 at 60,60): (60,60) E=5a5a N=ffff, (61,60) E=5a5a N=ffff, (62,60) E=5a5a N=ffff, (63,60) E=5a5a N=ffff, (64,60) E=5a5a N=ffff, (65,60) E=5a5a N=ffff
+962 T3725 DIFF   33280 px raw, 329 px by pen (520x64 at 60,60): (60,60) E=5a5a N=ffff, (61,60) E=5a5a N=ffff, (62,60) E=5a5a N=ffff, (63,60) E=5a5a N=ffff, (64,60) E=5a5a N=ffff, (65,60) E=5a5a N=ffff
+963 T3726 DIFF   33280 px raw, 124 px by pen (520x64 at 60,60): (60,60) E=5a5a N=ffff, (61,60) E=5a5a N=ffff, (62,60) E=5a5a N=ffff, (63,60) E=5a5a N=ffff, (64,60) E=5a5a N=ffff, (65,60) E=5a5a N=ffff
+964 T3727 DIFF   33280 px raw, 91 px by pen (520x64 at 60,60): (60,60) E=5a5a N=ffff, (61,60) E=5a5a N=ffff, (62,60) E=5a5a N=ffff, (63,60) E=5a5a N=ffff, (64,60) E=5a5a N=ffff, (65,60) E=5a5a N=ffff
+965 T3728 DIFF   33280 px raw, 289 px by pen (520x64 at 60,60): (60,60) E=5a5a N=ffff, (61,60) E=5a5a N=ffff, (62,60) E=5a5a N=ffff, (63,60) E=5a5a N=ffff, (64,60) E=5a5a N=ffff, (65,60) E=5a5a N=ffff
+966 T3729 DIFF   33280 px raw, 482 px by pen (520x64 at 60,60): (60,60) E=5a5a N=ffff, (61,60) E=5a5a N=ffff, (62,60) E=5a5a N=ffff, (63,60) E=5a5a N=ffff, (64,60) E=5a5a N=ffff, (65,60) E=5a5a N=ffff
+967 T3730 DIFF   33280 px raw, 479 px by pen (520x64 at 60,60): (60,60) E=5a5a N=ffff, (61,60) E=5a5a N=ffff, (62,60) E=5a5a N=ffff, (63,60) E=5a5a N=ffff, (64,60) E=5a5a N=ffff, (65,60) E=5a5a N=ffff
+968 T3731 DIFF   33280 px raw, 289 px by pen (520x64 at 60,60): (60,60) E=5a5a N=ffff, (61,60) E=5a5a N=ffff, (62,60) E=5a5a N=ffff, (63,60) E=5a5a N=ffff, (64,60) E=5a5a N=ffff, (65,60) E=5a5a N=ffff
+969 T3732 DIFF   33280 px raw, 482 px by pen (520x64 at 60,60): (60,60) E=5a5a N=ffff, (61,60) E=5a5a N=ffff, (62,60) E=5a5a N=ffff, (63,60) E=5a5a N=ffff, (64,60) E=5a5a N=ffff, (65,60) E=5a5a N=ffff
+970 T3733 DIFF   33280 px raw, 479 px by pen (520x64 at 60,60): (60,60) E=5a5a N=ffff, (61,60) E=5a5a N=ffff, (62,60) E=5a5a N=ffff, (63,60) E=5a5a N=ffff, (64,60) E=5a5a N=ffff, (65,60) E=5a5a N=ffff
+971 T3734 DIFF   33280 px raw, 289 px by pen (520x64 at 60,60): (60,60) E=5a5a N=ffff, (61,60) E=5a5a N=ffff, (62,60) E=5a5a N=ffff, (63,60) E=5a5a N=ffff, (64,60) E=5a5a N=ffff, (65,60) E=5a5a N=ffff
+972 T3735 DIFF   33280 px raw, 482 px by pen (520x64 at 60,60): (60,60) E=5a5a N=ffff, (61,60) E=5a5a N=ffff, (62,60) E=5a5a N=ffff, (63,60) E=5a5a N=ffff, (64,60) E=5a5a N=ffff, (65,60) E=5a5a N=ffff
+973 T3736 DIFF   33280 px raw, 479 px by pen (520x64 at 60,60): (60,60) E=5a5a N=ffff, (61,60) E=5a5a N=ffff, (62,60) E=5a5a N=ffff, (63,60) E=5a5a N=ffff, (64,60) E=5a5a N=ffff, (65,60) E=5a5a N=ffff
+974 T3737 DIFF   33280 px raw, 289 px by pen (520x64 at 60,60): (60,60) E=5a5a N=ffff, (61,60) E=5a5a N=ffff, (62,60) E=5a5a N=ffff, (63,60) E=5a5a N=ffff, (64,60) E=5a5a N=ffff, (65,60) E=5a5a N=ffff
+975 T3738 DIFF   33280 px raw, 289 px by pen (520x64 at 60,60): (60,60) E=5a5a N=ffff, (61,60) E=5a5a N=ffff, (62,60) E=5a5a N=ffff, (63,60) E=5a5a N=ffff, (64,60) E=5a5a N=ffff, (65,60) E=5a5a N=ffff
+976 T3739 DIFF   33280 px raw, 289 px by pen (520x64 at 60,60): (60,60) E=5a5a N=ffff, (61,60) E=5a5a N=ffff, (62,60) E=5a5a N=ffff, (63,60) E=5a5a N=ffff, (64,60) E=5a5a N=ffff, (65,60) E=5a5a N=ffff
+977 T3740 DIFF   33280 px raw, 289 px by pen (520x64 at 60,60): (60,60) E=5a5a N=ffff, (61,60) E=5a5a N=ffff, (62,60) E=5a5a N=ffff, (63,60) E=5a5a N=ffff, (64,60) E=5a5a N=ffff, (65,60) E=5a5a N=ffff
+978 T3741 DIFF   33280 px raw, 289 px by pen (520x64 at 60,60): (60,60) E=5a5a N=ffff, (61,60) E=5a5a N=ffff, (62,60) E=5a5a N=ffff, (63,60) E=5a5a N=ffff, (64,60) E=5a5a N=ffff, (65,60) E=5a5a N=ffff
+979 L40A  DIFF   4800 px raw, 158 px by pen (120x40 at 80,80): (80,80) E=5a5a N=ffff, (81,80) E=5a5a N=ffff, (82,80) E=5a5a N=ffff, (83,80) E=5a5a N=ffff, (84,80) E=5a5a N=ffff, (85,80) E=5a5a N=ffff
+980 L40B  DIFF   4800 px raw, 158 px by pen (120x40 at 80,80): (80,80) E=5a5a N=ffff, (81,80) E=5a5a N=ffff, (82,80) E=5a5a N=ffff, (83,80) E=5a5a N=ffff, (84,80) E=5a5a N=ffff, (85,80) E=5a5a N=ffff
+981 L40C  DIFF   4800 px raw, 159 px by pen (120x40 at 80,80): (80,80) E=5a5a N=ffff, (81,80) E=5a5a N=ffff, (82,80) E=5a5a N=ffff, (83,80) E=5a5a N=ffff, (84,80) E=5a5a N=ffff, (85,80) E=5a5a N=ffff
+982 L40D  DIFF   4800 px raw, 159 px by pen (120x40 at 80,80): (80,80) E=5a5a N=ffff, (81,80) E=5a5a N=ffff, (82,80) E=5a5a N=ffff, (83,80) E=5a5a N=ffff, (84,80) E=5a5a N=ffff, (85,80) E=5a5a N=ffff
+983 L40E  DIFF   4800 px raw, 158 px by pen (120x40 at 80,80): (80,80) E=5a5a N=ffff, (81,80) E=5a5a N=ffff, (82,80) E=5a5a N=ffff, (83,80) E=5a5a N=ffff, (84,80) E=5a5a N=ffff, (85,80) E=5a5a N=ffff
+984 L40F  DIFF   4800 px raw, 159 px by pen (120x40 at 80,80): (80,80) E=5a5a N=ffff, (81,80) E=5a5a N=ffff, (82,80) E=5a5a N=ffff, (83,80) E=5a5a N=ffff, (84,80) E=5a5a N=ffff, (85,80) E=5a5a N=ffff
+985 L40G  DIFF   4800 px raw, 159 px by pen (120x40 at 80,80): (80,80) E=5a5a N=ffff, (81,80) E=5a5a N=ffff, (82,80) E=5a5a N=ffff, (83,80) E=5a5a N=ffff, (84,80) E=5a5a N=ffff, (85,80) E=5a5a N=ffff
+986 L40H  DIFF   4800 px raw, 158 px by pen (120x40 at 80,80): (80,80) E=5a5a N=ffff, (81,80) E=5a5a N=ffff, (82,80) E=5a5a N=ffff, (83,80) E=5a5a N=ffff, (84,80) E=5a5a N=ffff, (85,80) E=5a5a N=ffff
+987 L40I  DIFF   4800 px raw, 158 px by pen (120x40 at 80,80): (80,80) E=5a5a N=ffff, (81,80) E=5a5a N=ffff, (82,80) E=5a5a N=ffff, (83,80) E=5a5a N=ffff, (84,80) E=5a5a N=ffff, (85,80) E=5a5a N=ffff
+988 L40J  DIFF   4800 px raw, 158 px by pen (120x40 at 80,80): (80,80) E=5a5a N=ffff, (81,80) E=5a5a N=ffff, (82,80) E=5a5a N=ffff, (83,80) E=5a5a N=ffff, (84,80) E=5a5a N=ffff, (85,80) E=5a5a N=ffff
+989 L40K  DIFF   4800 px raw, 159 px by pen (120x40 at 80,80): (80,80) E=5a5a N=ffff, (81,80) E=5a5a N=ffff, (82,80) E=5a5a N=ffff, (83,80) E=5a5a N=ffff, (84,80) E=5a5a N=ffff, (85,80) E=5a5a N=ffff
+990 L40L  DIFF   4800 px raw, 159 px by pen (120x40 at 80,80): (80,80) E=5a5a N=ffff, (81,80) E=5a5a N=ffff, (82,80) E=5a5a N=ffff, (83,80) E=5a5a N=ffff, (84,80) E=5a5a N=ffff, (85,80) E=5a5a N=ffff
+991 L40M  DIFF   4800 px raw, 158 px by pen (120x40 at 80,80): (80,80) E=5a5a N=ffff, (81,80) E=5a5a N=ffff, (82,80) E=5a5a N=ffff, (83,80) E=5a5a N=ffff, (84,80) E=5a5a N=ffff, (85,80) E=5a5a N=ffff
+992 L40N  DIFF   4800 px raw, 159 px by pen (120x40 at 80,80): (80,80) E=5a5a N=ffff, (81,80) E=5a5a N=ffff, (82,80) E=5a5a N=ffff, (83,80) E=5a5a N=ffff, (84,80) E=5a5a N=ffff, (85,80) E=5a5a N=ffff
+993 L40O  DIFF   4800 px raw, 158 px by pen (120x40 at 80,80): (80,80) E=5a5a N=ffff, (81,80) E=5a5a N=ffff, (82,80) E=5a5a N=ffff, (83,80) E=5a5a N=ffff, (84,80) E=5a5a N=ffff, (85,80) E=5a5a N=ffff
+994 L40P  DIFF   4800 px raw, 159 px by pen (120x40 at 80,80): (80,80) E=5a5a N=ffff, (81,80) E=5a5a N=ffff, (82,80) E=5a5a N=ffff, (83,80) E=5a5a N=ffff, (84,80) E=5a5a N=ffff, (85,80) E=5a5a N=ffff
+995 L40Q  DIFF   4800 px raw, 159 px by pen (120x40 at 80,80): (80,80) E=5a5a N=ffff, (81,80) E=5a5a N=ffff, (82,80) E=5a5a N=ffff, (83,80) E=5a5a N=ffff, (84,80) E=5a5a N=ffff, (85,80) E=5a5a N=ffff
+996 L40R  DIFF   4800 px raw, 159 px by pen (120x40 at 80,80): (80,80) E=5a5a N=ffff, (81,80) E=5a5a N=ffff, (82,80) E=5a5a N=ffff, (83,80) E=5a5a N=ffff, (84,80) E=5a5a N=ffff, (85,80) E=5a5a N=ffff
+997 L40S  DIFF   4800 px raw, 158 px by pen (120x40 at 80,80): (80,80) E=5a5a N=ffff, (81,80) E=5a5a N=ffff, (82,80) E=5a5a N=ffff, (83,80) E=5a5a N=ffff, (84,80) E=5a5a N=ffff, (85,80) E=5a5a N=ffff
+998 L40T  DIFF   4800 px raw, 158 px by pen (120x40 at 80,80): (80,80) E=5a5a N=ffff, (81,80) E=5a5a N=ffff, (82,80) E=5a5a N=ffff, (83,80) E=5a5a N=ffff, (84,80) E=5a5a N=ffff, (85,80) E=5a5a N=ffff
+999 L40U  DIFF   4800 px raw, 159 px by pen (120x40 at 80,80): (80,80) E=5a5a N=ffff, (81,80) E=5a5a N=ffff, (82,80) E=5a5a N=ffff, (83,80) E=5a5a N=ffff, (84,80) E=5a5a N=ffff, (85,80) E=5a5a N=ffff
+1000 L40V  DIFF   4800 px raw, 159 px by pen (120x40 at 80,80): (80,80) E=5a5a N=ffff, (81,80) E=5a5a N=ffff, (82,80) E=5a5a N=ffff, (83,80) E=5a5a N=ffff, (84,80) E=5a5a N=ffff, (85,80) E=5a5a N=ffff
+1001 L40W  DIFF   4800 px raw, 158 px by pen (120x40 at 80,80): (80,80) E=5a5a N=ffff, (81,80) E=5a5a N=ffff, (82,80) E=5a5a N=ffff, (83,80) E=5a5a N=ffff, (84,80) E=5a5a N=ffff, (85,80) E=5a5a N=ffff
+1002 L40X  DIFF   9600 px raw, 283 px by pen (240x40 at 80,80): (80,80) E=5a5a N=ffff, (81,80) E=5a5a N=ffff, (82,80) E=5a5a N=ffff, (83,80) E=5a5a N=ffff, (84,80) E=5a5a N=ffff, (85,80) E=5a5a N=ffff
+1003 L40Y  DIFF   15400 px raw, 1824 px by pen (220x70 at 80,60): (80,60) E=5a5a N=ffff, (81,60) E=5a5a N=ffff, (82,60) E=5a5a N=ffff, (83,60) E=5a5a N=ffff, (84,60) E=5a5a N=ffff, (85,60) E=5a5a N=ffff
+1004 L40Z  DIFF   4000 px raw, 158 px by pen (100x40 at 220,80): (220,80) E=5a5a N=ffff, (221,80) E=5a5a N=ffff, (222,80) E=5a5a N=ffff, (223,80) E=5a5a N=ffff, (224,80) E=5a5a N=ffff, (225,80) E=5a5a N=ffff
+1005 L40Za DIFF   7200 px raw, 159 px by pen (60x120 at 70,200): (70,200) E=5a5a N=ffff, (71,200) E=5a5a N=ffff, (72,200) E=5a5a N=ffff, (73,200) E=5a5a N=ffff, (74,200) E=5a5a N=ffff, (75,200) E=5a5a N=ffff
+1006 L40Zb DIFF   4800 px raw, 316 px by pen (120x40 at 80,80): (80,80) E=5a5a N=ffff, (81,80) E=5a5a N=ffff, (82,80) E=5a5a N=ffff, (83,80) E=5a5a N=ffff, (84,80) E=5a5a N=ffff, (85,80) E=5a5a N=ffff
+1007 L41A  DIFF   4800 px raw, 61 px by pen (80x60 at 80,80): (80,80) E=5a5a N=ffff, (81,80) E=5a5a N=ffff, (82,80) E=5a5a N=ffff, (83,80) E=5a5a N=ffff, (84,80) E=5a5a N=ffff, (85,80) E=5a5a N=ffff
+1008 L41B  DIFF   4800 px raw, 61 px by pen (80x60 at 80,80): (80,80) E=5a5a N=ffff, (81,80) E=5a5a N=ffff, (82,80) E=5a5a N=ffff, (83,80) E=5a5a N=ffff, (84,80) E=5a5a N=ffff, (85,80) E=5a5a N=ffff
+1009 L41C  DIFF   4800 px raw, 32 px by pen (80x60 at 80,80): (80,80) E=5a5a N=ffff, (81,80) E=5a5a N=ffff, (82,80) E=5a5a N=ffff, (83,80) E=5a5a N=ffff, (84,80) E=5a5a N=ffff, (85,80) E=5a5a N=ffff
+1010 L41D  DIFF   4800 px raw, 32 px by pen (80x60 at 80,80): (80,80) E=5a5a N=ffff, (81,80) E=5a5a N=ffff, (82,80) E=5a5a N=ffff, (83,80) E=5a5a N=ffff, (84,80) E=5a5a N=ffff, (85,80) E=5a5a N=ffff
+cases 986, differing 795

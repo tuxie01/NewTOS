@@ -1,0 +1,34 @@
+command   cargo xtask tosdump vdi tosdump/cases/vdi-all.tsv --tree target-agents/agent-a593f895394a58c43/frozen --out target-agents/agent-a593f895394a58c43/wt/measurements/measurement-2026-12-17-v70/runs/newtos-vdi-all --reference tosdump/reference/EMUTOS-1a7484ab-VDI-all-falcontc.BIN --scratch target-agents/agent-a593f895394a58c43/scratch/td
+cwd       /Volumes/Daten/Development/PiRusTOS
+tree      /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a593f895394a58c43/frozen (measured: kernel, dumper)
+harness   /Volumes/Daten/Development/PiRusTOS (instruments: mkcard, mktestdisk, tosdiff, biostrace-check)
+commit    d09b817ac774697e2df6fc4e0f533cf86e977424
+dirty     0 path(s) in git status --porcelain
+harness commit 2773f1bb32e08d45ebe9daae7d4dc11faa97fe6b
+features  (none)
+bootargs  serial=on (the default; no --bootargs)
+table     /Volumes/Daten/Development/PiRusTOS/tosdump/cases/vdi-all.tsv sha256 7ca7de7ce52af54e82bfe0dca8dff310b32f75359177068060172a841a764ada
+table     names the unit token u:0: no; a program path x:<path>: no
+profile   none (no disk round): no DISKUNIT.TXT, no PROGEXT.TXT (the table needs neither)
+target/   own (5 artifact dep-info files checked before the build)
+building  kernel (cargo xtask build --board rpi4 --release) in the measured tree …
+target/   own (5 artifact dep-info files checked after the build)
+kernel8.img /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a593f895394a58c43/frozen/target/aarch64-unknown-none-softfloat/release/kernel8.img
+kernel8.img sha256 60c14b1186ba71a42421aa063ac23fcbd62b983d8174e55ab6b77ab11f1359f3
+kernel ELF  sha256 4fca9f9f55e1528533c3f704c3dd9d72567b761e468302954647c5c5dbe2b420 (/Volumes/Daten/Development/PiRusTOS/target-agents/agent-a593f895394a58c43/frozen/target/aarch64-unknown-none-softfloat/release/kernel)
+building  DUMPVDI.NAP (tosdump/build-dumpvdi-newtos.sh) in the measured tree …
+dumper build id d09b
+DUMPVDI.NAP sha256 6bc891a835e31056f1722abebe51cd24bbe5f3fa9a4319732351e645185ccedb
+card.img.manifest: image_sha256 6a2d024924c717ac6cfdb8fb35290a131f7a112a0d0b7702f726e320d83c9786
+card.img.manifest: optional_missing none
+card      /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a593f895394a58c43/scratch/td/tosdump-31226/card.img sha256 6a2d024924c717ac6cfdb8fb35290a131f7a112a0d0b7702f726e320d83c9786 (booted as an APFS clone)
+qemu      raspi4b, -append serial=on, time limit 480 s
+run       ended normally after 19 s: desktop up after DUMPVDI.NAP, rc=0
+card after the run sha256 f8dc553a04631cb0c7c116bceda0c9e035b4193ac7b2ab2c946c56c8bccd45bb
+VDI.BIN 289776 bytes, sha256 efb663ae765a3e19a33e3686c6580a17121795c42ea45e7a01ec8eb073651baf
+VDI.LOG 370 bytes, sha256 7016bc23abe38c87dbe592684750ddff67f8c020fee4fffd20cdf02720e25e37
+tosdiff   /Volumes/Daten/Development/PiRusTOS/tosdump/host/build/tosdiff sha256 644a4ca7052fbfe06c9263e2f2a7a3298b504a20e61ec1fa49dd8c3a938ef46e
+tosdiff --validate: exit 0 VDI.BIN: area VDI, 182 records of 1592 bytes, build d09b, case CRC D135ADAF
+tosdiff EMUTOS-1a7484ab-VDI-all-falcontc.BIN vs NEWTOS.BIN: exit 0, 0 of 182 cases differ
+total     34 s
+result    run complete (differences above are findings, not failures)

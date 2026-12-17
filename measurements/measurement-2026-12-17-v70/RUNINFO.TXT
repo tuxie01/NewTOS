@@ -1,0 +1,72 @@
+V70 -- TASK/V70.md: classify every vdprobe case that differs between the pinned oracle (profiles tt and falcontc) and
+NewTOS raspi4b at main d09b817ac. Auditor run, 2026-12-17. No product code touched; no card, no Pi, no push.
+Report: docs/audits/2026-12-17-v70-vdprobe-classification.md.
+
+WHAT RAN
+  NewTOS   d09b817ac774697e2df6fc4e0f533cf86e977424 (frozen detached worktree <A>/frozen, clean; <A> =
+           target-agents/agent-a593f895394a58c43). main moved to b66d7cc52 during the run: two docs-only commits
+           (no change under kernel/ tos-api/ tos-types/ tosdump/).
+           rpi4 release kernel8.img sha256 60c14b1186ba71a42421aa063ac23fcbd62b983d8174e55ab6b77ab11f1359f3
+           (gitignored, in the clone; the same kernel cargo xtask tosdump built, runs/newtos-vdi-all/tosdump-run.txt).
+  EmuTOS   1a7484aba1bfba23e2c0899e243b6d8177fe41df, ROM tools/oracle/etos512de-1a7484ab.img sha256
+           323c87bbff65096e54a8dc00b474f6924a950ebf25cc9513bd53d495a2d2750c, Hatari 2.6.1, profiles falcontc and tt.
+  Boards   QEMU 11.0.2 raspi4b, -append serial=on, APFS clone per boot (removed by the scripts).
+  Machine  Ingo's Mac mini; macOS 27.3; Claude Code 2.1.351 (Claude Code).
+  host_clang  Apple clang version 21.0.0 (clang-2100.5.3.3)  (host_clang line of both card manifests)
+  Manifests (2): probe/n-main/card.img.manifest, runs/newtos-vdi-all/card.img.manifest; optional_missing, verbatim, in both:
+           optional_missing none
+  Probes   VDPROBE.PRG 428d9ddb77e2a69eda339c6500086bea368a8ceaf6166f38b8def5c3ab0cb9d1
+           VDPROBE.NAP 5eaf186a7b93fc109f92b80d6d333a0392b8ee6bf4074877711a19377f4f3309 (probe/*/run.txt)
+  Commands method/commands.txt.
+
+PRE-FLIGHT
+  canary (docs/analysis/ORACLE.md section 6): canary tt: OK, canary falcontc: OK.
+  runs/newtos-vdi-all   vdi-all.tsv vs EMUTOS-1a7484ab-VDI-all-falcontc: 0 of 182 differ (tosdiff --validate exit 0).
+
+PROBE OUTPUTS (VDPROBE.BIN kept gzipped, gzip -n -9; VDPROBE.BIN.sha256 = the uncompressed file)
+  probe/e-falcontc  BIN fb3735440973c7a37ebf1e88944588591e74d0831d0599fffd29af29d4501942  LOG 03400e9c1b793a4d...
+  probe/e-tt        BIN 4a9f2d8d1d8333f9e637099f123050511bff36effbd22a915511f01732f2a953  LOG 0f8ef169472377070...
+  probe/n-main      BIN 0a13c757b5e97842d7fadd50d832e445f3b43488ca4bf323d3b520ec8cda6ae7  LOG 52ee2b87169e9e26...
+  Reproduction: e-falcontc and n-main BINs are byte-identical to measurements/measurement-2026-12-17-v36/probe/oracle
+  and probe/n-main (V36 run at 870b7d273, same sha256), i.e. the same result from two runs and two kernels.
+
+RESULT
+  falcontc: 986 cases, 332 differ in the BIN (analysis/compare-falcontc.txt); the LOG differs in 2 cases, TXZ and TPH
+           (analysis/log-diff-falcontc.txt).
+  tt:       986 cases, 795 differ (analysis/compare-tt.txt). 793 of them hold only the probe's fill word 0x5A5A on the
+           oracle: EmuTOS refuses the read-back (vro_cpyfm screen 4 planes -> memory 16 planes, s_nxwd != d_nxwd,
+           references/emutos/vdi/vdi_raster.c:1360-1361), so on tt the probe sees no screen case at all. The other 2
+           (Wd01d, Wd11d: vrt_cpyfm 1 -> 16-plane memory) differ tt vs falcontc on the oracle itself and NewTOS equals
+           falcontc (analysis/three-way.txt, pairs-byname.txt). LOG tt vs NewTOS: H00 colours 16/256, K10 and K16A
+           v_get_pixel index vs truecolor word (all three tt vs falcontc on the oracle itself), TXZ, TPH.
+  Classification (analysis/classification.tsv, method/classify.py, 0 unclassified):
+    falcontc 299 (b) V41: NewTOS's case bytes equal V41's n-head and V41's candidate c9 equals the oracle
+             23  (b) V39: as above but only c39 (c9 without light) equals the oracle (TUE TUEw TVF TVG TVH TVI TWA,
+                 ZA032-035, ZA072-075, ZA112-115, ZA152-155)
+             4   (b) V41: ZG002/003/008/009, the counts V37's receipt records as the V41 rest (500/1024/604/1296)
+             2   (b) V41 D1: Y145, Y149
+             1   (b) V45 (ZG013, 98 px as V31's receipt records)
+             1   (b) V42 (TVZ)
+             1   (b) V52 (TPH, also its LOG line vsl_width 3 vs 9)
+             1   (a) K5D, docs/COMPATIBILITY.md v_fillarea >= 1024 vertices (decision C)
+             LOG TXZ (a) docs/COMPATIBILITY.md "GDOS font chain", point "Memory of an ended program"
+    tt       793 (a) device (4-plane TT screen; read-back refused), 2 (a) device (TT workstation palette in
+             vrt_cpyfm16, vdi_raster.c:1234-1236); LOG H00/K10/K16A (a) device, TXZ and TPH as falcontc.
+  No class (c).
+  V41 inputs: v41-inputs/{e1,n-head,n-c9,n-cand-v39}/VDPROBE.BIN.gz are gzipped copies of the untracked (gitignored)
+  measurements/measurement-2026-11-06-v41/probe/*/VDPROBE.BIN; their sha256 (VDPROBE.BIN.sha256 beside each) begin with
+  the values that RUNINFO records (b04c44adc5589df1, 5bfe89247ef0bdc3, 76450f575e82bf0d, 69606823aff57fe5).
+  For every one of the 332 falcontc cases the oracle bytes equal V41's e1 (probe case unchanged since 2026-11-06).
+  Replay: all seven BINs gunzipped into scratch, classify.py output byte-identical to analysis/classification.tsv.
+
+INPUT CHECK
+  vdi-all: tosdiff compares contrl/intin/ptsin cells, equal. vdprobe: same C source on both sides; there is no VDI
+  argument tracer on NewTOS (gemdos-trace / bios-arg-trace cover GEMDOS/BIOS/XBIOS only), so probe inputs are not traced.
+
+NOT DRIVEN / OPEN
+  tt drawing: unmeasurable with this probe (above). Real Pi: nothing. No candidate kernel built: the V41 candidate
+  evidence is the 2026-11-06 run; ZG002/3/8/9 and ZG013 rest on the V37 and V31 receipts, not on a candidate.
+
+SCRATCH
+  Clone <A>/frozen (detached d09b817ac, with target/): 1.8G at measuring time; <A>/scratch 1.9M (canary, tosdump card
+  clones, removed by the scripts where they own them). Cited gitignored output: kernel8.img sha256 above.

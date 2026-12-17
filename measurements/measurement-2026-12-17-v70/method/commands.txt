@@ -1,0 +1,28 @@
+# V70 audit run, 2026-12-17. <A> = target-agents/agent-a593f895394a58c43 (main repo, gitignored),
+# <M> = <A>/wt/measurements/measurement-2026-12-17-v70 (this directory on branch audit-v70-vdprobe).
+git worktree add <A>/wt -b audit-v70-vdprobe d09b817ac ; (cd <A>/wt && cargo xtask worktree-setup)
+git worktree add --detach <A>/frozen d09b817ac ; (cd <A>/frozen && cargo xtask worktree-setup)
+# pre-flight canary, docs/analysis/ORACLE.md section 6 (from the frozen tree)
+sh measurements/measurement-2026-10-28-oracle-canary/method/canary.sh <A>/scratch/canary-20261217-194751   -> canary tt: OK, canary falcontc: OK
+# kernel (frozen tree)
+cargo xtask build --board rpi4 --release    (rc 0)
+# probes (frozen tree, VDPROBE_SCRATCH=<A>/scratch/vp; NewTOS started 20 s after the first oracle run, in parallel)
+tosdump/probes/run-vdprobe.sh emutos falcontc <M>/probe/e-falcontc     (rc 0)
+tosdump/probes/run-vdprobe.sh emutos tt <M>/probe/e-tt                 (rc 0)
+tosdump/probes/run-vdprobe.sh newtos <M>/probe/n-main <A>/frozen/target/aarch64-unknown-none-softfloat/release/kernel8.img   (rc 0, qemu done)
+# one case table on NewTOS at the audited commit (main tree, its instruments)
+cargo xtask tosdump vdi tosdump/cases/vdi-all.tsv --tree <A>/frozen --out <M>/runs/newtos-vdi-all \
+    --reference tosdump/reference/EMUTOS-1a7484ab-VDI-all-falcontc.BIN --scratch <A>/scratch/td     -> 0 of 182 differ
+# compare (frozen tree's vdprobe-compare.py)
+python3 -I tosdump/probes/vdprobe-compare.py <M>/probe/e-falcontc <M>/probe/n-main   > analysis/compare-falcontc.txt
+python3 -I tosdump/probes/vdprobe-compare.py <M>/probe/e-tt <M>/probe/n-main         > analysis/compare-tt.txt
+python3 -I tosdump/probes/vdprobe-compare.py <M>/probe/e-tt <M>/probe/e-falcontc     > analysis/compare-tt-vs-falcontc.txt
+diff e-falcontc/VDPROBE.LOG n-main/VDPROBE.LOG > analysis/log-diff-falcontc.txt   (likewise -tt, -tt-vs-falcontc)
+# classification (method/*.py, this run)
+python3 -I method/tri.py probe/e-falcontc probe/e-tt probe/n-main                  > analysis/three-way.txt
+python3 -I method/classify.py probe/e-falcontc probe/e-tt probe/n-main \
+    v41-inputs/e1 v41-inputs/n-head v41-inputs/n-c9 v41-inputs/n-cand-v39            > analysis/classification.tsv
+python3 -I method/pairs.py ...                                                     > analysis/pairs-byname.txt
+(analysis/v41-roots.txt: classification.tsv joined with measurements/measurement-2026-11-06-v41/analysis/attribution.txt)
+# the BINs are kept gzipped (gzip -n -9); VDPROBE.BIN.sha256 beside each is the uncompressed file.
+# Replay check: all seven BINs gunzipped into scratch, classify.py output identical to analysis/classification.tsv.

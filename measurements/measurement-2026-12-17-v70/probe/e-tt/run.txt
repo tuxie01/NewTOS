@@ -1,0 +1,4 @@
+vdprobe run, side emutos (2026-12-17T18:50:16Z)
+tree      d09b817ac774697e2df6fc4e0f533cf86e977424 0 dirty paths in kernel tos-api tos-types tosdump/probes
+probes    VDPROBE.PRG 428d9ddb77e2a69eda339c6500086bea368a8ceaf6166f38b8def5c3ab0cb9d1 VDPROBE.NAP 5eaf186a7b93fc109f92b80d6d333a0392b8ee6bf4074877711a19377f4f3309
+oracle    tools/hatari-oracle.sh tt (pinned ROM, tools/oracle/hatari.cfg)

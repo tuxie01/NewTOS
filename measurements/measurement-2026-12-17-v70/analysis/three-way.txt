@@ -1,0 +1,3 @@
+224 Wd01d ('fcEQ', 'ttNEfc')
+230 Wd11d ('fcEQ', 'ttNEfc')
+Counter({('fcEQ', 'ttSENT'): 461, ('fcDIFF', 'ttSENT'): 332, ('fcEQ', 'ttEQfc'): 191, ('fcEQ', 'ttNEfc'): 2})

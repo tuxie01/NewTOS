@@ -1,0 +1,17 @@
+# method/pairs.py: differing (EmuTOS word / NewTOS word) pairs, falcontc oracle vs NewTOS
+K5D 593 Effff/N0000:574 E0000/Nffff:19
+TVZ 844 Effff/Nffdf:381 Effff/N0000:259 E0000/Nffdf:90 Effdf/N0000:74 Effdf/Nffff:40
+Y145 15844 E0000/Nffdf:6066 Effdf/N0000:5396 Effff/Nffdf:4382
+Y149 9958 E0000/Nffdf:4362 Effff/Nffdf:4216 Effdf/N0000:1380
+ZG000 278 E0000/Nffdf:150 Ef800/Nffdf:64 Effdf/Nf800:64
+ZG002 500 Ef800/Nffdf:192 Effdf/Nf800:192 E0000/Nffdf:116
+ZG003 1024 Ef800/Nffdf:512 Effdf/Nf800:512
+ZG008 604 Effdf/Nf800:270 Ef800/Nffdf:216 E0000/Nffdf:118
+ZG009 1296 Effdf/Nf800:720 Ef800/Nffdf:576
+ZG013 98 Effff/N0000:65 E0000/Nffff:33
+TPH 1086 Effff/N0000:1086
+TUE 53 E0000/Nffdf:53
+TXQ 278 E0000/Nffdf:150 Effff/Nffdf:64 Effdf/Nffff:64
+# tt oracle vs falcontc oracle (both EmuTOS)
+Wd01d 40 E077e/N0000:22 E602e/Nffdf:18
+Wd11d 40 E077e/N0000:22 E602e/Nffdf:18

@@ -1,0 +1,1129 @@
+profile	no	name	px	class	cover	basis
+falcontc	33	K5D	593	a	COMPATIBILITY v_fillarea >=1024 vertices (decision C, V22)	N == V41 n-head; c9 != E
+falcontc	343	TUE	53	b	V39 (fixed with V41, D4)	N == V41 n-head; c9 != E; c39 == E
+falcontc	343	TUEw	7	b	V39 (fixed with V41, D4)	N == V41 n-head; c9 != E; c39 == E
+falcontc	378	TVF	784	b	V39 (fixed with V41, D4)	N == V41 n-head; c9 != E; c39 == E
+falcontc	379	TVG	784	b	V39 (fixed with V41, D4)	N == V41 n-head; c9 != E; c39 == E
+falcontc	380	TVH	784	b	V39 (fixed with V41, D4)	N == V41 n-head; c9 != E; c39 == E
+falcontc	381	TVI	784	b	V39 (fixed with V41, D4)	N == V41 n-head; c9 != E; c39 == E
+falcontc	393	TVU	44	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	393	TVUw	40	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	398	TVZ	844	b	V42 (parked)	N == V41 n-head; c9 != E; V42 names TVZ
+falcontc	399	TWA	784	b	V39 (fixed with V41, D4)	N == V41 n-head; c9 != E; c39 == E
+falcontc	415	TXIs	288	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	433	TXQ	278	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	439	Y002	16	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	440	Y003	64	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	441	Y004	121	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	442	Y005	511	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	443	Y006	1	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	445	Y008	441	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	446	Y009	1385	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	449	Y012	16	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	450	Y013	64	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	451	Y014	121	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	452	Y015	523	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	455	Y018	448	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	456	Y019	1392	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	459	Y022	16	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	460	Y023	64	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	461	Y024	127	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	462	Y025	544	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	465	Y028	440	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	466	Y029	1396	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	469	Y032	63	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	470	Y033	252	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	471	Y034	2281	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	472	Y035	7196	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	475	Y038	2056	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	476	Y039	5835	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	479	Y042	64	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	480	Y043	256	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	481	Y044	2421	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	482	Y045	7331	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	485	Y048	2101	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	486	Y049	5979	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	489	Y052	65	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	490	Y053	260	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	491	Y054	2417	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	492	Y055	7502	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	495	Y058	2135	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	496	Y059	6129	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	499	Y062	16	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	500	Y063	64	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	501	Y064	117	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	502	Y065	498	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	505	Y068	303	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	506	Y069	970	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	509	Y072	16	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	510	Y073	64	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	511	Y074	120	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	512	Y075	512	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	515	Y078	310	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	516	Y079	979	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	519	Y082	16	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	520	Y083	64	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	521	Y084	125	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	522	Y085	536	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	525	Y088	303	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	526	Y089	983	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	529	Y092	31	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	530	Y093	124	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	531	Y094	493	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	532	Y095	2730	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	535	Y098	613	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	536	Y099	2179	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	539	Y102	32	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	540	Y103	128	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	541	Y104	566	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	542	Y105	2904	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	545	Y108	641	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	546	Y109	2259	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	549	Y112	33	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	550	Y113	132	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	551	Y114	570	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	552	Y115	3085	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	555	Y118	673	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	556	Y119	2361	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	559	Y122	32	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	560	Y123	128	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	561	Y124	538	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	562	Y125	4030	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	565	Y128	755	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	566	Y129	2942	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	569	Y132	33	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	570	Y133	132	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	571	Y134	652	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	572	Y135	4362	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	575	Y138	797	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	576	Y139	3120	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	579	Y142	62	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	580	Y143	248	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	581	Y144	3575	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	582	Y145	15844	b	V41 D1 (caller's scratch overlap, decided: replicate)	N == V41 n-head; c9 != E; V41 RUNINFO
+falcontc	584	Y147	1	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	585	Y148	2900	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	586	Y149	9958	b	V41 D1 (caller's scratch overlap, decided: replicate)	N == V41 n-head; c9 != E; V41 RUNINFO
+falcontc	588	Y151	225	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	589	Y152	556	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	591	Y154	221	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	592	Y155	572	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	594	Y157	1833	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	595	Y158	1709	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	597	Y160	1904	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	598	Y161	1732	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	600	Y163	394	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	602	Y165	398	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	604	Y167	416	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	606	Y169	322	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	608	Y171	329	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	610	Y173	327	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	611	ZA000	16	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	614	ZA003	26	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	615	ZA004	278	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	618	ZA007	180	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	623	ZA012	385	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	626	ZA015	224	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	627	ZA016	18	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	630	ZA019	32	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	631	ZA020	326	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	632	ZA021	5	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	633	ZA022	5	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	634	ZA023	348	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	635	ZA024	346	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	636	ZA025	4	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	637	ZA026	5	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	638	ZA027	345	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	639	ZA028	278	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	642	ZA031	180	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	643	ZA032	215	b	V39 (fixed with V41, D4)	N == V41 n-head; c9 != E; c39 == E
+falcontc	644	ZA033	215	b	V39 (fixed with V41, D4)	N == V41 n-head; c9 != E; c39 == E
+falcontc	645	ZA034	215	b	V39 (fixed with V41, D4)	N == V41 n-head; c9 != E; c39 == E
+falcontc	646	ZA035	215	b	V39 (fixed with V41, D4)	N == V41 n-head; c9 != E; c39 == E
+falcontc	647	ZA036	421	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	648	ZA037	215	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	649	ZA038	215	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	650	ZA039	181	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	651	ZA040	8	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	654	ZA043	9	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	655	ZA044	68	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	658	ZA047	145	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	663	ZA052	111	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	666	ZA055	240	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	667	ZA056	10	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	670	ZA059	13	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	671	ZA060	91	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	674	ZA063	148	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	675	ZA064	122	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	678	ZA067	197	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	679	ZA068	68	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	682	ZA071	145	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	683	ZA072	117	b	V39 (fixed with V41, D4)	N == V41 n-head; c9 != E; c39 == E
+falcontc	684	ZA073	117	b	V39 (fixed with V41, D4)	N == V41 n-head; c9 != E; c39 == E
+falcontc	685	ZA074	117	b	V39 (fixed with V41, D4)	N == V41 n-head; c9 != E; c39 == E
+falcontc	686	ZA075	117	b	V39 (fixed with V41, D4)	N == V41 n-head; c9 != E; c39 == E
+falcontc	687	ZA076	170	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	688	ZA077	119	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	689	ZA078	119	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	690	ZA079	153	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	691	ZA080	6	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	694	ZA083	32	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	695	ZA084	30	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	698	ZA087	55	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	703	ZA092	42	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	706	ZA095	109	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	707	ZA096	8	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	710	ZA099	48	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	711	ZA100	65	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	714	ZA103	116	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	715	ZA104	80	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	718	ZA107	148	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	719	ZA108	30	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	722	ZA111	55	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	723	ZA112	66	b	V39 (fixed with V41, D4)	N == V41 n-head; c9 != E; c39 == E
+falcontc	724	ZA113	66	b	V39 (fixed with V41, D4)	N == V41 n-head; c9 != E; c39 == E
+falcontc	725	ZA114	66	b	V39 (fixed with V41, D4)	N == V41 n-head; c9 != E; c39 == E
+falcontc	726	ZA115	66	b	V39 (fixed with V41, D4)	N == V41 n-head; c9 != E; c39 == E
+falcontc	727	ZA116	82	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	728	ZA117	58	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	729	ZA118	58	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	730	ZA119	75	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	735	ZA124	288	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	738	ZA127	157	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	743	ZA132	356	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	746	ZA135	261	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	751	ZA140	329	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	752	ZA141	13	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	753	ZA142	51	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	754	ZA143	292	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	755	ZA144	281	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	756	ZA145	13	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	757	ZA146	51	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	758	ZA147	295	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	759	ZA148	282	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	762	ZA151	157	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	763	ZA152	258	b	V39 (fixed with V41, D4)	N == V41 n-head; c9 != E; c39 == E
+falcontc	764	ZA153	258	b	V39 (fixed with V41, D4)	N == V41 n-head; c9 != E; c39 == E
+falcontc	765	ZA154	258	b	V39 (fixed with V41, D4)	N == V41 n-head; c9 != E; c39 == E
+falcontc	766	ZA155	258	b	V39 (fixed with V41, D4)	N == V41 n-head; c9 != E; c39 == E
+falcontc	767	ZA156	431	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	768	ZA157	250	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	769	ZA158	250	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	770	ZA159	174	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	771	ZB000	64	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	773	ZB002	1023	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	777	ZB006	873	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	779	ZB008	50	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	780	ZB009	24	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	781	ZB010	605	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	785	ZB014	573	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	786	ZB015	54	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	787	ZC000	206	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	788	ZC001	190	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	789	ZC002	448	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	790	ZC003	75	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	793	ZC006	828	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	794	ZC007	316	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	795	ZC008	206	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	796	ZC009	190	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	797	ZC010	263	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	801	ZC014	426	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	802	ZC015	386	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	803	ZC016	16	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	805	ZC018	522	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	806	ZC019	73	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	809	ZC022	697	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	810	ZC023	94	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	811	ZD000	16	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	813	ZD002	216	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	814	ZD003	29	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	817	ZD006	326	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	818	ZD007	108	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	821	ZD010	212	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	822	ZD011	13	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	825	ZD014	213	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	826	ZD015	17	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	827	ZD016	11	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	829	ZD018	134	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	833	ZD022	174	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	834	ZD023	3	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	835	ZD024	10	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	837	ZD026	112	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	841	ZD030	126	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	843	ZE000	139	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	844	ZE001	174	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	845	ZE002	147	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	846	ZE003	118	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	847	ZE004	152	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	848	ZE005	134	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	849	ZE006	60	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	850	ZE007	98	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	851	ZE008	66	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	852	ZE009	75	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	853	ZE010	111	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	854	ZE011	80	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	855	ZE012	243	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	856	ZE013	275	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	857	ZE014	287	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	859	ZE016	32	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	861	ZE018	97	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	862	ZE019	133	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	863	ZE020	106	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	864	ZE021	122	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	865	ZE022	154	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	866	ZE023	136	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	867	ZE024	697	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	868	ZE025	407	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	869	ZE026	781	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	870	ZE027	674	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	871	ZE028	492	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	872	ZE029	740	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	873	ZE030	669	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	874	ZE031	503	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	875	ZE032	729	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	876	ZE033	827	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	877	ZE034	642	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	878	ZE035	892	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	879	ZE036	637	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	880	ZE037	492	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	881	ZE038	679	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	882	ZE039	698	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	883	ZE040	516	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	884	ZE041	750	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	885	ZE042	107	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	886	ZE043	141	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	887	ZE044	124	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	888	ZE045	139	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	889	ZE046	175	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	890	ZE047	155	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	891	ZE048	126	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	892	ZE049	160	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	893	ZE050	135	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	894	ZE051	156	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	895	ZE052	194	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	896	ZE053	165	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	897	ZF000	128	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	898	ZF001	51	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	899	ZF002	5659	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	901	ZF004	6796	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	902	ZF005	257	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	903	ZF006	64	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	904	ZF007	48	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	905	ZF008	1260	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	907	ZF010	2694	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	908	ZF011	212	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	909	ZF012	48	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	910	ZF013	48	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	911	ZF014	780	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	913	ZF016	1830	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	914	ZF017	129	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	915	ZG000	278	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	916	ZG001	278	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	917	ZG002	500	b	V41 (skew in replace; d1 part fixed by V37)	N changed by V37; V37 receipt: remains 500 words (V41)
+falcontc	918	ZG003	1024	b	V41 (skew in replace; d1 part fixed by V37)	N changed by V37; V37 receipt: remains 1024 words (V41)
+falcontc	919	ZG004	263	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	920	ZG005	278	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	921	ZG006	346	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	922	ZG007	346	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	923	ZG008	604	b	V41 (skew in replace; d1 part fixed by V37)	N changed by V37; V37 receipt: remains 604 words (V41)
+falcontc	924	ZG009	1296	b	V41 (skew in replace; d1 part fixed by V37)	N changed by V37; V37 receipt: remains 1296 words (V41)
+falcontc	925	ZG010	316	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	926	ZG011	316	b	V41	N == V41 n-head; V41 candidate c9 == E
+falcontc	928	ZG013	98	b	V45 (parked; acceptance names ZG013), rest skew V41 per V31	N changed by V31; V31 receipt: 485 -> 98 px
+falcontc	936	TPH	1086	b	V52 (parked)	new since V41; V52 names TPH (3 vs 9)
+tt	1	CAL	1088	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	2	K1A	2400	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	3	K1B	2400	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	4	K1C	2400	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	5	K1D	2400	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	6	K1E	2400	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	7	K1F	2400	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	8	K1G	2400	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	9	K2A	16384	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	10	K2B	16384	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	11	K2C	16384	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	12	K2D	16384	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	13	K2E	8960	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	14	K2F	3200	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	15	K2G	11520	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	16	K2H	2560	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	17	K2I	11520	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	18	K3A	299520	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	19	K3B	299520	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	20	K3C	299520	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	21	K3D	299520	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	22	K4A	6400	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	23	K4B	6400	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	24	K4C	6400	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	25	K4D	6400	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	26	K4E	6400	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	27	K4F	6400	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	28	K4G	6400	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	29	K4H	6400	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	30	K5A	4800	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	31	K5B	4800	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	32	K5C	6400	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	33	K5D	30600	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	34	K6A	2880	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	35	K6B	2880	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	36	K6C	2880	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	37	K6D	2880	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	38	K6E	2880	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	39	K6F	2880	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	40	K8A	12000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	41	K8B	12000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	42	K8C	12000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	43	K8D	12000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	44	K8E	102400	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	45	K8F	12000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	46	K8G	12000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	47	K8H	12000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	48	K8I	12000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	49	K8J	12000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	50	K10	2560	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	51	K11A	6400	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	52	K11B	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	53	K11C	6400	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	54	K11D	6400	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	224	Wd01d	40	a	device: vrt_cpyfm16 palette of the TT workstation (vdi_raster.c:1234-1236), ADR-024	E_tt != E_fc, N == E_fc
+tt	230	Wd11d	40	a	device: vrt_cpyfm16 palette of the TT workstation (vdi_raster.c:1234-1236), ADR-024	E_tt != E_fc, N == E_fc
+tt	259	K14A	51200	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	260	K14B	204800	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	261	K14C	179200	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	262	K15A	6400	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	263	K15B	6400	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	264	K15C	6400	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	265	K15D	6400	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	266	K15E	6400	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	267	K15F	6400	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	268	K15G	6400	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	269	K15H	6400	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	270	K15I	6400	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	271	K15J	6400	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	272	K15K	6400	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	273	K15L	6400	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	274	K15M	6400	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	275	K15N	6400	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	276	K15O	6400	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	277	K15P	6400	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	278	K15Q	6400	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	279	K16A	128	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	280	K16B	128	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	281	K17A	12000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	282	K17B	12000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	283	K17C	12000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	284	K17D	12000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	285	K17E	12000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	286	K17F	12000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	287	K17G	12000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	288	K17H	12000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	289	K17I	12000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	290	K17J	12000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	291	K17K	12000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	292	K17L	12000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	293	K17M	12000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	294	K17N	12000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	295	K17O	12000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	296	K17P	12000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	297	K17Q	12000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	298	K17R	12000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	299	K17S	12000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	300	K17T	12000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	301	K17U	12000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	302	T19A	1600	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	303	T13A	6000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	304	T13B	6000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	305	T14A	12000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	306	T14B	38400	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	307	T14C	19200	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	308	T14D	16000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	309	T14E	16000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	310	T14F	16000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	311	T14G	25600	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	312	T14H	25600	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	313	T14I	16000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	314	T14J	9000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	315	T14K	3200	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	316	T14L	3200	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	317	T14M	3200	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	318	T15A	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	319	T15B	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	320	T15C	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	321	T15D	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	322	T15E	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	323	T1600	57600	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	324	T1601	57600	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	325	T1602	57600	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	326	T160g	57600	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	327	T1610	57600	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	328	T1611	57600	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	329	T1612	57600	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	330	T161g	57600	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	331	T1620	57600	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	332	T1621	57600	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	333	T1622	57600	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	334	T162g	57600	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	335	T1630	57600	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	336	T1631	57600	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	337	T1632	57600	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	338	T163g	57600	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	339	TUA	3200	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	339	TUAw	3200	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	340	TUB	3200	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	340	TUBw	1600	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	341	TUC	7200	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	341	TUCw	7200	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	342	TUD	3200	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	342	TUDw	3200	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	343	TUE	3200	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	343	TUEw	3200	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	344	TUF	4800	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	345	TPA	75000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	346	TPB	75000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	347	TPC	8800	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	348	TPD	5000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	349	TPE	75000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	368	TRJ	28800	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	369	TRK	28800	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	370	TRL	28800	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	371	TRM	28800	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	372	T18A	64	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	373	TVA	7200	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	374	TVB	4800	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	374	TVBw	4800	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	375	TVC	3000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	375	TVCw	2500	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	376	TVD	3200	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	376	TVDw	3200	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	377	TVE	7200	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	378	TVF	22000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	379	TVG	22000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	380	TVH	22000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	381	TVI	9600	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	382	TVJ	4800	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	383	TVK	4800	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	384	TVL	5200	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	385	TVM	9600	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	386	TVN	9600	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	387	TVO	12800	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	388	TVP	12800	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	389	TVQ	4800	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	390	TVR	3200	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	390	TVRw	3200	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	391	TVS	3200	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	391	TVSw	3200	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	392	TVT	3200	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	392	TVTw	3200	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	393	TVU	3200	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	393	TVUw	3200	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	394	TVV	4800	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	394	TVVw	4800	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	395	TVW	3200	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	395	TVWw	3200	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	396	TVX	4800	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	397	TVY	3200	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	397	TVYw	3200	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	398	TVZ	89600	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	399	TWA	23000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	402	TXB	9800	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	403	TXC	7200	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	404	TXD	4800	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	411	TXG	4800	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	413	TXI	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	414	TXIb	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	415	TXIs	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	416	TXIo	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	417	TXIu	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	418	TXR1	12800	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	419	TXR2	10000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	420	TXR3	12800	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	421	TXS1	15000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	422	TXS2	15000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	423	TXS3	15000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	424	TXJ	10400	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	425	TXO	4800	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	426	TXM	16000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	427	TXC2	30000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	428	TXH2	9600	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	429	TXK	8400	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	429	TXK2	26000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	430	TXL	7200	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	431	TXN	7200	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	433	TXQ	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	434	TXQ2	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	435	TXQ3	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	437	Y000	9462	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	438	Y001	24528	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	439	Y002	9462	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	440	Y003	24528	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	441	Y004	9462	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	442	Y005	24528	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	443	Y006	9462	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	444	Y007	24528	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	445	Y008	9462	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	446	Y009	24528	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	447	Y010	9576	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	448	Y011	24864	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	449	Y012	9576	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	450	Y013	24864	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	451	Y014	9576	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	452	Y015	24864	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	453	Y016	9576	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	454	Y017	24864	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	455	Y018	9576	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	456	Y019	24864	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	457	Y020	9690	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	458	Y021	25200	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	459	Y022	9690	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	460	Y023	25200	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	461	Y024	9690	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	462	Y025	25200	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	463	Y026	9690	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	464	Y027	25200	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	465	Y028	9690	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	466	Y029	25200	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	467	Y030	10080	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	468	Y031	26000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	469	Y032	10080	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	470	Y033	26000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	471	Y034	10080	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	472	Y035	26000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	473	Y036	10080	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	474	Y037	26000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	475	Y038	10080	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	476	Y039	26000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	477	Y040	10152	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	478	Y041	26208	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	479	Y042	10152	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	480	Y043	26208	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	481	Y044	10152	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	482	Y045	26208	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	483	Y046	10152	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	484	Y047	26208	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	485	Y048	10152	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	486	Y049	26208	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	487	Y050	10296	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	488	Y051	26624	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	489	Y052	10296	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	490	Y053	26624	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	491	Y054	10296	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	492	Y055	26624	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	493	Y056	10296	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	494	Y057	26624	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	495	Y058	10296	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	496	Y059	26624	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	497	Y060	5814	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	498	Y061	13776	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	499	Y062	5814	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	500	Y063	13776	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	501	Y064	5814	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	502	Y065	13776	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	503	Y066	5814	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	504	Y067	13776	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	505	Y068	5814	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	506	Y069	13776	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	507	Y070	5928	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	508	Y071	14112	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	509	Y072	5928	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	510	Y073	14112	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	511	Y074	5928	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	512	Y075	14112	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	513	Y076	5928	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	514	Y077	14112	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	515	Y078	5928	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	516	Y079	14112	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	517	Y080	6042	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	518	Y081	14448	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	519	Y082	6042	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	520	Y083	14448	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	521	Y084	6042	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	522	Y085	14448	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	523	Y086	6042	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	524	Y087	14448	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	525	Y088	6042	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	526	Y089	14448	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	527	Y090	6048	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	528	Y091	14352	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	529	Y092	6048	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	530	Y093	14352	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	531	Y094	6048	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	532	Y095	14352	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	533	Y096	6048	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	534	Y097	14352	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	535	Y098	6048	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	536	Y099	14352	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	537	Y100	6120	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	538	Y101	14560	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	539	Y102	6120	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	540	Y103	14560	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	541	Y104	6120	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	542	Y105	14560	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	543	Y106	6120	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	544	Y107	14560	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	545	Y108	6120	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	546	Y109	14560	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	547	Y110	6264	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	548	Y111	14976	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	549	Y112	6264	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	550	Y113	14976	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	551	Y114	6264	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	552	Y115	14976	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	553	Y116	6264	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	554	Y117	14976	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	555	Y118	6264	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	556	Y119	14976	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	557	Y120	8840	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	558	Y121	23520	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	559	Y122	8840	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	560	Y123	23520	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	561	Y124	8840	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	562	Y125	23520	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	563	Y126	8840	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	564	Y127	23520	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	565	Y128	8840	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	566	Y129	23520	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	567	Y130	9222	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	568	Y131	24768	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	569	Y132	9222	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	570	Y133	24768	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	571	Y134	9222	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	572	Y135	24768	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	573	Y136	9222	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	574	Y137	24768	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	575	Y138	9222	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	576	Y139	24768	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	577	Y140	22632	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	578	Y141	70848	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	579	Y142	22632	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	580	Y143	70848	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	581	Y144	22632	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	582	Y145	70848	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	583	Y146	22632	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	584	Y147	70848	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	585	Y148	22632	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	586	Y149	70848	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	587	Y150	7688	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	588	Y151	7688	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	589	Y152	7688	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	590	Y153	7812	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	591	Y154	7812	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	592	Y155	7812	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	593	Y156	8496	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	594	Y157	8496	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	595	Y158	8496	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	596	Y159	8712	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	597	Y160	8712	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	598	Y161	8712	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	599	Y162	15656	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	600	Y163	15656	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	601	Y164	15808	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	602	Y165	15808	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	603	Y166	15960	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	604	Y167	15960	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	605	Y168	13776	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	606	Y169	13776	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	607	Y170	13888	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	608	Y171	13888	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	609	Y172	14000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	610	Y173	14000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	611	ZA000	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	612	ZA001	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	613	ZA002	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	614	ZA003	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	615	ZA004	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	616	ZA005	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	617	ZA006	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	618	ZA007	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	619	ZA008	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	620	ZA009	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	621	ZA010	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	622	ZA011	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	623	ZA012	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	624	ZA013	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	625	ZA014	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	626	ZA015	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	627	ZA016	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	628	ZA017	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	629	ZA018	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	630	ZA019	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	631	ZA020	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	632	ZA021	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	633	ZA022	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	634	ZA023	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	635	ZA024	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	636	ZA025	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	637	ZA026	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	638	ZA027	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	639	ZA028	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	640	ZA029	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	641	ZA030	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	642	ZA031	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	643	ZA032	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	644	ZA033	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	645	ZA034	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	646	ZA035	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	647	ZA036	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	648	ZA037	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	649	ZA038	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	650	ZA039	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	651	ZA040	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	652	ZA041	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	653	ZA042	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	654	ZA043	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	655	ZA044	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	656	ZA045	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	657	ZA046	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	658	ZA047	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	659	ZA048	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	660	ZA049	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	661	ZA050	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	662	ZA051	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	663	ZA052	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	664	ZA053	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	665	ZA054	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	666	ZA055	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	667	ZA056	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	668	ZA057	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	669	ZA058	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	670	ZA059	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	671	ZA060	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	672	ZA061	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	673	ZA062	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	674	ZA063	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	675	ZA064	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	676	ZA065	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	677	ZA066	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	678	ZA067	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	679	ZA068	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	680	ZA069	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	681	ZA070	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	682	ZA071	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	683	ZA072	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	684	ZA073	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	685	ZA074	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	686	ZA075	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	687	ZA076	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	688	ZA077	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	689	ZA078	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	690	ZA079	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	691	ZA080	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	692	ZA081	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	693	ZA082	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	694	ZA083	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	695	ZA084	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	696	ZA085	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	697	ZA086	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	698	ZA087	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	699	ZA088	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	700	ZA089	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	701	ZA090	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	702	ZA091	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	703	ZA092	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	704	ZA093	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	705	ZA094	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	706	ZA095	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	707	ZA096	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	708	ZA097	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	709	ZA098	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	710	ZA099	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	711	ZA100	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	712	ZA101	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	713	ZA102	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	714	ZA103	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	715	ZA104	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	716	ZA105	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	717	ZA106	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	718	ZA107	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	719	ZA108	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	720	ZA109	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	721	ZA110	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	722	ZA111	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	723	ZA112	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	724	ZA113	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	725	ZA114	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	726	ZA115	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	727	ZA116	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	728	ZA117	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	729	ZA118	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	730	ZA119	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	731	ZA120	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	732	ZA121	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	733	ZA122	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	734	ZA123	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	735	ZA124	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	736	ZA125	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	737	ZA126	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	738	ZA127	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	739	ZA128	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	740	ZA129	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	741	ZA130	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	742	ZA131	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	743	ZA132	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	744	ZA133	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	745	ZA134	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	746	ZA135	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	747	ZA136	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	748	ZA137	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	749	ZA138	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	750	ZA139	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	751	ZA140	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	752	ZA141	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	753	ZA142	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	754	ZA143	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	755	ZA144	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	756	ZA145	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	757	ZA146	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	758	ZA147	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	759	ZA148	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	760	ZA149	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	761	ZA150	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	762	ZA151	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	763	ZA152	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	764	ZA153	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	765	ZA154	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	766	ZA155	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	767	ZA156	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	768	ZA157	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	769	ZA158	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	770	ZA159	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	771	ZB000	24000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	772	ZB001	24000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	773	ZB002	24000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	774	ZB003	24000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	775	ZB004	24000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	776	ZB005	24000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	777	ZB006	24000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	778	ZB007	24000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	779	ZB008	24000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	780	ZB009	24000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	781	ZB010	24000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	782	ZB011	24000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	783	ZB012	24000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	784	ZB013	24000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	785	ZB014	24000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	786	ZB015	24000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	787	ZC000	40000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	788	ZC001	40000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	789	ZC002	40000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	790	ZC003	40000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	791	ZC004	40000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	792	ZC005	40000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	793	ZC006	40000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	794	ZC007	40000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	795	ZC008	40000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	796	ZC009	40000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	797	ZC010	40000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	798	ZC011	40000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	799	ZC012	40000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	800	ZC013	40000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	801	ZC014	40000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	802	ZC015	40000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	803	ZC016	40000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	804	ZC017	40000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	805	ZC018	40000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	806	ZC019	40000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	807	ZC020	40000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	808	ZC021	40000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	809	ZC022	40000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	810	ZC023	40000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	811	ZD000	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	812	ZD001	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	813	ZD002	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	814	ZD003	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	815	ZD004	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	816	ZD005	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	817	ZD006	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	818	ZD007	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	819	ZD008	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	820	ZD009	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	821	ZD010	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	822	ZD011	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	823	ZD012	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	824	ZD013	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	825	ZD014	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	826	ZD015	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	827	ZD016	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	828	ZD017	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	829	ZD018	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	830	ZD019	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	831	ZD020	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	832	ZD021	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	833	ZD022	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	834	ZD023	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	835	ZD024	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	836	ZD025	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	837	ZD026	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	838	ZD027	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	839	ZD028	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	840	ZD029	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	841	ZD030	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	842	ZD031	8000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	843	ZE000	2576	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	844	ZE001	2576	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	845	ZE002	2576	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	846	ZE003	2576	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	847	ZE004	2576	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	848	ZE005	2576	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	849	ZE006	2576	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	850	ZE007	2576	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	851	ZE008	2576	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	852	ZE009	2576	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	853	ZE010	2576	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	854	ZE011	2576	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	855	ZE012	2576	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	856	ZE013	2576	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	857	ZE014	2576	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	858	ZE015	2576	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	859	ZE016	2576	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	860	ZE017	2576	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	861	ZE018	2576	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	862	ZE019	2576	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	863	ZE020	2576	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	864	ZE021	5520	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	865	ZE022	5520	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	866	ZE023	5520	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	867	ZE024	5520	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	868	ZE025	5520	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	869	ZE026	5520	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	870	ZE027	5520	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	871	ZE028	5520	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	872	ZE029	5520	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	873	ZE030	5520	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	874	ZE031	5520	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	875	ZE032	5520	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	876	ZE033	5520	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	877	ZE034	5520	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	878	ZE035	5520	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	879	ZE036	5520	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	880	ZE037	5520	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	881	ZE038	5520	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	882	ZE039	5520	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	883	ZE040	5520	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	884	ZE041	5520	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	885	ZE042	2520	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	886	ZE043	2520	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	887	ZE044	2520	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	888	ZE045	2632	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	889	ZE046	2632	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	890	ZE047	2632	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	891	ZE048	5400	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	892	ZE049	5400	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	893	ZE050	5400	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	894	ZE051	5640	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	895	ZE052	5640	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	896	ZE053	5640	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	897	ZF000	92000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	898	ZF001	92000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	899	ZF002	92000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	900	ZF003	92000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	901	ZF004	92000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	902	ZF005	92000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	903	ZF006	92000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	904	ZF007	92000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	905	ZF008	92000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	906	ZF009	92000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	907	ZF010	92000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	908	ZF011	92000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	909	ZF012	92000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	910	ZF013	92000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	911	ZF014	92000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	912	ZF015	92000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	913	ZF016	92000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	914	ZF017	92000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	915	ZG000	25600	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	916	ZG001	25600	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	917	ZG002	25600	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	918	ZG003	25600	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	919	ZG004	25600	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	920	ZG005	25600	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	921	ZG006	25600	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	922	ZG007	25600	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	923	ZG008	25600	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	924	ZG009	25600	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	925	ZG010	25600	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	926	ZG011	25600	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	927	ZG012	25600	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	928	ZG013	25600	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	929	T31A	16000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	930	T31B	18200	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	931	T31C	20800	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	932	T31D	20800	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	933	T31E	9000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	934	TPF	8800	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	935	TPG	8800	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	936	TPH	8800	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc DIFF, class as falcontc row
+tt	937	T3700	33280	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	938	T3701	33280	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	939	T3702	33280	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	940	T3703	33280	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	941	T3704	33280	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	942	T3705	33280	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	943	T3706	33280	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	944	T3707	33280	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	945	T3708	33280	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	946	T3709	33280	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	947	T3710	33280	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	948	T3711	33280	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	949	T3712	33280	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	950	T3713	33280	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	951	T3714	33280	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	952	T3715	33280	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	953	T3716	33280	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	954	T3717	33280	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	955	T3718	33280	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	956	T3719	33280	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	957	T3720	33280	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	958	T3721	33280	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	959	T3722	33280	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	960	T3723	33280	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	961	T3724	33280	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	962	T3725	33280	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	963	T3726	33280	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	964	T3727	33280	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	965	T3728	33280	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	966	T3729	33280	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	967	T3730	33280	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	968	T3731	33280	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	969	T3732	33280	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	970	T3733	33280	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	971	T3734	33280	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	972	T3735	33280	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	973	T3736	33280	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	974	T3737	33280	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	975	T3738	33280	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	976	T3739	33280	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	977	T3740	33280	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	978	T3741	33280	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	979	L40A	4800	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	980	L40B	4800	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	981	L40C	4800	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	982	L40D	4800	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	983	L40E	4800	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	984	L40F	4800	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	985	L40G	4800	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	986	L40H	4800	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	987	L40I	4800	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	988	L40J	4800	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	989	L40K	4800	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	990	L40L	4800	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	991	L40M	4800	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	992	L40N	4800	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	993	L40O	4800	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	994	L40P	4800	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	995	L40Q	4800	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	996	L40R	4800	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	997	L40S	4800	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	998	L40T	4800	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	999	L40U	4800	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	1000	L40V	4800	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	1001	L40W	4800	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	1002	L40X	9600	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	1003	L40Y	15400	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	1004	L40Z	4000	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	1005	L40Za	7200	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	1006	L40Zb	4800	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	1007	L41A	4800	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	1008	L41B	4800	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	1009	L41C	4800	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+tt	1010	L41D	4800	a	device: 4-plane TT screen, 16-plane read-back refused (vdi_raster.c:1360-1361)	falcontc EQUAL
+# unclassified 0
