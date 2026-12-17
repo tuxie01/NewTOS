@@ -222,7 +222,7 @@ Der Kopf (`_os_header`, `bios/startup.S:77`) [gelesen]:
 **Berichtigung (Auftrag RST01/X04):** `docs/api/structures/osheader.md`
 §`os_rsvl` behauptete „EmuTOS sets `os_rsvl = 0`“. Das ist **falsch**:
 `bios/startup.S:92-93` legt `_main` ab. Korrigiert; siehe dort.
-`docs/api/bios/_boot-init.md:191` hatte die Zeile schon richtig.
+`docs/api/bios/_boot-init.md:193` hatte die Zeile schon richtig.
 
 ## 4. CONF-Gating fuer das Falcon/TOS4-Profil (`make 512`, `TARGET_512`)
 

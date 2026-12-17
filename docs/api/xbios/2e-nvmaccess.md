@@ -123,9 +123,8 @@ exists to measure it.
   binding header); that the oracle profiles `tt` and `falcontc` both have
   `has_nvram` set (the XBIOS10 facts say the cases differ on both, which
   implies it).
-- `docs/api/xbios/_full-function-inventory.md:357` still carries the German
-  "type 2 = löschen (nicht gegen die Quelle geprüft)": type 2 is the *reset*
-  (zero, plus the Falcon init block), and it runs before the argument check.
-  Not edited here (German file, outside this scope; the lead may hand it to a
-  spec-maintenance ticket). `docs/api/xbios/_triage.md` was already corrected
-  (XBIOS13) and needs nothing.
+- `docs/api/xbios/_full-function-inventory.md` section 2.9 said "type 2 = loeschen
+  (nicht gegen die Quelle geprueft)": type 2 is the *reset* (zero, plus the init
+  block on non-TT machines), and it runs before the argument check. Corrected in
+  SPEC08 (the file is now English). `docs/api/xbios/_triage.md` was already
+  corrected (XBIOS13) and needs nothing.

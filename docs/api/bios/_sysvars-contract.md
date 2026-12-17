@@ -8,7 +8,7 @@
 > places (corrections below).
 
 > **Contract vs. reference** — `docs/COMPATIBILITY.md` ("System variables —
-> compatible how", `:2148`): the *values and semantics* of the documented
+> compatible how", `:2214`): the *values and semantics* of the documented
 > variables are contract; which EmuTOS routine writes a cell is reference.
 
 ## 1. Count
@@ -35,7 +35,7 @@ there are **82 variables** in the oracle build, 83 with `_warm_magic`.
 | **free** | EmuTOS-private state with no meaning outside EmuTOS' own code (`docs/COMPATIBILITY.md` audit rubric item 2: "mark it free"). Not a class the ticket named; it holds the three rows that would otherwise be false "missing" entries |
 | n/a | not a variable (`sysvars_start`) or not in the oracle build (`_warm_magic`) |
 
-Counts: **served 51, hardware 23, missing 5, free 3, n/a 2** (= 84). At BIOS19: served 37, hardware 25,
+Counts: **served 55, hardware 23, missing 1, free 3, n/a 2** (= 84; since BIOS22 the four `bcon*_vec` tables are served, count verified by counting the rows of section 4). At BIOS19: served 37, hardware 25,
 missing 17; TASK/BIOS20 serves twelve "missing" rows and the "hardware" rows `_vblqueue` and `_dump_vec`
 (`docs/api/bios/_sysvars-counters-contract.md` section 17).
 
@@ -117,10 +117,10 @@ from the older table.
 | `0x432` | `_membot` | L | `bios/biosmem.c:67,122`; read `:109,145` | `tos-api/src/bdos/process/loader.rs:1228@stram_start` | **served** | Static; EmuTOS moves it on each `balloc_stram` (`bios/biosmem.c:122`), NewTOS has no `balloc_stram`. |
 | `0x436` | `_memtop` | L | `bios/biosmem.c:72,115`; read `:146` | `tos-api/src/bdos/process/loader.rs:1229@stram_end` | **served** | Static, as `_membot` (`bios/biosmem.c:115`). |
 | `0x43A` | `_memval2` | L | `bios/memory.S:585`; read `:129,137` | `tos-api/src/bdos/process/loader.rs:1218@MEMVAL2_MAGIC` | **served** | Static; kernel reset compares it (S10). |
-| `0x43E` | `_flock` | W | `bios/acsi.c:369,377`, `bios/clock.c:168,187`, `bios/scsi.c:1246,1285`, `bios/floppy.c:1292,1329`; read `bios/floppy.c:1347` | none | **hardware** | Locks the VBL floppy routine against ACSI/SCSI/RTC I/O; no floppy, no ACSI (ADR-012 `_FDC` absent, `docs/COMPATIBILITY.md:1662`; floppy group `:1935`). 0 = EmuTOS rest value. |
-| `0x440` | `_seekrate` | W | `bios/floppy.c:309` (`DD_STEPRATE_3MS` = 3, `:79`); read `:294` | none | **hardware** | Floppy step rate; no floppy (`docs/COMPATIBILITY.md:1935`). NewTOS reads 0, EmuTOS 3. |
+| `0x43E` | `_flock` | W | `bios/acsi.c:369,377`, `bios/clock.c:168,187`, `bios/scsi.c:1246,1285`, `bios/floppy.c:1292,1329`; read `bios/floppy.c:1347` | none | **hardware** | Locks the VBL floppy routine against ACSI/SCSI/RTC I/O; no floppy, no ACSI (ADR-012 `_FDC` absent, `docs/COMPATIBILITY.md:1698`; floppy group `:1971`). 0 = EmuTOS rest value. |
+| `0x440` | `_seekrate` | W | `bios/floppy.c:309` (`DD_STEPRATE_3MS` = 3, `:79`); read `:294` | none | **hardware** | Floppy step rate; no floppy (`docs/COMPATIBILITY.md:1971`). NewTOS reads 0, EmuTOS 3. |
 | `0x442` | `_timer_ms` | W | `bios/mfp.c:196` (= 20); read `bios/vectors.S:541` | `tos-api/src/bdos/process/loader.rs:2255@TICKCAL_MS` | **served** | Static, 20, the value `Tickcal` answers (`tos-api/src/bios/mod.rs:95@TICKCAL_MS`). Served since BIOS20 (`docs/api/bios/_sysvars-counters-contract.md` section 17). |
-| `0x444` | `_fverify` | W | `bios/floppy.c:308` (= 0xff); read `:1200` | none | **hardware** | Floppy write verify; no floppy (`docs/COMPATIBILITY.md:1935`). NewTOS reads 0, EmuTOS 0xFF. |
+| `0x444` | `_fverify` | W | `bios/floppy.c:308` (= 0xff); read `:1200` | none | **hardware** | Floppy write verify; no floppy (`docs/COMPATIBILITY.md:1971`). NewTOS reads 0, EmuTOS 0xFF. |
 | `0x446` | `_bootdev` | W | `bios/bios.c:611,799,810`, `bios/blkdev.c:232`; read `bios/bios.c:827` | `tos-api/src/bdos/process/loader.rs:1234@bootdev` | **served** | Static (`tos-api/src/bdos/fs/drive.rs:55@boot_drive`). Read by `sdk/overlays/xgdos/xos_newtos.c:87@bootdev_s`, `sdk/apps/hypview/init.c:47@_bootdev`. |
 | `0x448` | `_palmode` | W | none (`bios/screen.c:607` is a local BOOL, not this cell) | none (page 0 zeroed, `tos-api/src/bdos/process/loader.rs:671@fill`) | **served** | 0 on both sides; no EmuTOS code touches it beyond the boot clear. |
 | `0x44A` | `_defshiftmod` | B | none; read `bios/screen.c:1302` | none (zero page) | **served** | 0 on both sides (EmuTOS never writes it). |
@@ -129,7 +129,7 @@ from the older table.
 | `0x452` | `_vblsem` | W | `bios/bios.c:553`, `bios/screen.c:501,1158,1163`, `bios/vectors.S:336,486,489` | `tos-api/src/bdos/process/loader.rs:2268@VBLSEM_ADDR` (1) | **served** | Boot value 1 (`bios/bios.c:553`). Read by the kernel as an input (`docs/api/_super-state.md` S10): at or below 0 `_vbclock` stops and the mouse draw is skipped (`tos-api/src/bios/tick.rs:288@vbl_semaphore_down`, `kernel/src/vbl.rs:138@vbl_semaphore_down`). Served since BIOS20 (decisions Q1 (c), Q2 (b)). |
 | `0x454` | `_nvbls` | W | `bios/bios.c:366` (= 8); read `bios/vectors.S:440` | `tos-api/src/bdos/process/loader.rs:2269@VBL_LIST_SLOTS` (8) | **served** | Static, 8, as EmuTOS. Served since BIOS20 (`docs/api/bios/_sysvars-counters-contract.md` section 17, Q3). |
 | `0x456` | `_vblqueue` | L | `bios/bios.c:367`, `vdi/vdi_mouse.c:602,631` (slot 0); read `bios/vectors.S:447` | `tos-api/src/bdos/process/loader.rs:2270@VBL_LIST_ADDR` (`$4CE`); the slots watched by `tos-api/src/bdos/process/hooks.rs:285@VBL_SLOT0` and `:796@VBL_SLOT_HOOKS` | **served** | Holds `$4CE` as EmuTOS (served as a cell); the routines a program enters in the slots are never called and warn (ADR-031 amendment 2026-11-20 item 3). The cell itself is no longer compared. Served since BIOS20. |
-| `0x45A` | `_colorptr` | L | `bios/screen.c:1182`, `bios/videl.c:836,854`, cleared `bios/vectors.S:370`; read `:367` | none | **hardware** | Palette to load into the Shifter at the next VBL; no Shifter palette registers, no VBL (CLAUDE.md non-goal; `docs/COMPATIBILITY.md:1410`). |
+| `0x45A` | `_colorptr` | L | `bios/screen.c:1182`, `bios/videl.c:836,854`, cleared `bios/vectors.S:370`; read `:367` | none | **hardware** | Palette to load into the Shifter at the next VBL; no Shifter palette registers, no VBL (CLAUDE.md non-goal; `docs/COMPATIBILITY.md:1411`). |
 | `0x45E` | `_screenpt` | L | none; read `bios/vectors.S:394,424` (VBL base-address load) | none (zero page) | **served** | 0 on both sides: EmuTOS never writes it, and `bios/vectors.S:395` skips the load when it is 0. |
 | `0x462` | `_vbclock` | L | `bios/vectors.S:348` (VBL); no C reader | seed `tos-api/src/bdos/process/loader.rs:2277@VBCLOCK_ADDR`; live `tos-api/src/bios/tick.rs:225@write_frames` from the timer interrupt (`tos-api/src/bios/tick.rs:108@publish`), `Vsync` (`tos-api/src/xbios/system.rs:39@publish_frames_running`) and `set_current` (`tos-api/src/bios/tick.rs:265@switch_frames`) | **served** | `_frclock` minus the frames the process ran with its `_vblsem` at or below 0 (decision Q1 (c)); per process, live for the running process as `_hz_200`. Starts at 0 at boot (C1). Served since BIOS20 (`docs/api/bios/_sysvars-counters-contract.md` sections 5, 6). |
 | `0x466` | `_frclock` | L | `bios/vectors.S:330` (VBL); read `bios/screen.c:1217-1218` (`Vsync`), `bios/floppy.c:1351,1359` | as `_vbclock`: seed `tos-api/src/bdos/process/loader.rs:2276@FRCLOCK_ADDR`; live `tos-api/src/bios/tick.rs:225@write_frames` | **served** | The ~60 Hz frame clock `Vsync` waits on, counted from the boot frame (`tos-api/src/bios/tick.rs:200@frclock`, decision C1); `Vsync` publishes it before it returns. A program polling it without `Vsync` sees a frame boundary up to 5 ms late (`docs/DEVIATIONS.md`). Served since BIOS20. |
@@ -146,7 +146,7 @@ from the older table.
 | `0x48E` | `_themd` | 16B | `bios/biosmem.c:144-147` (inside `Getmpb`); handed out as `mp_mfl` `:149`; afterwards live BDOS state (head of `pmd.mp_mfl`, split by `bdos/iumem.c:100-135`) | `tos-api/src/bdos/process/loader.rs:2283@wr_long` (four LONGs) | **served** | The 16-byte m68k `MD` with the extent at load: `{0, membot, memtop - membot, 0}` (decision Q5 (b)). Measured on the oracle as a running program reads it (probe C12, `measurements/measurement-2026-11-20-bios20-test/RUNINFO.TXT`): tt the same field classes (link 0, start `membot`, length `memtop - membot`, owner 0), falcontc a length other than `memtop - membot`; the inference "the first allocated block" (`docs/api/bios/_sysvars-counters-contract.md` section 11) is not what the run measured. `Getmpb` keeps its own 32-byte LP64 answer (`docs/api/bios/00-getmpb.md` V1). Served since BIOS20. |
 | `0x49E` | `____md` | 4B | none | none (zero page) | **served** | No EmuTOS reference; 0 on both sides. |
 | `0x4A2` | `_savptr` | L | `bios/bios.c:359`, `bios/kprint.c:587`, `bios/vectors.S:1317,1356`; read `:1283,1335` | none | **hardware** | Register-save stack of the m68k BIOS/XBIOS trampoline; NewTOS dispatches by SVC (`docs/api/bios/_dispatcher.md:167`; ADR-031 row on m68k vectors). |
-| `0x4A6` | `_nflops` | W | `bios/floppy.c:319,386`; read `:1343,1358` | none | **hardware** | 0 floppies is the true answer of a machine without floppy controller (ADR-012 `_FDC` absent, `docs/COMPATIBILITY.md:1662`; `:1935`). EmuTOS on a floppy-less machine also computes 0 (`bios/floppy.c:319,386`, inferred). |
+| `0x4A6` | `_nflops` | W | `bios/floppy.c:319,386`; read `:1343,1358` | none | **hardware** | 0 floppies is the true answer of a machine without floppy controller (ADR-012 `_FDC` absent, `docs/COMPATIBILITY.md:1698`; `:1971`). EmuTOS on a floppy-less machine also computes 0 (`bios/floppy.c:319,386`, inferred). |
 | `0x4A8` | `_con_state` | L | `bios/vt52.c:190-331,950`; read `:153-159` | none | **free** | EmuTOS-private VT52 state-machine pointer, read only inside `vt52.c`; points into m68k code (`docs/COMPATIBILITY.md` audit rubric item 2). NewTOS VT52 is native (`docs/api/bios/_vt52.md`). |
 | `0x4AC` | `_save_row` | W | `bios/vt52.c:263`; read `:279` | none | **free** | VT52 `ESC Y` scratch, read only in `vt52.c`. |
 | `0x4AE` | `sav_context` | L | none | none (zero page) | **served** | No EmuTOS reference; 0 on both sides. |
@@ -170,10 +170,10 @@ from the older table.
 | `0x512` | `_aux_vec` | L | `bios/chardev.c:79` | `tos-api/src/bdos/process/loader.rs:2246@wr_long` (the `ret` stub) | **served** | As `_aux_stat`. Served since BIOS20. |
 | `0x516` | `_pun_ptr` | L | `bios/blkdev.c:161`; read `bdos/fsbuf.c:61` | none | **missing** | AHDI marker; ADR-032 covers XHDI/SCSI, not this cell. A program probing AHDI via `$516` reads 0 = no AHDI (low impact). |
 | `0x51A` | `_memval3` | L | `bios/memory.S:586`; read `:132,139` | `tos-api/src/bdos/process/loader.rs:1219@MEMVAL3_MAGIC` | **served** | Static; kernel reset compares it (S10). |
-| `0x51E` | `_bconstat_vec` | 8L | `bios/chardev.c:69`, `bios/serport.c:998-1001,1114-1117`; called `bios/bios.c:932` | none; not watched in `PAGE0_HOOKS` | **missing** | EmuTOS dispatches `Bconstat` through this table, so a program that patches a slot redirects the device; NewTOS dispatches natively and neither reads nor warns about it (ADR-031 rule 1 names no such hook). |
-| `0x53E` | `_bconin_vec` | 8L | `bios/chardev.c:71`, `bios/serport.c:998-1001,1114-1117`; called `bios/bios.c:976` | none; not watched in `PAGE0_HOOKS` | **missing** | EmuTOS dispatches `Bconin` through this table, so a program that patches a slot redirects the device; NewTOS dispatches natively and neither reads nor warns about it (ADR-031 rule 1 names no such hook). |
-| `0x55E` | `_bcostat_vec` | 8L | `bios/chardev.c:73`, `bios/serport.c:998-1001,1114-1117`; called `bios/bios.c:1161` | none; not watched in `PAGE0_HOOKS` | **missing** | EmuTOS dispatches `Bcostat` through this table, so a program that patches a slot redirects the device; NewTOS dispatches natively and neither reads nor warns about it (ADR-031 rule 1 names no such hook). |
-| `0x57E` | `_bconout_vec` | 8L | `bios/chardev.c:75`, `bios/serport.c:998-1001,1114-1117`; called `bios/bios.c:1009` | none; not watched in `PAGE0_HOOKS` | **missing** | EmuTOS dispatches `Bconout` through this table, so a program that patches a slot redirects the device; NewTOS dispatches natively and neither reads nor warns about it (ADR-031 rule 1 names no such hook). |
+| `0x51E` | `_bconstat_vec` | 8L | `bios/chardev.c:69`, `bios/serport.c:998-1001,1114-1117`; called `bios/bios.c:932` | `tos-api/src/bios/bconvec.rs:369@write_cells` (called `tos-api/src/bdos/process/loader.rs:1306@write_cells`): eight stub addresses per table | **served** | Served since BIOS22 (decisions Q1 A, Q4 A): the cells hold executable stubs of the shared stub page, equal exactly where EmuTOS's cells are equal; `Bconstat` dispatches through the cell, so a patched slot redirects the device for the patching process (`docs/api/bios/_bcon-vec-contract.md` sections 9.1, 9.4; `docs/DEVIATIONS.md`). Stub addresses cannot equal EmuTOS ROM addresses. |
+| `0x53E` | `_bconin_vec` | 8L | `bios/chardev.c:71`, `bios/serport.c:998-1001,1114-1117`; called `bios/bios.c:976` | `tos-api/src/bios/bconvec.rs:369@write_cells` (called `tos-api/src/bdos/process/loader.rs:1306@write_cells`): eight stub addresses per table | **served** | Served since BIOS22 (decisions Q1 A, Q4 A): the cells hold executable stubs of the shared stub page, equal exactly where EmuTOS's cells are equal; `Bconin` dispatches through the cell, so a patched slot redirects the device for the patching process (`docs/api/bios/_bcon-vec-contract.md` sections 9.1, 9.4; `docs/DEVIATIONS.md`). Stub addresses cannot equal EmuTOS ROM addresses. |
+| `0x55E` | `_bcostat_vec` | 8L | `bios/chardev.c:73`, `bios/serport.c:998-1001,1114-1117`; called `bios/bios.c:1161` | `tos-api/src/bios/bconvec.rs:369@write_cells` (called `tos-api/src/bdos/process/loader.rs:1306@write_cells`): eight stub addresses per table | **served** | Served since BIOS22 (decisions Q1 A, Q4 A): the cells hold executable stubs of the shared stub page, equal exactly where EmuTOS's cells are equal; `Bcostat` dispatches through the cell, so a patched slot redirects the device for the patching process (`docs/api/bios/_bcon-vec-contract.md` sections 9.1, 9.4; `docs/DEVIATIONS.md`). Stub addresses cannot equal EmuTOS ROM addresses. |
+| `0x57E` | `_bconout_vec` | 8L | `bios/chardev.c:75`, `bios/serport.c:998-1001,1114-1117`; called `bios/bios.c:1009` | `tos-api/src/bios/bconvec.rs:369@write_cells` (called `tos-api/src/bdos/process/loader.rs:1306@write_cells`): eight stub addresses per table | **served** | Served since BIOS22 (decisions Q1 A, Q4 A): the cells hold executable stubs of the shared stub page, equal exactly where EmuTOS's cells are equal; `Bconout` dispatches through the cell, so a patched slot redirects the device for the patching process (`docs/api/bios/_bcon-vec-contract.md` sections 9.1, 9.4; `docs/DEVIATIONS.md`). Stub addresses cannot equal EmuTOS ROM addresses. |
 | `0x59E` | `_longframe` | W(L) | `bios/processor.S:261`; read `bios/vectors.S:253,1305,1348`, `bios/bios.c:183` | none (0 = 68000) | **hardware** | m68k stack-frame format; no m68k CPU. Read by EmuTOS own trampolines only. |
 | `0x5A0` | `_p_cookies` | L | `util/cookie.c:31`; read `util/cookie.c:37,68` | `tos-api/src/bdos/process/loader.rs:1276@COOKIE_JAR_VA`; jar `tos-api/src/bdos/process/loader.rs:1347@write_cookie_jar` | **served** | Static pointer to the per-process jar mirror (ADR-012; `docs/api/bios/_cookie-jar.md`). Read by apitest, TeraDesk. Oracle read: `bios-core-r1` case 60. |
 | `0x5A4` | `_ramtop` | L | `bios/memory2.c:109,119,121`, `bios/memory.S:598` | `tos-api/src/bdos/process/loader.rs:1294@ttram_end` | **served** | Static. Oracle read: case 61. |
@@ -185,8 +185,8 @@ from the older table.
 
 ## 5. The "missing" variables: who reads them
 
-17 rows at BIOS19; since TASK/BIOS20 only `_pun_ptr` and the four `bcon*_vec` tables
-are still "missing" (the others are served, table above). "EmuTOS reader" is read from the source (cites above); "program" is
+17 rows at BIOS19; since TASK/BIOS20 and TASK/BIOS22 only `_pun_ptr`
+is still "missing" (the others are served, table above; the four `bcon*_vec` rows below are history of BIOS19). "EmuTOS reader" is read from the source (cites above); "program" is
 the survey of section 7 (none found means none of the searched trees names it).
 
 | Variable | EmuTOS code that reads it | Program in the searched trees | Weight (inferred) |
@@ -223,10 +223,15 @@ the survey of section 7 (none found means none of the searched trees names it).
      stores `vb_draw` there.
    * `dumpflg` is also written by the VBL after a dump (`bios/vectors.S:472`)
      and incremented by the Help key (`bios/ikbd.c:596`).
+   **Resolved (SPEC08, 2026-12-17):** `_boot-init.md` section 7 is replaced by a pointer to this
+   file and the file is translated; the eight corrections above stand as the record.
 2. **ADR-031 rule 1 ("never silent") has a gap:** the four `bcon*_vec` tables
    (32 longs) are hooks EmuTOS calls through (`bios/bios.c:932,976,1009,1161`)
    and `PAGE0_HOOKS` (`tos-api/src/bdos/process/hooks.rs:283@PAGE0_HOOKS`) does
    not watch them; the ADR-031 table does not list them either.
+   **Since BIOS22** the tables are served and dispatch through the cells; the AES/VDI callers
+   (class K) still do not call a patched slot: parked as BIOS24 with a warning and a DEVIATIONS row.
+   The ADR-031 rule 1 gap is reported to the lead as a proposal in SPEC08 (ADR not edited).
 3. **ADR-031 stub asymmetry** (resolved by TASK/BIOS20: the three hold the stub): `prt_stat`/`prt_vec` hold the `ret` stub like
    EmuTOS `just_rts`; `dump_vec` (`bios/chardev.c:84`) and `aux_stat`/`aux_vec`
    (`bios/chardev.c:78-79`) hold 0 although EmuTOS boots them with
@@ -236,19 +241,23 @@ the survey of section 7 (none found means none of the searched trees names it).
    `_longframe` 0, `_vbclock`/`_frclock` 0, `_v_bas_ad` 0. The first three, the
    shifter copy and `_longframe` are "hardware"; the rest "missing" (served since
    TASK/BIOS20).
+   Rows for the five "hardware" ones are in `docs/DEVIATIONS.md` since SPEC08.
 5. **`_hz_200` is per process and live only while the process runs** (writer
    4 above): a process that is switched out and back sees its old value until
    the next 200 Hz tick; `_drvbits` and `_bootdev` are snapshots of load time.
-6. **COMPATIBILITY.md** (read, not edited). The sentence at `:2150-2152`
+6. **COMPATIBILITY.md** (read, not edited). The sentence at `:2217-2219` (at BIOS19: `:2150-2152`)
    ("NewTOS keeps them **compatible in value and semantics**") holds for the 37
    served rows only. The ticket names `:1880-1907`; that text now stands at
-   `:2148-2165`. Proposed wording, to be added after that paragraph:
+   `:2214`. Proposed wording, to be added after that paragraph:
 
    > Which variables are served, which are absent by decision and which are
    > not provided yet is the per-variable table in
    > `docs/api/bios/_sysvars-contract.md` (84 assignments of `tosvars.ld`:
    > served 37, hardware/ADR 25, free 3, not provided 17, not variables 2). A
    > program reading a variable of the last group sees 0.
+   **Landed (SPEC08)** in the wording the owner approved, without the counts: "Which variables are served,
+   which are absent by decision and which are not provided yet is the per-variable table in this file.
+   A program reading a variable that is not provided sees 0."
 
 ## 7. Program survey (who reads which variable)
 
@@ -347,10 +356,8 @@ It is a code ticket, not built here.
   is about vectors, not the dump area).
 - `tools/make-sd-image.sh` was not read past `:635`, so the "gap is empty" claim
   covers the listed executables only.
-- `docs/api/bios/_boot-init.md` section 7c carries the errors of 6.1; I did not
-  edit it (German file: a touch asks for the translation, owner rule 2026-11-10).
-  The lead decides: translate-and-correct, or replace section 7 by a pointer to
-  this file.
+- `docs/api/bios/_boot-init.md` section 7c carried the errors of 6.1: replaced by a pointer in SPEC08.
+- The `docs/COMPATIBILITY.md` line cites of the reason column were re-pointed to the current lines in SPEC08 (`:1662`->`:1698`, `:1935`->`:1971`, `:1410`->`:1411`, `:2148`->`:2214`).
 - Out of scope: `tos-api/src/xbios/mod.rs:154@Supexec` comment lists `Supexec 0x26`
   among catch-all slots while `docs/api/xbios/26-supexec.md` and
   `docs/api/_super-state.md` describe it as served; `tosdump/cases/bios-r1.tsv`

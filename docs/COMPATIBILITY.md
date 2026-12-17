@@ -2233,10 +2233,8 @@ kind of caller:
   addresses too: the emulator maps the low-memory region, so direct pokes work.
 
 Which variables are served, which are absent by decision and which are not
-provided yet is the per-variable table in `docs/api/bios/_sysvars-contract.md`
-(84 assignments of `tosvars.ld`: served 51, hardware/ADR 23, free 3, not
-provided 5, not variables 2); a program reading a variable of the "not provided"
-group sees 0. Where a served cell still differs from EmuTOS (owner decisions of
+provided yet is the per-variable table in `docs/api/bios/_sysvars-contract.md`.
+A program reading a variable that is not provided sees 0. Where a served cell still differs from EmuTOS (owner decisions of
 2026-11-20, TASK/BIOS20, spec `docs/api/bios/_sysvars-counters-contract.md`
 sections 5-13; the triggers are rows of `docs/DEVIATIONS.md`):
 

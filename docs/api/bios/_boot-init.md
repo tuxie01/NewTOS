@@ -1,74 +1,77 @@
 # BIOS Boot-Time Initialisation — Low-Memory Sysvars, OSHEADER, Cookie-Jar
 
-> Researcher, 2026-07-23. Ausgelöst durch
-> `docs/analysis/sysvar-osheader-lowmem-gap.md` (TeraDesk crasht bei
-> direktem `_sysbase`/OSHEADER-Zugriff) und
-> `docs/analysis/bios-audit/00-PLAN.md` BB1. Track A (EmuTOS-Quelle),
-> Ziel-Profil Falcon030/TOS4 `make 512` (Standard-Voll-Build, kein
-> `TARGET_192`/`TARGET_256`/`MACHINE_*`, siehe
+> Researcher, 2026-07-23. Triggered by
+> `docs/analysis/sysvar-osheader-lowmem-gap.md` (TeraDesk crashes on a
+> direct `_sysbase`/OSHEADER access) and
+> `docs/analysis/bios-audit/00-PLAN.md` BB1. Track A (EmuTOS source),
+> target profile Falcon030/TOS4 `make 512` (standard full build, no
+> `TARGET_192`/`TARGET_256`/`MACHINE_*`, see
 > `docs/analysis/aes-audit/emutos-config-profile.md`).
 >
-> **Scope:** die **Boot-Zeit-Befüllung** der Low-Memory-Systemvariablen
-> `$400`–`$5FF` (mit Kontext bis `$800`, dem dokumentierten Ende des
-> Sysvar-Bereichs), der OSHEADER-Struktur (`_sysbase`@`$4F2`) und des
-> Cookie-Jars (`$5A0`). Dies ist ein **Init-Dokument** (wer setzt was,
-> wann, im Boot-Ablauf) — die Trap-13-Dispatcher-Funktionen, die diese
-> Variablen zur Laufzeit lesen/schreiben, sind einzeln in
-> `docs/api/bios/00-getmpb.md` … `0b-kbshift.md` dokumentiert; die
-> Adress-Tabelle "was ein Programm beobachten kann" lebt in
-> `docs/api/bios/_state.md` §1 (dieses Dokument ergänzt sie um die
-> **vollständige** `tosvars.ld`-Deckung + den zeitlichen Ablauf).
+> Translated to English and section 7 replaced by a pointer in SPEC08
+> (2026-12-17); sections 1-6 and 8 are otherwise as written on 2026-07-23.
 >
-> **NICHT im Scope:** das Speichermodell/ST-RAM-vs-TT-RAM-Sizing selbst
-> (BB2, `docs/analysis/emutos-memory-model.md`) — hier wird nur
-> dokumentiert, *dass* und *wann* `memvalid`/`memval2`/`memval3`/
-> `phystop`/`membot`/`memtop` gesetzt werden, nicht *wie* EmuTOS die
-> ST/TT-MMU-Bank-Größe per Bus-Error-Sondierung ermittelt
-> (`bios/memory.S`, reine Atari-Hardware-Sondierung, für NewTOS/RPi4
-> ohnehin nicht 1:1 nachbaubar).
+> **Scope:** the **boot-time filling** of the low-memory system variables
+> `$400`–`$5FF` (with context up to `$800`, the documented end of the
+> sysvar area), of the OSHEADER structure (`_sysbase`@`$4F2`) and of the
+> cookie jar (`$5A0`). This is an **init document** (who sets what,
+> when, in the boot sequence) — the trap 13 dispatcher functions that read/write
+> these variables at run time are documented one by one in
+> `docs/api/bios/00-getmpb.md` … `0b-kbshift.md`; the address table "what a
+> program can observe" lives in
+> `docs/api/bios/_state.md` §1 (this document adds to it the
+> **complete** `tosvars.ld` coverage + the timing).
+>
+> **NOT in scope:** the memory model / ST-RAM-vs-TT-RAM sizing itself
+> (BB2, `docs/analysis/emutos-memory-model.md`) — this document only
+> records *that* and *when* `memvalid`/`memval2`/`memval3`/
+> `phystop`/`membot`/`memtop` are set, not *how* EmuTOS finds the
+> ST/TT MMU bank size by bus-error probing
+> (`bios/memory.S`, pure Atari hardware probing, not reproducible 1:1 on
+> NewTOS/RPi4 anyway).
 
-## EmuTOS-Referenzen (Primärquellen dieses Dokuments)
+## EmuTOS references (primary sources of this document)
 
-- `references/emutos/tosvars.ld` — **die** Adress-Autorität für jede
-  Low-Memory-Variable (vollständig gelesen, Zeilen 22–135).
-- `references/emutos/include/tosvars.h` — welche Sysvars einen echten
-  C-`extern`-Zugriff haben (Rest sind reine Linker-Reservierungen).
-- `references/emutos/bios/startup.S:1-135` — OSHEADER-Assemblerdefinition
-  (`_os_header`), früher Boot-Ablauf bis `jmp _biosmain`.
+- `references/emutos/tosvars.ld` — **the** address authority for every
+  low-memory variable (read completely, lines 22–135).
+- `references/emutos/include/tosvars.h` — which sysvars have a real
+  C `extern` access (the rest are pure linker reservations).
+- `references/emutos/bios/startup.S:1-135` — assembler definition of the OSHEADER
+  (`_os_header`), early boot sequence up to `jmp _biosmain`.
 - `references/emutos/bios/memory.S:100-260,560-610` — `memchk`/`memconf`:
-  Cold- vs. Warmboot-Unterscheidung, Sysvar-Bereich-Clear, `memvalid`/
-  `memval2`/`memval3`/`memctrl`/`phystop` Setzen.
+  cold vs. warm boot distinction, sysvar-area clear, setting of `memvalid`/
+  `memval2`/`memval3`/`memctrl`/`phystop`.
 - `references/emutos/bios/bios.c:118-580,781-878` — `vecs_init`,
-  `bios_init`, `biosmain` (voller Boot-Ablauf in C).
+  `bios_init`, `biosmain` (the full boot sequence in C).
 - `references/emutos/bios/biosmem.c:51-83` — `bmem_init` (`membot`/
   `memtop`/`end_os`).
-- `references/emutos/bios/blkdev.c:60-110` — `blkdev_init` (`hdv_*`-Vektoren,
+- `references/emutos/bios/blkdev.c:60-110` — `blkdev_init` (`hdv_*` vectors,
   `dskbufp`, `pun_ptr`).
 - `references/emutos/util/cookie.c`, `references/emutos/bios/machine.c:665`
-  (`fill_cookie_jar`) — Cookie-Jar-Boot-Sequenz (Details in
+  (`fill_cookie_jar`) — cookie jar boot sequence (details in
   `docs/api/bios/_cookie-jar.md`).
 - `references/emutos/bdos/bdosmain.c:339`, `references/emutos/bdos/proc.c:575,609`
-  — `run` (Ziel von `os_run`), GEMDOS-seitig, nicht BIOS.
-- `references/emutos/bios/panicasm.S:115` — einziger Ort, der `resvalid`
-  aktiv **löscht** (Panic-Handler).
+  — `run` (target of `os_run`), GEMDOS side, not BIOS.
+- `references/emutos/bios/panicasm.S:115` — the only place that actively
+  **clears** `resvalid` (panic handler).
 
 ---
 
-## 1. Der Boot-Ablauf (zeitliche Reihenfolge, file:line)
+## 1. The boot sequence (in time order, file:line)
 
 ```
 startup.S _realmain
-  → memory.S: memchk/memconf   (RAM-Größe ermitteln; Cold- vs. Warmboot, s. §2)
+  → memory.S: memchk/memconf   (find the RAM size; cold vs. warm boot, see §2)
   → startup.S: jmp _biosmain
 bios.c biosmain()
   → bios_init()
-      → vecs_init()                         (bios.c:118)   Exception-Vektoren
+      → vecs_init()                         (bios.c:118)   exception vectors
       → processor_init(), machine_detect(), machine_init()
       → bmem_init()                         (biosmem.c:51) membot/memtop/end_os
-      → cookie_init()                       (util/cookie.c) $5A0-Jar anlegen
-      → fill_cookie_jar()                   (machine.c:665) Jar befüllen
+      → cookie_init()                       (util/cookie.c) create the $5A0 jar
+      → fill_cookie_jar()                   (machine.c:665) fill the jar
       → screen_init_mode(), linea_init(), screen_init_address(), vt52_init()
-      → "misc. variables" Block             (bios.c:356-373) s. §3 unten
+      → "misc. variables" block             (bios.c:356-373) see §3 below
       → init_system_timer()
       → chardev_init()                      (chardev.c)    bcon*_vec[8] + CHARDEV_AVAILABLE
       → init_serport(), kbd_init(), midi_init(), init_acia_vecs()
@@ -76,77 +79,76 @@ bios.c biosmain()
       → parport_init(), clock_init()
       → exec_os = os_header.os_magic->gm_init   (bios.c:534)
       → osinit_before_xmaddalt() / altram_init() / osinit_after_xmaddalt()
-          (GEMDOS-Init — setzt u.a. `run = &initial_basepage;`, bdosmain.c:339)
+          (GEMDOS init — sets among others `run = &initial_basepage;`, bdosmain.c:339)
       → swv_vec = os_header.reseth; vblsem = 1  (bios.c:552-553)
       → disk_try_dmaboot()
-  → Drvmap()                                (bios.c:791)   einmaliger Aufruf (Steem-Kompatibilität)
-  → bootdev = … (FIRST_BOOT-abhängig)        (bios.c:798-799)
-  → initinfo() / kbshift(-1)                 (bios.c:809-812) Willkommensschirm bzw. Shift-Sondierung
+  → Drvmap()                                (bios.c:791)   single call (Steem compatibility)
+  → bootdev = … (FIRST_BOOT dependent)       (bios.c:798-799)
+  → initinfo() / kbshift(-1)                 (bios.c:809-812) welcome screen / Shift probe
   → blkdev_boot()                            (bios.c:825)
   → Dsetdrv(bootdev); init_default_environment()
-  → autoexec()                               (bios.c:846)   AUTO-Ordner
-  → Pexec(...) COMMAND.PRG oder exec_os      (bios.c:850-865) — hier wird `run`
-      (und damit `*os_header.os_run`) auf die erste Shell/AES-PD gesetzt
+  → autoexec()                               (bios.c:846)   AUTO folder
+  → Pexec(...) COMMAND.PRG or exec_os        (bios.c:850-865) — here `run`
+      (and with it `*os_header.os_run`) is set to the first shell/AES PD
 ```
 
-Wichtig für den Gap: **jede** BIOS-C-Ebene-Initialisierung läuft, bevor
-irgendein Anwendungsprogramm (Shell, AES, AUTO-Ordner-Programm) startet.
-Ein natives EL0-Programm, das `_sysbase`/OSHEADER/Cookie-Jar liest, sieht
-also — wenn NewTOS diese Ebene nachbildet — einen bereits vollständig
-initialisierten Zustand; es gibt keinen Lauf-Zeit-Punkt, an dem eine App
-läuft, während diese Init-Kette noch offen ist.
+Important for the gap: **every** BIOS C-level initialisation runs before
+any application program (shell, AES, AUTO-folder program) starts.
+A native EL0 program that reads `_sysbase`/OSHEADER/cookie jar therefore
+sees — if NewTOS reproduces this level — an already completely
+initialised state; there is no run-time point at which an app
+runs while this init chain is still open.
 
 ---
 
-## 2. Cold-Boot vs. Warm-Boot: der Sysvar-Bereich wird nur bedingt gelöscht
+## 2. Cold boot vs. warm boot: the sysvar area is cleared only conditionally
 
-**Zentraler, für den Gap sehr relevanter Befund** (`bios/memory.S:117-142,
+**Central finding, very relevant for the gap** (`bios/memory.S:117-142,
 560-610`):
 
-- `memchk` (memory.S:117) prüft **vor** jeder anderen Sysvar-Initialisierung
-  drei Magic-Werte an ihren festen Adressen:
+- `memchk` (memory.S:117) checks **before** any other sysvar initialisation
+  three magic values at their fixed addresses:
   `memvalid`(`$420`)`==0x752019f3`, `memval2`(`$43a`)`==0x237698aa`,
   `memval3`(`$51a`)`==0x5555aaaa` (memory.S:125-140).
-- **Alle drei gültig** (Warmboot / Reset mit bereits konfiguriertem RAM):
-  → `memctrl`/`phystop`/(bei `CONF_WITH_TTRAM`) `ramvalid`/`ramtop` werden aus
-  den bestehenden Sysvar-Werten **übernommen** (memory.S:146-152), der
-  gesamte übrige Sysvar-Bereich (`$400`–`$800`) bleibt **unangetastet** —
-  er wird **nicht** gelöscht. Programme, die vor dem Reset z. B.
-  `resvalid`/`resvector` gesetzt hatten, sehen diese Werte nach dem Reset
-  unverändert (das ist der ganze Sinn des `resvalid`/`resvector`-
-  Mechanismus, s. §5).
-- **Mindestens einer ungültig** (Cold-Boot / erster Boot / RAM-Config
-  geändert): `memconf` (memory.S:201ff.) ermittelt die RAM-Größe per
-  Bus-Error-Sondierung (reine Atari/ST-MMU-Hardware, für RPi4 ohne
-  Äquivalent), dann (memory.S:566-587):
-  1. `bzero($400 .. sysvars_end)` — **der komplette dokumentierte
-     Sysvar-Bereich wird auf 0 gesetzt** (`sysvars_start=0x400`,
-     `sysvars_end` = Ende des `tosvars.ld`-Blocks = `$800`,
-     `emutos.ld:78`). Der **Crash-Dump-Bereich** `$380`–`$3FF`
-     (`proc_lives` etc.) liegt **außerhalb** dieses Clears — er dient
-     bewusst dazu, einen Crash über einen Reset hinweg zu überleben.
-  2. `memctrl`(`$424`)/`phystop`(`$42e`) aus den soeben ermittelten
-     Werten geschrieben.
+- **All three valid** (warm boot / reset with RAM already configured):
+  → `memctrl`/`phystop`/(with `CONF_WITH_TTRAM`) `ramvalid`/`ramtop` are **taken over**
+  from the existing sysvar values (memory.S:146-152), the
+  whole rest of the sysvar area (`$400`–`$800`) stays **untouched** —
+  it is **not** cleared. Programs that had set e.g.
+  `resvalid`/`resvector` before the reset see these values after the reset
+  unchanged (that is the whole point of the `resvalid`/`resvector`
+  mechanism, see §5).
+- **At least one invalid** (cold boot / first boot / RAM config
+  changed): `memconf` (memory.S:201ff.) finds the RAM size by
+  bus-error probing (pure Atari/ST MMU hardware, no equivalent on the RPi4), then (memory.S:566-587):
+  1. `bzero($400 .. sysvars_end)` — **the complete documented
+     sysvar area is set to 0** (`sysvars_start=0x400`,
+     `sysvars_end` = end of the `tosvars.ld` block = `$800`,
+     `emutos.ld:78`). The **crash dump area** `$380`–`$3FF`
+     (`proc_lives` etc.) lies **outside** this clear — it is deliberately
+     meant to survive a crash across a reset.
+  2. `memctrl`(`$424`)/`phystop`(`$42e`) written from the values
+     just found.
   3. `memvalid`(`$420`)=`0x752019f3`, `memval2`(`$43a`)=`0x237698aa`,
-     `memval3`(`$51a`)=`0x5555aaaa` gesetzt — das validiert die Konfiguration
-     **für den nächsten (Warm-)Boot**.
-  4. Bei `CONF_WITH_TTRAM`: `ramtop`(`$5a4`)/`ramvalid`(`$5a8`) aus dem
-     *vor* dem Clear geretteten Zustand wiederhergestellt (memory.S:598-599).
+     `memval3`(`$51a`)=`0x5555aaaa` set — this validates the configuration
+     **for the next (warm) boot**.
+  4. With `CONF_WITH_TTRAM`: `ramtop`(`$5a4`)/`ramvalid`(`$5a8`) restored from the
+     state saved *before* the clear (memory.S:598-599).
 
-**Konsequenz für die Spec:** "Init-Wert" für die meisten `$400`-`$7FF`-
-Sysvars ist **0 auf Cold-Boot**, gefolgt von der C-seitigen Befüllung in
-§1 (die einzelnen Werte werden erst im Lauf von `bios_init()`/`biosmain()`
-gesetzt, in der Reihenfolge oben). Auf Warm-Boot ist der Init-Wert
-**"was vorher da war"** — das ist die Eigenschaft, auf der der klassische
-TOS-"resident code across reset"-Mechanismus beruht (§5).
+**Consequence for the spec:** the "init value" of most `$400`-`$7FF`
+sysvars is **0 on cold boot**, followed by the C-side filling in
+§1 (the individual values are set only in the course of `bios_init()`/`biosmain()`,
+in the order above). On warm boot the init value is
+**"what was there before"** — the property on which the classic
+TOS "resident code across reset" mechanism rests (§5).
 
 ---
 
-## 3. Der "misc. variables"-Block (`bios/bios.c:356-373`) — die zentrale Sysvar-Sammelstelle
+## 3. The "misc. variables" block (`bios/bios.c:356-373`) — the central sysvar collection point
 
-Ein einziger Codeblock in `bios_init()`, **nach** `cookie_init()`/
-`fill_cookie_jar()`/Screen-Init und **vor** `chardev_init()`, setzt mehrere
-der für Apps sichtbaren Sysvars auf einmal:
+A single code block in `bios_init()`, **after** `cookie_init()`/
+`fill_cookie_jar()`/screen init and **before** `chardev_init()`, sets several
+of the app-visible sysvars at once:
 
 ```c
 dumpflg = -1;
@@ -155,328 +157,233 @@ savptr = (LONG) trap_save_area;             /* $4a2 */
 etv_timer = (ETV_TIMER_T) just_rts;         /* $400 */
 etv_critic = default_etv_critic;            /* $404 */
 etv_term = just_rts;                        /* $408 */
-swv_vec = just_rts;                         /* $46e (später bei bios.c:552 überschrieben) */
+swv_vec = just_rts;                         /* $46e (overwritten later at bios.c:552) */
 nvbls = ARRAY_SIZE(vbl_list);               /* $454 */
 vblqueue = vbl_list;                        /* $456 */
 ```
 
-Das ist der Moment, an dem `_sysbase` (`$4f2`) erstmals einen gültigen
-Zeiger auf die OSHEADER-Struktur erhält (`bios/bios.c:358`) — **davor** ist
-`sysbase` auf Cold-Boot `0` (aus dem `bzero` in §2), auf Warm-Boot der
-alte Wert. `etv_critic` bekommt hier seinen **Default-Handler**
-(`default_etv_critic`, `bios/vectors.S:823-826`) — nicht `NULL` — noch
-bevor AES/Desktop überhaupt existiert; siehe `docs/api/bios/04-rwabs.md`
-für den vollständigen `etv_critic`-Pfad bei Disk-Fehlern.
+This is the moment at which `_sysbase` (`$4f2`) first gets a valid
+pointer to the OSHEADER structure (`bios/bios.c:358`) — **before** it
+`sysbase` is `0` on cold boot (from the `bzero` in §2), on warm boot the
+old value. `etv_critic` gets its **default handler** here
+(`default_etv_critic`, `bios/vectors.S:823-826`) — not `NULL` — before
+AES/desktop exist at all; see `docs/api/bios/04-rwabs.md`
+for the complete `etv_critic` path on disk errors.
 
 ---
 
-## 4. OSHEADER — Definition, Ort, Boot-Zeit-Werte
+## 4. OSHEADER — definition, location, boot-time values
 
-Vollständiges Feldlayout: `docs/api/structures/osheader.md` (validiert/
-korrigiert in dieser Pass, s. dortige Änderungen). Kurzfassung der
-**Boot-Zeit-Herkunft** jedes Feldes:
+Complete field layout: `docs/api/structures/osheader.md` (validated/
+corrected in this pass, see the changes there). Summary of the
+**boot-time origin** of each field:
 
-Die OSHEADER-Struktur ist **statische ROM/Text-Daten**, definiert direkt
-als erste Bytes des TEXT-Segments in `bios/startup.S:73-114`
-(Label `_os_header`) — sie wird nicht zur Laufzeit "gebaut", sondern liegt
-bereits beim Compile/Link fertig vor:
+The OSHEADER structure is **static ROM/text data**, defined directly
+as the first bytes of the TEXT segment in `bios/startup.S:73-114`
+(label `_os_header`) — it is not "built" at run time but is
+complete at compile/link time:
 
-| Feld (Offset) | Wert bei EmuTOS (Ziel-Profil `make 512`) | Quelle |
+| Field (offset) | Value on EmuTOS (target profile `make 512`) | Source |
 |---|---|---|
 | `os_entry` (0x00) | `bra.s _main` | `bios/startup.S:78-79` |
-| `os_version` (0x02) | `TOS_VERSION` = **`0x206`** im EmuTOS-Standardprofil (`include/config.h:1367-1372` — **kein** `TARGET_192`/`256`/`MACHINE_*`-Block setzt es um; `make 512`/`1024`/`prg` fallen alle auf diesen Default durch, siehe `docs/analysis/aes-audit/emutos-config-profile.md` Teil 1l/2). **Für NewTOS ist der Zielwert `0x0404` NICHT verifiziert**, s. Abschnitt „OFFEN" unten. | `bios/startup.S:80-81`, `include/config.h:1367-1372` |
+| `os_version` (0x02) | `TOS_VERSION` = **`0x206`** in the EmuTOS standard profile (`include/config.h:1367-1372` — **no** `TARGET_192`/`256`/`MACHINE_*` block changes it; `make 512`/`1024`/`prg` all fall through to this default, see `docs/analysis/aes-audit/emutos-config-profile.md` part 1l/2). **For NewTOS the target value `0x0404` is NOT verified**, see the section "OPEN" below. | `bios/startup.S:80-81`, `include/config.h:1367-1372` |
 | `reseth` (0x04) | `.dc.l _main` | `bios/startup.S:82-83` |
-| `os_beg` (0x08) | `.dc.l _os_header` (Selbstzeiger) | `bios/startup.S:88-89` |
+| `os_beg` (0x08) | `.dc.l _os_header` (self pointer) | `bios/startup.S:88-89` |
 | `os_end` (0x0C) | `.dc.l __endvdibss` | `bios/startup.S:90-91` |
-| `os_rsvl` (0x10) | `.dc.l _main` (per Kommentar "reserved") | `bios/startup.S:92-93` |
-| `os_magic` (0x14) | `.dc.l _ui_mupb` (Zeiger auf AES' `GEM_MUPB`) | `bios/startup.S:94-95` |
-| `os_date` (0x18) | `OS_DATE` (Build-Timestamp, BCD) | `bios/startup.S:96-97` |
-| `os_conf` (0x1C) | `OS_CONF_MULTILANG` oder `(OS_COUNTRY<<1)+OS_PAL`, je `CONF_MULTILANG` | `bios/startup.S:98-103` |
+| `os_rsvl` (0x10) | `.dc.l _main` (by comment "reserved") | `bios/startup.S:92-93` |
+| `os_magic` (0x14) | `.dc.l _ui_mupb` (pointer to AES' `GEM_MUPB`) | `bios/startup.S:94-95` |
+| `os_date` (0x18) | `OS_DATE` (build timestamp, BCD) | `bios/startup.S:96-97` |
+| `os_conf` (0x1C) | `OS_CONF_MULTILANG` or `(OS_COUNTRY<<1)+OS_PAL`, by `CONF_MULTILANG` | `bios/startup.S:98-103` |
 | `os_dosdate` (0x1E) | `OS_DOSDATE` | `bios/startup.S:104-105` |
-| `os_root` (0x20) | `.dc.l _root` (BDOS-Pool) | `bios/startup.S:106-107` |
+| `os_root` (0x20) | `.dc.l _root` (BDOS pool) | `bios/startup.S:106-107` |
 | `os_kbshift` (0x24) | `.dc.l _shifty` | `bios/startup.S:108-109` |
-| `os_run` (0x28) | `.dc.l _run` (Zeiger **auf** die GEMDOS-Variable `run`) | `bios/startup.S:110-111` |
+| `os_run` (0x28) | `.dc.l _run` (pointer **to** the GEMDOS variable `run`) | `bios/startup.S:110-111` |
 | `os_dummy` (0x2C) | `.ascii "ETOS"` = `0x45544F53` | `bios/startup.S:112-113` |
 
-**Die einzige zur Laufzeit geschriebene "Instanz"-Verbindung** ist
-`sysbase = &os_header;` (`bios/bios.c:358`, s. §3) — die Struktur selbst ändert
-sich nach dem Link nie; nur der `_run`-Inhalt (über `os_run`-Doppel-
-Indirektion) und `exec_os`/`swv_vec` (separate Sysvars, nicht Teil der
-OSHEADER) ändern sich zur Laufzeit.
+**The only "instance" link written at run time** is
+`sysbase = &os_header;` (`bios/bios.c:358`, see §3) — the structure itself
+never changes after the link; only the `_run` content (through the `os_run` double
+indirection) and `exec_os`/`swv_vec` (separate sysvars, not part of the
+OSHEADER) change at run time.
 
-### `_run` (Ziel von `os_run`) — GEMDOS, nicht BIOS
+### `_run` (target of `os_run`) — GEMDOS, not BIOS
 
-`os_run` zeigt auf die GEMDOS-Variable `run` (ein `PD **`-Ziel), die
-**außerhalb** der BIOS-Schicht lebt:
+`os_run` points to the GEMDOS variable `run` (a `PD **` target), which lives
+**outside** the BIOS layer:
 
-- `bdos/bdosmain.c:339` — `run = &initial_basepage;` (GEMDOS-Boot-Init,
-  läuft innerhalb `osinit_before_xmaddalt()`/`osinit_after_xmaddalt()`
-  aus §1).
-- `bdos/proc.c:575` — `run = (PD *)p;` bei jedem `Pexec`.
-- `bdos/proc.c:609` — `run = run->p_parent;` bei `Pterm`.
+- `bdos/bdosmain.c:339` — `run = &initial_basepage;` (GEMDOS boot init,
+  runs inside `osinit_before_xmaddalt()`/`osinit_after_xmaddalt()`
+  of §1).
+- `bdos/proc.c:575` — `run = (PD *)p;` on every `Pexec`.
+- `bdos/proc.c:609` — `run = run->p_parent;` on `Pterm`.
 
-Ein Programm, das `*(osheader->os_run)` liest, sieht also immer die
-**aktuell laufende** Basepage — für ein natives EL0-Programm wäre das
-(wenn NewTOS diese Kette nachbildet) die eigene PD, exakt wie unter
-klassischem TOS.
+A program that reads `*(osheader->os_run)` therefore always sees the
+**currently running** basepage — for a native EL0 program that would be
+(if NewTOS reproduces this chain) its own PD, exactly as under
+classic TOS.
 
-### OFFEN — `os_version`/`GEMDOS_VERSION`-Zielwert für NewTOS
+### OPEN — `os_version`/`GEMDOS_VERSION` target value for NewTOS
 
-Der 00-PLAN.md-Auftragstext dieser Phase nennt `os_version = 0x0404`
-(TOS 4.04/Falcon) als scheinbar feststehend. Das ist **nicht** durch
-EmuTOS-Quelle gedeckt (EmuTOS' eigener Default ist `0x206`, s. Tabelle
-oben) und laut der bereits vorhandenen Analyse
-`docs/analysis/aes-audit/emutos-config-profile.md` (Teil 2, "Entscheidung
-… GEMDOS_VERSION") **explizit als noch zu verifizieren markiert**:
-„Zu verifizieren, NICHT raten … der exakte Zahlenwert. Ein echter Atari
-Falcon030 mit TOS 4.0x meldet GEMDOS 0.30 → `Sversion()` byte-getauscht
-`0x3000` (plausibel, aber vor dem Setzen gegen Compendium/Profibuch bzw.
-reales TOS4 gegenprüfen)." Dieselbe Unsicherheit gilt für den
-`os_version`-Feldwert selbst (`0x0404`?). **Dieser Researcher übernimmt
-diese offene Markierung unverändert** — kein neuer Wert wird hier
-festgelegt; die Entscheidung braucht eine Cross-Referenz gegen
-Compendium/Profibuch oder eine reale TOS4-Maschine, nicht eine Vermutung.
+The 00-PLAN.md task text of this phase gives `os_version = 0x0404`
+(TOS 4.04/Falcon) as apparently fixed. That is **not** backed by the
+EmuTOS source (EmuTOS' own default is `0x206`, see the table
+above) and, per the existing analysis
+`docs/analysis/aes-audit/emutos-config-profile.md` (part 2, "decision
+… GEMDOS_VERSION"), **explicitly marked as still to be verified**:
+"To be verified, NOT guessed … the exact numeric value. A real
+Atari Falcon030 with TOS 4.0x reports GEMDOS 0.30 → `Sversion()` byte-swapped
+`0x3000` (plausible, but check against Compendium/Profibuch or
+real TOS4 before setting it)." The same uncertainty applies to the
+`os_version` field value itself (`0x0404`?). **This researcher takes over
+this open marking unchanged** — no new value is fixed here;
+the decision needs a cross-reference against
+Compendium/Profibuch or a real TOS4 machine, not a guess.
 
 ---
 
-## 5. `resvalid`/`resvector`/`memvalid`/`memval2` — der Warm-Reset-Mechanismus (TeraDesk-Beleg)
+## 5. `resvalid`/`resvector`/`memvalid`/`memval2` — the warm-reset mechanism (TeraDesk evidence)
 
-> Ergaenzung 2026-10-17 (RST01): `warm_reset`/`cold_reset`, Tastenkombination und
-> der OSHEADER-Einsprung `os_res1`/`reseth` -> `_main` stehen in
+> Addition 2026-10-17 (RST01): `warm_reset`/`cold_reset`, key combination and
+> the OSHEADER entry `os_res1`/`reseth` -> `_main` are in
 > `docs/api/bios/_reset-warm-cold.md`.
 
-Das Gap-Dokument listet `$420` (`memvalid`), `$43a` (`memval2`), `$426`
-(`resvalid`), `$42a` (`resvector`) als von TeraDesk bei **Shutdown/Reset**
-gelesen. Quellbefund, was diese vier tatsächlich tun:
+The gap document lists `$420` (`memvalid`), `$43a` (`memval2`), `$426`
+(`resvalid`), `$42a` (`resvector`) as read by TeraDesk at **shutdown/reset**.
+Source finding, what these four actually do:
 
-- **`memvalid`/`memval2`/`memval3`** (`$420`/`$43a`/`$51a`): reine
-  RAM-Konfigurations-Validitätsmarker für `memchk` (§2) — ein Programm,
-  das sie liest, prüft, ob die aktuelle RAM-Konfiguration nach einem
-  Reset wiederverwendet würde (Warmboot-Fast-Path) oder ob der nächste
-  Boot neu konfiguriert (`memconf`, inkl. **Sysvar-Bereich-Clear**).
-- **`resvalid`/`resvector`** (`$426`/`$42a`): der **Warm-Reset-Sprung**-
-  Mechanismus. `bios/startup.S:502-519` (`resetvec:`) prüft **vor jeder
-  anderen Boot-Initialisierung** (noch vor `memchk`!), ob
-  `resvalid == 0x31415926`; wenn ja, springt die CPU auf die Adresse in
-  `resvector`, **ohne** die normale Boot-Sequenz zu durchlaufen. Das ist
-  die dokumentierte TOS-Konvention "residenter Code überlebt einen
-  `Reset`-Opcode": ein Programm pokt `resvector` = eigene Adresse,
-  `resvalid` = `0x31415926`, ruft dann `Reset` (XBIOS oder direkt die
-  CPU-Instruktion) auf — und landet nach dem Hardware-Reset direkt in
-  seinem eigenen Code, statt dass EmuTOS normal bootet.
-  - **EmuTOS selbst setzt `resvalid`/`resvector` nirgends** (kein Treffer
-    außer der Prüfung in `startup.S` und dem expliziten Löschen in
-    `bios/panicasm.S:115`, `clr.l resvalid.w` — der Panic-Handler
-    verhindert damit, dass ein hängender resident-Handler eine
-    Boot-Schleife erzeugt). Der Rückgabewert an eine App, die
-    `resvalid` *liest* (ohne vorher selbst geschrieben zu haben), ist
-    also **Cold-Boot: 0** (aus dem bzero, §2) **oder Warm-Boot: der
-    zuletzt geschriebene Wert** (typischerweise 0, außer ein Programm hat
-    ihn zuvor gesetzt und der eigene Reset-Handler ihn nicht wieder
-    gelöscht).
-  - **Für TeraDesk relevant:** ein Desktop-Ersatzprogramm, das eine
-    eigene "Maschine neu starten"-Funktion anbietet, poked typischerweise
-    genau dieses Paar (`resvector`+`resvalid`), um nach dem Reset direkt
-    wieder eigenen Code (oder EmuTOS selbst über `swv_vec`/`os_header.
-    reseth`, s. `bios/bios.c:552`) anzuspringen — daher der Zugriff "bei
-    Shutdown/Reset" statt beim Start.
+- **`memvalid`/`memval2`/`memval3`** (`$420`/`$43a`/`$51a`): pure
+  RAM-configuration validity markers for `memchk` (§2) — a program
+  that reads them checks whether the current RAM configuration would be reused after a
+  reset (warm-boot fast path) or whether the next
+  boot reconfigures (`memconf`, including the **sysvar-area clear**).
+- **`resvalid`/`resvector`** (`$426`/`$42a`): the **warm-reset jump**
+  mechanism. `bios/startup.S:502-519` (`resetvec:`) checks **before any
+  other boot initialisation** (even before `memchk`!) whether
+  `resvalid == 0x31415926`; if so, the CPU jumps to the address in
+  `resvector`, **without** going through the normal boot sequence. This is
+  the documented TOS convention "resident code survives a
+  `Reset` opcode": a program pokes `resvector` = its own address,
+  `resvalid` = `0x31415926`, then calls `Reset` (XBIOS or the
+  CPU instruction directly) — and after the hardware reset lands directly in
+  its own code, instead of EmuTOS booting normally.
+  - **EmuTOS itself never sets `resvalid`/`resvector`** (no hit
+    except the check in `startup.S` and the explicit clear in
+    `bios/panicasm.S:115`, `clr.l resvalid.w` — the panic handler
+    thereby prevents a hanging resident handler from causing a
+    boot loop). The value returned to an app that *reads*
+    `resvalid` (without having written it itself) is therefore
+    **cold boot: 0** (from the bzero, §2) **or warm boot: the
+    last written value** (typically 0, unless a program had
+    set it before and its own reset handler did not clear it again).
+  - **Relevant for TeraDesk:** a desktop replacement program that offers its
+    own "restart machine" function typically pokes exactly this pair
+    (`resvector`+`resvalid`) to jump straight back to its own code (or to EmuTOS itself via `swv_vec`/`os_header.
+    reseth`, see `bios/bios.c:552`) after the reset — hence the access "at
+    shutdown/reset" rather than at start.
 
-**Kein direkter Bezug zum aktuellen Boot-Crash** (der hängt an
-`_sysbase`/OSHEADER, §4) — dieser Abschnitt dokumentiert die vier
-Variablen für Vollständigkeit, weil sie explizit im Gap-Dokument als
-TeraDesk-Fundstellen genannt sind.
+**No direct relation to the current boot crash** (that hangs on
+`_sysbase`/OSHEADER, §4) — this section documents the four
+variables for completeness, because they are named explicitly in the gap document as
+TeraDesk hits.
 
 ---
 
-## 6. Cookie-Jar-Boot-Sequenz (Kurzfassung — Details in `_cookie-jar.md`)
+## 6. Cookie jar boot sequence (summary — details in `_cookie-jar.md`)
 
-Reihenfolge innerhalb `bios_init()` (§1): `cookie_init()` legt den
-20-Slot-Array an und veröffentlicht ihn über `p_cookies` (`$5a0`)
-(`util/cookie.c:26-35`); **danach** füllt `fill_cookie_jar()`
-(`bios/machine.c:665`) ihn mit den Hardware-Erkennungs-Cookies
-(`_CPU`/`_VDO`/`_FPU`/`_MCH`/`_SND`/`_FDC`/`_AKP`/…). Beide laufen **vor**
-`chardev_init()`, also lange bevor irgendein Programm startet. Der
-klassische Lesezugriff (`Supexec` + `*(COOKIE**)0x5a0` + linearer Scan
-bis `tag==0`) ist bereits vollständig in `docs/api/bios/_cookie-jar.md`
-dokumentiert (inkl. ADR-012-Entscheidung "kernel-owned, kein `$5A0`").
+Order inside `bios_init()` (§1): `cookie_init()` creates the
+20-slot array and publishes it through `p_cookies` (`$5a0`)
+(`util/cookie.c:26-35`); **afterwards** `fill_cookie_jar()`
+(`bios/machine.c:665`) fills it with the hardware-detection cookies
+(`_CPU`/`_VDO`/`_FPU`/`_MCH`/`_SND`/`_FDC`/`_AKP`/…). Both run **before**
+`chardev_init()`, long before any program starts. The
+classic read access (`Supexec` + `*(COOKIE**)0x5a0` + linear scan
+until `tag==0`) is already fully documented in `docs/api/bios/_cookie-jar.md`
+(including the ADR-012 decision "kernel-owned, no `$5A0`").
 
-**OFFEN — Konflikt mit dem Gap-Doc:** ADR-012 entschied den Jar als
-kernel-owned ohne `$5A0`-Adresse, mit `Ssystem`-Zugriff statt
-`Supexec`+Pointer-Scan. Das Gap-Dokument (`sysvar-osheader-lowmem-gap.md`
-Prüfauftrag Punkt 4) stellt genau diese Entscheidung infrage: "Braucht
-der direkte `$5A0`-Pfad + `Setexc(0x5A0/4,…)` trotzdem eine
-Low-Memory-Sichtbarkeit für geportete Apps?" — TeraDesk selbst nutzt
-exakt diesen Pfad (`sdk/apps/teradesk/library/utility/cookie.c:28,56`, per `_cookie-jar.md` bereits
-zitiert). Diese Researcher-Pass **entscheidet das nicht** (das ist
-Kern-Scope des BB1-Audits); siehe die entsprechende Korrekturnotiz in
+**OPEN — conflict with the gap doc:** ADR-012 decided the jar is
+kernel-owned without a `$5A0` address, with `Ssystem` access instead of
+`Supexec`+pointer scan. The gap document (`sysvar-osheader-lowmem-gap.md`
+review item 4) questions exactly this decision: "Does the direct `$5A0`
+path + `Setexc(0x5A0/4,…)` still need a
+low-memory visibility for ported apps?" — TeraDesk itself uses
+exactly this path (`sdk/apps/teradesk/library/utility/cookie.c:28,56`, already cited in
+`_cookie-jar.md`). This researcher pass **does not decide this** (it is
+core scope of the BB1 audit); see the corresponding correction note in
 `docs/api/bios/_cookie-jar.md`.
 
 ---
 
-## 7. Vollständige Sysvar-Tabelle `$380`–`$5B4` (aus `tosvars.ld`, vollständig gelesen)
+## 7. System variables `$380`–`$5B4`: see the contract table
 
-Jede Zeile zitiert `tosvars.ld` als Adress-Autorität. Spalte **"C-Backing"**:
-`ja` = hat einen `extern`-Eintrag in `include/tosvars.h` (also normalen
-C-Zugriff); `nur ASM` = wird nur direkt per `symbol.w`-Adressierung in
-`.S`-Dateien gelesen/geschrieben (kein `tosvars.h`-Eintrag); `keins
-gefunden` = im gesamten `references/emutos/`-Baum (außer der
-Linker-Reservierung selbst) keine Referenz gefunden — reine
-Adress-Reservierung ohne aktives EmuTOS-Verhalten. Spalte **"wer
-schreibt (Boot)"** zitiert den in dieser Pass verifizierten Schreiber;
-wo nicht tiefer verifiziert, ehrlich als solches markiert statt geraten.
+The per-variable table that stood here (the `tosvars.ld` coverage, sections
+7a-7c) is **replaced by a pointer**: the table of record is
+`docs/api/bios/_sysvars-contract.md` (84 assignments of `tosvars.ld`, each with
+the EmuTOS writer and reader, the NewTOS writer, the class and the reason; the
+counts live there). Owner decision 2026-11-19 (TASK/SPEC08.md): a pointer, not a
+corrected copy.
 
-### 7a. Crash-Dump-Bereich `$380`–`$3FF` (Kontext, außerhalb der Kernanfrage)
-
-| Adresse | Symbol | Bedeutung (`tosvars.ld`) | Hinweis |
-|---|---|---|---|
-| `0x380` | `proc_lives` | validiert Crash-Seite, falls `0x12345678` | überlebt Reset (nicht im §2-Clear) |
-| `0x384` | `proc_dregs` | gesicherte D0-D7 | dto. |
-| `0x3a4` | `proc_aregs` | gesicherte A0-A7 | dto. |
-| `0x3c4` | `proc_enum` | Vektornummer der Crash-Exception | dto. |
-| `0x3c8` | `proc_usp` | gesicherter User-SP | dto. |
-| `0x3cc` | `proc_stk` | 16 Words vom Exception-Stack | dto. |
-
-Alle sechs haben `tosvars.h`-C-Backing; Details liegen außerhalb des
-BIOS-Trap-13-Scopes (Crash-/Panic-Pfad, nicht dieser Auftrag).
-
-### 7b. GEM-Event-Vektoren `$400`–`$40F` (bereits in `_state.md` §1 dokumentiert)
-
-| Adresse | Symbol | `Setexc`-Nummer | Boot-Default | Quelle |
-|---|---|---|---|---|
-| `0x400` | `etv_timer` | `0x100` | `just_rts` (No-Op) | `bios/bios.c:360` |
-| `0x404` | `etv_critic` | `0x101` | `default_etv_critic` (gibt Fehlercode unverändert zurück) | `bios/bios.c:361`, `bios/vectors.S:823-826` |
-| `0x408` | `etv_term` | `0x102` | `just_rts` | `bios/bios.c:362` |
-| `0x40c` | `etv_xtra` | `0x103` | — (nie geschrieben, reine Reservierung) | `tosvars.ld:36` |
-
-### 7c. `$420`–`$5B4` (Kernbereich dieser Anfrage)
-
-| Adresse | Symbol | Typ | C-Backing | Bedeutung (`tosvars.ld`) | Boot-Init | Wer liest (verifiziert) |
-|---|---|---|---|---|---|---|
-| `0x420` | `memvalid` | LONG | ja | RAM-Konfig valide, wenn `0x752019f3` | §2 (Cold: gesetzt am Ende von `memconf`; Warm: unverändert geprüft) | `memchk` (memory.S:126,135) |
-| `0x424` | `memctrl` | BYTE | nur ASM | Kopie von `0xffff8001` (ST-MMU-Bank-Reg.) | §2 | `memchk`/`memconf` (memory.S:146,170,572) |
-| `0x426` | `resvalid` | LONG | nein (nur ASM) | validiert `resvector`, wenn `0x31415926` | **nie von EmuTOS gesetzt**; nur `panicasm.S:115` löscht es | `bios/startup.S:504-508` (§5) |
-| `0x42a` | `resvector` | LONG | nein (nur ASM) | Reset-Vektor (App-Konvention) | nie von EmuTOS gesetzt | `bios/startup.S:510-519` (§5) |
-| `0x42e` | `phystop` | LONG(Ptr) | ja | physisches Top des ST-RAM | §2 | `bmem_init` (`memtop=phystop`, biosmem.c:72) |
-| `0x432` | `membot` | LONG(Ptr) | ja | Start der TPA | `bmem_init`: `membot=end_os` (biosmem.c:67) | `Getmpb` (`00-getmpb.md`) |
-| `0x436` | `memtop` | LONG(Ptr) | ja | Ende der TPA | `bmem_init` (biosmem.c:72), dann laufend durch `balloc_stram` | `Getmpb` |
-| `0x43a` | `memval2` | LONG | ja | validiert memcntlr/memconf, wenn `0x237698aa` | §2 | `memchk` (memory.S:129,137) |
-| `0x43e` | `flock` | WORD | ja | ≠0 sperrt VBL-Floppy-Routine | zur Laufzeit (`clock_init`/ACSI/SCSI-Zugriff, `clock.c:168,187`) | Floppy-VBL-Routine |
-| `0x440` | `seekrate` | WORD | ja | Floppy-Seek-Rate | `floppy_init`: `DD_STEPRATE_3MS` (floppy.c:309) | `Floprate`-Familie (floppy.c:294) |
-| `0x442` | `timer_ms` | WORD | ja | ms zwischen Timer-Aufrufen | `mfp_init`: `= 20` (mfp.c:196) | Timer-Interna |
-| `0x444` | `fverify` | WORD | ja | ≠0: Floppy-Writes verifizieren | `floppy_init`: `= 0xff` (floppy.c:308) | Floppy-Write-Pfad (floppy.c:1200) |
-| `0x446` | `bootdev` | WORD | ja | Standard-Bootlaufwerk | `biosmain` (bios.c:798-799, §1) | `Dsetdrv`, `init_default_environment` |
-| `0x448` | `palmode` | WORD | **keins gefunden** | 0=NTSC, sonst PAL | reine Reservierung — kein aktiver Schreiber/Leser über die lokale `BOOL palmode`-Variable in `screen.c:607` hinaus (die ist ein **anderer**, lokaler C-Bezeichner, keine Sysvar-Referenz) | — |
-| `0x44a` | `defshiftmod` | WORD | ja | Standard-Videoauflösung | screen-Init | Screen-Interna |
-| `0x44c` | `sshiftmod` | WORD | ja | Kopie von `0xffff8260` (Shifter-Modus) | screen-Init (screen.c:556-580) | `vsetmode`/`Getrez` |
-| `0x44e` | `v_bas_ad` | LONG(Ptr) | ja | Bildschirm-Basisadresse | `screen_init_address` (screen.c:656) | `conout.c` (Zeichenausgabe) |
-| `0x452` | `vblsem` | WORD | ja | >0: VBL-Routine aktiv | `bios_init` Ende: `=1` (bios.c:553, §1) | VBL-Dispatcher |
-| `0x454` | `nvbls` | WORD | ja | Anzahl VBL-Slots | `bios_init`: `=ARRAY_SIZE(vbl_list)` (bios.c:366, §3) | VBL-Dispatcher |
-| `0x456` | `vblqueue` | LONG(Ptr) | ja | Zeiger auf VBL-Routinen-Array | `bios_init`: `=vbl_list` (bios.c:367, §3) | VBL-Dispatcher |
-| `0x45a` | `colorptr` | LONG(Ptr) | ja | zu ladende Palette | Screen/Videl (screen.c:1182) | VBL-Palette-Handler |
-| `0x45e` | `screenpt` | LONG(Ptr) | ja | Video-RAM für nächsten VBL | Screen-Umschaltung | VBL-Handler |
-| `0x462` | `vbclock` | LONG | **keins gefunden** | Anzahl ausgeführter VBL-Routinen | reine Reservierung, kein Treffer über `tosvars.h`/`tosvars.ld` hinaus | — |
-| `0x466` | `frclock` | LONG | ja | Anzahl verarbeiteter VBL-Routinen | VBL-Dispatcher | `Random` (XBIOS), Zeitmessung |
-| `0x46a` | `hdv_init` | LONG(Vec) | ja | Vektor Festplatten-Init | `blkdev_init`: `=flop_hdv_init` (blkdev.c:98) | nicht von EmuTOS selbst aufgerufen (Kompatibilitäts-Reservierung, `blkdev.c:97` Kommentar) |
-| `0x46e` | `swv_vec` | LONG(Vec) | ja | Auflösungswechsel-Vektor | `bios_init`: `=just_rts` (bios.c:363, §3), **überschrieben** am Ende von `bios_init`: `=os_header.reseth` (bios.c:552) | Monitor-Wechsel-ISR |
-| `0x472` | `hdv_bpb` | LONG(Vec) | ja | Get-BPB-Vektor | `blkdev_init`: `=blkdev_getbpb` (blkdev.c:101) | `Getbpb` (`07-getbpb.md`) |
-| `0x476` | `hdv_rw` | LONG(Vec) | ja | Read/Write-Vektor | `blkdev_init`: `=blkdev_rwabs` (blkdev.c:102) | `Rwabs` (`04-rwabs.md`) |
-| `0x47a` | `hdv_boot` | LONG(Vec) | ja | Festplatten-Boot-Vektor | boot-abhängig gesetzt | `blkdev_boot` (bios.c:825) |
-| `0x47e` | `hdv_mediach` | LONG(Vec) | ja | Media-Change-Vektor | `blkdev_init`: `=blkdev_mediach` (blkdev.c:103) | `Mediach` (`09-mediach.md`) |
-| `0x482` | `cmdload` | WORD | ja | ≠0: COMMAND.PRG statt ROM-Shell laden | Boot-Konfiguration (0 im Standardfall) | `biosmain` (bios.c:850, §1) |
-| `0x484` | `conterm` | BYTE | ja | Konsolen-Attribut-Bits (bit3 = Shift-Fold in `Bconin(2)`) | `= 7` (ikbd.c:1100) | `Bconin` (`02-bconin.md`) |
-| `0x486` | `trp14ret` | LONG | **keins gefunden** | Rückkehradresse Trap#14 (laut Kommentar "unused") | reine, explizit als unbenutzt dokumentierte Reservierung | — |
-| `0x48a` | `criticret` | LONG | **keins gefunden** | Rückkehradresse Critical-Error-Handler | reine Reservierung, kein aktiver Referenzpunkt gefunden | — |
-| `0x48e` | `themd` | MD (16 B) | ja | erster Memory-Descriptor-Block | `Getmpb` (biosmem.c:144-147) | `Getmpb` (`00-getmpb.md`) |
-| `0x49e` | `____md` | (16 B) | **keins gefunden** | Platz für weitere MDs (Reservierung) | nie beschrieben (EmuTOS nutzt nur `themd`) | — |
-| `0x4a2` | `savptr` | LONG(Ptr) | ja | BIOS-Register-Sicherungsbereich-SP | `bios_init`: `=trap_save_area` (bios.c:359, §3) | Trap-Trampolin (`_dispatcher.md`) |
-| `0x4a6` | `nflops` | WORD | ja | Anzahl erkannter Floppy-Laufwerke | `floppy_init` (floppy.c:319,386) | Floppy-Boot-Logik |
-| `0x4a8` | `con_state` | LONG(Vec) | ja | Zustand der Konsolen-Ausgabe-Zustandsmaschine (VT52) | `vt52_init()`: `=normal_ascii` (vt52.c:921,950) | `bconout2`-VT52-Parser (vt52.c:153-264) |
-| `0x4ac` | `save_row` | WORD | ja | temp. Zeilenposition (VT52-Escape-Y) | VT52-Parser | VT52-Parser |
-| `0x4ae` | `sav_context` | LONG(Ptr) | **keins gefunden** | Zeiger auf Sicherungsbereich für Exception-Verarbeitung | reine Reservierung, kein Treffer | — |
-| `0x4b2` | `bufl` | LONG[2] | ja | Zeiger auf GEMDOS-Puffer-Kontrollblöcke (FAT/Dir) | GEMDOS-Init (`bdos/fsbuf.c:67,71`) | GEMDOS-FAT-Cache (BDOS, außerhalb BIOS-Scope) |
-| `0x4ba` | `hz_200` | LONG (volatile) | ja | 200-Hz-Systemuhr-Zähler | `init_system_timer` | `Tickcal`-Umfeld (`06-tickcal.md`) |
-| `0x4be` | `the_env` | LONG(Ptr) | **keins gefunden** | Zeiger auf Standard-Environment-String | reine Reservierung, kein Treffer (EmuTOS nutzt stattdessen `default_env`, eine lokale Static in `bios/bios.c:80`, **nicht** diese Sysvar) | — |
-| `0x4c2` | `drvbits` | LONG | ja | Bit-Zuordnung physischer Laufwerke | Boot-Partitions-Scan (`blkdev_init`) | `Drvmap` (`0a-drvmap.md`) |
-| `0x4c6` | `dskbufp` | LONG(Ptr) | ja | Zeiger auf Disk-Puffer | `blkdev_init`: `=dskbuf` (blkdev.c:91) | `Getbpb`, `Rwabs`-Interna |
-| `0x4ca` | `autopath` | LONG(Ptr) | **keins gefunden** | Zeiger auf AUTO-Ausführungspfad | reine Reservierung, kein Treffer (`autoexec()` in `bios/bios.c:846` iteriert das AUTO-Verzeichnis direkt, nicht über diese Sysvar) | — |
-| `0x4ce` | `vbl_list` (8×LONG) | LONG[8] | ja (als `vbl_list[]`) | 8 VBL-Routinen-Zeiger | `bios_init`: alle `NULL` (bios.c:368-373, §3) | VBL-Dispatcher |
-| `0x4ee` | `dumpflg` | WORD | ja | Screen-Dump-Flag | `bios_init`: `=-1` (bios.c:357, §3) | `Scrdmp` (XBIOS, außerhalb Scope) |
-| `0x4f0` | `prtabt` | WORD | **keins gefunden** | Drucker-Abbruch-Flag | reine Reservierung, kein Treffer über `tosvars.h`/`.ld` hinaus | — |
-| `0x4f2` | `sysbase` | LONG(Ptr) | ja | Zeiger auf OSHEADER-Start | `bios_init`: `=&os_header` (bios.c:358, §3/§4) | **jedes** Programm, das `_sysbase` liest (TeraDesk-Crash-Ursache) |
-| `0x4f6` | `shell_p` | LONG(Ptr) | **keins gefunden** | Zeiger auf Shell | reine Reservierung, kein Treffer | — |
-| `0x4fa` | `end_os` | LONG(Ptr) | ja | Ende des OS (statisch) | `bmem_init`: `=_end_os_stram`, dann bei jedem `balloc_stram`-Bottom-Alloc aktualisiert (biosmem.c:66,125) | `Getmpb`-Umfeld |
-| `0x4fe` | `exec_os` | LONG(Ptr) | ja | Einstiegspunkt des OS (AES/Shell) | `bios_init`: `=os_header.os_magic->gm_init` (bios.c:534) | `biosmain` (bios.c:856-865, §1) |
-| `0x502` | `dump_vec` | LONG(Vec) | ja | Screen-Dump-Routine | `chardev_init`: `=just_rts` | `Scrdmp` (außerhalb Scope) |
-| `0x506` | `prt_stat` | LONG(Vec) | ja | Zeiger auf `prv_lsto` | `chardev_init`: `=just_rts` | Drucker-Status-Umleitung |
-| `0x50a` | `prt_vec` | LONG(Vec) | ja | Zeiger auf `prv_lst` | `chardev_init`: `=just_rts` | Drucker-Ausgabe-Umleitung |
-| `0x50e` | `aux_stat` | LONG(Vec) | ja | Zeiger auf `prv_auxo` | `chardev_init`: `=just_rts` | AUX-Status-Umleitung |
-| `0x512` | `aux_vec` | LONG(Vec) | ja | Zeiger auf `prv_aux` | `chardev_init`: `=just_rts` | AUX-Ausgabe-Umleitung |
-| `0x516` | `pun_ptr` | LONG(Ptr) | nein (kein `tosvars.h`-Eintrag, aber real referenziert) | falls AHDI: Zeiger auf `pun_info` | `blkdev_init`: `=&pun_info` (blkdev.c:161) | `Xhdi`/`ahdi_version` (xhdi.c:214) |
-| `0x51a` | `memval3` | LONG | ja | validiert Speicherkonfig, wenn `0x5555aaaa` (TOS≥1.2) | §2 | `memchk` (memory.S:132,139) |
-| `0x51e` | `bconstat_vec` (8×LONG) | LONG[8] | ja | Input-Status-Routinen | `chardev_init` (chardev.c) | `Bconstat` (`01-bconstat.md`) |
-| `0x53e` | `bconin_vec` (8×LONG) | LONG[8] | ja | Input-Routinen | `chardev_init` | `Bconin` (`02-bconin.md`) |
-| `0x55e` | `bcostat_vec` (8×LONG) | LONG[8] | ja | Output-Status-Routinen | `chardev_init` | `Bcostat` (`08-bcostat.md`) |
-| `0x57e` | `bconout_vec` (8×LONG) | LONG[8] | ja | Output-Routinen | `chardev_init` | `Bconout` (`03-bconout.md`) |
-| `0x59e` | `longframe` | LONG | ja | ≠0: nicht 68000, lange Stack-Frames | `processor_init` | Trap-Trampolin (`_dispatcher.md`) |
-| `0x5a0` | `p_cookies` | LONG(Ptr) | ja | Zeiger auf Cookie-Jar | `cookie_init` (§6) | Cookie-Jar-Scan (`_cookie-jar.md`) |
-| `0x5a4` | `ramtop` | LONG(Ptr) | ja | Top des TT-RAM, oder `NULL` | `memory2.c:detect_ttram` bzw. aus §2-Restore | Alt-RAM-Erkennung |
-| `0x5a8` | `ramvalid` | LONG | ja | `RAMVALID_MAGIC`, falls `ramtop` gültig | dto. | dto. |
-| `0x5ac` | `bell_hook` | LONG(Vec) | ja | Systemklingel-Routine | `snd_init`: `=do_bell` (sound.c:90) | `Bconout`-Klingel (`\a`-Zeichen) |
-| `0x5b0` | `kcl_hook` | LONG(Vec) | ja | Tastenklick-Routine | `snd_init`: `=do_keyclick` (sound.c:91) | Tastatur-ISR |
-
-**Vollständigkeits-Hinweis:** die als "keins gefunden" markierten Einträge
-(`palmode`, `vbclock`, `trp14ret`, `criticret`, `____md`, `sav_context`,
-`the_env`, `autopath`, `prtabt`, `shell_p`) sind ehrlich als **reine
-Adress-Reservierungen ohne aktives EmuTOS-Backing** dokumentiert — per
-Grep über den kompletten `references/emutos/`-Baum verifiziert (keine
-Fundstelle außer `tosvars.ld`/vereinzelt `tosvars.h`). Das ist ein
-legitimer Befund, kein offener Punkt: diese Adressen existieren nur, damit
-das klassische TOS-Sysvar-Layout kompatibel bleibt, falls ein Programm sie
-pokt/peekt — EmuTOS selbst tut nichts damit. Für NewTOS heißt das: ein
-1:1-Nachbau dieser Adressen kann sie als "immer 0 / nie gelesen" behandeln,
-**es sei denn** eine geportete App liest sie aktiv (dann ist der Wert `0`
-der korrekte Cold-Boot-Wert nachzubilden).
+Why the old section was dropped rather than corrected: it was wrong in eight
+places, listed in `docs/api/bios/_sysvars-contract.md` section 6 item 1
+(`vbclock` and `frclock` writers and readers, `hdv_boot`, `screenpt`,
+`defshiftmod`, `hz_200` writer, `vbl_list[0]`, `dumpflg` writers). Do not
+rebuild a table here; edit the contract file.
 
 ---
 
-## 8. Zusammenfassung für den nachfolgenden BB1-Auditor
+## 8. Summary for the following BB1 auditor
 
-1. **Zwei-Welten-Annahme widerlegt** (bereits im Gap-Doc festgestellt,
-   hier mit vollständigem Boot-Ablauf-Beleg bestätigt): jede der oben
-   dokumentierten Sysvars + die OSHEADER-Struktur existieren, bevor
-   irgendein Programm (nativ oder m68k) startet — es gibt keinen
-   architektonischen Grund, sie nur für den m68k-Emulator anzulegen.
-2. **`_sysbase`/OSHEADER ist der Blocker** — ohne eine reale,
-   kernel-befüllte OSHEADER-Instanz (Felder exakt wie §4) + eine
-   `sysbase`-Sysvar, die ein natives EL0-Programm dereferenzieren kann,
-   crasht jedes 1:1-portierte TOS-Programm, das den klassischen
-   Versions-Check macht (TeraDesk `sdk/apps/teradesk/main.c:56`, vermutlich auch QED).
-3. **`os_version`/`GEMDOS_VERSION`-Zielwert ist offen** (§4) — vor dem
-   Festlegen gegen Compendium/Profibuch/reales TOS4 verifizieren, nicht
-   den `00-PLAN.md`-Wert `0x0404` ungeprüft übernehmen.
-4. **Cookie-Jar-Zugriffsmechanismus ist ein ungelöster Konflikt**
-   (ADR-012 vs. Gap-Doc, §6) — braucht eine BB1-Entscheidung, kein
-   Researcher-Entscheid.
-5. **Die als "kein Backing" markierten Sysvars** (§7-Tabelle) sind für
-   den 1:1-Nachbau niedrige Priorität — sie werden von EmuTOS selbst nie
-   beschrieben/gelesen; nur relevant, falls eine konkrete geportete App
-   sie direkt anfasst (dann jeweils einzeln nachprüfen).
-6. **Layout-Frage aus dem Gap-Doc (Punkt 2, "wo liegt die Sysvar-Area in
-   der EL0-VA") ist eine NewTOS-Architekturfrage**, keine EmuTOS-Spec-
-   Frage — EmuTOS legt diese Adressen absolut in physischem Low-Memory
-   ab, was auf AArch64+MMU keine direkte Entsprechung hat. Das ist
-   Kernscope des BB1-Audits (Entwickler-Entscheidung), nicht dieser
-   Spec-Extraktion.
+1. **Two-worlds assumption refuted** (already established in the gap doc,
+   confirmed here with the full boot-sequence evidence): each of the sysvars
+   documented above + the OSHEADER structure exist before
+   any program (native or m68k) starts — there is no
+   architectural reason to create them only for the m68k emulator.
+2. **`_sysbase`/OSHEADER is the blocker** — without a real, kernel-filled
+   OSHEADER instance (fields exactly as §4) + a
+   `sysbase` sysvar that a native EL0 program can dereference,
+   every 1:1-ported TOS program that does the classic
+   version check crashes (TeraDesk `sdk/apps/teradesk/main.c:56`, probably QED too).
+3. **The `os_version`/`GEMDOS_VERSION` target value is open** (§4) — verify
+   against Compendium/Profibuch/real TOS4 before fixing it; do not
+   take over the `00-PLAN.md` value `0x0404` unchecked.
+4. **The cookie jar access mechanism is an unresolved conflict**
+   (ADR-012 vs. gap doc, §6) — needs a BB1 decision, not a
+   researcher decision.
+5. **The sysvars marked "no backing"** (in the contract table of §7, classes
+   there) are low priority for the 1:1 reproduction — EmuTOS itself never
+   writes/reads them; only relevant if a concrete ported app
+   touches them directly (then check each one individually).
+6. **The layout question from the gap doc (item 2, "where does the sysvar area lie in
+   the EL0 VA") is a NewTOS architecture question**, not an EmuTOS spec
+   question — EmuTOS places these addresses absolutely in physical low memory,
+   which has no direct counterpart on AArch64+MMU. That is core scope
+   of the BB1 audit (developer decision), not of this spec
+   extraction.
 
 ## Cross-references
 
-- `docs/analysis/sysvar-osheader-lowmem-gap.md` — Auslöser
-- `docs/analysis/bios-audit/00-PLAN.md` — Auftrag (BB1)
-- `docs/api/structures/osheader.md` — OSHEADER-Feldlayout (validiert)
-- `docs/api/bios/_cookie-jar.md` — Cookie-Jar-Datenmodell + Zugriffspfad
-- `docs/api/bios/_state.md` — Trap-Ebene "was ein Programm beobachten
-  kann" (kuratierte Teilmenge; dieses Dokument ist die vollständige
-  `tosvars.ld`-Deckung + der zeitliche Boot-Ablauf)
-- `docs/api/bios/04-rwabs.md` — `etv_critic`-Laufzeitpfad bei Disk-Fehlern
+- `docs/analysis/sysvar-osheader-lowmem-gap.md` — trigger
+- `docs/analysis/bios-audit/00-PLAN.md` — task (BB1)
+- `docs/api/structures/osheader.md` — OSHEADER field layout (validated)
+- `docs/api/bios/_cookie-jar.md` — cookie jar data model + access path
+- `docs/api/bios/_state.md` — trap-level "what a program can
+  observe" (curated subset; this document is the complete
+  `tosvars.ld` coverage + the boot timing)
+- `docs/api/bios/_sysvars-contract.md` — the per-variable contract table (section 7 here)
+- `docs/api/bios/04-rwabs.md` — `etv_critic` run-time path on disk errors
 - `docs/analysis/aes-audit/emutos-config-profile.md` — `TOS_VERSION`/
-  `GEMDOS_VERSION`-Default-Werte + das offene NewTOS-Zielwert-Problem
+  `GEMDOS_VERSION` default values + the open NewTOS target value problem
+
+## Open points
+
+- Sections 1-6 and 8 are as of 2026-07-23 (BB1) and not re-read in SPEC08; they
+  are a reading aid. Where they and `docs/api/bios/_sysvars-contract.md`
+  disagree, the contract file wins. Not checked in this run: the
+  `os_version` open point of section 4 (still open as written).
+- Section 8 item 5's phrase "no backing" refers to the old `C-Backing` column
+  that is gone with section 7; the class equivalent is "free" / "served with a
+  zero page" in the contract table (inferred).
+- Other documents cite lines or `§7c` of this file (`docs/analysis/memory-layout-and-reported-free-memory.md:348`,
+  `TASK/H04.md`, `docs/api/bios/_exception-crash.md:39` "§sysvars",
+  `sdk/libc/tests/sysvars-layout.c`, `tos-api/src/bdos/process/loader.rs` comments on
+  `populate_sysvars`): the table they cite is now the contract file. Dated or code
+  comments were not edited (out of scope: docs only).
