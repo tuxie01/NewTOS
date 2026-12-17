@@ -318,7 +318,7 @@ from `np = 16`, i.e. exactly the 16-plane flow.
 - **Where the dialog is:** menu *Options* > *Video options...* (`MVOPTS`, `sdk/apps/teradesk/main.c:1369`; overlay
   `sdk/overlays/teradesk/main.c:1393@MVOPTS`). Keyboard: **no default shortcut** — the defaults set ^O, ^I, ^F, ^P, ^A, ^Q,
   ^Del, ^S, ^W only (`sdk/apps/teradesk/main.c:877-885`), the generated `TERADESK.INF` sets no `vopt` key
-  (`tools/make-sd-image.sh:692@TERAINF`). If an application is registered as the "video" special app (`AT_VIDE`), the menu
+  (`tools/make-sd-image.sh:725@TERAINF`). If an application is registered as the "video" special app (`AT_VIDE`), the menu
   starts it instead of the dialog (`sdk/overlays/teradesk/main.c:1394@AT_VIDE`); the standard image registers none (not read further).
 - **Run:** standard image with the patched `DESKTOP.NAP` (build `sdk/apps/build-teradesk.sh` on this branch), QEMU
   raspi4b, `--bootargs vdiplanes=32`; open the dialog; then once at the default for comparison.
@@ -418,7 +418,7 @@ a direct edit, as the handover says.
 ### Tester handoff (part C)
 
 - **Build:** `sdk/apps/present/build-present.sh` on this branch writes `sdk/apps/present/build/PRESENT.NAP`; the standard
-  image takes it from there (`tools/make-sd-image.sh:92@PRESENT`) into `C:\Apps\PRESENT\` with the sample `SLIDES.TXT`
+  image takes it from there (`tools/make-sd-image.sh:113@PRESENT`) into `C:\Apps\PRESENT\` with the sample `SLIDES.TXT`
   and `TEST.PNG` (slides with text, bullets, a picture slide, a centred title slide).
 - **Run:** QEMU raspi4b (or virt) with the standard image, PRESENT started from the desktop or by `#Z` autorun, at the
   default boot and with `--bootargs vdiplanes=32`; step through every sample slide (Space / Right), then Esc.

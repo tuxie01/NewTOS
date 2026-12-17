@@ -62,10 +62,10 @@ Simplest: copy the whole repo folder from the Mac mini (rsync without
 | B10 | `xz` | `xz --version \| head -1` | XZ Utils 5.8.3 | unpacking the pinned `.tar.xz` sources |
 | B11 | `tar`, `shasum`, `md5`, `cmp`, `unzip`, `git` | `which tar shasum md5 cmp unzip git` | all found (macOS built-ins + git) | source pins, checksums |
 | B12 | QEMU | `qemu-system-aarch64 --version \| head -1` | QEMU 11.0.2 | `cargo xtask run`, tests |
-| B13 | macOS disk tools | `which hdiutil diskutil newfs_msdos dot_clean mdutil` | all found | `tools/make-sd-image.sh` (macOS only) |
+| B13 | mtools | `mformat --version \| head -1` | `mformat (GNU mtools) 4.0.49` | `tools/make-sd-image.sh`, `tools/mkcard.sh`, `tools/mktestdisk.sh` (FAT16 images without mounting; `brew install mtools`) |
 | B14 | m68k cross GCC (**optional**) | `/opt/cross-mint/bin/m68k-atari-mint-gcc --version \| head -1` | `m68k-atari-mint-gcc (MiNT 20230908) 7.5.0` | only `build-doom-m68k.sh`, `build-gemlib-m68k.sh` (Doom for a real Atari) |
 | B15 | Hatari (**optional**) | `which hatari` | found | TT/Falcon reference runs (`tools/hatari-qed.sh`) |
-| B16 | Homebrew (if used to install B10/B12/B17) | `brew --version` | any | installing missing tools |
+| B16 | Homebrew (if used to install B10/B12/B13/B17) | `brew --version` | any | installing missing tools |
 | B17 | LLVM `lld` + `llvm` (**optional** while B4/B5 exist) | `sdk/bin/newtos-cc --toolchain` | `linker … ld.lld`, `llvm-ar …` paths outside the Rust sysroot; on the reference host (no Homebrew llvm/lld) all point into the Rust sysroot | linking/archiving apps without Rust (TASK/SDK01 K); `brew install llvm lld` |
 
 ## C. Proof builds (run in this order; each must succeed)

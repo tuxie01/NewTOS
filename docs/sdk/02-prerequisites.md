@@ -117,15 +117,17 @@ Homebrew's and the Linux distributions' packages are not yet tested.
 | `tar` (xz-capable) | all three `build-*lib.sh` | extracting the pristine tarballs |
 | `python3` (3.14.6 on this host) | `build-teradesk.sh:197-201`, `tools/make-sd-image.sh` | `tools/mkrsc.py` resource conversion; `mk-hello-ncp.py`; MBR sanity check |
 | `md5` or `md5sum` | `sdk/apps/build-coremark.sh:83-94@md5_of` | run-rule integrity check |
-| `hdiutil`, `diskutil`, `newfs_msdos`, `dot_clean`, `mdutil` | `tools/make-sd-image.sh:13,36-50,291` | building and populating the FAT16 image — **macOS only** |
+| `mtools` (`mformat`, `mcopy`; GNU mtools 4.0.49 on this host) | `tools/make-sd-image.sh:1090-1096@fill_partition`, `tools/mkcard.sh`, `tools/mktestdisk.sh` | formatting and filling the FAT16 image without attaching or mounting it (TASK/TOOL77); `brew install mtools` |
 | `qemu-system-aarch64` (11.0.2 on this host) | `cargo xtask run` (`tools/xtask/src/main.rs:477,536`) | booting the image |
 | `cc` | `tools/qmpshot.c:13` | the QMP screendump client |
 
 ## Host assumptions baked into the scripts
 
-* **macOS paths and tools.** `tools/make-sd-image.sh` is documented as "macOS
-  only (uses hdiutil / diskutil / newfs_msdos)" (`:13`) and mounts the image
-  under `/Volumes/NEWTOS` (`:44`). `sdk/build.sh` defaults its output to
+* **macOS paths and tools.** `tools/make-sd-image.sh` writes the image with
+  mtools alone (`tools/make-sd-image.sh:12@mtools`): nothing is attached or
+  mounted and no step needs administrator rights (TASK/TOOL77). It still uses
+  the BSD forms of `dd` (`bs=1m`) and of `stat` (`-f %z`, in
+  `tools/sd-manifest.sh`), so it runs on macOS. `sdk/build.sh` defaults its output to
   `/tmp/HELLO2.NCP` (`:27`); `make-sd-image.sh` defaults to `/tmp/sd.img`,
   which is also what `cargo xtask run --sd` looks for when no path is given
   (`tools/xtask/src/main.rs:414-421`).
@@ -133,7 +135,7 @@ Homebrew's and the Linux distributions' packages are not yet tested.
   scripts may well run there (they use `ld.lld`/`llvm-*` from the `lld` and
   `llvm` packages or the Rust sysroot, `tar`, `make`, an `md5`/`md5sum`
   switch and `shasum`), but nobody has run them on
-  Linux, and the image tool is macOS-only (see above). A Linux path (and a
+  Linux, and the image tool uses BSD `dd`/`stat` (see above). A Linux path (and a
   step-by-step install guide for any host: `xcode-select --install`, `rustup`
   inside the checkout, …) is planned (TASK/SDK01 packages C and G); it does
   not exist yet. *Update (TASK/SDK01 C):* the install guide is

@@ -7,11 +7,17 @@ tools/make-sd-image.sh [image-path] [size-MiB]
     image-path   defaults to /tmp/sd.img (what `cargo xtask run --sd` expects)
     size-MiB     defaults to 64
 ```
-(`tools/make-sd-image.sh:17-26`). It creates an MBR with one FAT16 (type
-`0x06`) partition, attaches it as `/Volumes/NEWTOS`, populates it, unmounts,
-and verifies the MBR (`:36-44`, `:294-310`). macOS only (`hdiutil`,
-`diskutil`, `dot_clean`; header comment `tools/make-sd-image.sh:13`). **There
-is no Linux (or Windows) way to build the image yet** — it is a known gap
+(`tools/make-sd-image.sh:17-20@Usage`). It puts every file into a staging
+tree beside image-path, writes an MBR with one FAT16 (type `0x06`) partition
+at sector 63, formats the partition and copies the tree onto it with mtools
+(`mformat`, `mcopy`), reads the partition back and compares it with the
+staging tree, and verifies the MBR
+(`tools/make-sd-image.sh:1090-1096@fill_partition`,
+`tools/make-sd-image.sh:1106-1114@python3`). Nothing is attached or mounted
+and no step needs administrator rights (TASK/TOOL77; header
+`tools/make-sd-image.sh:12@mtools`). It needs mtools (`brew install mtools`)
+and uses the BSD forms of `dd` and `stat`, so it runs on macOS. **There
+is no tested Linux (or Windows) way to build the image yet** — it is a known gap
 (TASK/SDK01 package G, planned); until then a Linux user has to build a FAT16
 image by other means. To run only your own program on a ready-made release image without
 building the kernel, follow [00-quickstart](00-quickstart.md) §4 (release
@@ -205,25 +211,25 @@ the end). No mounting, no AppleDouble files. Used for every run of TASK/SDK01 H.
 **Adding your own program.** The project rule is that the script is the
 single source of truth for the base image — add an install block to it
 rather than hand-editing `/tmp/sd.img` (memory note *auto-folder-console-only*,
-"Image discipline"). For a one-off test on a **scratch** image the manual
-route is what the tester recipe and this document used:
+"Image discipline"). For a one-off test on a **scratch** image copy the
+program on with mtools (C: at sector 63, as above; `-o` overwrites the
+script's placeholder `NEWDESK.INF`):
 
 ```sh
-DEV=$(hdiutil attach -imagekey diskimage-class=CRawDiskImage -nomount "$IMG" | head -1 | awk '{print $1}')
-diskutil mount "${DEV}s1"                       # → /Volumes/NEWTOS
-cp MYAPP.NAP /Volumes/NEWTOS/
-printf '#R 02\r\n#Z 01 C:\\MYAPP.NAP@\r\n' > /Volumes/NEWTOS/NEWDESK.INF
-dot_clean -m /Volumes/NEWTOS                    # see the warning below
-diskutil unmount "${DEV}s1" && hdiutil detach "$DEV"
+mcopy -i "$IMG@@32256" MYAPP.NAP ::/
+printf '#R 02\r\n#Z 01 C:\\MYAPP.NAP@\r\n' > NEWDESK.INF
+mcopy -o -i "$IMG@@32256" NEWDESK.INF ::/
 ```
 
 **Warning — AppleDouble files.** Copying with Finder or `cp` onto the FAT
 volume creates `._NAME.NCP` side files. Their names *end in `.NCP`*, so
 `run_auto_folder` would try to load them (it classifies by the last four
 bytes, `programs/desktop/src/ftype.rs:50-70`) and the desktop would list them as
-programs. `make-sd-image.sh` strips them with `dot_clean -m` (`:291`); do the
-same after any manual copy (observed while writing this page: a
-`._HELLOLIB.NCP` appeared in `\AUTO\` and was removed before the run).
+programs. `make-sd-image.sh` and the mtools recipe above never create them
+(mtools copies only the file data); after a copy onto a mounted FAT volume
+(a real card in Finder or with `cp`) run `dot_clean -m` on the volume
+(observed while writing this page: a `._HELLOLIB.NCP` appeared in `\AUTO\`
+and was removed before the run).
 
 ## Three ways a program starts
 

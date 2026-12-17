@@ -9,8 +9,10 @@
 # files and folders so the desktop shows a `C:` drive with content — including
 # the ported GEM editor QED under `C:\Apps\QED\` (double-click to launch).
 #
-# macOS only (uses hdiutil / diskutil / newfs_msdos). Runs without sudo — the
-# raw disk image is attached as a user-owned device.
+# The image is written by mtools alone (mformat, mcopy; TASK/TOOL77, as
+# tools/mkcard.sh since TASK/TOOL76): no disk image is attached, nothing is
+# mounted, the macOS disk management is not involved, so no step can ask for
+# an administrator password. Needs mtools (`brew install mtools`).
 #
 # Usage:
 #   tools/make-sd-image.sh [image-path] [size-MiB]
@@ -44,16 +46,35 @@
 # together with the image when a build fails, so a manifest always belongs to
 # the image beside it.
 #
-# The whole card is built on the system disk, in a fresh `mktemp -d`
-# directory under $TMPDIR (TASK/TOOL67): the image is created, attached,
-# partitioned (macOS mounts the partition at /Volumes/NEWTOS), filled,
-# unmounted, detached and checked there, and its manifest written there. As
-# the last step the finished image and its manifest move to image-path and
-# image-path.manifest; nothing is written to image-path's directory before.
-# The reason: diskutil refuses to mount on the external data volume
-# /Volumes/Daten, where the workers' scratch lies (TOOL46). The cleanup trap
-# detaches the device and removes the temporary directory on success and on
+# The card is built in a fresh `mktemp -d` directory beside image-path (the
+# earlier detour over the system disk, TASK/TOOL67, existed only for a mount
+# point and is gone): every file is first put into a staging tree there
+# (stage/C, and stage/D with SD_FSBENCH_D), then the image is created, the MBR
+# written, each partition formatted with mformat and filled from its staging
+# tree with `mcopy -s`. The partitions are then read back with mcopy and must
+# equal their staging trees; the manifest's `file` lines come from that read-
+# back copy, i.e. from the card. As the last step image and manifest are
+# renamed to image-path and image-path.manifest; nothing named image-path is
+# written before. The trap removes the temporary directory on success and on
 # any failure; on a failure it also deletes image-path and its manifest.
+#
+# The layout: an MBR with no boot code, signature 0x55 0xAA, CHS fields for
+# 16 heads x 63 sectors; partition 1 (C:, label NEWTOS) from LBA 63, type
+# 0x06, not active. Without SD_FSBENCH_D it runs to the end of the last whole
+# cylinder: at the 64 MiB default 130977 sectors, the geometry the macOS disk
+# tools gave this script before (`start_lba=63 sectors=130977` in
+# measurements/measurement-2026-11-12-tool67/serial/msd-fixed.log). With
+# SD_FSBENCH_D, C: ends with the first half (rounded down) of the card's whole
+# cylinders and partition 2 (D:, label NEWTOS1, type 0x06) takes the remaining
+# whole cylinders. Each partition is FAT16 written by mformat: 512-byte
+# sectors, 512 root entries, hidden sectors = its start LBA, 4 sectors per
+# cluster, doubled until it has fewer than 65000 clusters; volume serial and
+# time stamps as mtools picks them (a random serial, the current time, as the
+# macOS tools did). Long names are on (mtools VFAT), so a mixed-case name such
+# as `Apps` keeps its spelling in a long-name entry beside the 8.3 entry TOS
+# reads (`APPS`), as on the macOS-written card before. size-MiB: 33..2031 for
+# one partition, 65..4062 with SD_FSBENCH_D (every partition at least 32 MiB,
+# hence type 0x06, and at most 65000 clusters of 64 sectors).
 #
 set -euo pipefail
 
@@ -119,8 +140,8 @@ build_example() {
 
 # The manifest (see the header) is assembled at the very end from the parts
 # collected on the way: the partial manifest (<build image>.manifest.part)
-# gets one `file` line per file on the card (written by list_card_files just
-# before each partition is unmounted), OPTIONAL_MISSING one entry per
+# gets one `file` line per file on the card (written by list_card_files from
+# the read-back copy of each partition), OPTIONAL_MISSING one entry per
 # optional part that is not on the card.
 MANIFEST="${IMG}.manifest"
 OPTIONAL_MISSING=()
@@ -134,66 +155,78 @@ optional_missing() {
 }
 
 # Append one `file <sha256> <bytes> <drive>:\<path>` line per file under the
-# mounted partition $1 (drive letter $2) to the partial manifest, sorted by path,
-# plus a `metadata <path>` line per macOS volume metadata directory that came
-# back -- the shared manifest writer does it (tools/sd-manifest.sh, `files`).
+# read-back copy $1 of a partition (drive letter $2) to the partial manifest,
+# sorted by path -- the shared manifest writer does it (tools/sd-manifest.sh,
+# `files`).
 list_card_files() {
   "$SCRIPT_DIR/sd-manifest.sh" files "$1" "$2" "$BIMG"
 }
 
 [ -d "$(dirname "$IMG")" ] || { echo "error: directory of $IMG not found; no image written" >&2; exit 1; }
+for t in mformat mcopy; do
+  command -v "$t" >/dev/null || { echo "error: $t (mtools) not found -- install it with: brew install mtools; no image written" >&2; exit 1; }
+done
 
-# The build directory on the system disk (see the header) and the image in it.
-WORK=$(mktemp -d "${TMPDIR:-/tmp}/make-sd-image.XXXXXX")
+# The partition layout (see the header), checked before anything is written:
+# whole cylinders of 16 heads x 63 sectors = 1008 sectors; PnSTART/PnCOUNT in
+# sectors, P2COUNT 0 without SD_FSBENCH_D.
+case "$SIZE_MB" in
+  ''|*[!0-9]*) echo "error: size-MiB '$SIZE_MB' is not a number; no image written" >&2; exit 1 ;;
+esac
+CYLS=$((SIZE_MB * 2048 / 1008))
+P1START=63
+if [ -n "${SD_FSBENCH_D:-}" ]; then
+  P1COUNT=$((CYLS / 2 * 1008 - P1START))
+  P2START=$((CYLS / 2 * 1008)); P2COUNT=$(((CYLS - CYLS / 2) * 1008))
+else
+  P1COUNT=$((CYLS * 1008 - P1START)); P2START=0; P2COUNT=0
+fi
+# Sectors per cluster of a FAT16 partition of $1 sectors: 4, doubled until it
+# has fewer than 65000 clusters.
+spc_for() { local c=4; while [ $(($1 / c)) -ge 65000 ]; do c=$((c * 2)); done; echo "$c"; }
+for n in "$P1COUNT" ${SD_FSBENCH_D:+"$P2COUNT"}; do
+  if [ "$n" -lt 65536 ] || [ "$(spc_for "$n")" -gt 64 ]; then
+    echo "error: size-MiB $SIZE_MB gives a partition of $n sectors, outside 32 MiB .. 65000 clusters of 64 sectors (33..2031 MiB, with SD_FSBENCH_D 65..4062 MiB); no image written" >&2
+    exit 1
+  fi
+done
+
+# The build directory beside image-path (see the header): the staging trees
+# stage/C and stage/D, the read-back trees and the image.
+WORK=$(mktemp -d "$(dirname "$IMG")/.make-sd-image.XXXXXX")
 BIMG="$WORK/$(basename "$IMG")"
-DEV=
-cleanup() { [ -z "$DEV" ] || hdiutil detach "$DEV" >/dev/null 2>&1 || true; DEV=; }
 # On any failure also delete the image at image-path, so that nothing (e.g.
 # `cargo xtask run`, which defaults to /tmp/sd.img) boots a stale one; the
 # manifest goes with it.
-trap 'rc=$?; cleanup; rm -rf "$WORK"; [ "$rc" -eq 0 ] || rm -f "$IMG" "$MANIFEST"' EXIT
+trap 'rc=$?; rm -rf "$WORK"; [ "$rc" -eq 0 ] || rm -f "$IMG" "$MANIFEST"' EXIT
+
+# mtools without a configuration file (as tools/mkcard.sh); long names stay on
+# (see the header).
+export MTOOLSRC=/dev/null MTOOLS_SKIP_CHECK=1
 
 echo "Creating ${IMG} (${SIZE_MB} MiB, MBR + FAT16, volume ${VOL})…"
-dd if=/dev/zero of="$BIMG" bs=1m count="$SIZE_MB" status=none 2>/dev/null \
-  || dd if=/dev/zero of="$BIMG" bs=1m count="$SIZE_MB"
 
-# Attach the zero-filled file as a raw block device (no filesystem yet).
-DEV=$(hdiutil attach -imagekey diskimage-class=CRawDiskImage -nomount "$BIMG" \
-        | head -1 | awk '{print $1}')
-echo "attached ${DEV}"
+# C: is filled in the staging tree $V, D: in $VD; both go onto the image at
+# the end (`Write the image` below).
+V="$WORK/stage/C"
+VD="$WORK/stage/D"
+mkdir -p "$V"
 
-# One MBR FAT16 partition spanning the whole disk, mounted at /Volumes/$VOL.
-#
 # Opt-in, QEMU image only: SD_FSBENCH_D=<dir> splits the card into TWO FAT16
 # partitions -- C: (NEWTOS, half) and D: (NEWTOS1, the rest) -- and copies the
 # FSBENCH test files from <dir> into D:\FSBENCH\ (TASK/FS08; the files come
 # from sdk/examples/fsbench/gen-fsbench-files.py). Use a size of >= 128 MiB.
 # Without the variable the layout is the unchanged single partition.
 if [ -n "${SD_FSBENCH_D:-}" ]; then
-  diskutil partitionDisk "$DEV" 2 MBR "MS-DOS FAT16" "$VOL" 50% "MS-DOS FAT16" "${VOL}1" R >/dev/null
-else
-  diskutil partitionDisk "$DEV" 1 MBR "MS-DOS FAT16" "$VOL" 100% >/dev/null
-fi
-V="/Volumes/${VOL}"
-if [ -n "${SD_FSBENCH_D:-}" ]; then
-  VD="$(diskutil info "${DEV}s2" | sed -n 's/^ *Mount Point: *//p')"
-  [ -d "$VD" ] || { echo "error: D: (${DEV}s2) not mounted" >&2; exit 1; }
-  mdutil -i off "$VD" >/dev/null 2>&1 || true
   mkdir -p "$VD/FSBENCH"
   for f in "$SD_FSBENCH_D"/*.DAT; do cp "$f" "$VD/FSBENCH/"; done
   echo "  + D:\\FSBENCH\\ ($(ls "$VD/FSBENCH" | wc -l | tr -d ' ') files from $SD_FSBENCH_D)"
-  rm -rf "$VD/.Spotlight-V100" "$VD/.fseventsd" "$VD/.Trashes" "$VD/.TemporaryItems" 2>/dev/null || true
-  dot_clean -m "$VD" 2>/dev/null || true
-  sync
-  list_card_files "$VD" D
-  diskutil unmount "${DEV}s2" >/dev/null
 fi
 
 # Populate with sample content (CR/LF line ends, TOS-style). The names
 # deliberately include worst-case 12-char 8.3 filenames (KEYBOARD.KBD,
 # LYNXBOOT.IMG) and several folders, so the icon-view label layout is tested
 # representatively — a run with only short names once hid a label-overlap bug.
-mdutil -i off "$V" >/dev/null 2>&1 || true
 printf 'NewTOS test disk (drive C:)\r\nFAT16 image for QEMU + real Pi-4.\r\n' > "$V/README.TXT"
 printf 'Hello from the NewTOS desktop!\r\n'                                   > "$V/HELLO.TXT"
 printf 'config placeholder\r\n'                                              > "$V/CONFIG.TXT"
@@ -1033,15 +1066,41 @@ TERAINF
 cp "$V/TERADESK.INF" "$V/Apps/TERADESK/TERADESK.INF"
 echo "generated C:\\TERADESK.INF + C:\\Apps\\TERADESK\\TERADESK.INF (registers *.NAP/*.NCP/*.NTP/*.NAC)"
 
-# Strip macOS metadata so it does not clutter the directory listing.
-sync
-rm -rf "$V/.Spotlight-V100" "$V/.fseventsd" "$V/.Trashes" "$V/.TemporaryItems" 2>/dev/null || true
-dot_clean -m "$V" 2>/dev/null || true
-sync
+# ── Write the image (see the header) ─────────────────────────────────────────
+dd if=/dev/zero of="$BIMG" bs=1m count="$SIZE_MB" status=none
 
-list_card_files "$V" C
-diskutil unmount "${DEV}s1" >/dev/null
-cleanup
+# MBR entry fields: CHS for 16 heads x 63 sectors (cylinder > 1023 saturates
+# at 1023/254/63), little-endian 32 bits; as tools/mkcard.sh.
+chs() { local l=$1 c h s; c=$((l / 1008)); h=$(((l / 63) % 16)); s=$((l % 63 + 1))
+        [ "$c" -le 1023 ] || { c=1023; h=254; s=63; }
+        printf '\\%03o\\%03o\\%03o' "$h" $((s | ((c >> 8) & 3) << 6)) $((c & 255)); }
+le() { printf '\\%03o\\%03o\\%03o\\%03o' $(($1 & 255)) $((($1 >> 8) & 255)) $((($1 >> 16) & 255)) $((($1 >> 24) & 255)); }
+# MBR entry $1 (0..3): not active, type 0x06 (FAT16), first sector $2, $3 sectors.
+mbr_entry() {
+  printf "\\000$(chs "$2")\\006$(chs $(($2 + $3 - 1)))$(le "$2")$(le "$3")" |
+    dd of="$BIMG" bs=1 seek=$((446 + 16 * $1)) conv=notrunc status=none
+}
+mbr_entry 0 "$P1START" "$P1COUNT"
+[ -z "${SD_FSBENCH_D:-}" ] || mbr_entry 1 "$P2START" "$P2COUNT"
+printf '\125\252' | dd of="$BIMG" bs=1 seek=510 conv=notrunc status=none
+
+# Format partition $2 sectors at LBA $1 with label $3, copy the staging tree
+# $4 onto it, read it back into $5 and require the read-back copy to equal the
+# staging tree (every file and folder, byte for byte).
+fill_partition() {
+  local part="${BIMG}@@$(($1 * 512))"
+  mformat -i "$part" -T "$2" -h 16 -s 63 -H "$1" -c "$(spc_for "$2")" -r 32 -v "$3" ::
+  mcopy -s -i "$part" "$4"/* ::/ </dev/null
+  mkdir -p "$5"
+  mcopy -s -n -m -i "$part" '::*' "$5/" </dev/null
+  diff -r "$4" "$5" >&2 || { echo "error: partition at LBA $1 ($3) reads back different from what was written; no image written" >&2; exit 1; }
+}
+if [ -n "${SD_FSBENCH_D:-}" ]; then
+  fill_partition "$P2START" "$P2COUNT" "${VOL}1" "$VD" "$WORK/readback/D"
+  list_card_files "$WORK/readback/D" D
+fi
+fill_partition "$P1START" "$P1COUNT" "$VOL" "$V" "$WORK/readback/C"
+list_card_files "$WORK/readback/C" C
 
 # Sanity-check the MBR: partition 0 must be type 0x06 (FAT16), 0x55AA present.
 python3 - "$BIMG" ${SD_FSBENCH_D:+fsbench} <<'PY'

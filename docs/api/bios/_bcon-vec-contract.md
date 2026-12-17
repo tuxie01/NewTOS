@@ -258,7 +258,7 @@ addresses (`0x51e`/`0x53e`/`0x55e`/`0x57e`, `$51e`...):
   `tosdump/cases/COVERAGE-BIOS.md:63@Bconstat`.
 
 Gap "no local source": the standard image is built by `tools/make-sd-image.sh`
-from a recipe table (`tools/make-sd-image.sh:72@argvtest@argvtest`) and `build_example` calls, all
+from a recipe table (`tools/make-sd-image.sh:93@argvtest@argvtest`) and `build_example` calls, all
 of local sources (`sdk/examples`, `sdk/libc/tests`, `tosdump`, the linked
 `sdk/apps/*`). **I did not map every executable of a manifest to its recipe**
 (no manifest of the standard image is in the tree; `*.manifest` files exist only
@@ -1020,8 +1020,8 @@ Inferred statements (labelled **[I]** in the text):
    programs (`.PRG`, `.APP`, `.ACC`), which NewTOS cannot run before the m68k thunk. The
    "no local source" gap: every executable `tools/make-sd-image.sh` puts on the standard
    image is produced by a recipe from a local source: the `REQUIRED` table
-   (`tools/make-sd-image.sh:72@argvtest`), the `build_example` calls from `sdk/examples/`, and
-   `mk-hello-ncp.py` (`tools/make-sd-image.sh:231@python3`); the lines that copy files after the
+   (`tools/make-sd-image.sh:93@argvtest`), the `build_example` calls from `sdk/examples/`, and
+   `mk-hello-ncp.py` (`tools/make-sd-image.sh:264@python3`); the lines that copy files after the
    table copy only those outputs. That is read from the script; no `.manifest` of the
    standard image is in the tree (the manifests under `measurements/` are of test images),
    so the mapping is by the script, not per manifest line [I].
