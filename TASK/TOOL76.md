@@ -1,6 +1,6 @@
 # TOOL76 — `tools/mkcard.sh` builds the card without `hdiutil` and `diskutil`
 
-Status: IMPLEMENTED (2026-12-17) | Priority: P1 | Commit: self | Missing: tester acceptance (traced run, QEMU raspi4b #Z boot, fsck_msdos -n, manifest against the FS11 run, probe runners, cargo xtask test)
+Status: DONE (2026-12-18) | Priority: P1 | Commit: b51d433dc | Receipt: TOOL76-STATUS-DONE.MD
 
 Type: developer (host tool), then tester. Spec: n/a, host tool. Owner decision 2026-12-17: ahead of the remaining
 formal acceptances, which need QEMU cards.
