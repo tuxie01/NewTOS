@@ -1,0 +1,20 @@
+measurement-2026-12-18-fs18 -- tester acceptance of FS18 (fix 5faf62de5, Frename as EmuTOS xrename) at main 3fd9514cb. Verdict PASS.
+Scope: the F18 probe in QEMU raspi4b at main (fails=0, fsck_msdos rc 0 on the dd-extracted partition) plus host tests (fs18_frename, fs18_frename_lfn, full run).
+Machine: Ingo’s Mac mini; macOS 27.3; Claude Code 2.1.351 (Claude Code); host_clang: Apple clang version 21.0.0 (clang-2100.5.3.3)
+Clone: /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a9e53cb774b878795/wt (detached 3fd9514cb), scratch /Volumes/Daten/Development/PiRusTOS//Volumes/Daten/Development/PiRusTOS/target-agents/agent-a9e53cb774b878795/scratch; total 5,7G.
+
+Commands (board / outcome):
+1 cargo xtask build --board rpi4 --release (clone)   rpi4: OK (serial/build-rpi4.log). kernel8.img sha256 4955e1bd4243206c68f3bc655ea0276154a50c610b01e7974a972002451484a7 (gitignored, /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a9e53cb774b878795/scratch/bin/kernel8-main-plain.img, 1,6M).
+2 cargo xtask build --board qemu-virt --release      qemu-virt: OK (clippy not run).
+3 method/build-probe.sh: F18.NCP sha256 9e047577a65e53e9e95aaf4fb72d918c7a62cfee65f840e0533ed414662c79a0 (identical to the 2026-12-17 attempt), /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a9e53cb774b878795/scratch/probe/F18.NCP.
+4 method/card.sh -> tools/mkcard.sh (no diskutil/hdiutil called by me): OK in seconds, serial/card.txt. Card /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a9e53cb774b878795/scratch/cards/f18.img,  64M, sha256 59c1e9e3ddf3cd6df5e6855be49f4613568b92d84104d934ebb383402f3f5057; manifest serial/f18.img.manifest, optional_missing none.
+5 method/run-probe.sh main on|strict|off (raspi4b, headless, one QEMU per mode, per-run clone of the card):
+   on:     F18 RESULT fails=0x00000000, 0 FAIL lines, desktop up, EXC/PANIC 0, fsck rc=0
+   strict: F18 RESULT fails=0x00000000, 0 FAIL lines, desktop up, EXC/PANIC 0, fsck rc=0
+   off:    F18 RESULT fails=0x00000000, 0 FAIL lines, desktop up, EXC/PANIC 0, fsck rc=0
+   fsck: MBR of the clone read, partition 1 (start 63, 130977 sectors) dd-extracted, fsck_msdos -n on the file (method/regress/run.sh edited: hdiutil replaced by dd); logs serial/f18-main-*.log, *-fsck.txt, *-card.txt. The probe covers in-place rename of an open file (3000 bytes intact, Dfree back = no cluster leak), directory order, cross-directory rename of an open file, the FS14 empty-name case.
+6 cargo xtask test (clone, main): 2656 passed / 0 failed / 7 ignored = baseline 2656/0/7 (docs/STATUS.md). fs18_frename 12/0/0 and fs18_frename_lfn 1/0/0 inside it (serial/hosttest-full.txt).
+
+Reproduce: bash method/card.sh <dir with F18.NCP> <img>; then bash method/run-probe.sh main on strict off, env.sh S pointing at a scratch dir holding bin/kernel8-main-plain.img and cards/f18.img.
+Drove: all of the above. Not run: SDK host tests, clippy, screendumps (no rendering change).
+Real-Pi4-only: none added (owner 2026-11-12). Out-of-scope observations: none.

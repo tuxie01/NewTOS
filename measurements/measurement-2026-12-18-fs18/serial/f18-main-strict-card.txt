@@ -1,0 +1,105 @@
+== C:/
+ Volume in drive : is FS18PRB    
+ Volume Serial Number is 4E54-4344
+Directory for ::/
+
+SUB          <DIR>     2026-10-17  12:00 
+TMP          <DIR>     2026-10-17  12:00 
+AUTO         <DIR>     2026-10-17  12:00 
+NEWDESK  INF         9 2026-10-17  12:00 
+R18A         <DIR>     2026-12-17   0:00 
+R18O         <DIR>     2026-12-17   0:00 
+R18B         <DIR>     2026-12-17   0:00 
+R18C         <DIR>     2026-12-17   0:00 
+R14          <DIR>     2026-12-17   0:00 
+R18D         <DIR>     2026-12-17   0:00 
+R18E         <DIR>     2026-12-17   0:00 
+       11 files                   9 bytes
+                         66 789 376 bytes free
+
+== C:/R18A
+ Volume in drive : is FS18PRB    
+ Volume Serial Number is 4E54-4344
+Directory for ::/R18A
+
+.            <DIR>     2026-12-17   0:00 
+..           <DIR>     2026-12-17   0:00 
+KEEP     TXT      3000 2026-12-17   0:00 
+        3 files               3 000 bytes
+                         66 789 376 bytes free
+
+== C:/R18O
+ Volume in drive : is FS18PRB    
+ Volume Serial Number is 4E54-4344
+Directory for ::/R18O
+
+.            <DIR>     2026-12-17   0:00 
+..           <DIR>     2026-12-17   0:00 
+C        TXT         0 2026-12-17   0:00 
+B        TXT         0 2026-12-17   0:00 
+        4 files                   0 bytes
+                         66 789 376 bytes free
+
+== C:/R18B
+ Volume in drive : is FS18PRB    
+ Volume Serial Number is 4E54-4344
+Directory for ::/R18B
+
+.            <DIR>     2026-12-17   0:00 
+..           <DIR>     2026-12-17   0:00 
+        2 files                   0 bytes
+                         66 789 376 bytes free
+
+== C:/R18C
+ Volume in drive : is FS18PRB    
+ Volume Serial Number is 4E54-4344
+Directory for ::/R18C
+
+.            <DIR>     2026-12-17   0:00 
+..           <DIR>     2026-12-17   0:00 
+E        TXT      3000 2026-12-17   0:00 
+        3 files               3 000 bytes
+                         66 789 376 bytes free
+
+== C:/R14
+ Volume in drive : is FS18PRB    
+ Volume Serial Number is 4E54-4344
+Directory for ::/R14
+
+.            <DIR>     2026-12-17   0:00 
+..           <DIR>     2026-12-17   0:00 
+X        TXT         0 2026-12-17   0:00 
+        3 files                   0 bytes
+                         66 789 376 bytes free
+
+== C:/R18D
+ Volume in drive : is FS18PRB    
+ Volume Serial Number is 4E54-4344
+Directory for ::/R18D
+
+.            <DIR>     2026-12-17   0:00 
+..           <DIR>     2026-12-17   0:00 
+        2 files                   0 bytes
+                         66 789 376 bytes free
+
+== C:/R18E
+ Volume in drive : is FS18PRB    
+ Volume Serial Number is 4E54-4344
+Directory for ::/R18E
+
+.            <DIR>     2026-12-17   0:00 
+..           <DIR>     2026-12-17   0:00 
+        2 files                   0 bytes
+                         66 789 376 bytes free
+
+== C:/AUTO
+ Volume in drive : is FS18PRB    
+ Volume Serial Number is 4E54-4344
+Directory for ::/AUTO
+
+.            <DIR>     2026-10-17  12:00 
+..           <DIR>     2026-10-17  12:00 
+F18      NCP     88368 2026-10-17  12:00 
+        3 files              88 368 bytes
+                         66 789 376 bytes free
+
