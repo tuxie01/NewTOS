@@ -30,3 +30,11 @@ part of this ticket's work:
 
 Acceptance also: the four rows match the ticket states and the V70 measurement
 (`measurements/measurement-2026-12-17-v70/RUNINFO.TXT`).
+
+## Landed (2026-12-17)
+
+`edbce6d5b` (researcher `6ade0b209`, `533dde7a6`): every title paragraph of `docs/COMPATIBILITY.md` has a
+`docs/DEVIATIONS.md` row or a stated reason; the two MEASUREMENT-COVERAGE deviations, K5D, TXZ, the corrected V42 and
+V45 rows and an A76 row are in. Three rows without a sanction or a live ticket went to TASK/SPEC05.md. The
+`v_get_pixel` after `v_clrwk` row is the state of 2026-09-06, not re-measured. Documentation-only ticket: stays OPEN
+until the owner closes it.

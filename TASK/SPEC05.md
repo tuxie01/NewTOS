@@ -16,3 +16,15 @@ Type: decision (no code). From the inventory snapshot docs/analysis/inventory-20
 ## Acceptance
 
 - Each row has a sanction entry or a live ticket in its Status column.
+
+## Added from SPEC06 (lead, 2026-12-17)
+
+The SPEC06 index (`docs/DEVIATIONS.md`, branch of 2026-12-17) found three more rows with neither a dated sanction nor
+a live ticket; they join this ticket's decision:
+
+- `aux_stat`/`aux_vec` read 0 on NewTOS; EmuTOS sets `just_rts` (`references/emutos/bios/chardev.c:78-79`).
+  `docs/COMPATIBILITY.md` says "still 0" in the `prt_stat`/`prt_vec` paragraph with no date or owner.
+- The latent 64-bit width mismatch of the AES trap selector (a note of TASK/A53.md only).
+- The `#K` line conflict of the keyboard-layout paragraph ("reported, not sanctioned").
+
+The row line numbers of the Facts section above changed with SPEC06; the rows are named by trigger in the decision.
