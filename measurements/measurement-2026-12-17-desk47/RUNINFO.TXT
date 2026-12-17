@@ -1,0 +1,43 @@
+DESK47 tester run -- acceptance of 4b3d73828 (opn_appl asks a .NTP for its parameters), re-driven at main e6037a4c3
+==================================================================================================================
+Scope: re-measure at main e6037a4c3 that a double-click on a .NTP opens the parameter dialog and the typed line reaches the program, that a .NCP runs without dialog, that Cancel starts nothing; plus the baseline (both boards build, host tests).
+Machine: Ingo's Mac mini (scutil ComputerName); macOS 27.0.1; Claude Code 2.1.348; host_clang Apple clang version 21.0.0 (clang-2100.5.3.3)
+Clones (gitignored, scratch): target-agents/agent-ad4eb08dd9865c93c/ 8.1G total; wt 5.9G detached e6037a4c3 (clean); inj 2.0G detached e6037a4c3 + scratch IKBD injector (tools/inject-arm.py, kernel/src only, reverted with git checkout in that tree after every build, never committed).
+Existing evidence consulted: measurements/measurement-2026-09-30-desk47/RUNINFO.TXT (developer's three QEMU runs on 2026-09-30) and the ticket's "Abgenommen auf der Pi, 2026-09-30" (owner: "Das Eingabefenster taucht jetzt auch auf", kernel 470bfeed).
+Note: desktop code moved from kernel/src/desk to programs/desktop since 4b3d73828, so the old evidence alone does not prove main; hence these new runs.
+
+Commands (board; outcome)
+ 1. cargo xtask build --board qemu-virt (wt)                  qemu-virt  OK (warnings only, pre-existing)
+ 2. cargo xtask build --board rpi4 (wt)                       rpi4       OK
+ 3. cargo xtask test (wt)                                      host       2656 passed / 0 failed / 7 ignored = STATUS baseline 2656/0/7 (serial/xtask-test.log)
+ 4. cargo xtask run --board rpi4 --headless, 90 s, no card (wt)  rpi4     boots to "[desk] desktop up (0 drives)", 0 EXC/PANIC (serial/boot-rpi4-plain.log). No card = no fixed PASS lines in this configuration; not claimed.
+ 5. Run A (rpi4 QEMU raspi4b, card a.img, kernel kha.img): double-click C:\D47\CMDLINE.NTP, type "hello", Return.
+    screendumps/a3-dialog.png: dialog "OPEN APPLICATION", Name CMDLINE .NTP, Parameters field, OK / Cancel (first key typed).
+    screendumps/a4-typed.png: Parameters: hello.
+    screendumps/a5-console.png (console screen held 3 s by a scratch hold patch, method/hold.py): 'CMDLINE: cwd C:\D47' and 'CMDLINE: len 5 arg "hello"'.
+    screendumps/a6-back.png: desktop back, window intact. Serial: sh_ldapp starting C:\D47\CMDLINE.NTP sh_isgem=0, exited rc=0; 0 EXC/PANIC.
+ 6. Run B (card b.img, kernel khb.img): double-click C:\D47N\CMDLINE.NCP: no dialog, console 'CMDLINE: len 0 arg ""' (screendumps/b2-console.png), back to desktop (b3-back.png). 0 EXC/PANIC.
+ 7. Run C (card c.img, kernel kc.img, no hold): double-click the .NTP, click Cancel at (388,309): screendumps/c1-dialog.png shows the dialog with the pointer on Cancel; c2-after-cancel.png shows the desktop intact; serial has no sh_ldapp for the program (only the initial desktop start). 0 EXC/PANIC.
+ Extra: serial/a-nohold-serial.log = the same Run A without the hold patch (first attempt, screendumps not kept: dumps were taken before the typed text had rendered).
+ Drove: all three runs on raspi4b QEMU with the scripted IKBD injector (keys/mouse enter via crate::ikbd::feed).
+ Reproduce: method/commands.txt, method/run.sh, method/gen.py, method/{a,b,c}.script (the 2026-09-30 method/qmp_multi.py is used unchanged).
+
+Failures: none.
+Not driven / could not verify:
+ - .NAP (GEM app stays without dialog) not run on main; the developer did not run it either (isparm(Flavor::App)=false, same branch as Run B). Not claimed here.
+ - No fsck_msdos: nothing mutates the card in these runs (read-only launch).
+ - No release build, no qemu-virt boot (the change is desktop-only, board-independent; qemu-virt only built).
+Real-Pi4-only (not claimed): the owner's own Pi confirmation of 2026-09-30 is cited from the ticket, not re-run; physical USB keyboard through the VL805 into the dialog; HDMI; cache coherence/QUIRK-001.
+Out-of-scope observations: none.
+
+Images booted (manifests in method/): a.img.manifest, b.img.manifest, c.img.manifest: each "optional_missing none"; host_clang Apple clang version 21.0.0 (clang-2100.5.3.3).
+Gitignored outputs (size, sha256):
+ bin/ka.img   1.7M 6470cb0c180d8f5d51e5a886df5e85590bcb0e8d803bbfe7db208a2689ac413b (Run A first attempt)
+ bin/kha.img  1.7M 54045a785c34de0f16c9999c1f09cb64103600911c0e30d940cf1f96990580e3 (Run A)
+ bin/khb.img  1.7M 93ebffeb606d672cebb4640a0074570596608ca137ea1b8f379e097903780c67 (Run B)
+ bin/kc.img   1.7M 6eede4ad9002a5c6b9f4dbde5d92363cd32656e6fc2a01ac551d1e88b4597d09 (Run C)
+ run/a.img    64M  daa989da4ff7b01ce80e8df047a49a1e28ebb4c5887dced8da104c95233bf34d
+ run/b.img    64M  afa2ecae6c5d42777496a505af44a12f89816f60905b5f0f38507493a1920835
+ run/c.img    64M  2a3334fe96a697c9ef6ce9153cde0496389d6a0193c114cbafa6f6126da86c0b
+ (all under target-agents/agent-ad4eb08dd9865c93c/)
+Verdict: PASS.

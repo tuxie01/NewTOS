@@ -1,0 +1,7 @@
+wt  = detached e6037a4c3 (main); inj = detached e6037a4c3 + scratch injector (never committed)
+CMDLINE.NCP/.NTP: sdk/build.sh sdk/examples/cmdline.c <out>; .NTP = copy of .NCP
+tools/mkcard.sh a.img measurements/measurement-2026-09-30-desk47/method/newdesk-d47.inf D47/CMDLINE.NTP=run/CMDLINE.NTP
+tools/mkcard.sh b.img .../newdesk-d47n.inf D47N/CMDLINE.NCP=run/CMDLINE.NCP
+tools/mkcard.sh c.img .../newdesk-d47.inf D47/CMDLINE.NTP=run/CMDLINE.NTP
+gen.py <old d47{a,b,c}.actions> -> {a,b,c}.script (IKBD bytes); in inj: python3 tools/inject-arm.py $PWD desktop=<x>.script ; (A,B: python3 hold.py $PWD, console hold 3 s) ; cargo xtask build --board rpi4 ; git checkout -- kernel
+run.sh <kernel8.img> <card> out s <tag> 150 <markers> (qemu -M raspi4b -append serial=on, QMP screendump via 2026-09-30 qmp_multi.py)
