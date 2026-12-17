@@ -144,6 +144,188 @@ static void part_m(void)
 	    trap_14_wwwwl((short)0x1F, (short)-1, (short)0x8001, (short)0, 0L));
 }
 
+/*
+ * Parts J and I (TASK/XBIOS16), run after Part M; described here and not in
+ * the header so that no line above moves (docs cite them).  Like Part M they
+ * leave nothing changed: every interrupt Jdisint switches off is switched on
+ * again, the mouse gets the VDI's own Initmous call back.
+ *
+ * Part J -- the return value of Jdisint and Jenabint (TASK/XBIOS16; both void
+ * in EmuTOS, bios/mfp.c:122-130 -> disable_mfp_interrupt / enable_mfp_interrupt
+ * :39-72), one interrupt of IMRB and one of IMRA, the two Part M already
+ * reprograms: 5 (timer C) and 12 (RS-232 receive buffer full).  Per interrupt
+ * Jdisint(n), then Jenabint(n): IER and IMR are back as before.  After each
+ * call the registers IERA ($FFFFFA07), IMRA ($FFFFFA13), IERB ($FFFFFA09) and
+ * IMRB ($FFFFFA15), read in a Supexec callback (EmuTOS only, as M01).
+ *   J01 the four registers before        J02 Jdisint(5)   J03 Jenabint(5)
+ *   J04 Jdisint(12)                      J05 Jenabint(12)
+ *   J06 the four registers after: equal to J01 (restored=1)
+ * Part I -- the return value of Initmous (TASK/XBIOS16, TASK/XBIOS20; void,
+ * bios/mouse.c:40-122).  The mouse vector kbdvecs.mousevec is read through
+ * Kbdvbase() in a Supexec callback before and after every call and named
+ * "saved" (the value before I02), "prt_stat" (equal to the $506 cell, EmuTOS'
+ * just_rts, bios/chardev.c:82-83) or "other".  The parameter block "vdi" is
+ * the one EmuTOS' VDI passes, {topmode 0, buttons 0, xparam 1, yparam 1}
+ * (vdi/vdi_mouse.c:567-572, :605), so Initmous(1, vdi, saved) re-sends the
+ * VDI's own IKBD sequence and puts the vector back: it is the restore.
+ *   I01 the saved mousevec: nonzero, and its kind
+ *   I02 Initmous(1, vdi, saved)          I03 Initmous(1, NULL, saved) (no IKBD byte)
+ *   I04 Initmous(0, NULL, NULL), the disable the VDI's v_clswk issues
+ *       (vdi/vdi_mouse.c:634); I04r the restore Initmous(1, vdi, saved)
+ *   I05 Initmous(3, NULL, NULL), an invalid type (mouse.c:101-102, :119-121: no
+ *       IKBD byte, mousevec = just_rts); I05r the restore Initmous(1, NULL, saved)
+ *   The reset seen from a known start (owner decision 4 of 2026-12-17,
+ *   TASK/XBIOS16): the start value of mousevec differs by design (EmuTOS' VDI
+ *   installs its handler with Initmous at v_opnwk, vdi/vdi_mouse.c:605; the
+ *   NewTOS VDI never calls Initmous, its slot starts as just_rts), so I01 and
+ *   the labels of I04/I05 differ.  I06-I09 first install a marker handler of
+ *   the probe's own (an empty function, called on EmuTOS only for a mouse
+ *   packet while it is installed), then reset; their label checks "marker",
+ *   then "just_rts" (= the $506 cell), then "saved":
+ *   I06 Initmous(1, NULL, marker)       I07 Initmous(0, NULL, NULL)
+ *   I08 Initmous(1, NULL, marker)       I09 Initmous(3, NULL, NULL)
+ *   I09r the restore Initmous(1, vdi, saved) (re-enables the mouse after I07's
+ *        0x12), labelled as I02-I05r
+ */
+
+#ifndef __NEWTOS__
+static long ier_imr(void)
+{
+	return (long)(*(volatile uint8_t *)0xFFFFFA07UL) << 24 |
+	       (long)(*(volatile uint8_t *)0xFFFFFA13UL) << 16 |
+	       (long)(*(volatile uint8_t *)0xFFFFFA09UL) << 8 |
+	       *(volatile uint8_t *)0xFFFFFA15UL;
+}
+#endif
+
+static _KBDVECS *kbdv;
+static uintptr_t mousevec_v, prt_stat_cell;
+
+static long read_mousevec(void)
+{
+	mousevec_v = (uintptr_t)kbdv->mousevec;
+	prt_stat_cell = (uintptr_t)CELL(0x506);
+	return 0;
+}
+
+static void mfp_regs(const char *id, long *keep)
+{
+#ifdef __NEWTOS__
+	(void)keep;
+	emit("%s iera/imra/ierb/imrb n/a (no MFP)\r\n", id);
+#else
+	long w = Supexec(ier_imr);
+
+	if (keep)
+		*keep = w;
+	emit("%s iera=%02lx imra=%02lx ierb=%02lx imrb=%02lx\r\n", id,
+	     (w >> 24) & 0xFF, (w >> 16) & 0xFF, (w >> 8) & 0xFF, w & 0xFF);
+#endif
+}
+
+static void part_j(void)
+{
+	long before = 0, after = 0;
+
+	mfp_regs("J01", &before);
+	ret("J02", "Jdisint(5)", trap_14_ww((short)0x1A, (short)5));
+	mfp_regs("J02r", NULL);
+	ret("J03", "Jenabint(5)", trap_14_ww((short)0x1B, (short)5));
+	mfp_regs("J03r", NULL);
+	ret("J04", "Jdisint(12)", trap_14_ww((short)0x1A, (short)12));
+	mfp_regs("J04r", NULL);
+	ret("J05", "Jenabint(12)", trap_14_ww((short)0x1B, (short)12));
+	mfp_regs("J05r", &after);
+#ifdef __NEWTOS__
+	emit("J06 restored n/a (no MFP)\r\n");
+#else
+	emit("J06 restored=%d\r\n", before == after);
+#endif
+}
+
+struct mparam {
+	unsigned char topmode, buttons, xparam, yparam;
+	short xmax, ymax, xinitial, yinitial;
+};
+
+static struct mparam vdi_mparam = { 0, 0, 1, 1, 0, 0, 0, 0 };
+static uintptr_t mousevec_saved;
+
+static const char *mousevec_kind(void)
+{
+	Supexec(read_mousevec);
+	if (mousevec_v == mousevec_saved)
+		return "saved";
+	if (mousevec_v == prt_stat_cell)
+		return "prt_stat";
+	return "other";
+}
+
+static void initmous(const char *id, const char *what, short type,
+		     struct mparam *param, uintptr_t vec)
+{
+	long r = trap_14_wwll((short)0x00, type, (long)(uintptr_t)param,
+			      (long)vec);
+	long long v = (long long)r;
+
+	emit("%s %s ret=%08lx hi=%08lx mousevec=%s\r\n", id, what,
+	     (unsigned long)(v & 0xFFFFFFFFLL),
+	     (unsigned long)((unsigned long long)v >> 32), mousevec_kind());
+}
+
+static volatile long marker_calls;
+
+/* The marker handler (I06-I09): never called on NewTOS (ADR-031); on EmuTOS
+ * only for a mouse packet, from _int_acia with d0-d3/a0-a3 saved
+ * (bios/aciavecs.S:249-260). */
+static void hk_mousemarker(void)
+{
+	marker_calls++;
+}
+
+static const char *mousevec_kind_reset(void)
+{
+	Supexec(read_mousevec);
+	if (mousevec_v == (uintptr_t)hk_mousemarker)
+		return "marker";
+	if (mousevec_v == prt_stat_cell)
+		return "just_rts";
+	if (mousevec_v == mousevec_saved)
+		return "saved";
+	return "other";
+}
+
+static void initmous_reset(const char *id, const char *what, short type,
+			   uintptr_t vec)
+{
+	long r = trap_14_wwll((short)0x00, type, 0L, (long)vec);
+	long long v = (long long)r;
+
+	emit("%s %s ret=%08lx hi=%08lx mousevec=%s\r\n", id, what,
+	     (unsigned long)(v & 0xFFFFFFFFLL),
+	     (unsigned long)((unsigned long long)v >> 32), mousevec_kind_reset());
+}
+
+static void part_i(void)
+{
+	kbdv = (_KBDVECS *)Kbdvbase();
+	Supexec(read_mousevec);
+	mousevec_saved = mousevec_v;
+	emit("I01 mousevec nonzero=%d prt_stat=%d\r\n", mousevec_saved != 0,
+	     mousevec_saved == prt_stat_cell);
+	initmous("I02", "Initmous(1,vdi,saved)", 1, &vdi_mparam, mousevec_saved);
+	initmous("I03", "Initmous(1,NULL,saved)", 1, NULL, mousevec_saved);
+	initmous("I04", "Initmous(0,NULL,NULL)", 0, NULL, 0);
+	initmous("I04r", "Initmous(1,vdi,saved)", 1, &vdi_mparam, mousevec_saved);
+	initmous("I05", "Initmous(3,NULL,NULL)", 3, NULL, 0);
+	initmous("I05r", "Initmous(1,NULL,saved)", 1, NULL, mousevec_saved);
+	initmous_reset("I06", "Initmous(1,NULL,marker)", 1, (uintptr_t)hk_mousemarker);
+	initmous_reset("I07", "Initmous(0,NULL,NULL)", 0, 0);
+	initmous_reset("I08", "Initmous(1,NULL,marker)", 1, (uintptr_t)hk_mousemarker);
+	initmous_reset("I09", "Initmous(3,NULL,NULL)", 3, 0);
+	initmous("I09r", "Initmous(1,vdi,saved)", 1, &vdi_mparam, mousevec_saved);
+}
+
 static void part_p(void)
 {
 	Supexec(read_prt);
@@ -185,6 +367,8 @@ int main(void)
 
 	emit("HKPROBE TASK/BIOS15\r\n");
 	part_m();
+	part_j();
+	part_i();
 	part_p();
 	part_h();
 	emit("end\r\n");

@@ -1,0 +1,20 @@
+OK   M02   Mfpint    [biostrace] 000002 U0  14:0x0d Mfpint      w:0x0005 l:0x0007e040 -> 0x0000000000000060
+OK   M03   Mfpint    [biostrace] 000003 U0  14:0x0d Mfpint      w:0x0015 l:0x0007e040 -> 0x0000000000000060
+OK   M04   Mfpint    [biostrace] 000004 U0  14:0x0d Mfpint      w:0x000c l:0x0007e040 -> 0x0000000000000014
+OK   M05   Xbtimer   [biostrace] 000005 U0  14:0x1f Xbtimer     w:0x0002 w:0x0050 w:0x00c0 l:0x0007e040 -> 0x0000000000000060
+OK   M06   Xbtimer   [biostrace] 000006 U0  14:0x1f Xbtimer     w:0x0004 w:0x1234 w:0x0000 l:0x00000000 -> 0x0000000000001234
+OK   M07   Xbtimer   [biostrace] 000007 U0  14:0x1f Xbtimer     w:0xffff w:0x8001 w:0x0000 l:0x00000000 -> 0x0000000000008001
+OK   J02   Jdisint   [biostrace] 000008 U0  14:0x1a Jdisint     w:0x0005 -> 0x000000000000001a
+OK   J03   Jenabint  [biostrace] 000009 U0  14:0x1b Jenabint    w:0x0005 -> 0x000000000000001b
+OK   J04   Jdisint   [biostrace] 000010 U0  14:0x1a Jdisint     w:0x000c -> 0x000000000000001a
+OK   J05   Jenabint  [biostrace] 000011 U0  14:0x1b Jenabint    w:0x000c -> 0x000000000000001b
+OK   -     Kbdvbase  [biostrace] 000012 U0  14:0x22 Kbdvbase    - -> 0x000000000007f010
+OK   I02   Initmous  [biostrace] 000014 U0  14:0x00 Initmous    w:0x0001 p:0x0000000001a24168 p:0x000000000007e040 -> 0x0000000000000000
+OK   I03   Initmous  [biostrace] 000016 U0  14:0x00 Initmous    w:0x0001 p:0x0000000000000000 p:0x000000000007e040 -> 0x0000000000000000
+OK   I04   Initmous  [biostrace] 000018 U0  14:0x00 Initmous    w:0x0000 p:0x0000000000000000 p:0x0000000000000000 -> 0x0000000000000000
+OK   I04r  Initmous  [biostrace] 000020 U0  14:0x00 Initmous    w:0x0001 p:0x0000000001a24168 p:0x000000000007e040 -> 0x0000000000000000
+OK   I05   Initmous  [biostrace] 000022 U0  14:0x00 Initmous    w:0x0003 p:0x0000000000000000 p:0x0000000000000000 -> 0x0000000000000000
+OK   I05r  Initmous  [biostrace] 000024 U0  14:0x00 Initmous    w:0x0001 p:0x0000000000000000 p:0x000000000007e040 -> 0x0000000000000000
+Setexc(-1) reads: 0x45=0x7e040, 0x4c=0x7e040
+Supexec calls: 554; other [biostrace] lines: 0
+RESULT OK, 17 calls checked, 0 bad

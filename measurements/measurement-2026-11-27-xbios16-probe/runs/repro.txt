@@ -1,0 +1,74 @@
+== EMUTOS-tt: HKPROBE.LOG run 1 vs run 2
+identical
+== EMUTOS-falcontc: HKPROBE.LOG run 1 vs run 2
+identical
+== NEWTOS-raspi4b-trace: HKPROBE.LOG run 1 vs run 2
+identical
+== NEWTOS-raspi4b-trace: BOOT-SERIAL.txt run 1 vs run 2
+measurements/measurement-2026-11-27-xbios16-probe/runs/HKPROBE-NEWTOS-raspi4b-trace-1/BOOT-SERIAL.txt measurements/measurement-2026-11-27-xbios16-probe/runs/HKPROBE-NEWTOS-raspi4b-trace-2/BOOT-SERIAL.txt differ: char 47865, line 634
+== EMUTOS-tt: run.txt run 1 vs run 2
+1c1
+< hkprobe run, side emutos (2026-11-27T21:07:08Z)
+---
+> hkprobe run, side emutos (2026-11-27T21:07:51Z)
+== EMUTOS-tt: hatari.log run 1 vs run 2
+3,4c3,4
+< INFO : GEMDOS HDD emulation, C: <-> /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a40d3ecd3919bb1b3/scratch/tmp/hkprobe.rF130g/oracle/hd.
+< INFO : NVRAM not found at '/Volumes/Daten/Development/PiRusTOS/target-agents/agent-a40d3ecd3919bb1b3/scratch/tmp/hkprobe.rF130g/oracle/home/hatari.nvram'
+---
+> INFO : GEMDOS HDD emulation, C: <-> /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a40d3ecd3919bb1b3/scratch/tmp/hkprobe.qso8V6/oracle/hd.
+> INFO : NVRAM not found at '/Volumes/Daten/Development/PiRusTOS/target-agents/agent-a40d3ecd3919bb1b3/scratch/tmp/hkprobe.qso8V6/oracle/home/hatari.nvram'
+68c68
+<                     Boot-Zeit:          2026/11/27 22:07:16 
+---
+>                     Boot-Zeit:          2026/11/27 22:07:58 
+91c91
+< WARN : No GEMDOS dir '/Volumes/Daten/Development/PiRusTOS/target-agents/agent-a40d3ecd3919bb1b3/scratch/tmp/hkprobe.rF130g/oracle/hd/AUTO'
+---
+> WARN : No GEMDOS dir '/Volumes/Daten/Development/PiRusTOS/target-agents/agent-a40d3ecd3919bb1b3/scratch/tmp/hkprobe.qso8V6/oracle/hd/AUTO'
+== EMUTOS-falcontc: run.txt run 1 vs run 2
+1c1
+< hkprobe run, side emutos (2026-11-27T21:07:19Z)
+---
+> hkprobe run, side emutos (2026-11-27T21:08:02Z)
+== EMUTOS-falcontc: hatari.log run 1 vs run 2
+3c3
+< INFO : GEMDOS HDD emulation, C: <-> /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a40d3ecd3919bb1b3/scratch/tmp/hkprobe.eMJ13e/oracle/hd.
+---
+> INFO : GEMDOS HDD emulation, C: <-> /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a40d3ecd3919bb1b3/scratch/tmp/hkprobe.IXwsIf/oracle/hd.
+5c5
+< INFO : NVRAM not found at '/Volumes/Daten/Development/PiRusTOS/target-agents/agent-a40d3ecd3919bb1b3/scratch/tmp/hkprobe.eMJ13e/oracle/home/hatari.nvram'
+---
+> INFO : NVRAM not found at '/Volumes/Daten/Development/PiRusTOS/target-agents/agent-a40d3ecd3919bb1b3/scratch/tmp/hkprobe.IXwsIf/oracle/home/hatari.nvram'
+64c64
+<                     Boot-Zeit:          2026/11/27 22:07:24 
+---
+>                     Boot-Zeit:          2026/11/27 22:08:08 
+87c87
+< WARN : No GEMDOS dir '/Volumes/Daten/Development/PiRusTOS/target-agents/agent-a40d3ecd3919bb1b3/scratch/tmp/hkprobe.eMJ13e/oracle/hd/AUTO'
+---
+> WARN : No GEMDOS dir '/Volumes/Daten/Development/PiRusTOS/target-agents/agent-a40d3ecd3919bb1b3/scratch/tmp/hkprobe.IXwsIf/oracle/hd/AUTO'
+== NEWTOS-raspi4b-trace: run.txt run 1 vs run 2
+1c1
+< hkprobe run, side newtos (2026-11-27T21:07:27Z)
+---
+> hkprobe run, side newtos (2026-11-27T21:08:11Z)
+5c5
+< card      d55b07d4d114af7e3518d0af3983477337ba87da64cac6d4faae9adb2ce03445 (tools/mkcard.sh, C:\HKPROBE.NAP, #Z autorun)
+---
+> card      8fa0ba672513c9fec1e69d949bfaed1cdbe2de40bb97e4a9bfbe3116a7b57941 (tools/mkcard.sh, C:\HKPROBE.NAP, #Z autorun)
+7c7
+< card      after d71e51c1b56d9b8694c0d748e96a6ac4a50ab7eb641ab4b4a5d3f548f7cb5c45 (the booted clone)
+---
+> card      after 782eecef6debdbf2fa476049273d37a0a100b652eca209fe9c04d68a38590717 (the booted clone)
+== NEWTOS-raspi4b-trace: card.img.manifest run 1 vs run 2
+2,3c2,3
+< image /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a40d3ecd3919bb1b3/scratch/tmp/hkprobe.Ed23kZ/card.img
+< image_sha256 d55b07d4d114af7e3518d0af3983477337ba87da64cac6d4faae9adb2ce03445
+---
+> image /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a40d3ecd3919bb1b3/scratch/tmp/hkprobe.UMiYP6/card.img
+> image_sha256 8fa0ba672513c9fec1e69d949bfaed1cdbe2de40bb97e4a9bfbe3116a7b57941
+5c5
+< created 2026-11-27T21:07:31Z
+---
+> created 2026-11-27T21:08:14Z

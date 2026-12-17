@@ -506,3 +506,64 @@ const _: () = assert!(
         <= KBDVEC_STUB_AREA_VA + KBDVEC_STUB_AREA_SIZE
 );
 const _: () = assert!((HDV_BOOT_CODE[0] >> 5) & 0xFFFF == HDV_BOOT_NOT_BOOTABLE as u32);
+
+// ─── `Initmous` (XBIOS 0x00, TASK/XBIOS16) ──────────────────────────────
+//
+// At the end of the file, like the `hdv_boot` stub, so that no line cite into
+// the code above moves.
+
+/// The `d0` `Initmous` leaves after it sent at least one IKBD byte: the ACIA
+/// status byte of `ikbd_writeb`'s last poll, TDRE (bit 1) set, measured `2` on
+/// the oracle (`docs/api/xbios/00-initmous.md` "Return value"; owner decision
+/// 2026-12-17, TASK/XBIOS16: modelled as that value, the other status bits a
+/// real ACIA could show are not contract).
+pub const INITMOUS_SENT_D0: i64 = 0x02;
+
+/// `Initmous(type, param, newvec)` (XBIOS 0x00) without an IKBD: no command
+/// byte is sent (the USB mouse path is configured by nothing here). What a
+/// program can observe is answered as EmuTOS (`references/emutos/bios/mouse.c:40-122`;
+/// owner decisions 2026-12-17, TASK/XBIOS16):
+///
+/// * `d0`: [`INITMOUS_SENT_D0`] on every path on which EmuTOS sends a byte —
+///   type 0 (`0x12`) and types 1, 2, 4 with `param != NULL` — and 0 on the
+///   others (types 1, 2, 4 with `param == NULL`, any other type): there
+///   `Initmous` leaves the trap glue's function number 0 in `d0`.
+/// * `mousevec` (the running process's slot): types 1, 2, 4 write `newvec` if
+///   it is not `NULL` (`mouse.c:116-117`), type 0 and any other type
+///   `just_rts` ([`RET_STUB_VA`], the default; `:118-120`). Value only: the
+///   handler is never called (ADR-031; warning: `note_installer`).
+pub fn initmous(args: &crate::trap::TrapArgs) -> i64 {
+    let kind = args.arg_i16(0);
+    let valid = matches!(kind, 1 | 2 | 4);
+    if !valid {
+        set_mousevec(RET_STUB_VA);
+    } else if args.arg_u64(2) != 0 {
+        set_mousevec(args.arg_u64(2));
+    }
+    if kind == 0 || (valid && args.arg_u64(1) != 0) {
+        INITMOUS_SENT_D0
+    } else {
+        0
+    }
+}
+
+/// `kbdvecs.mousevec = value` for the running process's table. With no
+/// process running (an EL1 caller) nothing is written: the kernel table that
+/// answers `Kbdvbase` then is written once and only read, its `mousevec` stays
+/// [`RET_STUB_VA`], and nothing ever calls through it.
+fn set_mousevec(value: u64) {
+    let Some(slot) = slot_for(current()) else {
+        return;
+    };
+    if PROCESS_TABLE.get(slot).is_none_or(|p| p.basepage_kva.load(Ordering::Acquire).is_null()) {
+        return;
+    }
+    let Some(page) = crate::bdos::process::mmu::priv_page_kva(slot) else {
+        return;
+    };
+    let va = page as u64 + TABLE_OFF as u64 + OFF_MOUSEVEC;
+    // SAFETY: as `read_slot`: the kernel alias of the process's private page,
+    // the table inside it, the slot 8-aligned; a program may write the slot
+    // at any time, hence the volatile store.
+    unsafe { (va as *mut u64).write_volatile(value) };
+}

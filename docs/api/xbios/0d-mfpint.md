@@ -96,8 +96,7 @@ interrupt.
 
 ## Open
 
-- `Jdisint` (0x1A) and `Jenabint` (0x1B) still answer their function number
-  (`tos-api/src/xbios/mod.rs` default arm); on EmuTOS they change the mask
-  registers and leave a register value in `d0` too. Not part of BIOS15; they
-  do not read or change the NewTOS image.
+- `Jdisint` (0x1A) and `Jenabint` (0x1B) are specified in [`1a-jdisint.md`](1a-jdisint.md) and
+  [`1b-jenabint.md`](1b-jenabint.md) (measured on the oracle, TASK/XBIOS16). Since XBIOS16 step 2 they clear and set
+  bits of the same image (`tos-api/src/xbios/mfp.rs:102@jdisint`, `:111@jenabint`).
 - The TT's second MFP (`tt_mfpint`) has no XBIOS entry.

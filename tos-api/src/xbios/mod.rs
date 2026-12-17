@@ -26,8 +26,8 @@ pub mod system;
 use crate::trap::TrapArgs;
 use tos_types::error::EUNDEV;
 
-// XBIOS function ids. Initmous (0x00) has no arm: it falls through to the
-// function-number catch-all and is reported as an unserved hook installer
+// XBIOS function ids. Initmous (0x00) is `kbdvecs::initmous` (XBIOS16) and is
+// reported first as an unserved hook installer when it installs one
 // (`note_installer`, ADR-031). Iorec (0x0E) is wired since XBIOS01 (`iorec`),
 // Bioskeys (0x18) since XBIOS02 (`keytbl::bioskeys`).
 const PHYSBASE: u16 = 0x02; // screen group (Phase 10)
@@ -131,27 +131,27 @@ pub fn dispatch(args: &TrapArgs) -> i64 {
         OFFGIBIT => system::offgibit(args),
         ONGIBIT => system::ongibit(args),
         DOSOUND => system::dosound(args),
-        // Desktop printer config word: pure software (parport.c:49-57),
-        // independent of printer hardware. See `docs/api/xbios/_psg-group.md`
-        // (Setprt entry).
+        // Desktop printer config word, pure software (parport.c:49-57; `_psg-group.md`, Setprt).
         SETPRT => system::setprt(args),
         KBDVBASE => kbdvecs::kbdvbase(),
-        // MFP vector installers: warned (ADR-031), EmuTOS' d0 (`mfp`, BIOS15).
+        // MFP installers (warned, ADR-031) and switches: EmuTOS' d0 (`mfp`, BIOS15, XBIOS16).
         MFPINT => mfp::mfpint(args),
         XBTIMER => mfp::xbtimer(args),
+        JDISINT => mfp::jdisint(args),
+        JENABINT => mfp::jenabint(args),
         // Keyboard auto-repeat timing get/set. See `docs/api/xbios/23-kbrate.md`.
         KBRATE => system::kbrate(args),
         VSYNC => system::vsync(),
-        // No Atari BLiTTER on the Pi → contract status word 0x0000
-        // (not the function number). See `docs/api/xbios/40-blitmode.md`.
+        // No BLiTTER: status word 0x0000, not the function number (`xbios/40-blitmode.md`).
         BLITMODE => system::blitmode(),
         id @ sound::LOCKSND..=sound::BUFFPTR => sound::dispatch(args).unwrap_or(i64::from(id)),
         VSETMODE => screen::vsetmode(args).unwrap_or(i64::from(VSETMODE)),
         VGETMONITOR => screen::vgetmonitor(),
         VGETSIZE => screen::vgetsize().unwrap_or(i64::from(VGETSIZE)),
         VGETRGB => screen::vgetrgb(args),
-        // Every other id — an in-range but unimplemented slot (e.g. Initmous
-        // 0x00, the MFP 0x1A/0x1B (Jdisint/Jenabint), NVRAM 0x2E, Supexec 0x26,
+        INITMOUS => kbdvecs::initmous(args),
+        // Every other id — an in-range but unimplemented slot (e.g. NVRAM
+        // 0x2E, Supexec 0x26,
         // TT-shifter 0x50-0x57, Videl 0x5A/0x5C/0x5D/0x5F, DSP 0x60-0x7F; 0x80-0x8D, DMA sound,
         // without a backend, `sound`, TASK/SND05) **or** an out-of-range id (> 0x8D) —
         // returns the function number itself, zero-extended. This is the
@@ -163,12 +163,15 @@ pub fn dispatch(args: &TrapArgs) -> i64 {
     }
 }
 
-// Hook installers (ADR-031): `Initmous` is answered by the function-number
-// arm of `dispatch` but reported first (`note_installer`); `Mfpint` and
-// `Xbtimer` have their own arms (`mfp`, TASK/BIOS15).
+// Hook installers (ADR-031): `Initmous` (`kbdvecs::initmous`, XBIOS16) is
+// reported first (`note_installer`); `Mfpint` and `Xbtimer` have their own
+// arms (`mfp`, TASK/BIOS15).
 const INITMOUS: u16 = 0x00;
 const MFPINT: u16 = 0x0D;
 const XBTIMER: u16 = 0x1F;
+// MFP interrupt switches (XBIOS16): nothing installed, no warning; `mfp`'s mask image.
+const JDISINT: u16 = 0x1A;
+const JENABINT: u16 = 0x1B;
 
 // Falcon video queries (TASK/XBIOS22): the description of the Pi screen
 // (`screen`). `VsetMode` answers only its query form (-1) and `VgetSize` only
@@ -181,8 +184,8 @@ const VGETSIZE: u16 = 0x5B;
 const VGETRGB: u16 = 0x5E;
 
 /// `Initmous` installs a hook NewTOS never calls (ADR-031 rule 5, "in the
-/// call itself"): warn once per process. The call itself stays what it was —
-/// the dispatcher's function-number arm. `Initmous(type, param, vec)` installs
+/// call itself"): warn once per process. The call itself is
+/// [`kbdvecs::initmous`] (TASK/XBIOS16). `Initmous(type, param, vec)` installs
 /// `vec` as `kbdvecs.mousevec` for a valid `type` (1, 2, 4) and a non-null
 /// `vec` (`references/emutos/bios/mouse.c:105-117`); type 0 and errors
 /// install `just_rts` (`:118-120`), no program hook. (`Mfpint`, `Xbtimer`:

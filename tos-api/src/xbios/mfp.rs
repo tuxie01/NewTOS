@@ -1,8 +1,8 @@
-//! `Mfpint` (XBIOS 0x0D) and `Xbtimer` (XBIOS 0x1F) — the MFP vector
-//! installers, on a machine without an MFP.
+//! `Mfpint` (0x0D), `Xbtimer` (0x1F) — the MFP vector installers — and
+//! `Jdisint` (0x1A), `Jenabint` (0x1B), on a machine without an MFP.
 //!
-//! Spec: `docs/api/xbios/0d-mfpint.md` (TASK/BIOS15). EmuTOS:
-//! `references/emutos/bios/mfp.c:114-120` (`mfpint`), `:163-169` (`xbtimer`).
+//! Spec: `docs/api/xbios/0d-mfpint.md` (BIOS15), `1a-jdisint.md`, `1b-jenabint.md`
+//! (XBIOS16). EmuTOS: `references/emutos/bios/mfp.c:114-130`, `:163-169`.
 //!
 //! Both install an interrupt handler NewTOS never calls — there is no MFP to
 //! raise the interrupt (ADR-031, "trap and CPU vectors via `Setexc`, `Mfpint`,
@@ -25,10 +25,10 @@
 //! `Xbtimer(-1, 0x8001, …)` 0x8001.
 //!
 //! NewTOS keeps the two mask bytes as EmuTOS has them while a program runs
-//! ([`IMR_AT_RUN`]) and sets the bit an installer enables, as `jenabint`
-//! does, so a sequence of calls answers as on EmuTOS. Nothing else reads or
-//! writes this image (`Jdisint`/`Jenabint` are not implemented,
-//! `docs/api/xbios/0d-mfpint.md` "Open").
+//! ([`IMR_AT_RUN`]); an installer and `Jenabint` set the interrupt's bit, as
+//! `jenabint` does, `Jdisint` clears it, so a sequence of calls answers as on
+//! EmuTOS. The switches install nothing and do not warn; their `d0`: [`jdisint`],
+//! [`jenabint`]. IER, IPR and ISR are not modelled: no `d0` reads them.
 
 use core::sync::atomic::{AtomicU16, Ordering};
 
@@ -85,6 +85,33 @@ pub fn xbtimer(args: &TrapArgs) -> i64 {
     enable(num)
 }
 
+/// `disable_mfp_interrupt(num)`'s `d0`: clear interrupt `num`'s mask bit in
+/// the image and answer the mask EmuTOS computes, `~(1 << (num & 7))` as a
+/// WORD, zero-extended (the A/B choice does not change it).
+fn disable(num: u8) -> i64 {
+    IMR.fetch_and(!(1u16 << (num & 0x0F)), Ordering::Relaxed);
+    i64::from(!(1u16 << (num & 0x07)))
+}
+
+/// `Jdisint(num)` (XBIOS 0x1A): EmuTOS clears interrupt `num & 0x0F` in the
+/// MFP's IER and IMR (`references/emutos/bios/mfp.c:39-57`, `:122-125`).
+/// NewTOS clears it in the image and answers EmuTOS' `d0`, the WORD mask
+/// `disable_mfp_interrupt` computed, not a register: measured `Jdisint(5)`
+/// 0xFFDF, `Jdisint(12)` 0xFFEF (`docs/api/xbios/1a-jdisint.md`,
+/// `measurements/measurement-2026-11-27-xbios16-probe/RUNINFO.TXT`).
+pub fn jdisint(args: &TrapArgs) -> i64 {
+    disable((args.arg_i16(0) & 0x0F) as u8)
+}
+
+/// `Jenabint(num)` (XBIOS 0x1B): EmuTOS sets interrupt `num & 0x0F` in the
+/// MFP's IER and IMR (`references/emutos/bios/mfp.c:59-72`, `:127-130`).
+/// NewTOS sets it in the image and answers EmuTOS' `d0`, the mask register
+/// after the call, as `Mfpint` (the same tail): measured `Jenabint(5)` 0x60,
+/// `Jenabint(12)` 0x14 after the `Jdisint`s (`docs/api/xbios/1b-jenabint.md`).
+pub fn jenabint(args: &TrapArgs) -> i64 {
+    enable((args.arg_i16(0) & 0x0F) as u8)
+}
+
 /// Back to the boot image — host tests only.
 #[cfg(test)]
 pub(crate) fn reset_for_test() {
@@ -112,6 +139,26 @@ mod tests {
         // Enabling another interrupt sets its bit, as jenabint does.
         assert_eq!(mfpint(&args([0, 0, 0, 0])), 0x61);
         assert_eq!(xbtimer(&args([0, 0, 0, 0])), 0x34, "timer A = MFP 13: IMRA bit 5");
+
+        // Part J of the XBIOS16 probe, from the boot image (J01 = 0x1460).
+        reset_for_test();
+        assert_eq!(jdisint(&args([5, 0, 0, 0])), 0xFFDF, "J02: the WORD mask, not IMRB");
+        assert_eq!(IMR.load(Ordering::Relaxed), 0x1440, "J02r: IMRB bit 5 off, IMRA kept");
+        assert_eq!(jenabint(&args([5, 0, 0, 0])), 0x60, "J03: IMRB after the call");
+        assert_eq!(jdisint(&args([12, 0, 0, 0])), 0xFFEF, "J04: num & 7 only");
+        assert_eq!(IMR.load(Ordering::Relaxed), 0x0460, "J04r: IMRA bit 4 off, IMRB kept");
+        assert_eq!(jenabint(&args([12, 0, 0, 0])), 0x14, "J05: IMRA after the call");
+        assert_eq!(IMR.load(Ordering::Relaxed), IMR_AT_RUN, "J06: restored");
+        // num & 0x0F, upper bits of the WORD ignored; a disabled interrupt
+        // stays off for the next installer read, as on the MFP.
+        assert_eq!(jdisint(&args([0xFFF5, 0, 0, 0])), 0xFFDF, "-11 & 15 = 5");
+        assert_eq!(jdisint(&args([0x15, 0, 0, 0])), 0xFFDF, "0x15 & 15 = 5, already off");
+        assert_eq!(jdisint(&args([6, 0, 0, 0])), 0xFFBF);
+        assert_eq!(jenabint(&args([0x16, 0, 0, 0])), 0x40, "6 back, 5 still off");
+        assert_eq!(mfpint(&args([5, 0, 0, 0])), 0x60, "Mfpint re-enables 5");
+        assert_eq!(jdisint(&args([8, 0, 0, 0])), 0xFFFE, "8: bit 0 of the A side");
+        assert_eq!(jdisint(&args([15, 0, 0, 0])), 0xFF7F, "15: bit 7 of the A side");
+        assert_eq!(jenabint(&args([15, 0, 0, 0])), 0x94, "IMRA 0x14 | 0x80");
         reset_for_test();
     }
 }

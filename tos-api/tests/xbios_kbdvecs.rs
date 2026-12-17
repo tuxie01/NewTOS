@@ -30,7 +30,7 @@ use tos_api::trap::{TrapArgs, TrapClass};
 use tos_api::xbios::iorec;
 use tos_api::xbios::kbdvecs::{
     self, KBDVEC_DEFAULT_VA, OFF_DRVSTAT, OFF_IKBDSYS, OFF_KBDLENGTH, OFF_KBDVBASE, OFF_KBDVEC,
-    OFF_MOUSEXVEC, RET_STUB_VA, RING_LEN, S_NEWTOS_KBDVEC,
+    OFF_MOUSEVEC, OFF_MOUSEXVEC, RET_STUB_VA, RING_LEN, S_NEWTOS_KBDVEC,
 };
 use tos_types::BasePage;
 
@@ -787,4 +787,71 @@ fn an_accessory_hook_is_reported_once() {
     assert_eq!(accessory_hook_warnings(), vec![ACC], "a new tenant is reported again");
     p.set_slot(OFF_KBDVEC, KBDVEC_DEFAULT_VA);
     forget_accessory();
+}
+
+// ─── Initmous (XBIOS 0x00, TASK/XBIOS16) ─────────────────────────────────
+
+fn initmous(kind: i16, param: u64, vec: u64) -> i64 {
+    tos_api::xbios::dispatch(&TrapArgs {
+        regs: [kind as u64, param, vec, 0, 0, 0, 0, 0],
+        func: 0x00,
+        svc_imm: TrapClass::Xbios as u16,
+        space: tos_api::uaccess::Space::Kernel,
+    })
+}
+
+/// `docs/api/xbios/00-initmous.md` "Return value" and the owner decisions of
+/// 2026-12-17: `d0` = 2 when EmuTOS sends an IKBD byte, else 0; type 0 and
+/// any type but 1, 2, 4 put `just_rts` into the caller's `mousevec`
+/// (`bios/mouse.c:118-120`); a valid type writes a non-`NULL` `newvec`
+/// (`:116-117`, owner decision 3), value only.
+#[test]
+fn initmous_answers_the_oracle_d0_and_resets_mousevec_on_disable_and_error() {
+    let _g = lock();
+    rig();
+    let mut p = Page0::loaded();
+    run(&p);
+    const HOOK: u64 = 0x0001_7000;
+    const PARAM: u64 = 0x0001_7100;
+    // The probe's cases (hkprobe I02-I05r): oracle d0 2, 0, 2, 2, 0, 0.
+    assert_eq!(initmous(1, PARAM, RET_STUB_VA), 2, "I02: bytes sent");
+    assert_eq!(initmous(1, 0, RET_STUB_VA), 0, "I03: NULL param, nothing sent");
+    p.set_slot(OFF_MOUSEVEC, HOOK);
+    assert_eq!(initmous(0, 0, 0), 2, "I04: 0x12 sent");
+    assert_eq!(p.slot_value(OFF_MOUSEVEC), RET_STUB_VA, "I04: just_rts");
+    assert_eq!(initmous(1, PARAM, RET_STUB_VA), 2, "I04r");
+    p.set_slot(OFF_MOUSEVEC, HOOK);
+    assert_eq!(initmous(3, 0, 0), 0, "I05: invalid type, nothing sent");
+    assert_eq!(p.slot_value(OFF_MOUSEVEC), RET_STUB_VA, "I05: just_rts");
+    assert_eq!(initmous(1, 0, RET_STUB_VA), 0, "I05r");
+    // The hkprobe marker case (I06-I09): install, reset by type 0, install,
+    // reset by type 3.
+    const MARKER: u64 = 0x0001_7200;
+    assert_eq!(initmous(1, 0, MARKER), 0, "I06: nothing sent");
+    assert_eq!(p.slot_value(OFF_MOUSEVEC), MARKER, "I06: newvec written");
+    assert_eq!(initmous(0, 0, 0), 2);
+    assert_eq!(p.slot_value(OFF_MOUSEVEC), RET_STUB_VA, "I07: just_rts");
+    assert_eq!(initmous(1, 0, MARKER), 0);
+    assert_eq!(p.slot_value(OFF_MOUSEVEC), MARKER, "I08");
+    assert_eq!(initmous(3, 0, 0), 0);
+    assert_eq!(p.slot_value(OFF_MOUSEVEC), RET_STUB_VA, "I09: just_rts");
+    // The other paths of mouse.c: 2 and 4 like 1; NULL newvec keeps the slot;
+    // a negative type is an error; type 0 ignores param and newvec.
+    assert_eq!(initmous(2, PARAM, HOOK), 2);
+    assert_eq!(p.slot_value(OFF_MOUSEVEC), HOOK, "type 2 writes newvec");
+    assert_eq!(initmous(4, PARAM, MARKER), 2);
+    assert_eq!(p.slot_value(OFF_MOUSEVEC), MARKER, "type 4 writes newvec");
+    assert_eq!(initmous(2, 0, HOOK), 0);
+    assert_eq!(initmous(4, 0, 0), 0);
+    assert_eq!(initmous(1, PARAM, 0), 2);
+    assert_eq!(p.slot_value(OFF_MOUSEVEC), HOOK, "newvec NULL keeps the slot");
+    assert_eq!(initmous(-1, PARAM, HOOK), 0, "negative type: error");
+    assert_eq!(p.slot_value(OFF_MOUSEVEC), RET_STUB_VA);
+    p.set_slot(OFF_MOUSEVEC, HOOK);
+    assert_eq!(initmous(0, PARAM, HOOK), 2, "type 0 with param and newvec");
+    assert_eq!(p.slot_value(OFF_MOUSEVEC), RET_STUB_VA, "type 0 always drops the handler");
+    // No process: the kernel table, nothing written, same d0.
+    no_process();
+    assert_eq!(initmous(0, 0, 0), 2);
+    assert_eq!(initmous(5, 0, 0), 0);
 }

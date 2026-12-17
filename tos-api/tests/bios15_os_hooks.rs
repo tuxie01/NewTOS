@@ -384,12 +384,13 @@ fn an_accessory_kbdvec_warns_at_the_first_key() {
 fn initmous_mfpint_xbtimer_warn_in_the_call_and_answer_as_emutos() {
     let _g = lock();
     let a = Proc::new();
-    // Initmous(0) disables the mouse, type 3 is an error: no hook installed.
-    assert_eq!(xbios_call(0x00, [0, 0, 0x0001_9000, 0]), 0);
+    // Initmous(0) disables the mouse, type 3 is an error: no hook installed
+    // (d0: 2 after the 0x12 byte, 0 with none sent; XBIOS16).
+    assert_eq!(xbios_call(0x00, [0, 0, 0x0001_9000, 0]), 2);
     assert_eq!(xbios_call(0x00, [3, 0, 0x0001_9000, 0]), 0);
     assert!(warnings().is_empty());
-    // Initmous(1, param, vec): the function number as before, one warning.
-    assert_eq!(xbios_call(0x00, [1, 0x0001_9100, 0x0001_9200, 0]), 0);
+    // Initmous(1, param, vec): d0 2 (bytes sent, XBIOS16), one warning.
+    assert_eq!(xbios_call(0x00, [1, 0x0001_9100, 0x0001_9200, 0]), 2);
     // Mfpint(13 | 0x10, vec): vector 0x40 + 13; EmuTOS' d0 = IMRA with bit
     // 13 - 8 set (0x14 | 0x20; xbios::mfp, the only user of the image here).
     assert_eq!(xbios_call(0x0D, [0x1D, 0x0001_9300, 0, 0]), 0x34);

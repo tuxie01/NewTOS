@@ -1448,7 +1448,8 @@ answer what EmuTOS leaves in `d0` — the MFP interrupt mask register after the
 call, or `Xbtimer`'s `control` for a timer outside 0–3 — from an image of the
 two mask registers as the oracle has them while a program runs (IMRA 0x14,
 IMRB 0x60; user decision 2026-10-29, `docs/api/xbios/0d-mfpint.md`);
-`Initmous` still answers its function number. The first installation per hook and process writes one line
+`Initmous` answers EmuTOS' `d0` too (2 after an IKBD byte, else 0) and writes `mousevec` as EmuTOS (TASK/XBIOS16).
+The first installation per hook and process writes one line
 `[hook] warning: slot <n> (PD …) installed <hook> = <value> via <where>;
 NewTOS never calls it: <reason> (ADR-031)` to the serial log. Where it is
 seen: in `Setexc` (`etv_timer`, `etv_critic`, vectors `< 0x100`); in page 0

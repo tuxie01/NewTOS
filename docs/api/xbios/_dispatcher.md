@@ -181,9 +181,9 @@ Beyond 0x57: Videl (0x58–0x5F, `CONF_WITH_VIDEL`; the four screen queries 0x58
 > either: `CONF_WITH_MFP` is 1 there (`references/emutos-oracle/1a7484ab/include/config.h:929-930`;
 > the oracle ROM links `_mfpint`, `_jdisint`, `_jenabint`, `_xbtimer`, `emutos.map:650-654`;
 > `bios/xbios.c:1299-1300,1316-1318,1326-1327`). On NewTOS `Mfpint` and `Xbtimer`
-> are warned installers (`tos-api/src/xbios/mod.rs:140@MFPINT`, `:141@XBTIMER`; BIOS15, ADR-031) and
-> `Jdisint`/`Jenabint` take the catch-all arm and answer their number
-> (`tos-api/src/xbios/mod.rs:162@other`; the Pi has no MFP, return value not measured, `TASK/XBIOS16.md`). The NVRAM
+> are warned installers (`tos-api/src/xbios/mod.rs:138@MFPINT`, `:139@XBTIMER`; BIOS15, ADR-031) and
+> `Jdisint`/`Jenabint` answer EmuTOS' `d0` from the same mask image, without a warning
+> (`tos-api/src/xbios/mod.rs:140@JDISINT`, `:141@JENABINT`; `1a-jdisint.md`, `1b-jenabint.md`, TASK/XBIOS16). The NVRAM
 > entry (0x2E) is **not** `xbios_unimpl` in the reference build:
 > `CONF_WITH_NVRAM` is 1 there (`include/config.h:1161-1163`; the oracle ROM
 > links `_nvmaccess`, `emutos.map:688`), so the slot holds `nvmaccess`

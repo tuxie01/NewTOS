@@ -1,0 +1,124 @@
+XBIOS16 step 1 -- hkprobe Parts J and I: Jdisint, Jenabint and Initmous on the oracle (tt, falcontc) and NewTOS -- 2026-11-27
+================================================================================================================================
+Developer run for TASK/XBIOS16.md, section "Reopened", order item 1 (probe and measurement only, no product code).
+Owner decision 2026-11-20 items 2 and 3 (ticket): measure the d0 of Jdisint (XBIOS 0x1A) and Jenabint (0x1B) for one
+interrupt in IMRA and one in IMRB, and the d0 of Initmous (0x00) after the call, on the pinned oracle; NewTOS beside it
+with bios-arg-trace. QEMU raspi4b (headless, -append serial=on) and the pinned oracle on Hatari. No hardware, no real
+card, nothing flashed.
+
+WHY
+  docs/api/xbios/0d-mfpint.md section "Open": Jdisint/Jenabint answer their function number on NewTOS, the oracle value
+  is not measured; docs/analysis/bios-parked-review-2026-11-20.md sections XBIOS16 (class (a) after a measurement, spec
+  not ready) and XBIOS20 (Initmous: the d0 after the call "needs a measurement to say whether it is (a)"). The table
+  dumper refuses all three (tosdump/core/cases.c call refusals), so the permanent probe tosdump/probes/hkprobe.c is
+  extended (CLAUDE.md "Testing", probe rule).
+
+STATE
+  Tree      branch xbios16 from main b577e0cbe (b577e0cbebd78f5ed2fb893e04c050bf19bfea68); product code unchanged.
+            The one dirty path in run.txt ("1 dirty paths") is tosdump/probes/hkprobe.c, the probe change committed
+            with this run; sha256 of the source the runs were built from:
+            f501486244682390c799f27b40e229bb1158261db4df8167a5dcd932fd60928b  tosdump/probes/hkprobe.c
+  EmuTOS    1a7484aba1bfba23e2c0899e243b6d8177fe41df, ROM tools/oracle/etos512de-1a7484ab.img sha256
+            323c87bbff65096e54a8dc00b474f6924a950ebf25cc9513bd53d495a2d2750c (tools/oracle/oracle.env), Hatari 2.6.1,
+            cfg tools/oracle/hatari.cfg sha256 c8f4998aa139115d97dbb3d14a07e1cc05e8bc848350ff841ecfb9d038f8ae46
+  QEMU      QEMU emulator version 11.0.2, -M raspi4b, -append serial=on
+  Host      host_clang Apple clang version 21.0.0 (clang-2100.4.1.1) (card.img.manifest)
+  Kernel    kernel8.img sha256 4fda9f4cec90f15546d0f5f64c73f4a4e77df34550e8fc15761458bfb09cc485
+            cargo xtask build --board rpi4 --release --features bios-arg-trace of this tree, copied to the scratch
+            before the runs (both NewTOS runs booted this file; gitignored, deleted with the scratch)
+  Probes    probe/HKPROBE.PRG cf408f8257d599a0bb2f774fcb7e8a321d728effa180e9993834a1d7dc7f3410
+            probe/HKPROBE.NAP 44f8b207736bd3e2e4b5432368690959950c6928033fb8310917eaea9a8c99cc
+            (make -C tosdump hkprobe-m68k hkprobe-newtos; every run used these two, see each run.txt)
+  Cards     tools/mkcard.sh per NewTOS run (by tosdump/probes/run-hkprobe.sh), booted as an APFS clone; manifests
+            runs/HKPROBE-NEWTOS-raspi4b-trace-{1,2}/card.img.manifest, both "optional_missing none". Card sha256
+            before/after per run: the run's run.txt. Images gitignored, deleted with the scratch.
+  Scratch   /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a40d3ecd3919bb1b3/scratch (HKPROBE_SCRATCH=
+            .../scratch/tmp), 1.7M after the runs (du -sh; the runner deletes its own per-run dirs); the cargo target
+            dir of the worktree lies under .../agent-a40d3ecd3919bb1b3/target (agent dir 590M in all, du -sh).
+
+METHOD (method/)
+  run-all.sh       the six runs: tosdump/probes/run-hkprobe.sh twice per side (emutos tt, emutos falcontc,
+                   newtos <kernel8.img>), HKPROBE_SCRATCH set to the agent scratch
+  compare.sh       repro check, Part M against the BIOS15 logs, side-by-side table, trace check -> runs/
+  trace-check.py   the input check on NewTOS: the [biostrace] trap-14 lines of caller U0 (Supexec counted, not
+                   sequenced) against the call sequence of the probe source (Part M 6 calls, Part J 4, Kbdvbase,
+                   Part I 6), each WORD's low 16 bits, the LONG vectors against the traced Setexc(-1) reads, the
+                   Initmous pointers (NULL = 0, "vdi" and "saved" one non-zero value each), each 64-bit result
+                   against ret/hi of the log. Negative-tested by hand (a changed Jdisint argument in a copy of
+                   BOOT-SERIAL.txt and a changed Jenabint ret in a copy of HKPROBE.LOG each give FAIL); not kept.
+  Probe            tosdump/probes/hkprobe.c (permanent; case list: header comment, Parts J/I in the comment after part_m). New:
+                   Part J (after Part M): Jdisint(5), Jenabint(5), Jdisint(12), Jenabint(12) -- 5 = timer C in
+                   IMRB, 12 = RS-232 receive buffer full in IMRA, the two interrupts Part M already reprograms;
+                   IERA/IMRA/IERB/IMRB read in a Supexec callback before and after each call (EmuTOS only).
+                   Part I: Kbdvbase()->mousevec read in a Supexec callback before and after each Initmous and
+                   named saved / prt_stat (= the $506 cell, EmuTOS just_rts) / other; "vdi" = the VDI's own
+                   parameter block {0, 0, 1, 1} (references/emutos/vdi/vdi_mouse.c:567-572, :605), so
+                   Initmous(1, vdi, saved) is the restore. Header line, Parts M, P, H unchanged; every
+                   line above part_m's end is unchanged (docs cite them), the new parts follow it.
+  hi on m68k: the high half of (long long)(long)r, the sign extension of d0; on NewTOS the high half of x0.
+
+RESULTS
+  Reproducibility (runs/repro.txt): HKPROBE.LOG run 1 = run 2 byte for byte on all three sides. hatari.log differs
+  only in the scratch path and the "Boot-Zeit" line; run.txt only in the date (NewTOS also the per-mkcard card hash);
+  card.img.manifest only in image path, image_sha256 and created. NewTOS BOOT-SERIAL.txt run 1 = run 2 up to line
+  633; from line 634 on it differs in the number of Supexec(hz200) polls of Part H's 40-tick busy loop (H02, host
+  timing; 554 vs 582 Supexec lines in all, runs 1 and 2), the J/I calls all precede it. The tt and falcontc
+  HKPROBE.LOG are byte-identical to each other as well.
+  A first set of six runs (same cases, the new code placed in the probe's header area) gave the same HKPROBE.LOG
+  on every side; it was discarded because the moved lines broke three doc cites into hkprobe.c (pre-commit
+  doc-check). The runs here are of the committed, line-neutral source (new code after part_m only).
+  Part M (runs/partm.txt): M01-M07 of every run identical to the same side's log of
+  measurements/measurement-2026-10-29-bios15/hkprobe/ (EMUTOS-tt, EMUTOS-falcontc, NEWTOS-after). The P and H lines
+  and the header are identical to those logs too (checked by hand: the logs without the J/I lines equal them).
+  Input check (runs/trace-check-1.txt, -2.txt): RESULT OK, 17 calls checked, 0 bad, no other [biostrace] line.
+
+  [M] measured, both runs and both oracle profiles alike (tt = falcontc on every line); ret = low 32 bits of d0/x0,
+  hi = 00000000 on every line of every side.
+
+  case  call                         EmuTOS d0 (tt = fc)  NewTOS x0    registers / mousevec on EmuTOS after the call
+  J01   (before)                     -                    -            iera=14 imra=14 ierb=60 imrb=60
+  J02   Jdisint(5)                   0x0000FFDF           0x0000001A   ierb=40 imrb=40 (bit 5 off), IMRA side unchanged
+  J03   Jenabint(5)                  0x00000060           0x0000001B   ierb=60 imrb=60 (back)
+  J04   Jdisint(12)                  0x0000FFEF           0x0000001A   iera=04 imra=04 (bit 4 off), IMRB side unchanged
+  J05   Jenabint(12)                 0x00000014           0x0000001B   iera=14 imra=14 (back)
+  J06   restored                     1                    n/a          the four registers equal J01
+  I01   mousevec before              nonzero, != $506     nonzero, == $506 cell (NewTOS RET_STUB, the default)
+  I02   Initmous(1, vdi, saved)      0x00000002           0x00000000   mousevec = saved
+  I03   Initmous(1, NULL, saved)     0x00000000           0x00000000   mousevec = saved
+  I04   Initmous(0, NULL, NULL)      0x00000002           0x00000000   mousevec = prt_stat (just_rts); NewTOS: saved
+  I04r  Initmous(1, vdi, saved)      0x00000002           0x00000000   mousevec = saved (restored)
+  I05   Initmous(3, NULL, NULL)      0x00000000           0x00000000   mousevec = prt_stat (just_rts); NewTOS: saved
+  I05r  Initmous(1, NULL, saved)     0x00000000           0x00000000   mousevec = saved (restored)
+
+  Differs NewTOS vs oracle: J02-J05 (all four; NewTOS answers the function number), I02, I04, I04r (d0 2 vs 0), and
+  the mousevec effect of I04/I05 (EmuTOS installs just_rts, NewTOS leaves the slot). Equal: I03, I05, I05r (0).
+  On NewTOS the saved mousevec equals the $506 cell (both the default ret stub), so the labels saved/prt_stat cannot
+  tell them apart there (I01 prt_stat=1); on EmuTOS they differ (I01 prt_stat=0), so the EmuTOS labels are exact.
+
+  [D] derived, not read or measured directly (for the researcher, item 2 of the ticket order):
+  - Jdisint: d0.w = ~(1 << (n & 7)) as a 16-bit value (0xFFDF for bit 5, 0xFFEF for bit 4), upper word 0 -- the
+    mask disable_mfp_interrupt computes (references/emutos/bios/mfp.c:39-56), not a register read back.
+  - Jenabint: d0 = the IMR byte after the call, zero-extended, as for Mfpint (docs/api/xbios/0d-mfpint.md).
+  - Initmous: 2 on the paths that write IKBD bytes (I02, I04, I04r), 0 on the paths that write none (I03, I05,
+    I05r). Whether the 0 is the trap glue's function number 0 left untouched or a value the code writes, and where
+    the 2 comes from (ikbd_writeb's residue), is not established: needs the disassembly of obj/mouse.o / ikbd.o.
+
+  Restore: every case restored its state (stop condition of the handover not met). MFP: J06 restored=1 on both
+  profiles. Mouse: mousevec back to saved after I04r and I05r; the IKBD state after I04 (command 0x12) is not
+  readable; it is restored by re-sending the VDI's own Initmous(1, {0,0,1,1}, vec) sequence (I04r), the same call
+  EmuTOS' VDI makes when it opens the workstation again after v_clswk (vdi/vdi_mouse.c:605, :634).
+
+  NewTOS serial: one "[hook] warning ... installed mousevec = 0x7e040 via Initmous" at I02 (ADR-031, first install
+  per process); 0x7e040 is the default ret stub itself, the value Kbdvbase()->mousevec already held.
+
+NOT VERIFIED
+  Real Pi 4: not run (not needed: no product code; the NewTOS values are the dispatcher's, board-independent).
+  The disassembly of the EmuTOS functions ([D] items above): not done here.
+
+FILES
+  method/run-all.sh, method/compare.sh, method/trace-check.py
+  probe/HKPROBE.PRG, probe/HKPROBE.NAP
+  runs/HKPROBE-EMUTOS-{tt,falcontc}-{1,2}/        HKPROBE.LOG, hatari.log, run.txt
+  runs/HKPROBE-NEWTOS-raspi4b-trace-{1,2}/        HKPROBE.LOG, BOOT-SERIAL.txt, card.img.manifest, run.txt
+  runs/repro.txt, runs/partm.txt, runs/compare.txt, runs/trace-check-{1,2}.txt
+  manifest.sha256 (sha256 of every file of this run directory but itself)
