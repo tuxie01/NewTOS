@@ -1,6 +1,6 @@
 # SDK09 — `ldbl-host` fails at `main`: the x18 test program does not link
 
-Status: IMPLEMENTED (2026-12-18) | Priority: P2 | Commit: self | Missing: tester acceptance (clean-tree run of sdk/run-host-tests.sh, foreign-record and guard checks); main tree libc rebuild by the lead
+Status: DONE (2026-12-18) | Priority: P2 | Commit: d92d67e75 | Receipt: SDK09-STATUS-DONE.MD
 
 Type: developer (SDK), then tester. Found by the tester during the FS08 acceptance (2026-12-17); a new finding at the
 end of the queue.
