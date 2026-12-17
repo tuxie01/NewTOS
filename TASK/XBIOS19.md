@@ -61,6 +61,19 @@ Order:
   `bios-sysvars-r1.tsv` (page-0 layout); `mapping.tsv` rows for `get_current_country_input` and
   `get_default_country` or their reason.
 
+## Spec gate returned GAPS (2026-12-17); open with the owner
+
+Researcher commit `7f9bba8aa` on branch `worktree-agent-ad9bdd6ff50ea6961` (not landed): `docs/api/xbios/18-bioskeys.md`
+("To build", "Placement options", the probe cases P1-P7, Open points Q1-Q4) and `docs/api/xbios/10-keytbl.md`. The
+lead applies the standing rules: Q2 (pointer identity after `Bioskeys`, as the oracle copies the struct) and Q4
+(build it) follow from "EmuTOS is the yardstick" and the queue order of 2026-11-20; Q3 (one new permanent probe
+`bkprobe.c` under `tosdump/probes/`, P1-P7, no key strokes) is craft. Open with the owner: Q1, where the read-only default copy
+lives: A (page 0 at `0x9A0`, per process, writable only in super state like every system variable; small change,
+lead's recommendation) or C (a shared page, read-only always, global address like ROM; touches the MEM12 mapping
+code). P3, P4 and P6 are measured by the developer's first oracle run of the new probe. The two unmapped functions
+(`get_current_country_input`, `get_default_country`) get `mapping.tsv` rows with the reason "no counterpart by
+design: no OS-header country and no NVRAM on the Pi".
+
 ## Status history
 
 - 2026-12-17: reopened (was "Status: PARKED (2026-11-11) | Priority: P3 | Reason: owner pre-start check 2026-10-31: no program calls Bioskeys | Reopen: a program calls Bioskeys"): owner 2026-11-20 (TASK/BIOS23.md queue order, after XBIOS16) and 2026-12-17: started
