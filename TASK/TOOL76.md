@@ -31,5 +31,6 @@ formal acceptances, which need QEMU cards.
   run).
 - A card from the new script boots on QEMU raspi4b with a `#Z` autorun (one existing probe call, for example the
   FS11 call of `measurements/measurement-2026-12-17-fs11/`), and `fsck_msdos -n` on its partition (extracted with
-  `dd`) is clean; its manifest lists the same files as a card from the old script for the same call.
+  `dd`) is clean; its manifest lists the same files as the committed manifest of that run (the old script is not run
+  again).
 - The probe runners that call `tools/mkcard.sh` (`tosdump/probes/run-*.sh`) work unchanged; `cargo xtask test` green.
