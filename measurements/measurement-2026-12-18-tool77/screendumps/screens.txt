@@ -1,0 +1,5 @@
+8 dumps in 80.2 s (interval 10.0 s); stop: none x0 NOT matched
+# screen first_s last_s sha1(ppm)
+  0    0.065    0.065 ed26c2d3aad9
+  1   10.074   10.074 7cf995f41f63
+  2   20.084   70.134 ac163e3eefe4

@@ -1,0 +1,36 @@
+TOOL77 tester run, commit ab6ac7916 (branch tool77), phase test. Verdict: PASS (qemu-virt not booted: the ticket needs only the raspi4b SD image).
+Scope: tools/make-sd-image.sh builds the QEMU image with mtools only (no hdiutil/diskutil); docs/sdk updated.
+Machine: Ingo's Mac mini; macOS 27.3 (Darwin 27.3.0); Claude Code 2.1.351; host_clang Apple clang version 21.0.0 (clang-2100.5.3.3)
+Clone: /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a2833868c232514a5/wt (detached ab6ac7916; whole agent dir 6.7G).
+Gitignored SDK/tosdump build dirs (sdk/libc|libm|ldg|zview/build, tosdump/build, sdk/apps/present/build) are not linked by
+worktree-setup; I symlinked them into my own clone from the main tree (no rebuild). No password/authorization prompt appeared.
+
+Commands (board / outcome)
+1. bash -x tools/make-sd-image.sh <run>/sd.img 64            (host)  rc 0; trace serial/make-sd-image-trace.txt, 803 lines;
+   grep -cE 'hdiutil|diskutil|mdutil|dot_clean' trace = 0; grep -c 'hdiutil\|diskutil' script = 0. "OK: MBR FAT16 partition type=0x06 start_lba=63 sectors=130977".
+2. Manifest vs measurements/measurement-2026-11-07-desk70-test2/default.img.manifest: both 86 files; sorted path lists identical (diff empty);
+   sizes of all 86 files identical. 5 sha256 differ (QED.NAP, DESKTOP.NAP rebuilt since 2026-11-07; DATA.BIN, KERNEL8.IMG, LYNXBOOT.IMG
+   data/placeholders of the generator) - build inputs, not the new writer. Old manifest has an extra macOS "metadata C:\.Spotlight-V100" line, new one has none (expected, no mount).
+   optional_missing line of the new manifest (quoted verbatim): "optional_missing none". Manifest: sd.img.manifest.
+3. dd partition 1 (skip=63 count=130977) + fsck_msdos -n: clean ("100 files, 59146 KiB free"), exit 0.
+4. SD_FSBENCH_D=<dir with 3 .DAT> make-sd-image.sh <img> 256: rc 0; MBR two type-0x06 entries (63,262017) and (262080,262080); fsck_msdos -n on both extracted partitions clean (100 files / 4 files), exit 0.
+5. cargo xtask build --board rpi4 and --board qemu-virt: both OK (fresh build rpi4 right before the boot).
+6. Boot, rpi4 (raspi4b), headless, per-run APFS clone of the image, via method/qemu-shots.py (80 s, QMP screendump every 10 s):
+   serial shows [emmc] SD found, C:\AUTO\MXPROBE.NCP "MXPROBE: PASS", "[desk] desktop up (1 drives)"; exceptions/panics: 0
+   (grep -ac 'xception' serial = 0). Screendump read visually: screendumps/desktop-rpi4.png shows menu bar Desk/File/View/Options, icon DISK C, Trash, Printer, mouse cursor.
+   A first plain `cargo xtask run --sd ... --headless` boot (60+ s, no capture kept in the dir) reached the same "desktop up".
+7. cargo xtask test: rc 0, 2656 passed / 0 failed / 7 ignored = baseline in docs/STATUS.md (2656/0/7). 0 SKIPPED.
+Failures: none.
+
+Drove: traced build, image content/manifest, MBR, fsck both layouts, rpi4 boot to desktop with screendump, host tests.
+Could not verify / real-Pi4-only: card written by mtools on a real Pi4 (cache, SD timing, real card), USB-HID, HDMI, QUIRK-001. qemu-virt boot not run (no C: there).
+Out-of-scope observations: worktree-setup does not link the gitignored SDK build dirs the script requires (needed a manual symlink in my clone).
+Not audited here: the five anchor-only doc edits in the commit.
+
+Gitignored outputs cited (in the clone, deleted at accept):
+ 64M	run/sd.img
+256M	run2/sd.img
+1,7M	wt/target/aarch64-unknown-none-softfloat/debug/kernel8.img
+925b1eac42823a3621f840d53156fcd50a019a1443756ccda6e53c24fccafcd9  run/sd.img
+4dc78d4003cfefb35d45cb8e40be2ad01faac9f39dac46b4f2d02e579772a6da  run2/sd.img
+1e5d1bdef008de5b9c5abba6e44fb614b6e2d580e91232fe2cafd4e893a47ac5  wt/target/aarch64-unknown-none-softfloat/debug/kernel8.img
