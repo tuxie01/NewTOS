@@ -1,0 +1,40 @@
+2c2
+< M01 imra=14 imrb=60
+---
+> M01 imra/imrb n/a (no MFP)
+9c9
+< J01 iera=14 imra=14 ierb=60 imrb=60
+---
+> J01 iera/imra/ierb/imrb n/a (no MFP)
+11c11
+< J02r iera=14 imra=14 ierb=40 imrb=40
+---
+> J02r iera/imra/ierb/imrb n/a (no MFP)
+13c13
+< J03r iera=14 imra=14 ierb=60 imrb=60
+---
+> J03r iera/imra/ierb/imrb n/a (no MFP)
+15c15
+< J04r iera=04 imra=04 ierb=60 imrb=60
+---
+> J04r iera/imra/ierb/imrb n/a (no MFP)
+17,19c17,19
+< J05r iera=14 imra=14 ierb=60 imrb=60
+< J06 restored=1
+< I01 mousevec nonzero=1 prt_stat=0
+---
+> J05r iera/imra/ierb/imrb n/a (no MFP)
+> J06 restored n/a (no MFP)
+> I01 mousevec nonzero=1 prt_stat=1
+22c22
+< I04 Initmous(0,NULL,NULL) ret=00000002 hi=00000000 mousevec=prt_stat
+---
+> I04 Initmous(0,NULL,NULL) ret=00000002 hi=00000000 mousevec=saved
+24c24
+< I05 Initmous(3,NULL,NULL) ret=00000000 hi=00000000 mousevec=prt_stat
+---
+> I05 Initmous(3,NULL,NULL) ret=00000000 hi=00000000 mousevec=saved
+34c34
+< H02 etv_timer calls=10 over 40 ticks
+---
+> H02 etv_timer calls=0 over 40 ticks

@@ -1,0 +1,35 @@
+HKPROBE TASK/BIOS15
+M01 imra/imrb n/a (no MFP)
+M02 Mfpint(5,timerC) ret=00000060 hi=00000000
+M03 Mfpint(0x15,timerC) ret=00000060 hi=00000000
+M04 Mfpint(12,rs232rx) ret=00000014 hi=00000000
+M05 Xbtimer(2,0x50,192,timerC) ret=00000060 hi=00000000
+M06 Xbtimer(4,0x1234,0,0) ret=00001234 hi=00000000
+M07 Xbtimer(-1,0x8001,0,0) ret=00008001 hi=00000000
+J01 iera/imra/ierb/imrb n/a (no MFP)
+J02 Jdisint(5) ret=0000ffdf hi=00000000
+J02r iera/imra/ierb/imrb n/a (no MFP)
+J03 Jenabint(5) ret=00000060 hi=00000000
+J03r iera/imra/ierb/imrb n/a (no MFP)
+J04 Jdisint(12) ret=0000ffef hi=00000000
+J04r iera/imra/ierb/imrb n/a (no MFP)
+J05 Jenabint(12) ret=00000014 hi=00000000
+J05r iera/imra/ierb/imrb n/a (no MFP)
+J06 restored n/a (no MFP)
+I01 mousevec nonzero=1 prt_stat=1
+I02 Initmous(1,vdi,saved) ret=00000002 hi=00000000 mousevec=saved
+I03 Initmous(1,NULL,saved) ret=00000000 hi=00000000 mousevec=saved
+I04 Initmous(0,NULL,NULL) ret=00000002 hi=00000000 mousevec=saved
+I04r Initmous(1,vdi,saved) ret=00000002 hi=00000000 mousevec=saved
+I05 Initmous(3,NULL,NULL) ret=00000000 hi=00000000 mousevec=saved
+I05r Initmous(1,NULL,saved) ret=00000000 hi=00000000 mousevec=saved
+I06 Initmous(1,NULL,marker) ret=00000000 hi=00000000 mousevec=marker
+I07 Initmous(0,NULL,NULL) ret=00000002 hi=00000000 mousevec=just_rts
+I08 Initmous(1,NULL,marker) ret=00000000 hi=00000000 mousevec=marker
+I09 Initmous(3,NULL,NULL) ret=00000000 hi=00000000 mousevec=just_rts
+I09r Initmous(1,vdi,saved) ret=00000002 hi=00000000 mousevec=saved
+P01 prt_stat nonzero=1 equal=1
+P02 call prt_stat+prt_vec ret=12345678 hi=00000000
+H01 hdv_mediach calls=0 (Fopen -33)
+H02 etv_timer calls=0 over 40 ticks
+end

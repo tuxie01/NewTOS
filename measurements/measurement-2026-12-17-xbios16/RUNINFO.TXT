@@ -1,0 +1,51 @@
+XBIOS16 tester run, 2026-12-17. Agent a45771785ba148f6d (tester). Phase test (branch xbios16, not landed). Verdict: PASS (QEMU/Hatari scope; real-Pi4-only items below).
+Scope: branch xbios16 at 1ee2a0e4a: Jdisint/Jenabint returns, Initmous d0, mousevec reset (type 0 / invalid type) and newvec write, against TASK/XBIOS16.md acceptance and "Owner decisions 2026-12-17" point 4, measured against the pinned oracle (tt, falcontc).
+Machine: Ingo's Mac mini; macOS 27.0.1; Claude Code 2.1.348; host_clang Apple clang version 21.0.0 (clang-2100.5.3.3) (manifests).
+Clones (gitignored): target-agents/agent-a45771785ba148f6d/wt (detached 1ee2a0e4a) and .../base (detached ff5681b03 = main, baseline). Whole agent dir 8.0G (du -sh). Run directory 852K.
+Cited gitignored outputs (target-agents/agent-a45771785ba148f6d/), size, sha256:
+  runs/kernel8.img                 1.6M 77cd3872f986d2a5f2a8f5a5a104dcc89acecf7414f4ddb1e23b2e6bb74332cf (rpi4 release --features bios-arg-trace, 1ee2a0e4a; hkprobe NewTOS runs)
+  runs/kernel8-rpi4-release.img    1.6M 4f1cfd51a5b4c4f3461d6eed94ee590a9483e3812daac8797a38bfef95c4e282 (rpi4 release, 1ee2a0e4a; APITEST)
+  runs/kernel8-base-release.img    1.6M ea31cf93a310028457e2ff8ebd7c63e91e2a33a83b4b7e3eaea7cbce92fda940 (rpi4 release, ff5681b03; APITEST baseline, 107/0/9 on the card without PTERMCH)
+  bin/APITEST.NCP                  160K 23d8e3a61f1f01056bce40e503f8f8b159e1b97487f2d3277c907ec0903bbb78 (sdk/apps/apitest/build-apitest.sh)
+  bin/PTERMCH.NCP                  8.0K 30fa331eb3a5a5355664a3f6c7c4c1b8c68d9e1c642281db0a18c11acb64194e (sdk/build.sh sdk/examples/ptermch.c)
+  apitest/apicard.img              64M  d9375525d639f018e7e20dd7a456646343965e91fc440262be494e15296d6fcf (tools/mkcard.sh, #Z autorun of APITEST.NCP; manifest serial/apitest/apicard.img.manifest)
+  wt/tosdump/build/HKPROBE.PRG     2f8ec9e0a01455fbbb0a40ae07aed2b1a2f0301e847c7013c19e1f1616823257; HKPROBE.NAP ba0cf4dacce850765941e911c543e4c031a97071ca9df24341474e5de6f5fd5f
+  hkprobe NewTOS cards after the run (booted clones): serial/probe/NEWTOS-{1,2}/run.txt
+Oracle: tools/hatari-oracle.sh via tosdump/probes/run-hkprobe.sh, pinned ROM and cfg; frozen references tosdump/reference/EMUTOS-1a7484ab-* unchanged by the branch (git diff b577e0cbe..1ee2a0e4a -- tosdump/reference empty).
+
+COMMANDS (board, outcome)
+ 1. cargo xtask build --board qemu-virt, --board rpi4 (wt): both OK. Also rpi4 --release --features bios-arg-trace and rpi4 --release: OK. cargo clippy -p tos-api: 74 warning lines on wt and on base ff5681b03; new 0.
+ 2. cargo xtask test (wt): exit 0, 2656 passed / 0 failed / 7 ignored (serial/build/xtask-test.txt). Baseline docs/STATUS.md 2655/0/7; +1 = initmous_answers_the_oracle_d0_and_resets_mousevec_on_disable_and_error (seen "ok").
+ 3. hkprobe (tosdump/probes/run-hkprobe.sh, one emulator at a time), probe sha above, tree 1ee2a0e4a with 0 dirty paths: oracle tt, oracle falcontc, NewTOS raspi4b (release, bios-arg-trace) twice -> serial/probe/{EMUTOS-tt,EMUTOS-falcontc,NEWTOS-1,NEWTOS-2}/.
+    tt and falcontc HKPROBE.LOG byte-identical (cmp). NewTOS run 1 and run 2 HKPROBE.LOG byte-identical (cmp).
+    oracle tt vs NewTOS (serial/probe/oracle-tt-vs-newtos.diff): the only differing lines are
+      M01, J01, J02r-J05r, J06 (MFP register read-back: "n/a (no MFP)" on NewTOS by design, ADR-031; the returns J02-J05 themselves are equal),
+      I01 (mousevec start value: prt_stat=0 oracle vs 1 NewTOS), I04 and I05 (mousevec label prt_stat vs saved; ret/hi equal) -- the three the owner decision 2026-12-17 point 4 excludes,
+      H02 (etv_timer calls 10 vs 0: hook not served, ADR-031; present in the BIOS15 logs already, ticket-independent).
+    Equal oracle vs NewTOS: M02-M07, J02-J05 (Jdisint(5)=0000ffdf, Jenabint(5)=00000060, Jdisint(12)=0000ffef, Jenabint(12)=00000014), I02, I03, I04r, I05r, I06, I07, I08, I09, I09r (ret and mousevec label: marker / just_rts / marker / just_rts / saved), P01, P02, H01.
+ 4. Input trace check on both NewTOS runs: method/trace-check-22.py (the developer's trace-check.py adapted in this method/ only: expected sequence extended by I06, I07, I08, I09, I09r with "marker" as a non-zero pointer bound to one value, 22 calls) -> serial/probe/trace-check-{1,2}.txt: RESULT OK, 22 calls checked, 0 bad, 0 other [biostrace] lines. Negative test (one Initmous type word changed in a copy of BOOT-SERIAL.txt): RESULT FAIL, 2 bad; copy not kept.
+ 5. Tables via cargo xtask tosdump bios (method/run-tables.sh), raspi4b, one QEMU at a time, both frozen references, on wt and on base ff5681b03, all "exit 0":
+      table             tt / falcontc differing cases (wt = base)
+      bios-r1           33/147  29/147
+      bios-core-r1      2/44    1/44
+      xbios-chardev-r1  0/23    2/23
+      xbios-system-r1   9/43    9/43
+    The eight tosdiff texts of wt are identical to those of base (diff, paths stripped): no new difference, no case changed. (The NEWTOS.BIN files differ only in the build id in the header, e.g. "build 1ee2" vs "ff56".)
+ 6. APITEST (card by tools/mkcard.sh with APITEST.NCP and PTERMCH.NCP, method/runapi2.sh), rpi4 release kernel: default, memprot=off, memprot=strict (all with serial=on): TOTAL 110 / 0 / 6 each; 2 "[hook] warning" lines (APITEST's deliberate IKBD and vector-0x20 writes), 0 EXC/PANIC. First attempt without PTERMCH.NCP on the card gave 107/0/9 on wt and on base alike (3 T33 skips "PTERMCH.NCP not on the card"); the card was corrected, not the kernel.
+ 7. cargo xtask run --headless --board qemu-virt and --board rpi4 (wt, debug, ~100 s each, killed): both "[desk] desktop up (0 drives)", 0 EXC/PANIC (serial/boot).
+ 8. cargo xtask doc-check on docs/api/xbios/{00-initmous,1a-jdisint,1b-jenabint,0d-mfpint}.md and TASK/XBIOS16.md: 0 failures. Adding docs/COMPATIBILITY.md gives 6 failures, all "missing" cites into vendored sdk sources (sdk/gemlib, sdk/cflib, sdk/zview) that my worktree lacks; not from this change. cargo xtask deps --check-mapping: 2006 rows, all resolve.
+
+VERDICT PER ACCEPTANCE LINE
+ - Jdisint/Jenabint returns equal to oracle (J02-J05, tt and falcontc): PASS (item 3).
+ - Initmous d0 (I02-I05r) and I06-I09r equal on tt, falcontc and NewTOS: PASS.
+ - Every hkprobe line equal except mousevec start value (I01, I04/I05 labels): PASS; the other differences (MFP register read-back n/a, H02) are by design / pre-existing and outside the changed behaviour.
+ - Three tables: no new difference vs base, both profiles: PASS (item 5).
+ - Host tests green, 2656/0/7 (baseline +1): PASS. Both boards build and boot: PASS. APITEST x3 110/0/6: PASS. Clippy delta 0: PASS. doc-check 0 failures on the ticket's docs: PASS.
+
+FAILURES: none.
+DROVE: both board builds, clippy delta, full host tests, hkprobe on tt/falcontc/NewTOS (NewTOS twice) with the 22-call input trace check, four tables x two profiles x (branch, base), APITEST x3, headless boots of both boards, doc-check, deps mapping check.
+COULD NOT VERIFY: the doc-check of docs/COMPATIBILITY.md in a clean sense (vendored sdk sources missing in the worktree); status-check not run.
+REAL-PI4-ONLY (not claimed): Jdisint/Jenabint/Mfpint effect on a real MC68901 (NewTOS has no MFP, return from the mask image only); a real ACIA status in Initmous d0 (modelled value 2); a handler installed through Initmous is not called (ADR-031) on silicon either; interactive mouse input. 4 items, none required by the ticket.
+OUT-OF-SCOPE OBSERVATIONS: (1) the developer's trace-check.py counts 17 calls and fails on the 22-call probe, as announced; the adapted copy is in method/. (2) hkprobe H02 (etv_timer calls 10 vs 0) differs on every run, pre-existing (BIOS15, ADR-031). (3) My first boot loop's pkill pattern matched its own shell; no other job's QEMU was running.
+
+IMAGE MANIFESTS (copies in this run; each "optional_missing none"; host_clang Apple clang version 21.0.0 (clang-2100.5.3.3)): serial/probe/NEWTOS-1/card.img.manifest, serial/probe/NEWTOS-2/card.img.manifest, serial/apitest/apicard.img.manifest, serial/tables-wt/<table>/card.img.manifest (4), serial/tables-base/<table>/card.img.manifest (4).

@@ -1,0 +1,4 @@
+hkprobe run, side emutos (2026-12-17T15:20:58Z)
+tree      1ee2a0e4ae5ccc56bb96ebe8f69b6b470beb29c0 0 dirty paths in kernel tos-api tos-types tosdump/probes
+probes    HKPROBE.PRG 2f8ec9e0a01455fbbb0a40ae07aed2b1a2f0301e847c7013c19e1f1616823257 HKPROBE.NAP ba0cf4dacce850765941e911c543e4c031a97071ca9df24341474e5de6f5fd5f
+oracle    tools/hatari-oracle.sh tt (pinned ROM, tools/oracle/hatari.cfg)

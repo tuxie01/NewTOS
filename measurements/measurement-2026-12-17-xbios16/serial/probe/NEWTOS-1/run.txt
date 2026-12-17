@@ -1,0 +1,7 @@
+hkprobe run, side newtos (2026-12-17T15:21:19Z)
+tree      1ee2a0e4ae5ccc56bb96ebe8f69b6b470beb29c0 0 dirty paths in kernel tos-api tos-types tosdump/probes
+probes    HKPROBE.PRG 2f8ec9e0a01455fbbb0a40ae07aed2b1a2f0301e847c7013c19e1f1616823257 HKPROBE.NAP ba0cf4dacce850765941e911c543e4c031a97071ca9df24341474e5de6f5fd5f
+kernel    77cd3872f986d2a5f2a8f5a5a104dcc89acecf7414f4ddb1e23b2e6bb74332cf /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a45771785ba148f6d/wt/../runs/kernel8.img
+card      6114e4e81a2608ccf8f941bb709dddadb5f6928c801bd05ae50555596505188a (tools/mkcard.sh, C:\HKPROBE.NAP, #Z autorun)
+qemu      done
+card      after a6e4209b68b205e7f7aafa7dbdd46186f2c13534275c8da0973c5a70c7aad3cb (the booted clone)

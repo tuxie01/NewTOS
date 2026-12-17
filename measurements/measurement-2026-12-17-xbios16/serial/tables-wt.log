@@ -1,0 +1,4 @@
+table bios-r1 exit 0
+table bios-core-r1 exit 0
+table xbios-chardev-r1 exit 0
+table xbios-system-r1 exit 0
