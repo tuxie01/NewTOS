@@ -74,6 +74,19 @@ code). P3, P4 and P6 are measured by the developer's first oracle run of the new
 (`get_current_country_input`, `get_default_country`) get `mapping.tsv` rows with the reason "no counterpart by
 design: no OS-header country and no NVRAM on the Pi".
 
+## Decisions (2026-12-17)
+
+- **Q1: option A.** The lead named A as the default unless the owner preferred C; the owner said to continue
+  ("weitergeht"). The read-only default copy lives in page 0 at `0x9A0` (size `0x238`, end `0xBD8`), per process,
+  writable only in super state like every system variable. No program writes a ROM key table, so the residual
+  difference to ROM has no program-visible effect.
+- **Q2, Q3, Q4 (lead, standing rules):** pointer identity after `Bioskeys` as the oracle; one new permanent probe
+  `bkprobe.c` under `tosdump/probes/`, cases P1-P7; build it.
+
+Order: the spec branch is landed as it is; the developer (1) writes the probe and runs it on the oracle (tt,
+falcontc) for P3, P4, P6, reports before the fix if a value disagrees with the spec, (2) builds the fix, records the
+decisions under "Open points" of `docs/api/xbios/18-bioskeys.md`, adds the `mapping.tsv` rows.
+
 ## Status history
 
 - 2026-12-17: reopened (was "Status: PARKED (2026-11-11) | Priority: P3 | Reason: owner pre-start check 2026-10-31: no program calls Bioskeys | Reopen: a program calls Bioskeys"): owner 2026-11-20 (TASK/BIOS23.md queue order, after XBIOS16) and 2026-12-17: started
