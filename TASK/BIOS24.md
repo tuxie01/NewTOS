@@ -1,6 +1,6 @@
 # BIOS24 — The AES and VDI character callers (class K) call a patched `bcon*_vec` slot
 
-Status: OPEN (2026-11-27) | Priority: P3
+Status: PARKED (2026-12-17) | Priority: P3 | Reason: owner 2026-12-17: no ported program patches a bcon*_vec slot (spec gate cfd2bb63a); class K stays on the warning and the DEVIATIONS row | Reopen: a program patches a bcon*_vec slot and misbehaves on AES or VDI console output, or the owner schedules it
 
 Type: researcher (spec gate), developer, tester. Owner decision 2026-11-27, follow-up of TASK/BIOS22.md (option
 R2 (b) of `docs/api/bios/_bcon-vec-contract.md` section 13).
@@ -43,3 +43,12 @@ sites K1-K4 at the pin with call order), section 13 R2 (resumable form per site)
   oracle needs a click into `form_do` on Hatari, which tosdump cannot inject today (STOP 2).
 
 Waiting for the owner: serve all four, serve K2-K4 only (K1 stays on the warning), or park the ticket.
+
+## Status history
+
+- 2026-12-17: set to PARKED by `cargo xtask set-status` (was "Status: OPEN (2026-11-27) | Priority: P3")
+
+## Parked (owner, 2026-12-17)
+
+Parked on the recommendation above: no ported program needs class K; the warning and the `docs/DEVIATIONS.md` row
+stay. The spec work of `cfd2bb63a` is the starting point when it reopens.
