@@ -258,7 +258,7 @@ addresses (`0x51e`/`0x53e`/`0x55e`/`0x57e`, `$51e`...):
   `tosdump/cases/COVERAGE-BIOS.md:63@Bconstat`.
 
 Gap "no local source": the standard image is built by `tools/make-sd-image.sh`
-from a recipe table (`tools/make-sd-image.sh:72-92@argvtest`) and `build_example` calls, all
+from a recipe table (`tools/make-sd-image.sh:72@argvtest@argvtest`) and `build_example` calls, all
 of local sources (`sdk/examples`, `sdk/libc/tests`, `tosdump`, the linked
 `sdk/apps/*`). **I did not map every executable of a manifest to its recipe**
 (no manifest of the standard image is in the tree; `*.manifest` files exist only
@@ -523,7 +523,129 @@ call made from AES or VDI code inside a larger kernel routine.
 Classification **T** and **G** is the decision; the **K** rows rest on my reading
 of the NewTOS call sites and are flagged in section 13 (R2) because the owner's
 wording of Q8 ("callers without a program frame") is a premise I could not confirm
-for the AES bell.
+for the AES bell. **BIOS24 answers that reading: section 9.2.1.**
+
+#### 9.2.1 Class K as read for TASK/BIOS24 (2026-12-17)
+
+Labels as above; every EmuTOS line was read at the pin in this run. NewTOS lines are
+those of `main` at `143d2ed5a` (BIOS22 landed, `aa8eb691f`).
+
+**The premise of Q8 is false for all four sites [C/I].** Every class K call runs
+inside a trap of an EL0 program: the AES bell inside `form_do`'s `svc #2` (selector
+200, `kernel/src/arch/aarch64/exceptions.rs:538@dispatch`), the VDI sites inside
+`svc #2` selector 115 (`:531`). A frame to redirect exists at the trap tail, exactly
+where BIOS22 already delivers class T and G (`bcon_request`,
+`kernel/src/arch/aarch64/exceptions.rs:705@bcon_request`, reached for every trap class).
+What is missing is only the resumable form of the kernel routine that sits between the
+slot calls.
+
+**EmuTOS sites (complete: a search of `aes/*.c` and `vdi/*.c` for `Bconout`, `Bconin`,
+`Bconstat`, `Bcostat`, `Cconout`, `Cconws`, `Cconin`, `Crawio`, `Crawcin`, `Cnecin`,
+`Cauxout`, `Cprnout`, `Cauxin`, `Cconis`, `Cconos` as calls finds exactly these) [C]:**
+
+| # | Site | Call order at the pin | Slot passed | Result used |
+|---|---|---|---|---|
+| K1 | AES `fm_do`, click on no object (`references/emutos/aes/gemfmlib.c:327-335`) | per event of the loop `ev_multi(MU_KEYBD\|MU_BUTTON)` (`:312-317`); on `MU_BUTTON` with `ob_find` = `NIL`: `Bconout(2, 0x07)`, then `next_obj = 0` (`:332-336`); the loop continues with the end-of-field clean-up (`:341-345`) | `bconout_vec[2]`, `what` = 7 | none: the LONG is dropped |
+| K2 | VDI `bios_conws` (`references/emutos/vdi/vdi_esc.c:39-43`): `while (*string) Bconout(2, *string++)`; used by `escfn2` .. `escfn11`, `escfn13`, `escfn14` | strings, byte by byte, in order, stopping at the first NUL: `v_exit_cur` `ESC H ESC f ESC E` (6 bytes, `:83`); `v_enter_cur` `ESC E ESC e CR` (5, `:95`); `v_curup/down/right/left/home` `ESC A/B/C/D/H` (2 each, `:104,113,122,131,140`); `v_eeos` `ESC J`, `v_eeol` `ESC K` (`:149,158`); `vs_curaddress` `ESC Y` then `0x20 + INTIN[0] - 1` then `0x20 + INTIN[1] - 1`, each cut to a `char`, and the string ends at the first NUL byte (`vdi_esc.c:171-182`); `v_rvon` `ESC p`, `v_rvoff` `ESC q` (`:215,224`) | `bconout_vec[2]`, `what` = the byte (0..255) | none (`bios_conws` is `void`) |
+| K3 | VDI `v_curtext` = `escfn12` (`references/emutos/vdi/vdi_esc.c:196-207`): `cnt = CONTRL[3]`, then `crawio(*chr++)` per INTIN WORD; `crawio` = `Crawio(ch)` (`:29-32`), i.e. GEMDOS function 6 through `trap #1` | per WORD: `xrawio(parm)` (`references/emutos/bdos/console.c:437-452`): `parm == 0xFF` (the whole WORD) -> `constat(HXFORM(p_uft[0])) ? getch(...) : 0`, which is `Bconstat(h)` (unless the BDOS typeahead holds a key, `:143-153`) and `Bconin(h)`; every other WORD -> `Bconout(HXFORM(p_uft[1]), parm)` with the **unmasked WORD** | `bconout_vec[h]` (h = 2 when stdout is the console), or `bconstat_vec[h]`/`bconin_vec[h]` for the WORD `0x00FF` | none (the VDI discards `crawio`'s value) |
+| K4 | VDI locator and string key polls: `gloc_key` (`references/emutos/vdi/vdi_mouse.c:195-231`), `gchr_key` (`references/emutos/vdi/vdi_input.c:215-225`) | `gloc_key`: if `cur_ms_stat & 0xc0` (a button change) -> terminator `0x20`/`0x21`, **no slot call**; else `if (Bconstat(2))` then `ch = Bconin(2)` (`:210-211`). `gchr_key`: `if (Bconstat(2))` then `Bconin(2)` (`:219-220`). Callers: `vdi_v_locator` request mode `while (!(gloc_key() & 1)) {}` (`vdi_mouse.c:292-294`, bracketed by `dis_cur()` at `:290` and `hide_cur()` at `:301`), sample mode one `gloc_key()` (`:303`); `vdi_v_string` request mode `while (gchr_key() == 0);` per character (`vdi_input.c:92`), sample mode `while ((gchr_key() != 0) && (i < j))` (`:101`), where the poll runs **before** the `i < j` test | `bconstat_vec[2]`, and `bconin_vec[2]` only after a non-zero status (LONG test) | `Bconin`'s LONG: `TERM_CH = (WORD)(ch >> 8) \| (ch & 0xff)` (`vdi_mouse.c:212-214`, `vdi_input.c:221-223`: bits 8-23 of the LONG, OR the low byte), then `& 0x00ff` or `& mask` at the callers (`vdi_mouse.c:294,306`, `vdi_input.c:93,102`) |
+
+The busy loops of K4 have no EmuTOS-side waiting: the interrupts keep the keyboard
+filled. With a **patched** `bconstat_vec[2]` the poll sequence is fully determined by
+the routine's values; with the native cells it is timing-dependent (a probe can count
+polls only with a routine that scripts the values) [I].
+
+**What BIOS22 already provides (read in `aa8eb691f`'s tree) [C]:**
+
+* `Ctx` with `bconstat`, `bconin`, `bconout`, `bcostat` that call a patched cell as an
+  await point and otherwise run natively (`tos-api/src/bios/bconvec.rs:599@Ctx`);
+  `run(space, make)` runs an `async fn` natively to its end when the process has no
+  patched cell, else heap-parks it and posts the request
+  (`tos-api/src/bios/bconvec.rs:730-750@run`); `resume(slot, depth, x0)`
+  (`:769@resume`) re-enters it; the park store is keyed by process and upcall depth
+  (`:790-850`).
+* The trap tail delivers the request for **any** trap class and finishes the call with
+  `complete_call_tail(frame, v)` on `Step::Done(v)`
+  (`kernel/src/arch/aarch64/exceptions.rs:705@bcon_request`, `:2573@deliver_bcon_request`,
+  `:2653@bcon_psigreturn`). `Done(v)` becomes `x0`.
+* The async bodies of the GEMDOS console calls, among them the `Crawio` body
+  (`tos-api/src/gemdos/console.rs:630@rawio_body`), which K3 can await unchanged: today
+  `rawio` runs it through `run_native` (`:624@rawio`).
+* The warning plumbing for K (`note_native`, `NativeCaller`, `run_native`,
+  `hooks::Kind::PassedNatively`) which the ticket removes.
+
+**What each site needs (the resumable form):**
+
+* **K2, K3, K4 (VDI, exception stack, the call is a plain function).** Same shape as
+  class G: the VDI function becomes an `async fn` over `Ctx`; `run(space, ...)` serves it
+  when a cell is patched. State to keep across a stop, all of it small:
+  * K2: the byte string (<= 6 bytes, a local array) and the index, i.e. "write byte *i*
+    next". The call ends after the last byte: no result beyond the dispatcher's tail. With
+    a patched cell the byte goes **to the routine only** (EmuTOS has no second path); the
+    NewTOS automaton is touched only by the native cell. `vs_curaddress` today does not
+    write bytes at all but sets the cursor (decision Q6, `tos-api/src/vdi/escape.rs:823@note_vt52_writer`);
+    a served form must send the four bytes as EmuTOS does, including the early stop at a
+    NUL (`vdi_esc.c:171-182`) [I: follows from the source].
+  * K3: `cnt`, the index into INTIN and the INTIN pointer; each WORD is one `rawio_body`
+    await. The sentinel `0x00FF` makes the WORD a **read** (`bconstat_vec`, `bconin_vec`)
+    instead of a write, as already in `rawio_body` (`tos-api/src/gemdos/console.rs:630-641@rawio_body`).
+  * K4: for `v_locator` request mode the bracket `show` ... `hide`
+    (`tos-api/src/vdi/input.rs:128@v_locator`) is entered before the loop and left
+    after it, so "the cursor is shown" is part of the state; per iteration the order is
+    button terminator first, else `bconstat`, then `bconin` only on non-zero. For
+    `v_string` request mode the state is `(i, j, mask, TERM_CH)`; sample mode `(i, j)`.
+    Each native iteration keeps the `pump_input()` call of today (`tos-api/src/vdi/input.rs:149@pump_input`).
+  * **The VDI epilogue is part of the state.** `dispatch_in` ends with
+    `pb.set_contrl(C_NPTSIN, n_ptsin)` and returns `flip_y` as `x0`
+    (`tos-api/src/vdi/mod.rs:403-434@dispatch_in`, `kernel/src/arch/aarch64/exceptions.rs:531@dispatch_in`);
+    the resumed form must run it after the last stop and answer `Done(flip_y)`.
+    `Vdipb` holds a kernel alias of the caller's CONTRL (`tos-api/src/vdi/mod.rs:107-112@Vdipb`);
+    after an upcall the routine could have changed the program's memory map, so the resumed
+    form should rebuild it from the saved user address, not keep the alias [I].
+  * Reentrancy: EmuTOS's VDI keeps `CONTRL`/`INTIN`/`PTSIN` in globals, so a routine that
+    makes its own VDI call clobbers them for the interrupted call (`escfn12` re-reads
+    `CONTRL`/`INTIN` through the globals only at the start, `vdi_esc.c:201-206`); NewTOS
+    keeps `pb` per call. Not an observable contract; not reproduced [I].
+* **K1 (AES, the fiber).** `form_do` is not a plain function: it runs on the AES fiber
+  stack (`tos-api/src/aes/thread.rs:237@call`), with `fm_own(TRUE)` held and a loop that
+  spins on `pump_input` (`tos-api/src/aes/form.rs:559-720@run_form`). The BIOS22 mechanism
+  (`run`, heap-parked `Future`) does not fit: the frozen state is the fiber stack, and the
+  AES trap's tail returns early on a stall (`kernel/src/arch/aarch64/exceptions.rs:657@pending_stall`)
+  before `bcon_request`. The existing mechanism that does fit is the **`G_USERDEF`
+  stall**: `block_for_userdef` freezes the fiber, the kernel redirects the caller's frame
+  to EL0 code, and the upcall's `Psigreturn` resumes the fiber and, when it completes,
+  restores the captured origin frame (`tos-api/src/aes/thread.rs:306@block_for_userdef`,
+  `:335@resume`; `kernel/src/arch/aarch64/exceptions.rs:891-930@deliver_userdef_stall`,
+  `:1985-2016@handle_psigreturn`). It needs a second stall kind: the descriptor is today
+  `{ub_code_va, parmblk_ptr}` (`tos-api/src/aes/thread.rs:212@UserdefStall`) and the upcall
+  goes through the userdef trampoline, which calls `WORD ub_code(PARMBLK*)`; the bell
+  needs the routine's own VA with `x0 = 2`, `x1 = 7`, super state on (9.3), no mask bit,
+  and a `Psigreturn` arm that ignores `x0`, restores the super state and calls
+  `thread::resume(0)`. The resume point is the statement after the bell: `next_obj = 0`
+  (`gemfmlib.c:334-335`, `tos-api/src/aes/form.rs:672@bconout_handle`). State: nothing beyond the frozen fiber [I].
+  Consequences to state in the contract: while the fiber is suspended
+  `aes::thread::is_suspended()` gates the timer-driven input pump
+  (`tos-api/src/aes/thread.rs:143@is_suspended`). A routine that makes an AES call of its
+  own while the fiber is frozen is **not guarded today**: the doc comment names a
+  "step-3 reentrancy guard" that "reads" `AES_STATE_SUSPENDED`
+  (`tos-api/src/aes/thread.rs:131@AES_STATE_SUSPENDED`), but no code outside `thread.rs` reads the state
+  (search of `tos-api/src` and `kernel/src`), and `call` reuses the static
+  `AES_ENTRY_CTX`/`AES_THREAD_CTX` (`:237-262`) [I: from the search, not from a run]. A patched bell routine that calls the AES would corrupt the frozen fiber unless the developer first adds that guard (STOP-block 1 below). EmuTOS has no such limit. An alternative that avoids the
+  stall (queue the bell and call the routine after `form_do` returns) changes the order
+  against everything else the routine can observe and is **not** the EmuTOS order [I].
+* **K3 is a class G call made from class K.** It needs the GEMDOS part of BIOS22
+  (`rawio_body`, the typeahead rule of `constat`) with a VDI-side state around it; no new
+  GEMDOS mechanism.
+
+**What the probe can and cannot measure (for the tester) [I].** B14 exists in
+`tosdump/probes/bvprobe.c:211-262@case_b14` (v_exit_cur, six bytes). K2 and K3 are
+measurable the same way (`v_curtext` with a chained routine, plus the `0x00FF` WORD with
+scripted `bconstat`/`bconin` routines). K4 is deterministic only with scripted routines:
+`vsm_string` / `vsm_locator` in sample mode with a `bconstat_vec[2]` routine returning
+1, 1, 0 and a `bconin_vec[2]` routine returning scripted LONGs gives a fixed call
+sequence on both sides. K1 needs a left click on empty space inside a running
+`form_do`, i.e. mouse injection on both sides; whether a tosdump case can inject the click on the
+Hatari side is **not established** here (STOP-block 2 below).
 
 ### 9.3 Call convention of a patched routine (Q3) [D]
 
@@ -692,8 +814,8 @@ Not entered in `docs/DEVIATIONS.md` (the lead does it with the landing; section
 | A resident program (`Ptermres`), a desk accessory or a parent patches a `bconstat_vec`/`bconin_vec`/`bcostat_vec`/`bconout_vec` cell (`$51E`-`$59D`) and a **different** process then makes a character call (`Bconout`, `Cconws`, `Bconstat`, ...) | the patch is in the patcher's own page 0: only the patcher's calls reach the routine; every other process, the desktop included, starts with the default stubs | one global table in memory: every later caller on the system passes the routine | read (`references/emutos/bios/bios.c:932,976,1009,1161`, tables `references/emutos/tosvars.ld:101-104`); case B12 of the probe (section 12) measures it | sanctioned, owner 2026-11-27 (Q4 A), [BIOS22](../TASK/BIOS22.md); `docs/api/bios/_bcon-vec-contract.md` 9.4 |
 ```
 
-Conditional second row, only if the developer ends with an unserved class **K**
-caller (R2):
+Conditional second row (entered in `docs/DEVIATIONS.md:76` by BIOS22; BIOS24 removes it
+when the last class K site is served, or narrows it to the sites that stay unserved):
 
 ```
 | A program patches `bconout_vec[2]` (or `bconstat_vec[2]`/`bconin_vec[2]`) and then rings the form-dialog bell, uses a VDI cursor/screen escape (`v_exit_cur`, `v_curhome`, ...), `v_curtext` or a VDI key poll | the routine is not called there; one warning per table and process | the routine is called for every byte / poll | read (`references/emutos/aes/gemfmlib.c:333`, `references/emutos/vdi/vdi_esc.c:39-43`, `references/emutos/vdi/vdi_mouse.c:210-211`) | sanctioned, owner 2026-11-27 (Q8), [BIOS22](../TASK/BIOS22.md) |
@@ -771,19 +893,13 @@ says otherwise. The first two need the owner's eye.
   patched: closest to EmuTOS, but duplicates `conbrk`/`cgets`/typeahead/column
   state in AArch64 code. **Recommendation: A.** [I: design reasoning.]
 * **R2. The class K callers (AES bell, VDI VT52 writer, `v_curtext`, VDI key
-  polls).** The owner's Q8 text names "callers without a program frame (bell,
-  VT52)" as the not-called case. What I read: the form bell runs inside the AES
-  call of an EL0 program, so a frame exists (the AES already stalls and restarts
-  on one; `kernel/src/arch/aarch64/exceptions.rs:810@restart_for_kbdvec` is the
-  `kbdvec` model); the obstacle is that the call sits **inside** a loop of kernel
-  code, as for G. The VDI escapes write the automaton directly under the
-  backend's lock, one byte at a time (`tos-api/src/vdi/escape.rs:685@puts`).
-  **Options:** (a) not served + Q8 warning (the decision taken for these four);
-  (b) serve them with the R1 mechanism (each needs its own state machine:
-  the `form_do` loop, the escape string writer). **Recommendation: (a) for
-  v1**, as decided, and revisit when a ported program needs it; the premise "no
-  program frame" is stated here as unconfirmed so the amendment text does not
-  carry it.
+  polls).** Decided (a) for BIOS22; **TASK/BIOS24 is option (b)**. Researched for
+  BIOS24 in 9.2.1: the premise "no program frame" is false, every site is inside a trap of
+  an EL0 program; the three VDI sites take the BIOS22 mechanism (an `async fn` over `Ctx`
+  and `run`), the AES bell does **not** (its state is the AES fiber stack) and needs a
+  second kind of the `G_USERDEF` stall. No ported program or local source patches a slot
+  (section 4, redone for BIOS24 in `Open points` 3), so nothing in the trees depends on
+  class K; (b) is fidelity work (the owner's yardstick, Q2 B), not a port need.
 * **R3. Ssystem mode number and stub layout:** one mode with the stub id as
   argument (recommended: one number from 2000-2999, not 20) versus one mode per
   routine. The developer picks the number after checking `ssystem.rs` and
@@ -862,7 +978,20 @@ amendment wording (10) before the developer starts (Q7).
 
 ## Open points
 
-STOP blocks: none.
+STOP blocks (BIOS24, 2026-12-17):
+
+* **STOP-block 1 (needs deeper analysis): a nested AES call from a bell routine.** While
+  the AES fiber is frozen at a bell stall, a call of the routine into the AES (e.g.
+  `form_alert`) re-enters `thread::call` on the shared fiber statics; no guard exists in
+  code (9.2.1, K1). Which answer a nested call gets (reject with an error, end the process,
+  or support it) is a design choice for the developer's analysis with the owner; EmuTOS
+  has no such limit. Does not block K2-K4.
+* **STOP-block 2 (not established): measuring the bell on the oracle.** K1 needs a click
+  on empty space inside `form_do` on Hatari and on NewTOS; no tosdump case with mouse
+  injection was read in this run (9.2.1, probe paragraph). K2-K4 are measurable
+  without injection.
+* **Owner decision (no ported program needs class K):** see item 3; the ticket requires the
+  report to the owner before the developer starts.
 
 Answered since the gate:
 
@@ -876,16 +1005,31 @@ Answered since the gate:
 
 Inferred statements (labelled **[I]** in the text):
 
-3. The "no local source" gap for programs that patch a slot is not closed: the
-   manifest of the standard image was not mapped to its recipe (no manifest of
-   the standard image is in the tree); no source file in the searched trees,
-   the gitignored `Applications` tree included, patches a slot (section 4). Binary programs were not
-   searched.
+3. **Ported-program survey, redone for BIOS24 (2026-12-17).** Case-insensitive search for
+   `bcon(out|in|stat)_vec`, `bcostat_vec`, `conout_vec` and the four addresses
+   (`0x51e`/`0x53e`/`0x55e`/`0x57e`, `$51e`...) over `sdk/` (with `-R`, so the linked
+   `sdk/apps/{qed,teradesk,hypview,highwire,coremark}` trees are read; the `doom`,
+   `present`, `gemtest`, `chaintest`, `apitest` sources are local), `programs/`: no match.
+   `tosdump/`: only the probe `bvprobe.c`, its runner and tables (the BIOS22 test itself),
+   `tosdump/cases/COVERAGE-BIOS.md`. `tools/`: only the dependency-graph scripts. The
+   text sources of `Applications/*` (`*.c *.h *.S *.s *.asm *.i *.cpp *.inc`, the sources
+   `cflib-git`, `doomgeneric`, `ldg-*`, `mintlib-src`, `pml-2.03`, `qed`,
+   `thing-neo-codeSVN-r62`, `windom-1.21.3`, `z-tools`, `Vanilla-Conquer-Atari-ST`):
+   no match. **Result: no program in the trees patches a slot, so none depends on a
+   patched slot reaching an AES or VDI caller [C, by search].** Not covered: binary
+   programs (`.PRG`, `.APP`, `.ACC`), which NewTOS cannot run before the m68k thunk. The
+   "no local source" gap: every executable `tools/make-sd-image.sh` puts on the standard
+   image is produced by a recipe from a local source: the `REQUIRED` table
+   (`tools/make-sd-image.sh:72@argvtest`), the `build_example` calls from `sdk/examples/`, and
+   `mk-hello-ncp.py` (`tools/make-sd-image.sh:231@python3`); the lines that copy files after the
+   table copy only those outputs. That is read from the script; no `.manifest` of the
+   standard image is in the tree (the manifests under `measurements/` are of test images),
+   so the mapping is by the script, not per manifest line [I].
 4. Interrupt mask unchanged by the trap, and the nesting of the saved register
    stack (section 3): 68k hardware behaviour, not in the EmuTOS tree.
 5. Self-recursion of a slot routine (section 3, 9.5): follows from the dispatch code.
 6. Stub capacity (9.1): constants cited, the free range inferred.
-7. The class K reading (9.2, R2): from the NewTOS call sites, not from a run.
+7. The class K reading (9.2, R2) is now read at the pin (9.2.1); the NewTOS-side statements of 9.2.1 marked [I] (fiber state, stall variant, `Vdipb` re-derivation, probe determinism) are from the code, not from a run.
 8. Whether the native `bconin` restart for a queued `kbdvec` byte is sound when
    the stub runs inside a slot upcall (9.8): needs deeper analysis by the
    developer before a `Bconin(2)` chain is declared supported.
