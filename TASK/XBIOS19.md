@@ -1,33 +1,66 @@
-# XBIOS19 — `Bioskeys` liefert einen Zeiger auf die Ausgangsstruktur, nicht auf die aktuelle
+# XBIOS19 — `Bioskeys` returns a pointer to the default structure, not to the current one
 
-Status: PARKED (2026-11-11) | Priority: P3 | Reason: owner pre-start check 2026-10-31: no program calls Bioskeys | Reopen: a program calls Bioskeys
+Status: OPEN (2026-12-17) | Priority: P3
 
 Migrated (owner batch 12, 2026-11-11), evidence: TASK/XBIOS19.md status line: GEPARKT 2026-10-31 (Anwender, Vor-Start-Pruefung: kein Programm ruft Bioskeys)
 
 Line 3 before the migration:
 Status: **GEPARKT** 2026-10-31 (Anwender, Vor-Start-Pruefung: kein Programm ruft Bioskeys) · Prioritaet: **P3** · Typ: Developer — Anwenderentscheidung 2026-10-29 („wenn es in EmuTOS so ist“), Nachlauf aus [XBIOS02](XBIOS02.md)
 
-## Sachverhalt
 
-- EmuTOS: `bioskeys` ist `void`, in `d0` bleibt der Wert von `get_keytbl()` —
-  die Adresse der **unveraenderlichen** Ausgangsstruktur des Landes, nicht
-  `&current_keytbl` (`references/emutos/bios/ikbd.c:136-140`; Orakel `0x00E06E8C`,
-  ROM). Auf dem Orakel ist die Rueckgabe von `Bioskeys()` daher **ungleich** der
-  von `Keytbl(-1,-1,-1)`.
-- NewTOS seit XBIOS02: die Adresse der eben zurueckgesetzten aktuellen Struktur,
-  also **gleich** `Keytbl(-1,-1,-1)` (`docs/api/xbios/18-bioskeys.md`,
-  „Return value“).
+## Facts
 
-## Arbeit
+- EmuTOS: `bioskeys` is `void`; `d0` keeps the value of `get_keytbl()`, the address of the country's **unchanging**
+  default structure, not `&current_keytbl` (`references/emutos/bios/ikbd.c:136-140`; oracle `0x00E06E8C`, ROM). On
+  the oracle the return of `Bioskeys()` therefore **differs** from that of `Keytbl(-1,-1,-1)`.
+- NewTOS since XBIOS02: the address of the current structure it has just reset, so **equal** to `Keytbl(-1,-1,-1)`
+  (`docs/api/xbios/18-bioskeys.md`, "Return value").
 
-1. Eigene, fuer Programme nur lesbare Ausgangsstruktur im Adressraum des
-   Aufrufers; `Bioskeys` liefert ihre Adresse. Spec „Return value“ anpassen.
-2. Fall beidseitig: `Bioskeys()`-Rueckgabe ungleich `Keytbl(-1,-1,-1)`, und die
-   drei Zeiger dahinter zeigen auf die Ausgangstabellen (Sonde K07/K11).
+## Work
 
-## Abnahme
+1. An own default structure in the caller's address space, read-only for programs; `Bioskeys` returns its address.
+   Adapt the spec's "Return value".
+2. A case on both sides: the `Bioskeys()` return differs from `Keytbl(-1,-1,-1)`, and the three pointers behind it
+   point at the default tables (probe K07/K11).
 
-- Sonde wie oben gleich dem Orakel (Zeigerbeziehung, nicht Zeigerwert);
-  `cargo xtask test` gruen; STATUS im selben Commit.
+## Acceptance
 
-[Gemeinsame Regeln](README.md) gelten.
+- The probe as above equal to the oracle (pointer relation, not pointer value); `cargo xtask test` green; STATUS in
+  the same commit.
+
+[Common rules](README.md) apply.
+
+## Reopened (owner, 2026-11-20 and 2026-12-17)
+
+TASK/BIOS23.md: EmuTOS is the yardstick, "no program calls it" no longer keeps a difference parked. The review
+`docs/analysis/bios-parked-review-2026-11-20.md` (section XBIOS19) classes it (a): spec ready for the behaviour
+(`docs/api/xbios/18-bioskeys.md` states EmuTOS's value and the NewTOS difference); the fix needs a second, read-only
+copy of the power-up `struct keytbl` and its three tables in the caller's address space, which touches the page-0
+layout of `tos-api/src/bdos/process/loader.rs` (the risk); the probe K07-K11 lives only in an immutable run
+(`measurements/measurement-2026-10-28-xbios-chardev-audit/method/xcprobe.c`), so a permanent probe under
+`tosdump/probes/` is needed (CLAUDE.md "Testing"). Started 2026-12-17 after TASK/XBIOS16.md.
+
+Order:
+
+1. Researcher: spec gate for `Bioskeys` (`docs/api/xbios/18-bioskeys.md`) and for where the default copy lives in the
+   caller's address space (page-0 layout, `KEYTBL_AREA_VA`, `RESERVED_LOW_END`); what the probe must show on the
+   oracle (tt, falcontc). Questions to the owner with recommendations.
+2. Developer: permanent probe, the fix as specified, mapping rows.
+
+## Localization (lead, 2026-12-17)
+
+`cargo xtask deps bioskeys --down`: `get_keytbl`, `get_kbd_index`, `get_country_record` (mapped,
+`kernel/src/keymap.rs@restore_default`, `@init_from_disk`, `@select_builtin`); `get_current_country_input` and
+`get_default_country` are unmapped (`bios/country.c`). `--up`: `kbd_init` (mapped, `kernel/src/keymap.rs@init_from_disk`),
+`xbiostrap` through `xbios_vecs[0x18]` (mapped, `tos-api/src/xbios/mod.rs@dispatch`), `biostrap`; `bios_init` and
+`biosmain` (boot code, no TOS-visible caller) are unmapped.
+
+- NewTOS functions: `tos-api/src/xbios/keytbl.rs@bioskeys` (and its `publish`, the default image),
+  `tos-api/src/bdos/process/loader.rs@KEYTBL_AREA_VA` (page-0 area).
+- Retest: the new permanent probe on the oracle (tt, falcontc) and NewTOS; `xbios-chardev-r1.tsv` (`Keytbl`),
+  `bios-sysvars-r1.tsv` (page-0 layout); `mapping.tsv` rows for `get_current_country_input` and
+  `get_default_country` or their reason.
+
+## Status history
+
+- 2026-12-17: reopened (was "Status: PARKED (2026-11-11) | Priority: P3 | Reason: owner pre-start check 2026-10-31: no program calls Bioskeys | Reopen: a program calls Bioskeys"): owner 2026-11-20 (TASK/BIOS23.md queue order, after XBIOS16) and 2026-12-17: started
