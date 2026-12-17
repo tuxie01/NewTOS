@@ -103,7 +103,7 @@ BIOS-Kern-Audit DIFF sind (BIOS-CORE-001). Die Kanten von `rsconf` ueber
   `0x001E0061`, NewTOS `0x001E004B`. XCKTNL: nach `Keytbl(NULL,-1,-1)` und
   `Bioskeys()` zeigt `norm` auf EmuTOS wieder auf eine Tabelle, auf NewTOS
   ist er NULL (NewTOS hat dabei 128 Byte aus Seite 0 als Tabelle uebernommen,
-  `tos-api/src/xbios/keytbl.rs:210@set_key_table`).
+  `tos-api/src/xbios/keytbl.rs:243@set_key_table`).
 - Eingabepruefung: EmuTOS-Trace (`measurements/measurement-2026-10-28-xbios-chardev-audit/runs/PROBE-EMUTOS-tt/trace-program.txt`:
   `Bioskeys()` zweimal). NewTOS: TOOL08.
 - EmuTOS: `references/emutos/bios/ikbd.c:136-140`.

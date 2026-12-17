@@ -326,8 +326,8 @@ impl Host for KernelHost {
         crate::ikbd::set_shift_state(mask);
     }
 
-    fn key_tables(&self) -> Option<tos_api::host::KeyTables> {
-        Some(crate::keymap::snapshot())
+    fn default_key_tables(&self) -> Option<tos_api::host::KeyTables> {
+        Some(crate::keymap::default_tables())
     }
 
     fn set_key_table(&self, which: tos_api::host::KeyTable, table: &[u8; 128]) {

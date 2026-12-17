@@ -122,7 +122,7 @@ Zero-extension of the return: `PSG->control` is a `UBYTE` (`references/emutos/bi
   stops a running script and returns its position (F16, F17) — **M**.
 - NewTOS pointer width: the table pointer is an LP64 user address; the `(LONG) < 0` test of the source needs an ABI
   rule. **Decided (O3):** query iff `v as i64 < 0` or `v == 0xFFFF_FFFF` (the rule `Keytbl` uses for its `-1`,
-  `tos-api/src/xbios/keytbl.rs:105@is_keep`) — **N**. A zero-extended `0x8000_0000..=0xFFFF_FFFE` is installed as a
+  `tos-api/src/xbios/keytbl.rs:125@is_keep`) — **N**. A zero-extended `0x8000_0000..=0xFFFF_FFFE` is installed as a
   pointer, where the oracle's `(LONG)` test calls it a query: a documented difference; the probe records it (psprobe
   F19: the oracle keeps the running script, NewTOS installs `0x80000000`, which lies outside both pools, so the
   script ends at its first byte, O2) — **M**.

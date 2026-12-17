@@ -219,90 +219,98 @@ None (software table swap; the ISR picks up the new tables on the next key).
 (Empty during Phase 00.)
 
 **Wired since XBIOS02 (2026-10-29).** `tos-api/src/xbios/mod.rs:107@BIOSKEYS`
-routes id `0x18` to `tos-api/src/xbios/keytbl.rs:237@bioskeys`:
+routes id `0x18` to `tos-api/src/xbios/keytbl.rs:269@bioskeys`:
 
 1. The pointers `Keytbl` remembered for `norm`/`shft`/`caps` are dropped
-   (`OVERRIDE`, `tos-api/src/xbios/keytbl.rs:86@OVERRIDE`), so the struct
+   (`OVERRIDE`, `tos-api/src/xbios/keytbl.rs:103@OVERRIDE`), so the struct
    reports the area's own copies of the default tables again — EmuTOS'
    `current_keytbl = *get_keytbl()` overwrites the caller's pointers the same
    way.
 2. The translator puts its power-up layout back
-   (`Host::reset_key_tables`, `tos-api/src/host.rs:278@reset_key_tables`; on
+   (`Host::reset_key_tables`, `tos-api/src/host.rs:283@reset_key_tables`; on
    the kernel host `kernel/src/keymap.rs:264@restore_default`): all three
    primary tables and the AltGr arrays, so the keys typed afterwards are
    translated with the defaults, not only the reported struct. The source
    `Ssystem(S_NEWTOS_KEYBOARD)` reports goes back to the boot selection.
-3. The `struct keytbl` is rewritten into the caller's address space as
-   `Keytbl` does (`tos-api/src/xbios/keytbl.rs:251@publish`).
+3. The default struct and the current struct are rewritten into the
+   caller's address space as `Keytbl` does
+   (`tos-api/src/xbios/keytbl.rs:291@publish`).
 
-**Return value today (difference, XBIOS19).** The address of that
-rewritten `struct keytbl` (the same address `Keytbl(-1,-1,-1)` returns, now
-holding the defaults); 0 on a board without a keyboard translator, as
-`Keytbl`. The oracle's `d0` is the address of a separate, read-only default
-struct in ROM (`0x00E06E8C`); NewTOS has no such struct yet. Both are a valid
-pointer to a `struct keytbl` holding the country defaults right after the
-call; they differ in the address, in that NewTOS' struct is rewritten by a
-later `Keytbl`, and in that on NewTOS `Bioskeys()` equals `Keytbl(-1,-1,-1)`
-while on the oracle it does not.
+**Return value (XBIOS19, built 2026-12-17).** The address of NewTOS' default
+struct, the default area at `0x9A0` of the caller's page 0
+(`tos-api/src/bdos/process/loader.rs:2345@DEFAULT_KEYTBL_AREA_VA`); a kernel
+static with no process running; 0 on a board without a keyboard translator,
+as `Keytbl`. As on the oracle (`d0` = the ROM struct `0x00E06E8C`) it differs
+from `Keytbl(-1,-1,-1)`, is stable, is not changed by `Keytbl`, and right
+after `Bioskeys()` every table pointer of `Keytbl(-1,-1,-1)` equals the same
+pointer of the default struct. Measured equal to the oracle (tt, falcontc) by
+the permanent probe `tosdump/probes/bkprobe.c`, cases P1-P7, address values
+excluded. Remaining differences: the address (page 0 instead of ROM; per
+process, like `Keytbl`'s), and the default struct is writable in super state
+(Q1 below).
 
-### To build (XBIOS19, spec gate 2026-12-17)
+### Built (XBIOS19, spec gate 2026-12-17, built 2026-12-17)
 
-> A design the developer builds, **not yet in the code**; every NewTOS
-> statement in this subsection is a plan, not a description of the present
-> kernel. Contract/internal split: the **contract** is the pointer relations
-> of "Verification criteria / XBIOS19" below; the page-0 offset, the lazy
-> write and the extra `Host` method are internals.
+> The design of the spec gate, as built. Contract/internal split: the
+> **contract** is the pointer relations of "Verification criteria / XBIOS19"
+> below; the page-0 offset, the lazy write and the extra `Host` method are
+> internals.
 
 1. **A second image, the default `struct keytbl` with its six tables**, in the
-   caller's address space, laid out like the current-layout area
-   (`tos-api/src/xbios/keytbl.rs:73@OFF_ALTCAPS`: header `0x00..0x40`,
+   caller's address space (`tos-api/src/xbios/keytbl.rs:197@write_default`),
+   laid out as the module doc of `tos-api/src/xbios/keytbl.rs` shows
+   (`tos-api/src/xbios/keytbl.rs:90@OFF_ALTCAPS`: header `0x00..0x40`,
    `norm` `+0x40`, `shft` `+0xC0`, `caps` `+0x140`, `altnorm` `+0x1C0`,
    `altshft` `+0x1E8`, `altcaps` `+0x210`; size `KEYTBL_AREA_SIZE` `0x238`,
    `tos-api/src/bdos/process/loader.rs:1035@KEYTBL_AREA_SIZE`). It holds the
-   **power-up layout** (`kernel/src/keymap.rs:210@DEFAULT`) and is written by
-   the same `write_area` code, **ignoring** `OVERRIDE`: pointers inside it
-   always point at its own tables, `dead = 0`, `features = 0`. It is never
-   written from the set half of `Keytbl`, so it does not change when a program
-   installs tables.
+   **power-up layout** (`kernel/src/keymap.rs:210@DEFAULT`) and **ignores**
+   `OVERRIDE`: its pointers always point at its own tables, `dead = 0`,
+   `features = 0`. It does not change when a program installs tables.
 2. **`Bioskeys` returns its address** (user VA while an EL0 process runs, a
-   second `KernelArea` static otherwise, as `publish` does for the current
-   area, `tos-api/src/xbios/keytbl.rs:251@publish`). The reset work
-   (drop `OVERRIDE`, `Host::reset_key_tables`) stays as is. The return is
-   `0` on a board without a translator, as `Keytbl`.
-3. **The default image needs the power-up tables as data.** `Host::key_tables`
-   returns the *active* layout (`tos-api/src/host.rs:262@key_tables`;
-   `kernel/src/keymap.rs:277@snapshot`). A new `Host` method (name left to
-   the developer, e.g. `default_key_tables`) returns `DEFAULT` in the same
-   `KeyTables` shape; default `None`. It is needed because `Keytbl` writes the
-   default image too (item 5) at a time when the active layout may differ
-   from `DEFAULT`.
+   second `KernelArea` static, `KERNEL_DEFAULT_AREA`, otherwise;
+   `tos-api/src/xbios/keytbl.rs:291@publish`). The reset work (drop
+   `OVERRIDE`, `Host::reset_key_tables`) is unchanged. The return is `0` on a
+   board without a translator, as `Keytbl`.
+3. **The power-up tables as data:** `Host::default_key_tables`
+   (`tos-api/src/host.rs:265@default_key_tables`; on the kernel host
+   `kernel/src/keymap.rs:276@default_tables`) returns `DEFAULT` in the
+   `KeyTables` shape; default `None`. It **replaces** `Host::key_tables` (the
+   active layout), which the spec gate kept: with item 5 no struct points at a
+   copy of the active layout any more, so nothing read it.
 4. **Read-only.** Page 0 is EL0 read-only outside the super state
    (`tos-api/src/bdos/process/mmu.rs:769@set_page0_writable`,
    `docs/api/_super-state.md`); a user-state write ends the program, as for
    every system variable. Residual difference to ROM: in super state a
-   program can write the image (question Q1).
-5. **Pointer identity after `Bioskeys` (recommended, question Q2).** On the
-   oracle `current_keytbl.norm == default->norm` right after `Bioskeys`
-   (property 4 above). With a separate default image and the present
-   `publish` the current struct points at the *current* area's own tables
-   (`tos-api/src/xbios/keytbl.rs:143@write_area`), so
-   `Keytbl(-1,-1,-1)->norm != Bioskeys()->norm` although the bytes are equal.
-   To keep the oracle relation, `publish` points every field that is not an
-   `OVERRIDE` at the **default image's** table, and the default image is
-   written before the current struct is (from `Keytbl` as well as from
-   `Bioskeys`). The current area then keeps only the header; its own table
-   copies are needed only if a layout can differ from `DEFAULT` without an
-   override. Inferred from the callers, not from the oracle: none can,
-   `install_power_up` writes both
-   (`kernel/src/keymap.rs:248@install_power_up`) and `set_table` is the only
-   other writer of the active layout, reached through `Keytbl`.
-6. **Page-0 placement.** See "Placement options"; recommendation:
+   program can write the image (question Q1); the next `Keytbl` or
+   `Bioskeys` rewrites it.
+5. **Pointer identity after `Bioskeys`** (question Q2). On the oracle
+   `current_keytbl.norm == default->norm` right after `Bioskeys` (property 4
+   above). `publish` writes the default image first, then the current struct,
+   from `Keytbl` as well as from `Bioskeys`; every field of the current struct
+   that is not an `OVERRIDE` points at the **default image's** table
+   (`tos-api/src/xbios/keytbl.rs:163@write_header`). The current area keeps
+   only the struct; the rest of `[0x768, 0x9A0)` stays reserved. That is
+   right only if no layout differs from `DEFAULT` without an override:
+   re-checked by a grep of `ACTIVE` in `kernel/src/keymap.rs` — written by
+   `install_power_up` (`kernel/src/keymap.rs:248@install_power_up`, which
+   writes `DEFAULT` too), `restore_default` (copies `DEFAULT`) and
+   `set_table` (reached only through `Keytbl`, which records the override).
+6. **Page-0 placement** (question Q1, option A):
    `DEFAULT_KEYTBL_AREA_VA = 0x9A0` (directly behind the current area
-   `0x768 + 0x238`), size `0x238`, end `0xBD8`, with an assert
-   `<= RESERVED_LOW_END` next to the existing one
-   (`tos-api/src/bdos/process/loader.rs:1037@KEYTBL_AREA_VA`).
+   `0x768 + 0x238`), size `0x238`, end `0xBD8`, with the asserts
+   `>= KEYTBL_AREA_VA + KEYTBL_AREA_SIZE` and `<= RESERVED_LOW_END`
+   (`tos-api/src/bdos/process/loader.rs:2345@DEFAULT_KEYTBL_AREA_VA`). The
+   tail was re-checked for other users (grep of `page0_kva`,
+   `current_page0_kva`, `page0_bytes` and of page-0 constants in
+   `tos-api/` and `kernel/`): the product writes nothing there; only the
+   unwired selftest `kernel/src/selftest_sleepwake_switch.rs` names VAs
+   `0x800`-`0x9C0`, which predate MEM12 and already overlap the current area.
 
 ### Placement options (cost)
+
+> Decided: option A (owner, 2026-12-17; TASK/XBIOS19.md "Decisions"), built.
+> The facts below are as of the spec gate: since XBIOS19 the default area
+> occupies `[0x9A0, 0xBD8)`.
 
 Facts: page 0 is `[0, 0x1000)` per process. It holds the system area up to
 `SYSVAR_AREA_END` = `0x670`
@@ -354,6 +362,17 @@ booleans (`b!=c`, `b2==b`, `norm_eq_b`, ...) and the CRCs, not the pointers,
 so the two-side compare is a text compare of the logs ignoring the `ret=`
 address lines.
 
+**Measured (XBIOS19, 2026-12-17, developer run of `tosdump/probes/bkprobe.c`
+with `tosdump/probes/run-bkprobe.sh`).** On the oracle tt and falcontc every
+expected value above holds, including the three inferred ones: P3
+`ptrs_nonnull=111111 dead_null=1 features=0000`, P4 `fields_eq_b=111111
+dead_eq=1 features_eq=1`, P6 `b_norm_eq_n0=1 b_shft_eq_s0=1 b_caps_eq_c0=1
+b_bytes_unchanged=1`; P5 `norm=32c7513b shft=c73c5dda caps=47f5e93a`, alt
+`len=0,0,0` (US layout). The returns: `Keytbl` `0x000040AE`, `Bioskeys`
+`0x00E06E8C`. NewTOS (QEMU raspi4b, the XBIOS19 kernel) prints the same lines
+apart from the `ret=` lines (`0x768`, `0x9A0`). The tester's run is the
+acceptance evidence.
+
 ## Pi / BCM2711 binding
 
 > Re-points the *hardware reference* (`get_keytbl` returning the compiled
@@ -389,6 +408,14 @@ address lines.
 ---
 
 ## Open points
+
+**Decisions (2026-12-17, TASK/XBIOS19.md "Decisions"), built:** Q1 option A
+(owner: "weitergeht" on the lead's default); Q2 yes, pointer identity; Q3 one
+permanent probe `tosdump/probes/bkprobe.c` with `run-bkprobe.sh`, P1-P7, no
+key strokes; Q4 build it. The STOP below is resolved: the first oracle run
+agrees with every expected value (see "Measured" above). The two
+`mapping.tsv` rows are written (`design:source:docs/COMPATIBILITY.md`). The
+questions as the spec gate put them:
 
 - **Q1 (owner): read-only strength.** Option A is read-only in user state,
   read-write in super state; the oracle's struct is ROM. Recommendation: A.

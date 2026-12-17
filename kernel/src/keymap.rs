@@ -269,13 +269,13 @@ pub fn restore_default() {
     SOURCE.store(DEFAULT_SOURCE.load(Ordering::Relaxed), Ordering::Relaxed);
 }
 
-/// Snapshot the active layout in the XBIOS `Keytbl` shape (EmuTOS
-/// `struct keytbl`, `bios/ikbd.h:57-86`): the three 128-byte scancode→ASCII
-/// tables plus the three AltGr override arrays, each rendered in EmuTOS'
-/// non-`DUAL_KEYBOARD` wire format — `(scancode, ascii)` pairs terminated by a
-/// zero byte (`keyb_de.h`'s `keytbl_de_altcaps` is the model).
-pub fn snapshot() -> KeyTables {
-    let lay = active();
+/// The power-up layout ([`DEFAULT`], EmuTOS' `get_keytbl` table, `bios/country.c:195-202`) in the
+/// XBIOS `Keytbl`/`Bioskeys` shape (`struct keytbl`, `bios/ikbd.h:57-86`; TASK/XBIOS19): three
+/// 128-byte tables plus the AltGr arrays as zero-terminated `(scancode, ascii)` pairs (EmuTOS'
+/// non-`DUAL_KEYBOARD` format, `keyb_de.h`'s `keytbl_de_altcaps` is the model).
+pub fn default_tables() -> KeyTables {
+    // SAFETY: single CPU; `DEFAULT` is only written by the boot selection.
+    let lay = unsafe { &*DEFAULT.layout.get() };
     let pack = |pairs: &[(u8, u8); ALTGR_MAX], n: u8| -> [u8; ALT_TABLE_LEN] {
         let mut out = [0u8; ALT_TABLE_LEN];
         for (i, p) in pairs[..n as usize].iter().enumerate() {

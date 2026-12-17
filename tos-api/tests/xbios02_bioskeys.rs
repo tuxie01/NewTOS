@@ -1,4 +1,5 @@
-//! XBIOS02 — `Bioskeys` (XBIOS 0x18) undoes `Keytbl` (XBIOS 0x10).
+//! XBIOS02 — `Bioskeys` (XBIOS 0x18) undoes `Keytbl` (XBIOS 0x10); XBIOS19 —
+//! it returns the address of a separate default `struct keytbl`.
 //!
 //! Spec: `docs/api/xbios/18-bioskeys.md`, `docs/api/xbios/10-keytbl.md`.
 //! EmuTOS: `bios/ikbd.c:122-134` (`keytbl`), `bios/ikbd.c:136-140`
@@ -7,11 +8,12 @@
 //! The host is the kernel's keyboard translator in miniature
 //! (`kernel/src/keymap.rs`): a power-up layout chosen at boot, an active
 //! layout that `set_key_table` changes and `reset_key_tables` copies the
-//! power-up layout back into. With no process running, `Keytbl` returns the
-//! kernel-static `struct keytbl` (LP64: six 8-byte pointers, `dead`,
-//! `features`), which the test reads directly. The EL0 path (the struct in
-//! the process's page 0) and the real translator are measured in QEMU
-//! (`measurements/measurement-2026-10-29-xbios02/`).
+//! power-up layout back into. With no process running, `Keytbl` and
+//! `Bioskeys` return the kernel-static structs (LP64: six 8-byte pointers,
+//! `dead`, `features`), which the test reads directly. The EL0 path (the
+//! structs in the process's page 0) and the real translator are measured in
+//! QEMU (`measurements/measurement-2026-10-29-xbios02/`; for XBIOS19 the
+//! permanent probe `tosdump/probes/bkprobe.c`).
 
 use std::sync::Mutex;
 
@@ -51,8 +53,8 @@ impl Host for Translator {
     fn console_try_read(&self) -> Option<u8> {
         None
     }
-    fn key_tables(&self) -> Option<KeyTables> {
-        let a = *self.active.lock().unwrap();
+    fn default_key_tables(&self) -> Option<KeyTables> {
+        let a = self.default;
         Some(KeyTables {
             norm: a.norm,
             shft: a.shft,
@@ -112,13 +114,29 @@ fn bioskeys_restores_all_three_tables_after_keytbl() {
 
     let def = power_up();
 
-    // Power-up: the struct points at the area's own copies of the defaults.
+    // Power-up: the struct points at the default struct's copies of the
+    // defaults.
     let p = xbios(KEYTBL, [KEEP, KEEP, KEEP]);
     assert_ne!(p, 0);
     let (n0, s0, c0) = (field(p, 0), field(p, 1), field(p, 2));
     assert_eq!(table(n0, 128), def.norm);
     assert_eq!(table(s0, 128), def.shft);
     assert_eq!(table(c0, 128), def.caps);
+
+    // XBIOS19 P1-P4: Bioskeys returns a stable address other than Keytbl's,
+    // and right after it every table pointer of the current struct is the
+    // default struct's (`bios/ikbd.c:139`, the struct copy).
+    let b = xbios(BIOSKEYS, [0, 0, 0]);
+    assert_ne!(b, 0);
+    assert_ne!(b, p);
+    assert_eq!(xbios(BIOSKEYS, [0, 0, 0]), b);
+    assert_eq!(xbios(KEYTBL, [KEEP, KEEP, KEEP]), p);
+    for i in 0..6 {
+        assert_eq!(field(p, i), field(b, i), "field {i}");
+    }
+    assert_eq!(field(b, 6), 0);
+    // SAFETY: `features` is the WORD after the seven pointers.
+    assert_eq!(unsafe { ((b as u64 + 56) as *const u16).read_unaligned() }, 0);
 
     // A program installs its own three tables (the probe's `i ^ 0x55` etc.).
     let my_n: &'static [u8; 128] = Box::leak(Box::new(core::array::from_fn(|i| (i as u8) ^ 0x55)));
@@ -132,11 +150,16 @@ fn bioskeys_restores_all_three_tables_after_keytbl() {
         let a = t.active.lock().unwrap();
         assert_eq!((&a.norm, &a.shft, &a.caps), (my_n, my_s, my_c));
     }
+    // XBIOS19 P6: the default struct and its bytes are not changed by Keytbl.
+    assert_eq!((field(b, 0), field(b, 1), field(b, 2)), (n0, s0, c0));
+    assert_eq!(table(field(b, 0), 128), def.norm);
+    assert_eq!(table(field(b, 1), 128), def.shft);
+    assert_eq!(table(field(b, 2), 128), def.caps);
 
     // Bioskeys: all three pointers are the power-up ones again and the
     // translator uses the power-up layout again (`bios/ikbd.c:139`). The
-    // return is the address of the struct now holding the defaults.
-    assert_eq!(xbios(BIOSKEYS, [0, 0, 0]), p);
+    // return is the default struct's address, as before (XBIOS19 P7).
+    assert_eq!(xbios(BIOSKEYS, [0, 0, 0]), b);
     assert_eq!(*t.active.lock().unwrap(), def);
     let q = xbios(KEYTBL, [KEEP, KEEP, KEEP]);
     assert_eq!(q, p);
@@ -153,12 +176,12 @@ fn bioskeys_restores_all_three_tables_after_keytbl() {
     assert_eq!(unsafe { ((q as u64 + 56) as *const u16).read_unaligned() }, 0);
 
     // A second Bioskeys changes nothing; a later Keytbl still works.
-    assert_eq!(xbios(BIOSKEYS, [0, 0, 0]), p);
+    assert_eq!(xbios(BIOSKEYS, [0, 0, 0]), b);
     assert_eq!((field(p, 0), field(p, 1), field(p, 2)), (n0, s0, c0));
     assert_eq!(xbios(KEYTBL, [mn, KEEP, KEEP]), p);
     assert_eq!(field(p, 0), mn);
     assert_eq!(t.active.lock().unwrap().norm, *my_n);
-    assert_eq!(xbios(BIOSKEYS, [0, 0, 0]), p);
+    assert_eq!(xbios(BIOSKEYS, [0, 0, 0]), b);
     assert_eq!(field(p, 0), n0);
     assert_eq!(*t.active.lock().unwrap(), def);
 }

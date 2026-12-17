@@ -241,7 +241,12 @@ sentinel and the returned pointer are preserved.
     of the shared user address space since ARCH03 stage 1), written through
     the kernel alias of that page and returned as the process's **user VA**;
     into a kernel static, and returned as a kernel VA, when no process is
-    running (the in-kernel desktop / boot path). This is what makes EmuTOS' desktop idiom
+    running (the in-kernel desktop / boot path). **Since XBIOS19** the area
+    at `0x768` holds only the struct: a table no program installed is reported
+    as the copy in the default struct's area at `0x9A0`, the struct whose
+    address `Bioskeys` returns (`18-bioskeys.md`, "Built"), so right after
+    `Bioskeys` all six table pointers equal the default struct's, as after
+    EmuTOS' `current_keytbl = *get_keytbl()` (`bios/ikbd.c:139`). This is what makes EmuTOS' desktop idiom
     `keytab = (KEYTAB *)Keytbl(-1,-1,-1); keytab->shift[…]`
     (`desk/deskmain.c:1144-1145`) work from EL0 instead of faulting.
     Pointer fields are written at the **caller's** ABI width (8 bytes LP64,
@@ -261,18 +266,18 @@ sentinel and the returned pointer are preserved.
     `keymap::Layout` already holds them.
   - `Bioskeys` (`0x18`) undoes every set since XBIOS02: the remembered
     pointers are dropped and the translator's power-up layout is put back
-    (`tos-api/src/xbios/keytbl.rs:237@bioskeys`, `18-bioskeys.md`).
+    (`tos-api/src/xbios/keytbl.rs:269@bioskeys`, `18-bioskeys.md`).
 - **Datasheet.** No peripheral register (software table).
 
 ---
 
 ## Open points
 
-- **XBIOS19 pointer identity (planned, not built).** On EmuTOS right after
+- **XBIOS19 pointer identity (built 2026-12-17).** On EmuTOS right after
   `Bioskeys()` the six table pointers of `Keytbl(-1,-1,-1)` equal those of the
   ROM default struct `Bioskeys()` leaves in `d0` (`bios/ikbd.c:139`;
-  `18-bioskeys.md`, "To build"). The recommended NewTOS change makes `Keytbl`
-  point every non-installed table at the default image's copy instead of the
-  current area's own copy; the "Where the tables live on the Pi" text above
-  describes today's code. Owner decision Q2 in `18-bioskeys.md`.
+  `18-bioskeys.md`, "Built"). NewTOS points every non-installed table at the
+  default struct's copy (decision Q2 in `18-bioskeys.md`, "Open points");
+  the "Get." item above describes it. Measured equal to the oracle by
+  `tosdump/probes/bkprobe.c` P4 and P7.
 - Inferred: nothing else in this file changed in this pass; the cited text above is as of XBIOS02.

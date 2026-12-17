@@ -254,12 +254,15 @@ pub trait Host: Sync {
     fn set_keyboard_shift_state(&self, _mask: u8) {}
 
     /// The three primary scancode→ASCII translation tables plus the AltGr
-    /// override arrays of the **active** keyboard layout, in the shape XBIOS
-    /// `Keytbl` publishes them (EmuTOS `struct keytbl`, `bios/ikbd.h:57-86`).
-    /// `None` when the board has no keyboard translator, in which case
-    /// `Keytbl` has nothing to point at. Same swappable boundary as
-    /// [`Host::raster`].
-    fn key_tables(&self) -> Option<KeyTables> {
+    /// override arrays of the **power-up** keyboard layout (the boot
+    /// selection, which `Bioskeys` restores), in the shape XBIOS `Keytbl` and
+    /// `Bioskeys` publish them (EmuTOS `struct keytbl`, `bios/ikbd.h:57-86`)
+    /// — NewTOS' counterpart of the country table EmuTOS' `get_keytbl`
+    /// returns (`bios/country.c:195-202`). A program's `Keytbl` does not
+    /// change it. `None` when the board has no keyboard translator, in which
+    /// case `Keytbl` and `Bioskeys` have nothing to point at. Same swappable
+    /// boundary as [`Host::raster`].
+    fn default_key_tables(&self) -> Option<KeyTables> {
         None
     }
 
@@ -517,7 +520,7 @@ pub enum KeyTable {
     Caps,
 }
 
-/// A snapshot of the active keyboard layout in `struct keytbl` shape
+/// A snapshot of a keyboard layout in `struct keytbl` shape
 /// (`bios/ikbd.h:57-86`). The three primary tables are 128-byte
 /// scancode→ASCII arrays; the three AltGr arrays are zero-terminated
 /// `(scancode, ascii)` pair lists padded to [`ALT_TABLE_LEN`].

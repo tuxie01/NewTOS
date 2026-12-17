@@ -899,7 +899,8 @@ protection off — no process is protected from another (stage 3b below). **Obse
 (1) page 0 `[0, 0x1000)` is per process — the system variables, the OSHEADER
 and its `os_run` cell (`0x5B8`, holding the process's own PD — a desk
 accessory's holds EmuTOS's `run`, TASK/PROC03 B5 below), the cookie-jar
-mirror and the `Keytbl` area — so a pointer *into page 0* means something
+mirror and the two `Keytbl` areas (`Keytbl`'s struct and the default struct
+`Bioskeys` returns, TASK/XBIOS19) — so a pointer *into page 0* means something
 different in another process (on EmuTOS the area is global but
 supervisor-only); page 0 is EL0 read-only outside the super state (next
 paragraph); (2) `p_tbase` is `p_lowtpa + 0x1000`,

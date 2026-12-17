@@ -990,7 +990,7 @@ const _: () = assert!(OS_RUN_CELL_VA >= 0x5B4 && OS_RUN_CELL_VA + 8 <= OSHEADER_
 // ── The stub page and the private read-write page (MEM12) ───────────────
 //
 // Page 0 holds only what TOS fixes at low addresses (sysvars, OSHEADER,
-// `os_run` cell, cookie jar) and the `Keytbl` area; it is EL0 read-only in
+// `os_run` cell, cookie jar) and the two `Keytbl` areas; it is EL0 read-only in
 // user state and never executable (`docs/api/_super-state.md` S2). The EL0
 // code that used to sit in its gap lives in the one shared **stub page**
 // (`mmu::STUB_PAGE_VA`, EL0 execute-only), and what a program may write in
@@ -1022,13 +1022,13 @@ pub const USERDEF_TRAMPOLINE_VA: u64 = mmu::STUB_PAGE_VA + 0x20;
 pub const PARMBLK_SCRATCH_VA: u64 = mmu::PRIV_PAGE_VA + 0x100;
 
 /// EL0 VA of the **`Keytbl` area**: the `struct keytbl` XBIOS `Keytbl` (0x10)
-/// returns, followed by the three 128-byte scancode→ASCII tables and the three
-/// AltGr override arrays it points at. In page 0, above the classic system
-/// area. Written through the kernel alias (`page0_kva(slot) + offset`) when
-/// `Keytbl` is called by a running EL0 process, and read back by that process
-/// at this low-half VA — EmuTOS' desktop dereferences the returned pointer
-/// directly (`desk/deskmain.c:1144-1145`). See `crate::xbios::keytbl` for the
-/// layout inside the area.
+/// returns (EmuTOS `current_keytbl`), in page 0 above the classic system area,
+/// written through the kernel alias (`page0_kva(slot) + offset`) and read back
+/// by the process at this VA — EmuTOS' desktop dereferences the returned
+/// pointer directly (`desk/deskmain.c:1144-1145`). Since TASK/XBIOS19 only the
+/// struct is written; a table no program installed is the copy in the
+/// [`DEFAULT_KEYTBL_AREA_VA`] area, the rest of this region stays reserved.
+/// See `crate::xbios::keytbl` for the layout.
 pub const KEYTBL_AREA_VA: u64 = 0x768;
 
 /// Size of the [`KEYTBL_AREA_VA`] region, in bytes.
@@ -2328,3 +2328,21 @@ mod bios22_tests {
         assert!(stubs[area..area + BCONVEC_STUB_AREA_SIZE as usize].iter().any(|&b| b != 0));
     }
 }
+
+// ── The default `Keytbl` area (XBIOS19) ─────────────────────────────────
+//
+// At the end of the file so that no line cite into this file moves; it
+// belongs beside `KEYTBL_AREA_VA` above.
+
+/// EL0 VA of the **default `Keytbl` area** (TASK/XBIOS19): the power-up
+/// `struct keytbl` and its six tables, laid out like the [`KEYTBL_AREA_VA`]
+/// area and of the same size — NewTOS' copy of the country-default struct
+/// EmuTOS keeps in ROM, whose address XBIOS `Bioskeys` leaves in `d0`
+/// (`bios/ikbd.c:136-140`, `bios/country.c:195-202`). Directly behind the
+/// current area in page 0, so EL0 read-only in user state like every system
+/// variable; written lazily by `crate::xbios::keytbl` on `Keytbl` and
+/// `Bioskeys` (owner decision Q1 option A, `docs/api/xbios/18-bioskeys.md`).
+pub const DEFAULT_KEYTBL_AREA_VA: u64 = 0x9A0;
+
+const _: () = assert!(DEFAULT_KEYTBL_AREA_VA >= KEYTBL_AREA_VA + KEYTBL_AREA_SIZE);
+const _: () = assert!(DEFAULT_KEYTBL_AREA_VA + KEYTBL_AREA_SIZE <= RESERVED_LOW_END);

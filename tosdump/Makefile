@@ -42,6 +42,9 @@
 #   make vwprobe-newtos   VWPROBE.NAP, the same probe for NewTOS (AArch64)
 #   make ksprobe-m68k     KSPROBE.PRG, the Kbshift probe (probes/ksprobe.c)
 #   make ksprobe-newtos   KSPROBE.NAP, the same probe for NewTOS (AArch64)
+#   make bkprobe-m68k     BKPROBE.PRG, the Bioskeys default-table probe
+#                         (probes/bkprobe.c)
+#   make bkprobe-newtos   BKPROBE.NAP, the same probe for NewTOS (AArch64)
 #   make rsprobe-m68k     RSPROBE.PRG, Rsconf and the Iorec(0) record
 #                         (probes/rsprobe.c)
 #   make rsprobe-newtos   RSPROBE.NAP, the same probe for NewTOS (AArch64)
@@ -104,7 +107,7 @@ BUILD := build
         scrninfo-m68k scrninfo-newtos gcprobe-m68k gcprobe-newtos wfprobe-m68k wfprobe-newtos \
         pxprobe-m68k pxprobe-newtos hkprobe-m68k hkprobe-newtos svprobe-m68k svprobe-newtos bvprobe-m68k bvprobe-newtos \
         axprobe-m68k axprobe-newtos awprobe-newtos mdprobe-m68k mdprobe-newtos \
-        sxprobe-m68k sxprobe-newtos ksprobe-m68k ksprobe-newtos \
+        sxprobe-m68k sxprobe-newtos ksprobe-m68k ksprobe-newtos bkprobe-m68k bkprobe-newtos \
         vwprobe-m68k vwprobe-newtos rsprobe-m68k rsprobe-newtos \
         akprobe-m68k akprobe-newtos sbprobe-m68k sbprobe-newtos vdprobe-m68k vdprobe-newtos icprobe-m68k icprobe-newtos dcprobe-m68k dcprobe-newtos xdprobe-m68k xdprobe-newtos snprobe-m68k snprobe-newtos psprobe-m68k psprobe-newtos hzprobe-newtos xsseed-m68k xsseed-newtos host-test clean
 all: dumpvdi-m68k dumpvdi-newtos dumpaes-m68k dumpaes-newtos \
@@ -112,7 +115,7 @@ all: dumpvdi-m68k dumpvdi-newtos dumpaes-m68k dumpaes-newtos \
      scrninfo-m68k scrninfo-newtos gcprobe-m68k gcprobe-newtos wfprobe-m68k wfprobe-newtos \
      pxprobe-m68k pxprobe-newtos hkprobe-m68k hkprobe-newtos svprobe-m68k svprobe-newtos bvprobe-m68k bvprobe-newtos \
      axprobe-m68k axprobe-newtos awprobe-newtos mdprobe-m68k mdprobe-newtos \
-     sxprobe-m68k sxprobe-newtos ksprobe-m68k ksprobe-newtos \
+     sxprobe-m68k sxprobe-newtos ksprobe-m68k ksprobe-newtos bkprobe-m68k bkprobe-newtos \
      vwprobe-m68k vwprobe-newtos rsprobe-m68k rsprobe-newtos \
      akprobe-m68k akprobe-newtos sbprobe-m68k sbprobe-newtos vdprobe-m68k vdprobe-newtos icprobe-m68k icprobe-newtos dcprobe-m68k dcprobe-newtos xdprobe-m68k xdprobe-newtos snprobe-m68k snprobe-newtos psprobe-m68k psprobe-newtos hzprobe-newtos xsseed-m68k xsseed-newtos host-test
 
@@ -328,6 +331,17 @@ $(BUILD)/KSPROBE.PRG: probes/ksprobe.c | $(BUILD)
 ksprobe-newtos: $(BUILD)/KSPROBE.NAP
 $(BUILD)/KSPROBE.NAP: probes/ksprobe.c build-ksprobe-newtos.sh | $(BUILD)
 	./build-ksprobe-newtos.sh $@
+
+# The Bioskeys default-table probe (TASK/XBIOS19): no disk, no key strokes,
+# any oracle profile; terminates. Run by probes/run-bkprobe.sh.
+bkprobe-m68k: $(BUILD)/BKPROBE.PRG
+$(BUILD)/BKPROBE.PRG: probes/bkprobe.c | $(BUILD)
+	$(M68K_CC) -O2 -Wall -Wextra -Werror probes/bkprobe.c -o $@
+	@$(CROSS_MINT)size $@
+
+bkprobe-newtos: $(BUILD)/BKPROBE.NAP
+$(BUILD)/BKPROBE.NAP: probes/bkprobe.c build-bkprobe-newtos.sh | $(BUILD)
+	./build-bkprobe-newtos.sh $@
 
 # The Rsconf / Iorec(0) probe (TASK/XBIOS06): no disk, any oracle profile;
 # terminates. Run by probes/run-rsprobe.sh.

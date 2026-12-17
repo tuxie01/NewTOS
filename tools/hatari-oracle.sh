@@ -48,7 +48,7 @@
 #            and the probe's GEMDOS drive is F: (HATARI_ORACLE_GEMDOS_DRIVE=F)
 #            or SNPROBE.PRG (tosdump/probes/snprobe.c, TASK/SND04): no table,
 #            touches no disk, profiles tt and falcontc, writes SNPROBE.LOG only;
-#            or SVPROBE.PRG / PSPROBE.PRG / BVPROBE.PRG (svprobe.c TASK/BIOS20, psprobe.c TASK/SND06, bvprobe.c TASK/BIOS22): the same, any profile
+#            or SVPROBE.PRG / PSPROBE.PRG / BVPROBE.PRG / BKPROBE.PRG (svprobe.c TASK/BIOS20, psprobe.c TASK/SND06, bvprobe.c TASK/BIOS22, bkprobe.c TASK/XBIOS19): the same, any profile
 #   table    the case table; staged as VDI.TSV / AES.TSV / RASTER.TSV /
 #            BIOS.TSV; - for a probe
 #   out-dir  receives hd/ (the GEMDOS drive: C:, in profile disk D:),
@@ -129,7 +129,7 @@ case $PRG in
     WFPROBE.PRG)  AREA=WFPROBE; PROBE=1 ;;
     XDPROBE.PRG)  AREA=XDPROBE; PROBE=1 ;;
     SNPROBE.PRG)  AREA=SNPROBE; PROBE=1; PROBE_DISK=0 ;;
-    SVPROBE.PRG|PSPROBE.PRG|BVPROBE.PRG) AREA=${PRG%.PRG}; PROBE=1; PROBE_DISK=0 ;;
+    SVPROBE.PRG|PSPROBE.PRG|BVPROBE.PRG|BKPROBE.PRG) AREA=${PRG%.PRG}; PROBE=1; PROBE_DISK=0 ;;
     *) echo "unknown dumper: $PRG" >&2; exit 2 ;;
 esac
 if [ "$PROBE" = 1 ]; then
