@@ -1,0 +1,24 @@
+Scope: tester acceptance of LIBC-BUF fix 41ba8f966 (redirected stdout keeps its 32 KiB stdio buffer), run at main dd3b99ada, QEMU raspi4b.
+Machine: Ingo’s Mac mini; macOS 27.3; Claude Code 2.1.351; host clang Apple clang version 21.0.0 (clang-2100.5.3.3)
+Clone: target-agents/agent-a2454d08f85f54eea/wt (detached at dd3b99ada), scratch total 2.4G.
+Overlay stdio/vfprintf.c is unchanged between 41ba8f966 and main (git log empty).
+
+Commands (method/commands.txt) and outcomes
+ cargo xtask build rpi4 --release, qemu-virt   OK (both boards)
+ sdk/run-host-tests.sh                         33 passed / 0 failed / 5 skipped (serial/host-tests.txt); skips are missing prerequisites (libm.a, z-tools, compiler-rt, libshare)
+ QEMU raspi4b, probe LBUF, green libc.a (main overlay): serial/lbuf-green.log "LBUF: PASS", 0 EXC/PANIC; kid o: bufsize 0x8000 + buffer from the first printf on (9 pending), still 0x8000 after 34010 bytes; LBO.TXT exact; F1/F2/F3 ok; console stdout unchanged
+ QEMU raspi4b, probe LBUF, red control (libc built with the pre-fix vfprintf overlay): serial/lbuf-red.log "LBUF: FAIL 0x2" (redirected stdout bufsize 0x8000 -> 0 -> 0x400; F2 fopen+fileno lost its buffer). Reproduces the ticket, so the probe discriminates.
+ fsck_msdos -n on the FAT partition (dd skip=63) of the green card, taken before the boot (the card was booted in place): clean, rc 0. Post-boot fsck not done.
+Failures: none (the red control is the expected red).
+
+Drove: the ticket's acceptance case (probe LBUF red/green) in QEMU raspi4b, SDK host tests, both builds.
+Could not verify / real-Pi4-only: real Pi 4 (owner: Pi adds no observation); QED/HypView/TeraDesk with the new libc; printf mixed with Fwrite(1) on a redirected stdout. APITEST not re-run (the change is vfprintf only; the ticket's evidence shows APITEST links no vfprintf).
+Out-of-scope observations: parent Fclose after Fforce(1,-1) returns 0xffffffbf in red and green alike (known, measurement-2026-10-17-libc-fstat).
+
+Image manifests: serial/card-green.manifest, serial/card-red.manifest; optional_missing none (both).
+Gitignored outputs (sha256):
+36bbf483cdbfda3ea5d10c1497751d56cbaaf0ec0e63e8c070ad3335ce0c7a46  libc-green.a
+3488dd1f598c64e25316552c09b3702cd45786d41fa0f8742b54e15c347fdd5d  libc-red.a
+80810dc4bcbbb6be64c106bd0c8718fed95ea8729f4d7477b3be10a8e15ced06  o/green/LBUF.NCP
+fd13206d366a4fe6c0e96060886e30cd2d82c25be2530360e7387b9d42194a37  o/red/LBUF.NCP
+f75a61b301c10f140b3b466b19bfdb2b6f795e396698a3a87d0a006518ab527d  wt/target/aarch64-unknown-none-softfloat/release/kernel8.img

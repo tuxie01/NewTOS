@@ -1,0 +1,9 @@
+git worktree add --detach target-agents/agent-a2454d08f85f54eea/wt dd3b99ada ; cargo xtask worktree-setup
+sdk/libc/build-libc.sh ; sdk/gemlib/build-gemlib.sh        (green libc.a at main)
+red libc: overlay stdio/vfprintf.c replaced by the 41ba8f966^ version in my tree only, build-libc.sh, then restored
+cargo xtask build --board rpi4 --release ; cargo xtask build --board qemu-virt ; cargo xtask build --board rpi4 --release
+build-lbuf.sh <out> <libc.a>   (method/, run from the worktree at measurements/x/method)
+MKCARD_LABEL=LIBCBF tools/mkcard.sh card-<green|red>.img lb.inf AUTO/LBUF.NCP=<LBUF.NCP>
+qemu-system-aarch64 -M raspi4b -no-reboot -display none -append serial=on -kernel kernel8.img -drive file=card,if=sd,format=raw -serial file:lbuf-<c>.log   (bounded 120 s loop)
+sdk/run-host-tests.sh
+dd if=card-green.img of=part.img bs=512 skip=63 ; fsck_msdos -n part.img
