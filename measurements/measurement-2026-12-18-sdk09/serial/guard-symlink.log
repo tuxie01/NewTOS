@@ -1,0 +1,2 @@
+error: /Volumes/Daten/Development/PiRusTOS/target-agents/agent-ac81ad8c81ef22ac9/wt/sdk/libc/build resolves to /Volumes/Daten/Development/PiRusTOS/target-agents/agent-ac81ad8c81ef22ac9/out-of-tree, not to /Volumes/Daten/Development/PiRusTOS/target-agents/agent-ac81ad8c81ef22ac9/wt/sdk/libc/build;
+       build-libc.sh would write into another tree. Remove the link and rerun.

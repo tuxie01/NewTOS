@@ -1,0 +1,8 @@
+git worktree add --detach target-agents/agent-ac81ad8c81ef22ac9/wt 6f39e329a ; cargo xtask worktree-setup
+bash sdk/libc/build-libc.sh              (clean, rc=0)
+bash sdk/run-host-tests.sh               (rc=1: gemlib tree absent in a fresh worktree)
+bash sdk/{gemlib/build-gemlib.sh,libm/build-libm.sh,compiler-rt/build-compiler-rt.sh,zview/build-zview.sh,libshare/build-libshare.sh}  (all rc=0)
+bash sdk/run-host-tests.sh               -> 38 passed, 0 failed, 0 skipped (36/0/2 before zview + libshare were built)
+guard: mv sdk/libc/build aside; ln -s ../../../out-of-tree sdk/libc/build; bash sdk/libc/build-libc.sh -> rc=1, "resolves to ... out-of-tree ... Remove the link and rerun"; link removed, build restored
+ldbl-host guard: compile-commands.txt rewritten to name another worktree -> "FAIL: ... is not this tree's build record ... rerun build-libc.sh" printed once before the per-member failures; file restored, ldbl-host passes again (66405 checks, 0 failed)
+cargo xtask test -> 2656 passed / 0 failed / 7 ignored (sum of all "test result" lines)

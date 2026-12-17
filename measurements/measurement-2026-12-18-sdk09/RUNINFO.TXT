@@ -1,0 +1,13 @@
+SDK09 tester run, PASS. Scope: commit 6f39e329a (branch sdk09), libc build refuses a build dir outside its tree; ldbl-host foreign-record guard.
+Machine: Ingo’s Mac mini; macOS 27.3; Claude Code 2.1.351 (Claude Code)
+host_clang: Apple clang version 21.0.0 (clang-2100.5.3.3). No SD/boot image booted, so no image manifest (optional_missing: n/a).
+Worktree: /Volumes/Daten/Development/PiRusTOS/target-agents/agent-ac81ad8c81ef22ac9/wt (5.6G, du -sh).
+Commands and outcomes: method/commands.txt. Logs: serial/.
+Result: clean libc build OK; run-host-tests 38/0/0; both guards fire as intended; cargo xtask test 2656/0/7 (no failures).
+Drove: all of the above, on the host (macOS). Not driven: no kernel build or QEMU boot (not in scope: SDK host change only; no board built).
+Real-Pi4-only items: none.
+Out-of-scope observations: a fresh worktree needs gemlib, libm, compiler-rt, zview and libshare builds before run-host-tests.sh reaches 38/0/0 (36/0/2 without zview+libshare, run aborts without gemlib); expected, not a regression. Main tree libc rebuild is for the accept phase.
+Gitignored outputs cited (in the worktree):
+  sdk/libc/libc.a  sha256 7d51a07b26d171b390d15288c1331bc9103eb04d118019f604cb436c790af570
+  sdk/libm/libm.a  sha256 55e19e81759745e4a90b81e36c14be84bf5724a5b5cfd06dd32aa93b8d9015a2
+  sdk/libc/build (dir, part of the 5.6G worktree)
