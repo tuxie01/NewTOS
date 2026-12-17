@@ -72,6 +72,20 @@ recommendations ("ja für beides"):
 
 The spec's open points record these decisions in the developer's step 2 (spec correction to EmuTOS, then code).
 
+Second round, after the developer's report (`dd666597b`): the owner said yes to both of the lead's recommendations
+("ja beides ja"):
+
+3. **`newvec` is written into `mousevec` on the success path** when it is not `NULL`, as `bios/mouse.c:116-117`.
+   This is value only: the handler is not called (ADR-031 unchanged, the `[hook]` warning stays).
+4. **The reset is shown by measurement, not only by a host test.** `tosdump/probes/hkprobe.c` gets a case that first
+   installs a marker handler of the probe's own through `Initmous(1, …, marker)`, then calls type 0 and type 3, and
+   reads `mousevec` after each call. Expected on both sides: `marker` after the install, `just_rts` after the reset.
+   The probe is measured on the oracle (tt, falcontc) and on NewTOS. Why the old cases cannot show it: on EmuTOS the
+   VDI installs its own handler through `Initmous` at `v_opnwk` (`vdi/vdi_mouse.c:605`). The NewTOS VDI is native, is
+   fed by the USB driver directly and never calls `Initmous`, so the slot starts as `just_rts`. The start value of
+   `mousevec` (I01 and the `mousevec` labels of I04/I05) therefore stays different and is not part of the
+   acceptance. Everything else in the probe must be equal.
+
 ## Status history
 
 - 2026-11-27: reopened (was "Status: PARKED (2026-11-11) | Priority: P3 | Reason: owner pre-start check 2026-10-31: no program calls Jdisint/Jenabint/Mfpint | Reopen: a program calls one of them"): owner 2026-11-20 (TASK/BIOS23.md queue order) and 2026-11-27: started
