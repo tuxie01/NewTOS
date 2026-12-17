@@ -17,3 +17,16 @@ Type: doc (mechanical). From the inventory snapshot docs/analysis/inventory-2026
 ## Acceptance
 
 - Every paragraph title of the section has a row or a stated reason; `cargo xtask doc-check docs/DEVIATIONS.md` clean.
+
+## Added from V70 (owner, 2026-12-17)
+
+The V70 audit (`docs/audits/2026-12-17-v70-vdprobe-classification.md`) found two `docs/DEVIATIONS.md` items; they are
+part of this ticket's work:
+
+3. VDPROBE-002: add the rows for K5D (`v_fillarea` with 1024 or more vertices, decision C) and TXZ (fonts of an ended
+   program); both are sanctioned in `docs/COMPATIBILITY.md`, so step 1 covers them; name them in the receipt.
+4. VDPROBE-003: correct the row of [V42](V42.md) (says "open", the ticket is PARKED) and the row of [V45](V45.md) (says
+   "likely done"; measured 2026-12-17: ZG012 equal, ZG013 still 98 px off, now on the acceptance of [V41](V41.md)).
+
+Acceptance also: the four rows match the ticket states and the V70 measurement
+(`measurements/measurement-2026-12-17-v70/RUNINFO.TXT`).
