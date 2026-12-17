@@ -1,0 +1,24 @@
+MEM03 tester run, acceptance of the fix commit c6280342e (ARCH03 stage 1), tested at main b7410686c.
+Scope: a child started by Pexec from EL0 reads its environment block (p_env) without abort.
+Machine: Ingo's Mac mini; macOS 27.0.1; Claude Code 2.1.348; host_clang Apple clang 21.0.0 (clang-2100.5.3.3).
+Note: line 3 of TASK/MEM03.md names 7d19c0559 (a PORT10 libc commit, "p_env still not read, see MEM03"): a migration mismatch.
+Clone: target-agents/agent-abc5789deb6b55a3f/wt (detached b7410686c), whole agent dir 5.9G.
+
+Commands
+ 1. cargo xtask build --board rpi4 (in clone): OK. kernel8.img sha256 8c292d53477ae16a56273c8f599554443cbf6c237f2d4a5a6ed04a8498712b2f.
+ 2. method/build-probes.sh: ENVPAR.NAP sha256 7405f9ac...bd82 (84432 B), ENVKID.NAP c2b3d4ea5326182fec989fbe0f6f656bea0b0553c64e10ccbf67db9b274f2ee9 (84752 B).
+    Sources = the PORT09-adapted probes (measurement-2026-10-06-port09/method/tests), see below.
+ 3. tools/mkcard.sh (method/mkcard-call.txt), NEWDESK.INF #Z autoruns C:\ENVPAR.NAP. Manifest: method/card.img.manifest, optional_missing none.
+ 4. qemu-system-aarch64 -M raspi4b -append serial=on, 60 s bound, serial/mem03-rpi4.log.
+    Result PASS: child p_env=0x01a2a000 read from EL0, "PATH=C:\" arrived, ARGV= consumed by libc start-up, argv[0]=C:\ENVKID.NAP,
+    blank argument as argv[2], child rc 0x42, "MEM03: PASS", 0 exceptions.
+ 5. cargo xtask test (in clone), method/host-tests.log: rc 0; summed 2656 passed / 0 failed / 7 ignored.
+    (STATUS.md baseline figure not located by grep; no failure.)
+ Earlier attempt (serial/attempt1-unadapted-s1-probe-rpi4.log): the unadapted 2026-10-05 envkid FAILs "ARGV= arrived" and the
+ blank-argument check, rc 1, but with no abort. Since PORT09 the libc cuts the block at ARGV= before main(), so that probe fails
+ by design (measurement-2026-10-06-port09/RUNINFO.TXT, PROBE ADAPTATIONS). The adapted probe checks the same delivery: PASS.
+
+Drove: the MEM03 acceptance probe on QEMU raspi4b at main; host tests. Not driven: qemu-virt boot, clippy, full-boot baseline beyond this card's desktop start
+(desktop came up after the probe, "starting desktop NEWDESK").
+Real-Pi4-only: none required (owner scope: QEMU raspi4b suffices).
+Out-of-scope observations: none.

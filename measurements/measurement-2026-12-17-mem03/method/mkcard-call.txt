@@ -1,0 +1,1 @@
+tools/mkcard.sh <A>/card.img method/NEWDESK.INF ENVPAR.NAP=<A>/probes2/ENVPAR.NAP ENVKID.NAP=<A>/probes2/ENVKID.NAP
