@@ -28,3 +28,18 @@ R2 (b) of `docs/api/bios/_bcon-vec-contract.md` section 13).
   bytes on NewTOS as on the pinned oracle, and the warning line is gone.
 - The form-dialog bell and a VDI key poll reach a patched slot, measured the same way on both sides.
 - Existing tables and frozen references unchanged; `cargo xtask test` green.
+
+## Spec gate returned GAPS (2026-12-17)
+
+Researcher `034ab71d9`, landed `cfd2bb63a`: `docs/api/bios/_bcon-vec-contract.md` section 9.2.1 (the four class K
+sites K1-K4 at the pin with call order), section 13 R2 (resumable form per site), Open points 3 and 7.
+
+- No ported program needs this: no source in `sdk/`, `programs/`, `tools/` or the card's text sources patches a
+  `bcon*_vec` slot; only BIOS22's own probe does. Binary-only programs not covered.
+- K2-K4 (VDI VT52 writer, `v_curtext`, key polls) fit the BIOS22 mechanism and are measurable (B14; scripted
+  `bconstat`/`bconin` in sample mode).
+- K1 (AES form-dialog bell) does not fit: `form_do` runs on the frozen AES fiber; it needs a second stall kind like
+  `G_USERDEF` and a design for a bell routine that calls the AES while the fiber is frozen (STOP 1). Measuring it on the
+  oracle needs a click into `form_do` on Hatari, which tosdump cannot inject today (STOP 2).
+
+Waiting for the owner: serve all four, serve K2-K4 only (K1 stays on the warning), or park the ticket.
