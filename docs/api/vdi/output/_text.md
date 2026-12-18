@@ -86,7 +86,8 @@ advancing by the per-character cell width and honouring `wrt_mode` and the
 clip rectangle.
 
 Effects (`style`) drive the blit: `F_THICKEN` (bold), `F_LIGHT` (grey via
-`LITEMASK`), `F_SKEW` (italic via `SKEWMASK` + left/right offsets),
+`LITEMASK` in the planar path only; **no effect on glyph cells in a 16-bit mode**,
+see [Text effects in a 16-bit mode](#text-effects-in-a-16-bit-mode)), `F_SKEW` (italic via `SKEWMASK` + left/right offsets),
 `F_UNDER` (underline placed inside the cell, `:399-405`), `F_OUTLINE`.
 Rotation `chup` is one of 0/900/1800/2700 on the screen driver (3600 folds
 to 0). The size scaling state (`scaled`/`dda_inc`/`t_sclsts`, set by
@@ -244,6 +245,233 @@ probe T14K, 26 pixels; controls T14L with 4095 characters and T14M with clipping
 only the visible glyphs are scaled). Reachable only when that many glyphs of one call are
 scaled: clipping off, or a clip window they pass. NewTOS does the same (TASK/V31).
 
+## Text effects in a 16-bit mode
+
+Spec gate of TASK/V41 (with V39, owner D4). Everything below is `vdi/vdi_textblit.c`
+(`text_blt` and what it calls) unless a file is named, `TRUECOLOR_MODE` = `v_planes > 8`
+(`vdi/vdi_defs.h:22`), `CONF_WITH_VDI_16BIT` = 1 in the reference build
+(`docs/api/_emutos-config.md:215`). The oracle runs `falcontc` (measurements, V41 RUNINFO).
+**Contract:** the pixels of the framebuffer after the call. **Reference:** the buffers and loops
+that make them; a NewTOS effect path may be built any way that gives the same pixels (and, by D1,
+the same scratch bytes, below). The planar path (`v_planes <= 8`, `normal_blit` straight onto the
+screen) is **not** specified here (Open points).
+
+Terms, per glyph after `scale()` (`:1352-1355`): `W0 = DELX`, `H0 = DELY` (scaled values,
+`:736`), `weight = WEIGHT` = `cur_font->thicken` (`vdi_text.c:327-328`), `skew = LOFF + ROFF`
+(`vdi_text.c:333-342`; both 0 without `F_SKEW`), `ol` = 1 with `F_OUTLINE` else 0,
+`OUTLINE_THICKNESS` = 1 (`vdi_defs.h:126`). Row 0 of a buffer is its top row; blitting runs
+bottom-up (`:365`, `:1208`).
+
+### Which glyphs take the effect path (`text_blt`)
+
+1. `F_THICKEN` with `WEIGHT == 0` is cancelled **before** any other test (`:1311-1316`): such a
+   glyph is a plain glyph.
+2. In a 16-bit mode `pre_blit` runs iff the (possibly cancelled) `STYLE` has any of
+   `F_SKEW|F_THICKEN|F_OUTLINE` (`:1368-1372`, `:1380-1383`). `F_LIGHT` and `F_UNDER` alone do not.
+3. Order of the stages: `scale` (if `SCALE`) -> `pre_blit` -> `rotate` (if `CHUP != 0`,
+   `:1385-1388`) -> `do_clip` -> `screen_blit` -> `screen_blit16` (`:1397-1400`). A glyph the first
+   `check_clip` calls wholly outside (`-1`) skips all of it and only moves the pen (`:1344-1346`).
+4. The pen advance (`upda_dst`, `:1402-1417`) is independent of the buffer width: `+2*ol`, and
+   `+weight` only for a **proportional** font (`!MONO`). Skew never advances the pen.
+5. The gate rectangle for `check_clip` and for `CHUP == 900/1800/2700` position shifts uses
+   `delx = W0 (+ weight if !MONO) + skew + 2*ol`, `dely = H0 + 2*ol` (`:1311-1342`).
+   **For a MONO font the weight is missing here but present in the buffer (R2).**
+
+### `pre_blit`: the effect cell (`:352-436`)
+
+Geometry, all cited from the lines named:
+
+| Quantity | Value | Line |
+|---|---|---|
+| bold width | `bw = W0 + weight` if `F_THICKEN`, **also for a MONO font** (`smear = weight`) | 370-375 |
+| outline | `dest_width += 3`, `tddad = 1`, `DELY += 2`, `dest_height = H0 + 3` (else `H0`) | 380-388 |
+| `vars->width` | `bw` (the `+3` is taken off again for outline, `width -= 3`) | 389, 406 |
+| `vars->DELX` | `bw + skew + 3*ol - ol = W0 + weight + skew + 2*ol` | 390-391, 407 |
+| `vars->DELY` | `H0 + 2*ol` | 386 |
+| row stride (bytes) | `(((bw + 3*ol + skew) >> 4) << 1) + 2` — from `LOFF + ROFF`, **not** from the lean the skew mask really produces (R4) | 392-393 |
+| buffer | `SCRTCHP + buffa`, `dest_height * stride` bytes, row stride as above, flat memory (a row that runs past its stride lands in the next row) | 394-396 |
+| clear | with `F_SKEW` or `F_OUTLINE`: the whole `dest_height * stride` bytes set to 0; with bold only: **not cleared** | 398-403 |
+| bottom row blitted | row `H0 - 1`; with outline row `H0 + 1` (`size += d_next`) — so outline rows 0, 1 and `H0 + 2` stay blank | 394, 404-412 |
+
+The glyph is then written by `normal_blit` (`vdi_tblit.S:243`, `:347`) with `tddad = ol`,
+`tsdad = SOURCEX & 15`, `height = H0`, `width = bw`, `WRT_MODE = 0` (replace), one plane,
+foreground 1, background 0, `STYLE` cut to `F_SKEW|F_THICKEN` (`:413-421`). So the buffer is a
+1-bit-per-pixel image, leftmost pixel = most significant bit of a big-endian word. What
+`normal_blit` does to a row, in observable terms:
+
+- **Source cut:** only the first `W0` columns of the glyph's font row are used; with bold they are
+  smeared right: `row | row>>1 | ... | row>>weight` (the `thknop` loop,
+  `vdi_tblit.S:1064-1112`, `thknopw:1127-1149`; the cut at the glyph width is `thk_msk`,
+  `:377-384`, `:1066-1067`). Bold ink therefore reaches `weight` columns past `W0`.
+- **Skew:** row `k` (0 = bottom row) lands `lean(k)` pixels further right than row 0 (inferred
+  from the shifting masks; the model is checked by the measured cases, not derived line by line).
+  `lean` steps are driven by `skew_msk`, initialised to the font's `skew` word
+  (`vdi_tblit.S:510`) and rotated left once per row; the loop picked by the buffer width decides
+  **which carry** counts (R5, below).
+- **Outline offset:** columns start at `tddad = 1` (`:380`, `:383`).
+
+**R5 — the two skew loops step on opposite carries.** Under `F_SKEW` a source of at most 16
+columns of `bw` (`width(a6)`, `:521-522`) runs the single/double-word loops (a single-word
+destination is switched to the double loop, `:514-519`); wider runs the multi-word loops
+(`mlt_left`/`mlt_rite`, `:520-531`). The first set steps through `skewop`: `rol.w skew_msk`,
+**carry set -> shift** (`vdi_tblit.S:1278-1280`), and does so for every row including the bottom
+one (the first row enters through `jmp (a5)`, `:560-567`, `:606-632`). The multi-word loops
+step through `skewopw` (`:678-679`, `:778-779`, `:1334-1336`): `rol.w skew_msk`, **carry clear ->
+shift** (`jcc do_shift`), and the first (bottom) row enters through the `blttype` jump to
+`mlt_left`/`mlt_rite` **without** a step (`:556-557`, `:542-543`). So for `bw > 16` row `k >= 1`
+gains a pixel when the bit leaving the mask is 0, row 0 never moves. After the last row `skew_msk`
+holds the mask rotated once per stepped row; `screen_blit16` starts from it (`:981`). For
+`bw <= 16`: `lean(k)` counts the set bits shifted out over rows `0..k`; for `bw > 16`: the clear
+bits over rows `1..k`. (Inferred from `:1278-1280` against `:1334-1336`; measured: 90 cases of
+the V41 matrix depend on it.)
+
+**R2 — mono bold keeps its spill.** `pre_blit` widens by `weight` for every font
+(`:371-375`); the non-buffered path widens only `!MONO` (`:1316-1318`, `:1390-1395`) and the pen
+moves only for `!MONO` (`:1414-1417`). With the effect path (always, in a 16-bit mode) a MONO
+bold glyph's spill columns are written, but the next cell starts `W0` further right; in replace
+mode the next cell's background erases them, in transparent mode they stay (136 cases).
+
+**`outline()`** (`:266-345`), called in place on the buffer, `vars->DELY = H0 + 2` rows, starting
+at buffer row 1 (`currline = sform + stride`, `nextline` the row below). Result per pixel =
+set **iff the pixel is clear in the pre-outline buffer and at least one of its 8 neighbours is
+set**: `result & ~orig` (`:328-330`), the neighbours taken across word borders through the
+18-bit windows (`:293-326`). The row above is the original of the row before: kept in
+buffer **row 0** as scratch (`scratch = sform`, `:290`, `:331-332`), which is overwritten with
+the original rows (row 0 is outside the output). Afterwards `sform += stride`, i.e. the output is
+rows `1 .. H0 + 2` (`:427-431`). **R3 — last row:** `nextline` is not advanced once `i <= 2`
+(`:342-343`), so for the last row (`i == 1`) the "row below" is the row itself, and the carry bit
+between words (`tmp = *nextline++`, `:334-336`) is the **already written result** word, not the
+original: pixel column `16*j` of that row also sees pixel `16*j - 1` of its own result as
+bottom-left neighbour (6 cases: Y006, Y009, Y147, Y149, Y152, Y155). A NewTOS implementation
+that takes "nothing below" for the last row differs there.
+
+`pre_blit` ends with `SOURCEX = SOURCEY = 0` and `STYLE &= ~(F_SKEW|F_THICKEN)` (`:433-435`),
+`s_next = +stride` (`:425`). Hence the later stages see only the buffer.
+
+### `rotate` (`:442-554`), after `pre_blit`
+
+`CHUP == 1800`: every row bit-reversed, row order reversed, new stride
+`((DELX + tsdad - 1) >> 4) + 1` words (`:462-485`), `SOURCEX = -(SOURCEX + DELX) & 15` (`:483`).
+`CHUP == 900/2700`: bit-by-bit transposition into the other scratch buffer, `d_next =
+((DELY >> 4) << 1) + 2` bytes; 900: source column `i` -> destination row `DELX - 1 - i`, source
+rows top to bottom -> destination bits left to right; 2700: source column `i` -> destination
+row `i`, source rows bottom to top -> destination bits left to right (`:491-539`). `DELX`/`DELY`
+swap (`:541-544`). The buffer toggles (`buffa = SCRPT2 - buffa`, `:451`) - see Scratch buffers.
+**R8:** `rotate` does not touch `skew_msk` or `LOFF + ROFF`; the window slide below still runs on
+the rotated rows (`:980`, `:1068`), 11 cases (ZC series).
+
+### `do_clip` (`:176-231`) and `check_clip` (`:128-166`)
+
+With `clip` on: `do_clip` cuts the cell **as a rectangle** `[DESTX, DESTX + DELX) x
+[DESTY, DESTY + DELY)` against `XMINCL..XMAXCL`, `YMINCL..YMAXCL` (`:189-228`): a cut on the
+left or top moves `DESTX`/`DESTY` to the clip edge and adds the cut to `SOURCEX`/`SOURCEY`
+(`:191-196`, `:213-218`); a cut on the right or bottom only shortens `DELX`/`DELY`
+(`:204-206`, `:226-228`); wholly outside returns `-1` (`:192-193`, `:202-203`, `:214-215`,
+`:224-225`). It does this on the **buffer-sized** cell, and knows nothing of the slide that
+`screen_blit16` adds afterwards. **R9:** the result is that a skewed cell whose bottom row is
+cut on the right still has its higher rows drawn further right than the clip (the window moves
+`+1` per step beyond the shortened `DELX`), and one cut on the left starts every window at the
+clip edge plus its slide, so the `s` columns of row `s` that an unclipped window would still show
+inside the clip are not written (this last half inferred from `:189-196` with `:1068-1078`;
+measured: 11 cases: ZD002, ZD003,
+ZD006, ZD007, ZD010, ZD011, ZD014, ZD015, ZD026, ZD030, ZD031). With `clip` off `do_clip` and
+`check_clip` return 0 (`:132-133`, `:183-184`).
+
+### `screen_blit16` (`:967-1179`), the sliding window
+
+`screen_blit` (`:1191-1232`) sets `forecol = TEXTFG`, `height = DELY`, `width = DELX` (after
+`do_clip`), `tsdad = SOURCEX & 15`, and moves `sform` to the bottom row of the window:
+`(SOURCEY + DELY - 1) * s_next + ((SOURCEX >> 3) & ~1)` bytes, `s_next = -s_next`
+(`:1195-1208`). `screen_blit16` draws `height` rows from the bottom to the top, each `width`
+pixels, foreground `palette[forecol]`, background `palette[0]` (`:1042-1044`); the writing mode
+decides per pixel: replace writes `fg` for a set bit and `bg` for a clear one, transparent
+writes `fg` for a set bit only, XOR inverts the destination (`~*q`) for a set bit, erase writes
+`fg` for a **clear** bit (`:1051-1177`; `vars->WRT_MODE` is `WRT_MODE` again, `:424`). Destination
+of the bottom row: `v_bas_ad + DESTX*2 + (UWORD)(DESTY + DELY - 1) * v_lin_wr`, one `v_lin_wr`
+less per row up (`:1033-1037`).
+
+**R1 — the window slides.** With `skew != 0` (`skew = LOFF + ROFF`, `:980`) every row, **after**
+it is drawn and only while `h <= skew_start`, does (`:1068-1078`):
+
+1. `skew_mask = rol(skew_mask, 1)`; `skew_mask` starts as the `skew_msk` that `pre_blit` left
+   behind (`:981`);
+2. if bit 15 of the **new** `skew_mask` is set: `src_mask = ror(src_mask, 1)` (the source window
+   starts one pixel further right) and `dst += 1 pixel` (the destination window too).
+
+`h` counts rows left, starting at `height` for the bottom row; `skew_start = height`, except for
+skew **and** outline (R7). Net effect (inferred from the loop, source and destination move
+together): buffer column `b` lands at screen `DESTX + b` in every row, but the written rectangle
+of each row starts `s` pixels right of the one below (a parallelogram), so in replace mode the
+cell background of the next glyph no longer erases the overhang of this one (measured: 213
+cases; TXQ, TXIs).
+
+**R6 — the source pointer moves one byte at a mask wrap.** Each time `src_mask` comes back to
+`0x8000` (after 16 right-rotations from any start), `src`, a `UBYTE *`, is advanced by `1`
+(`:1074-1075`), not by one word. The next `p = (UWORD *)src` reads a big-endian word from an
+**odd byte address**, so the window is 8 pixels off the aligned one from then on (measured: 47
+cases, the scratch candidate of the V41 run reproduces them with "bit address = 8 * byte address
++ position of `src_mask`" over the flat byte buffer). Only a glyph with 16 or more slide steps
+reaches it (inferred).
+
+**R7 — skew and outline** (`:1006-1022`), `skew != 0 && (vars->STYLE & F_OUTLINE)`:
+(a) a non-zero `SOURCEX` (set by `do_clip`'s left cut) is forced to 0 and `tsdad` to 0
+(`:1008-1013`); (b) if the global `DESTX` (not `vars->DESTX`: the glyph's nominal position, before
+a `CHUP == 1800` shift and before `do_clip`) is negative, `vars->DESTX = DESTX`
+(`:1015-1019`); (c) if `vars->height > 8`, `skew_start = height - OUTLINE_THICKNESS`, so the
+bottom row does **not** step the window (`:1020-1021`). 88 cases.
+
+**R4** is the stride rule above; it matters when the lean produced by the mask exceeds
+`LOFF + ROFF` (loaded fonts, 35 cases): the extra pixels of a row land in the next row's first
+words of the flat buffer.
+
+### F_LIGHT in a 16-bit mode (V39)
+
+`F_LIGHT` never reaches a 16-bit glyph cell. `pre_blit` hands `normal_blit` `STYLE & (F_SKEW|F_THICKEN)`
+only (`:419`); `screen_blit16` reads neither `STYLE` nor `lite_msk` (`:967-1179`); a style of
+`F_LIGHT` alone does not take `pre_blit` (rule 2 above) and `ok_for_direct_blit` refuses any
+`vwk->style` (`vdi_text.c:227-236`). The lighten mask is applied only in `normal_blit` when
+`STYLE` has the light bit (`vdi_tblit.S:472-485`, `:1246-1261`), which a 16-bit mode never
+calls with it. So in a 16-bit mode a light glyph is drawn exactly as a plain one (cell and
+all other effects unchanged). **Not light:** the underline, which uses `LN_MASK = lighten`
+(`vdi_text.c:513-516`, section Underline) - unchanged and already equal (V30). NewTOS `build_cell`
+step 3 (`tos-api/src/vdi/text.rs:570@build_cell`, "Light") must go for the effect path and the
+plain path alike (V39: TUE, TUEw, TVF, TVG, TVH, TVI, TWA).
+
+### Scratch buffers (owner D1)
+
+`SCRTCHP` = `vwk->scrtchp`, `SCRPT2` = `vwk->scrpt2` (`vdi_text.c:324-325`). Defaults:
+`vdishare.deftxbuf`, sized for the built-in fonts only (`SCRATCHBUF_SIZE = 2*212`,
+`include/vdiext.h:40`; offset `SCRATCHBUF_OFFSET`, `vdi_text.c:95-121`, `:577-578`);
+`vst_load_fonts` replaces them with the caller's pointer (`CONTRL[7..8]`) and byte offset
+(`CONTRL[9]`) (`vdi_text.c:1314-1315`), `vst_unload_fonts` restores them (`:1359-1360`). Per glyph
+`buffa` starts at 0 and each stage that needs a buffer takes the other one: `buffa = SCRPT2 -
+buffa` (`:395`, `:451`, `:681`). With `scale`: scale -> `SCRTCHP + SCRPT2`, `pre_blit` ->
+`SCRTCHP + 0`, `rotate` -> `SCRTCHP + SCRPT2`. Without it: `pre_blit` -> `+SCRPT2`, `rotate` ->
+`+0`. No size is checked. Where the cell of `pre_blit` is longer than `SCRPT2` bytes, the buffers
+overlap and `pre_blit` overwrites source rows of `scale`'s output that it has not read yet (Y145,
+Y149: 12 source rows; V41 RUNINFO, "Y145/Y149").
+
+### Decisions (owner 2026-11-08, TASK/V41.md)
+
+- **D1 reproduce:** NewTOS uses the caller's scratch memory like EmuTOS, with the overlap
+  (Y145/Y149 oracle-equal). This withdraws, for this buffer, the extra point "caller's scratch
+  buffer unused" of V33 ("leave everything").
+- **D2 clip cleanly:** italic stays inside the clip rectangle. Reading (inferred, from the
+  cases measured): draw what EmuTOS draws - `do_clip`'s rectangle first, then the slide - and
+  drop every pixel outside the clip rectangle. Per-pixel clipping of the unclipped parallelogram
+  instead is **not** equal inside the clip on the left cut (R9). The four cases that EmuTOS draws
+  past the right edge (ZD010: 64 px, ZD011: 13, ZD014: 72, ZD015: 16, bbox x 61..68 against a clip
+  edge 60; `measurements/measurement-2026-11-06-v41/analysis/clip-overrun.txt`) become `docs/DEVIATIONS.md` rows and a `docs/COMPATIBILITY.md` entry.
+  With R7(b) the left side can also write at `x < 0`; those pixels are dropped too (not measured).
+- **D3 tolerance:** plain glyphs may cost +1..+2 icount ticks in QEMU; the Pi decides with Fbench.
+- **D4 include V39:** the F_LIGHT rule above is part of this fix and its acceptance.
+
+### Verification criteria (from TASK/V41.md, V39)
+
+TXIs, TXQ, TXQ3, TVU, TVUw, the TY series, the 904-case matrix (ZA-ZG) equal to the oracle
+except K5D, T14E, T14K, TPA-TPD, TVK, TVO, TVP, TVZ, ZG002/3/8/9, ZG012/13 (other tickets) and
+the four D2 cases; TUE, TUEw, TVF, TVG, TVH, TVI, TWA equal (V39); `vdi-all` unchanged.
+
 ## Dependencies
 
 ### Requires
@@ -296,3 +524,15 @@ scaled: clipping off, or a clip window they pass. NewTOS does the same (TASK/V31
   target framebuffer = `vwk->device` (ADR-011). Effects (`style`) and
   rotation (`chup`) are read here, set by
   [`vst_effects`](../attributes/_text.md) / `vst_rotation`.
+
+## Open points
+
+- **Planar path not specified (out of scope):** `v_planes <= 8` draws skew, bold and light through `normal_blit` straight onto the screen (`text_blt` gate `:1373-1378`, `screen_blit` `:1225-1231`); only the 16-bit path is written down. The TT oracle runs that path. Needs its own pass if a planar mode is ever offered.
+- **Skew model is inferred, not derived:** "row `k` is `lean(k)` pixels right" for both skew loops follows from the mask shifts of `skewop`/`skewopw` (`vdi/vdi_tblit.S:1278-1327`, `:1334-1393`), but the fringe-mask bookkeeping (`nxt_word`, `wnxt_wrd`, `inc_rite`, the `thknopwf` count refresh `:1186-1214`) was not traced line by line; the measured scratch candidate (V41 RUNINFO, 42 of 904 cases differ, all attributed elsewhere) is the evidence. A bold+skew glyph wider than 16 columns, `weight > 1`, loaded fonts: verify through the TY/ZE cases.
+- **D2 reading is inferred:** "draw what EmuTOS draws (do_clip rectangle, then the slide), drop pixels outside the clip rectangle". The owner text only says "stays in the clip rectangle". Left/top/bottom overruns and the R7(b) `x < 0` write were not measured (clip-overrun.txt covers the right side only).
+- **D1 mapping to NewTOS memory:** EmuTOS' `CONTRL[7..8]` is a 32-bit pointer to caller memory; how NewTOS (LP64) gives the effect path the caller's scratch bytes (and what `vst_load_fonts` hands over today) is not settled by the source; the developer needs the lead's answer before building the overlap (Y145/Y149).
+- **Default scratch size:** the built-in fonts fit `SCRATCHBUF_SIZE` by a compile-time check (`vdi_text.c:120-121`); a NewTOS effect cell for a larger font without a caller buffer has no EmuTOS counterpart (it would overrun `deftxbuf`). Behaviour there is undefined in the source.
+- **Negative or absurd metrics:** `DELX`, `weight`, `LOFF + ROFF` negative or larger than the buffer (V33 `v33_absurd_metrics_do_not_panic`): the source does no bounds check anywhere in this path; NewTOS needs its own bound, not specified here.
+- **Scaled (DDA) glyphs with effects:** the order is cited (`scale` first), proportional fonts scaled or rotated with effects and DDA scale-down with effects were not measured (V41 RUNINFO, "NOT MEASURED").
+- **Stale NewTOS notes below:** "NewTOS implementation notes (Phase 12)" (single bring-up font, integer doubling only) predate the font subsystem; not in this scope, not corrected.
+- **Existing NewTOS pointers for the developer:** `tos-api/src/vdi/text.rs:570@build_cell` (mono mask = R2, `row_or_zero` last row = R3, light step = V39, `shifts`/`skew_shifts` = R5/R1), `tos-api/src/vdi/backend.rs:315@draw_glyph_sized` and `kernel/src/vdi_backend.rs:678@draw_glyph_sized` (rectangular cell, clip per call; a row-wise entry with a per-row shift is needed for R1).
