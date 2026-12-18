@@ -1,0 +1,77 @@
+V41 (V39 included) - tester run, 2026-12-18, verdict PASS
+Agent: tester a95e95c5f0455917b
+
+Scope: developer commit 8a7206812 (branch v41): the new text-effect path for 16-bit modes against the pinned oracle,
+the amended speed criterion (txbench), and no regression elsewhere in the VDI.
+
+Machine: Ingo's Mac mini; macOS 27.3; Claude Code 2.1.351; host clang Apple clang version 21.0.0 (clang-2100.5.3.3)
+Clone (fix):  /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a95e95c5f0455917b/wt  (detached 8a7206812)
+Clone (base): .../agent-a95e95c5f0455917b/base (detached 254a21940 = merge-base of v41; kernel/tos-api/tos-types identical
+              to main 0e536e113, `git diff --stat 254a21940 0e536e113 -- kernel tos-api tos-types` empty)
+Agent dir total: 8.5G (du -sh target-agents/agent-a95e95c5f0455917b). Removed by `accept`.
+
+== Commands (board, outcome) ==
+1. cargo xtask build --board rpi4 --release (wt, base)            rpi4      OK
+2. cargo xtask build --board qemu-virt / --board rpi4 (debug, wt)  both      OK
+3. clippy warnings, base vs fix: tos-api --lib 74 = 74; kernel board-rpi4 196 = 196; kernel board-qemu-virt 196 = 196. Delta 0.
+4. cargo xtask test (wt, full): 2658 passed / 0 failed / 7 ignored (baseline docs/STATUS.md 2656/0/7; +2 =
+   effect_shortcut_equals_the_scratch_stages, light_changes_no_glyph); cases_v33::v33_absurd_metrics_do_not_panic ok.
+   method/xtask-test.log
+5. VDPROBE falcontc: tosdump/probes/run-vdprobe.sh emutos falcontc <dir> (oracle, Hatari); run-vdprobe.sh newtos <dir>
+   <kernel8.img> for fix and base (QEMU raspi4b, release kernels); tosdump/probes/vdprobe-compare.py. 986 cases.
+   fix: 7 differ (base 332). method/cmp-fix.txt, cmp-base.txt.
+6. cargo xtask tosdump vdi tosdump/cases/vdi-all.tsv --reference tosdump/reference/EMUTOS-1a7484ab-VDI-all-falcontc.BIN
+   (raspi4b): fix 0 of 182 differ, base 0 of 182 differ. vdi-all unchanged. method/vdi-all-*-tosdiff.txt
+7. txbench: measurements/measurement-2026-11-06-v41/method/txbench rebuilt (TXBENCH.NAP sha256 66975b99..., same as the
+   cause run's), txbench-run.sh with `-icount shift=0,sleep=off`, base and fix kernels, two runs each (identical per side).
+8. Boot to desktop, `cargo xtask run --board qemu-virt|rpi4 --headless` (debug, fix): both reach "[desk] desktop up
+   (0 drives)", no exception/abort/panic text in the serial (serial/boot-*.log; they hold the build output first).
+
+== Results ==
+Probes named in the acceptance (fix vs oracle): TXIs EQUAL, TXQ EQUAL, TVU EQUAL, TVUw EQUAL, ZG013 EQUAL (was 98 px
+off; V45 can be brought to the owner), Y145/Y149 EQUAL, all 174 Y cases EQUAL, ZA/ZB/ZC/ZE/ZF/ZG all EQUAL.
+Differing cases (7): ZD010 64 px, ZD011 13, ZD014 72, ZD015 16 (the four D2 cases) and K5D 593, TVZ 844, TPH 1086
+(identical to base, other tickets; out of scope). The D2 cases: smallest differing x = 61 in all four (clip edge 60 per the
+developer's receipt; I did not re-derive the edge), largest 68; NewTOS value f800 (background) where the oracle has
+glyph pixels (0000/ffdf): only EmuTOS pixels past the clip edge. method/d2-minx.txt.
+txbench (ticks of 200 Hz, lower is better), identical in both runs of each side:
+  case                      base(main code)  fix
+  A clip off, plain               61         56
+  B clip on, plain                56         52
+  C clip on, bold                 64         64
+  D clip on, light+skew           35         48   (recorded; +13 ticks, +37 %; not a criterion)
+  E 9 chars                       40         37
+A, B, C, E not slower: criterion met. Case D = 48 vs 35.
+VDI boot-level regression: vdi-all unchanged; desktop boots on both boards. No screendump taken (the pixel probe and the
+table cover the drawing; AES/desktop not visually inspected by me).
+
+== Drove vs could not verify ==
+Drove: all of the above. Not driven: visual screendump of desktop/AES text (not needed by the acceptance), vdi-r3/aes
+tables, planar path (out of scope, ADR-038). The fixed boot PASS lines did not appear in the default headless boot output;
+I judged the boot by reaching the desktop and 0 exception markers.
+Fix kernel sha256 differs from the developer's receipt (0b020b55... vs e7f6eee1...), base equals (fb16eb08...); the
+probe result is identical to the receipt (7 differ).
+
+== Real-Pi4-only (not claimed) ==
+1. Skewed text speed by Fbench (D3: the Pi decides; txbench case D is +37 % under QEMU icount).
+2. NEON sheared expansion (draw_glyph_rows) cache clean of the slanted box on silicon.
+3. A skewed/bold dialog or desktop text line on the card (visual check).
+
+== Out-of-scope observations ==
+- K5D, TVZ, TPH differ from the oracle both before and after (other tickets).
+- tools/xtask run with a custom CARGO_TARGET_DIR breaks the programs link step (hello-gem libhello_gem.a path); used the default wt/target.
+- The headless boot prints no "PASS" lines; the fixed-PASS-line check in the brief cannot be applied to it.
+
+== Manifests (optional_missing, verbatim) ==
+method/vdprobe-fix.card.manifest, vdprobe-base.card.manifest, txbench.card.manifest, vdi-all-wt.card.manifest,
+vdi-all-base.card.manifest: each `optional_missing none`.
+
+== Gitignored outputs cited (path under target-agents/agent-a95e95c5f0455917b/out/, size, sha256) ==
+fix-rpi4.img   1.6M 0b020b55536cc36a149d35104b35d1a3155ec621d33a724b59bf1d76c5ef3058
+base-rpi4.img  1.6M fb16eb08e4e4e7229b11a45375720f09f387855679f5dca8a31c6124fa800eb3
+vp-emutos/VDPROBE.BIN 27M fb3735440973c7a37ebf1e88944588591e74d0831d0599fffd29af29d4501942
+vp-fix/VDPROBE.BIN    27M 4ba03e174ed0cac658c45027ec0c18d65c8bcb8a3ca5aa7ff7d06d9069bc41f2
+vp-base/VDPROBE.BIN   27M 0a13c757b5e97842d7fadd50d832e445f3b43488ca4bf323d3b520ec8cda6ae7
+txb/src/TXBENCH.NAP 146K 66975b99ce25148e807f786cc33e2237e425dac7590038e3bec1917f927b4227
+tab-wt-all/VDI.BIN   07ef... see below: wt 8e60429428cc4efd0cd0387c9b98d19574e68027c225e028a7298931f9becff5, base 07ef2cb2f6f5f83e0cd8635fac67c351d35f93e88cef2cf93c186c6333eb15c4
+(the two VDI.BIN differ only by the build id in the header, 8a72 vs 254a; both 0 of 182 differ against the oracle).

@@ -1,0 +1,7 @@
+vdprobe run, side newtos (2026-12-18T21:10:19Z)
+tree      8a7206812430954f44441fa0a5e52cf92caf0d60 0 dirty paths in kernel tos-api tos-types tosdump/probes
+probes    VDPROBE.PRG b27b37af121d8c24e773b2b7bc20436af8a7d9017844f652fb6787e94c8a959e VDPROBE.NAP 31ddd04c0e2060741c7e6e4f42fedc479f141a278dd21778f8d8d498aaae55a7
+kernel    0b020b55536cc36a149d35104b35d1a3155ec621d33a724b59bf1d76c5ef3058 /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a95e95c5f0455917b/wt/../out/fix-rpi4.img
+card      397d55a531e4104b992052fdd5b8e773860665fbb683c471b6d5cb13573cfbd5 (tools/mkcard.sh, C:\VDPROBE.NAP, #Z autorun)
+qemu      done
+card      after 27a188487e6e50ca9ece095be7a2f32d01e40aed33562dfac5436bae1bb97d48 (the booted clone)

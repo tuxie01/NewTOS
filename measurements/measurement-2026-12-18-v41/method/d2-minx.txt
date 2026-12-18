@@ -1,0 +1,4 @@
+ZD010 n 64 min x 61 max x 68 N values ['0xf800'] E values ['0x0', '0xffdf']
+ZD011 n 13 min x 61 max x 63 N values ['0xf800'] E values ['0x0']
+ZD014 n 72 min x 61 max x 68 N values ['0xf800'] E values ['0x0', '0xffdf']
+ZD015 n 16 min x 61 max x 67 N values ['0xf800'] E values ['0x0']

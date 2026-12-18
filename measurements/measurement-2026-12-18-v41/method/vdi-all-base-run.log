@@ -1,0 +1,36 @@
+    Finished `dev` profile [optimized + debuginfo] target(s) in 0.05s
+     Running `target/debug/xtask tosdump vdi tosdump/cases/vdi-all.tsv --out /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a95e95c5f0455917b/base/../out/tab-base-all --reference tosdump/reference/EMUTOS-1a7484ab-VDI-all-falcontc.BIN --scratch /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a95e95c5f0455917b/base/../scratch/xt-base`
+tosdump: command   cargo xtask tosdump vdi tosdump/cases/vdi-all.tsv --out /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a95e95c5f0455917b/base/../out/tab-base-all --reference tosdump/reference/EMUTOS-1a7484ab-VDI-all-falcontc.BIN --scratch /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a95e95c5f0455917b/base/../scratch/xt-base
+tosdump: cwd       /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a95e95c5f0455917b/base
+tosdump: tree      /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a95e95c5f0455917b/base (measured: kernel, dumper)
+tosdump: harness   /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a95e95c5f0455917b/base (instruments: mkcard, mktestdisk, tosdiff, biostrace-check)
+tosdump: commit    254a219404a7a5227b1bb6aab215c6643343fb21
+tosdump: dirty     0 path(s) in git status --porcelain
+tosdump: harness commit 254a219404a7a5227b1bb6aab215c6643343fb21
+tosdump: features  (none)
+tosdump: bootargs  serial=on (the default; no --bootargs)
+tosdump: table     /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a95e95c5f0455917b/base/tosdump/cases/vdi-all.tsv sha256 7ca7de7ce52af54e82bfe0dca8dff310b32f75359177068060172a841a764ada
+tosdump: table     names the unit token u:0: no; a program path x:<path>: no
+tosdump: profile   none (no disk round): no DISKUNIT.TXT, no PROGEXT.TXT (the table needs neither)
+tosdump: target/   own (5 artifact dep-info files checked before the build)
+tosdump: building  kernel (cargo xtask build --board rpi4 --release) in the measured tree …
+tosdump: target/   own (5 artifact dep-info files checked after the build)
+tosdump: kernel8.img /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a95e95c5f0455917b/base/target/aarch64-unknown-none-softfloat/release/kernel8.img
+tosdump: kernel8.img sha256 fb16eb08e4e4e7229b11a45375720f09f387855679f5dca8a31c6124fa800eb3
+tosdump: kernel ELF  sha256 3db8957ba8f1d392450ca549d2a3f1091617f97cbab6cb6fae9005261cac4dc2 (/Volumes/Daten/Development/PiRusTOS/target-agents/agent-a95e95c5f0455917b/base/target/aarch64-unknown-none-softfloat/release/kernel)
+tosdump: building  DUMPVDI.NAP (tosdump/build-dumpvdi-newtos.sh) in the measured tree …
+tosdump: dumper build id 254a
+tosdump: DUMPVDI.NAP sha256 64bc7816533e1d518c261b8e1d030f5b0599424f1e2791efbb2a76d7355c6174
+tosdump: card.img.manifest: image_sha256 df34486ba3a7f63229a7bfda632ee55be799b51476feac14132a81b73cc776b8
+tosdump: card.img.manifest: optional_missing none
+tosdump: card      /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a95e95c5f0455917b/scratch/xt-base/tosdump-58791/card.img sha256 df34486ba3a7f63229a7bfda632ee55be799b51476feac14132a81b73cc776b8 (booted as an APFS clone)
+tosdump: qemu      raspi4b, -append serial=on, time limit 480 s
+tosdump: run       ended normally after 20 s: desktop up after DUMPVDI.NAP, rc=0
+tosdump: card after the run sha256 6727d909d30652613d5022b49798e257b330fda575395fbb07aa5a52ce7699bf
+tosdump: VDI.BIN 289776 bytes, sha256 07ef2cb2f6f5f83e0cd8635fac67c351d35f93e88cef2cf93c186c6333eb15c4
+tosdump: VDI.LOG 370 bytes, sha256 7d26e861dcd1121bc0be31723324bcc2519c30cd36ac899771b5618a7c538a3b
+tosdump: tosdiff   /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a95e95c5f0455917b/base/tosdump/host/build/tosdiff sha256 d16b94e10996bdb1e78aba16fd642af9c6bb7b2405050d5377adf7320639d556
+tosdump: tosdiff --validate: exit 0 VDI.BIN: area VDI, 182 records of 1592 bytes, build 254a, case CRC D135ADAF
+tosdump: tosdiff EMUTOS-1a7484ab-VDI-all-falcontc.BIN vs NEWTOS.BIN: exit 0, 0 of 182 cases differ
+tosdump: total     53 s
+tosdump: result    run complete (differences above are findings, not failures)
