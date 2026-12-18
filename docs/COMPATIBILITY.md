@@ -701,7 +701,7 @@ leaves them alone. Everything on the screen, the run-on into the neighbouring
 rows included, is EmuTOS' (one exception, a run of more than 4095 8-pixel
 characters: `docs/api/vdi/output/_text.md`, § Clipping off). Code
 `tos-api/src/vdi/line.rs:114@glyph_unclipped`,
-`tos-api/src/vdi/text.rs:989@underline_lines`; spec
+`tos-api/src/vdi/text.rs:1080@underline_lines`; spec
 `docs/api/vdi/output/_text.md` (§ Clipping off); host test
 `tos-api/tests/vdi_reference/cases_v30.rs`; run
 `measurements/measurement-2026-11-06-v30/RUNINFO.TXT`.
@@ -727,7 +727,7 @@ last row (or sideways past the first/last pixel): EmuTOS answers a foreign
 memory word, NewTOS 0. `v_contourfill` reads only inside its clip rectangle
 cut to the screen and is not affected. Code
 `tos-api/src/vdi/contour.rs:162@pixelread`,
-`tos-api/src/vdi/backend.rs:393@get_device_pixel_wrapped`; spec
+`tos-api/src/vdi/backend.rs:421@get_device_pixel_wrapped`; spec
 `docs/api/vdi/inquiry/_color-pixel-input.md` (§ "Coordinates outside the
 screen"); host test `tos-api/tests/vdi_reference/cases_v24.rs`.
 
@@ -1840,14 +1840,16 @@ of the system:
 
 - **D2, NULL chain:** answers 0, changes nothing, the one chance stays open. EmuTOS
   dereferences it (`references/emutos/vdi/vdi_text.c:1316-1340`), no defined result.
-- **The scratch buffer is not used.** The cells are not read; NewTOS' text path keeps
-  no scratch buffer (`tos-api/src/vdi/text.rs:138@GlyphStore`, the "Reference" part of the
-  spec's contract note). **Observable:** only to a program that reads its buffer
-  after drawing, or passes one too small: EmuTOS overruns it, NewTOS does not.
-  In return a glyph cell has a limit of its own: 512 × 512 pixels, the rest of a larger
-  cell is not drawn. Unlike the entries around it, this one has a defined EmuTOS result:
-  there the limit is the size of the caller's buffer (read, not measured). Kept by user
-  decision 2026-11-06 (TASK/V33.md).
+- **The scratch buffer: used by text effects only** (TASK/V41 decision D1, owner
+  2026-11-08, withdrawing the V33 "not used" for this buffer). A glyph with thicken,
+  skew or outline is built in the caller's buffer as in EmuTOS, overlap of the two
+  halves included (`tos-api/src/vdi/text/effect.rs:753@glyph`). For a plain glyph the
+  V33 decision stands: scaled or rotated, it does not write the buffer (EmuTOS' `scale`
+  and `rotate` do); a program that reads its buffer after plain scaled text sees its own
+  bytes.
+  A plain glyph cell keeps a limit of its own, 512 × 512 pixels, an effect cell 1024 ×
+  1024 (`docs/api/vdi/output/_text.md`, Open points); the rest is not drawn, where
+  EmuTOS' limit is the size of the caller's buffer (read, not measured).
 - **A current face gone from the ring** (another workstation's `v_opnvwk` or unload, R13)
   and `vst_height`/`vst_point`: EmuTOS follows a NULL `test_font` into low memory
   (`vdi_text.c:692-704`), no defined result. NewTOS goes on from `fon6x6`.
@@ -1945,7 +1947,7 @@ NewTOS returns because it has no `etv_timer` chain (ADR-031; `tick_int`, `timer_
 the hang does not exist, and a hang is not something to reproduce. **What is *not*
 sanctioned here:** where EmuTOS returns (the first `v_opnwk` of a session) it sets
 `vwk_ptr[2..]` to NULL, closing virtual workstations left open
-(`vdi/vdi_control.c:545-546`); NewTOS `tos-api/src/vdi/vwk.rs:373@open_physical` resets
+(`vdi/vdi_control.c:545-546`); NewTOS `tos-api/src/vdi/vwk.rs:396@open_physical` resets
 only the physical slot (read; whether a left-open workstation survives is VDI-WK-006,
 PLAUSIBLE, measuring case in `TASK/SPEC04.md`). That difference is an open defect
 candidate, not part of this entry.

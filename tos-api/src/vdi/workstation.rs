@@ -197,8 +197,8 @@ fn init_wk(vwk: &mut Vwk, pb: &Vdipb, backend: &dyn RasterBackend) {
     // screen height (`vdi_text.c:612`: 8×8 under 400 lines, else 8×16). The
     // other text fields `text_init2` resets (effects, scaling, alignment,
     // `chup`, `pts_mode`, `loaded_fonts`) are `Vwk::EMPTY`'s, which every slot is
-    // reset to before this runs; the scratch buffers have no NewTOS field
-    // (`docs/COMPATIBILITY.md` "GDOS font chain"). Opening any workstation empties
+    // reset to before this runs, the text scratch buffer (`scrtchp`/`scrpt2`) back
+    // to the workstation's own included. Opening any workstation empties
     // the global `font_ring[2]` (`vdi_text.c:588`, R13). Evaluated for the live `V_REZ_VT` rather than cached
     // by `v_opnwk`: NewTOS changes no resolution after boot, and a
     // `v_opnvwk` without a prior `v_opnwk` (the kernel's boot screen) gets

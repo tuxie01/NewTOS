@@ -14,7 +14,7 @@
 use core::cell::UnsafeCell;
 
 use super::backend::{ClipRect, Pel};
-use super::font::FontRef;
+use super::font::{FontOwner, FontRef};
 
 /// Total VDI handles (EmuTOS `NUM_VDI_HANDLES`, make-512 profile = 64).
 /// Handle 1 is the physical workstation; 2..=64 are virtual. Index 0 is
@@ -97,6 +97,11 @@ pub struct Vwk {
     /// The chain this workstation loaded (EmuTOS `Vwk.loaded_fonts`), 0 = none:
     /// the guard of `vst_load_fonts`, one chance per workstation.
     pub loaded_fonts: u64,
+    /// The caller's text scratch buffer (EmuTOS `Vwk.scrtchp`/`Vwk.scrpt2`), set by
+    /// `vst_load_fonts`, `None` = the workstation's own (`vdishare.deftxbuf`,
+    /// `vdi_text.c:576-577`, `:1314-1315`, `:1359-1360`). The effect path of the
+    /// text blit stages its cells there (TASK/V41 decision D1).
+    pub scratch: Option<TextScratch>,
     /// DDA fraction for a non-exact `vst_height`/`vst_point` size (EmuTOS
     /// `Vwk.dda_inc`). `0xFFFF` means "exactly double"; only meaningful when
     /// [`scaled`](Self::scaled) is set.
@@ -161,6 +166,7 @@ impl Vwk {
         cur_font: FontRef::System(super::font::RING[0]),
         pts_mode: false,
         loaded_fonts: 0,
+        scratch: None,
         dda_inc: 0,
         scaled: false,
         t_sclsts: false,
@@ -172,6 +178,19 @@ impl Vwk {
         xmx_clip: 0,
         ymx_clip: 0,
     };
+}
+
+/// A text scratch buffer a program handed `vst_load_fonts` (`CONTRL[7..]` at the
+/// caller's pointer width and the offset `WORD` behind it, `docs/COMPATIBILITY.md`
+/// "GDOS font chain"): EmuTOS' `SCRTCHP` and `SCRPT2` (`vdi_text.c:1314-1315`).
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub struct TextScratch {
+    /// The buffer, an address in its owner's space.
+    pub addr: u64,
+    /// The byte offset of the second buffer (`SCRPT2`), a `WORD`.
+    pub offset: i16,
+    /// Whose memory it is.
+    pub owner: FontOwner,
 }
 
 /// Clamp a requested colour index to the device's palette, falling back

@@ -256,9 +256,15 @@ impl T {
         self.contrl[3] = 1;
         self.contrl[6] = self.handle;
         self.contrl[11] = 2048;
+        // The text scratch buffer, the second buffer at 2048 as in the probe's
+        // `t13_scratch`. The effect path stages its cells there (TASK/V41 decision
+        // D1) and, as EmuTOS, bounds them by nothing but its own window of 136 KiB:
+        // real memory that large, leaked like the fonts, so a cell of the absurd
+        // fonts below stays inside it.
+        let scratch = Vec::leak(vec![0u8; 160 * 1024]).as_mut_ptr();
         // SAFETY: `contrl` has 16 words; the two pointers are written unaligned.
         unsafe {
-            self.contrl.as_mut_ptr().add(7).cast::<u64>().write_unaligned(0x1234_5678); // scratch: not read
+            self.contrl.as_mut_ptr().add(7).cast::<u64>().write_unaligned(scratch as u64);
             self.contrl.as_mut_ptr().add(12).cast::<u64>().write_unaligned(chain as u64);
         }
         self.intout[0] = 0x7777;

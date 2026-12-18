@@ -137,7 +137,7 @@ dann `v_opnwk`.
   (`vdi/vdi_misc.c:131-132`) bekommt von `Setexc(0x100, tick_int)` `tick_int` selbst als `tim_chain`, `tick_int` ruft sich dann ohne Ende
   (`:88`).
 - Kein definiertes EmuTOS-Ergebnis, also kein NewTOS-Defekt — aber eine Abweichung ohne Eintrag. Dazu: NewTOS
-  `tos-api/src/vdi/vwk.rs:373@open_physical` leert die virtuellen Slots nicht (EmuTOS `vdi/vdi_control.c:544-545`); die Mapping-Zeile
+  `tos-api/src/vdi/vwk.rs:396@open_physical` leert die virtuellen Slots nicht (EmuTOS `vdi/vdi_control.c:544-545`); die Mapping-Zeile
   `vdi_v_opnwk → open_physical` behauptet „virtual slots cleared“ (falsch), die Spec `01-v_opnwk.md` nennt es richtig als offenen Punkt.
 - **LOCALIZED: `v_opnwk` / `open_physical`.**
 - Retest: Probe W9.

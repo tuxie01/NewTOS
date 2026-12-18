@@ -140,7 +140,7 @@ Spec gate of TASK/V68 (researcher, 2026-11-18). **Answer:** `VgetSize(mode)` is 
   `fd_wdwidth * 16` pixels, 4 bytes each; equal to `size_bytes` only when the stride has no padding) **[I]**.
 - **Read from the code [C]:** `vgetsize` returns `Host::screen()`'s `size_bytes`
   (`tos-api/src/xbios/screen.rs:482@vgetsize`), which the kernel fills from `stride_bytes() * height`
-  (`kernel/src/host_env.rs:303@size_bytes`, `kernel/src/vdi_backend.rs:1060@size_bytes`, `:1054@stride_bytes` =
+  (`kernel/src/host_env.rs:303@size_bytes`, `kernel/src/vdi_backend.rs:1127@size_bytes`, `:1054@stride_bytes` =
   `stride_px * 4`). Neither reads `PLANES` (`kernel/src/vdi_backend.rs:44@PLANES`); the 32-bpp request is the
   constant `DEPTH_BPP` (`kernel/src/drivers/bcm2711/framebuffer.rs:34@DEPTH_BPP`). **No dependency on the VDI depth
   setting today.**

@@ -577,6 +577,35 @@ pub(crate) fn read_mem(pb: &Vdipb, at: LoadedRef, va: u64, buf: &mut [u8]) -> bo
     }
 }
 
+/// Write `buf` into the memory of `owner` at `va`, the way [`read_mem`] reads it:
+/// the owner in its own trap with its own rights (a bad pointer ends it, as the bus
+/// error does on EmuTOS), anyone else through [`usermem::resolve_kva`] (memory that
+/// is gone answers `false`, nothing is written). Used for the caller's text scratch
+/// buffer (TASK/V41 decision D1).
+pub(crate) fn write_mem(pb: &Vdipb, owner: FontOwner, va: u64, buf: &[u8]) -> bool {
+    if pb.faulted() || buf.is_empty() {
+        return false;
+    }
+    match owner {
+        FontOwner::Kernel if pb.space().is_user() => false,
+        FontOwner::Kernel => Space::Kernel.copy_to(va, buf).is_ok(),
+        FontOwner::Slot(s) if pb.space().is_user() && process::slot_for(process::current()) == Some(s) => {
+            let ok = pb.space().copy_to(va, buf).is_ok();
+            if !ok {
+                pb.note_fault();
+            }
+            ok
+        }
+        FontOwner::Slot(s) => {
+            let last = va.wrapping_add(buf.len() as u64 - 1);
+            match (usermem::resolve_kva(s, va), usermem::resolve_kva(s, last)) {
+                (Some(kva), Some(_)) => Space::Kernel.copy_to(kva, buf).is_ok(),
+                _ => false,
+            }
+        }
+    }
+}
+
 fn word_at(raw: &[u8], off: usize) -> u16 {
     u16::from_ne_bytes([raw[off], raw[off + 1]])
 }

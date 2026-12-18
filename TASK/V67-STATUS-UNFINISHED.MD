@@ -155,7 +155,7 @@ at 16 and 32). 16 planes unchanged. Commit <hash>.
 
 - Spec inventory gap: `tos-api/tests/vdi_v64_pens.rs` `the_vt52_console_takes_its_colours_from_the_pen_table` (32 arm
   pinned the V64 interim) is not in `_vt52-32plane.md` §5; its 32 arm was moved to C2 here.
-- `kernel/src/vdi_backend.rs:1127@set_planes` doc still says the device pixel stays 16-bit "until TASK/V63-V67".
+- `kernel/src/vdi_backend.rs:1196@set_planes` doc still says the device pixel stays 16-bit "until TASK/V63-V67".
 - `tos-api/tests/aes_cicon_draw.rs` module doc names "NewTOS's 16-bit RGB565 memory-MFDB form" (true for its 16-plane double).
 - `docs/api/aes/resource-fileselector.md` §5.7/§5.9 describe only the 16-plane icon path (file partly German).
 - `vdi_planes32_common`: a test binary that switches the setting keeps the physical workstation's pen table of the depth

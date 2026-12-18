@@ -117,7 +117,7 @@ Spec gate of TASK/V68 (researcher, 2026-11-18). **Answer:** `VsetMode(-1)` is `0
   `FALCON_MODE_WORD` (`tos-api/src/xbios/screen.rs:455@vsetmode`, `:442@FALCON_MODE_WORD`); the file names neither the
   backend nor `planes()` (grep `planes|backend` in `tos-api/src/xbios/screen.rs` finds only comments about the
   drawing backend, not a read of the depth). The kernel sets the depth once at boot
-  (`kernel/src/lib.rs:1376@apply_vdi_planes`, `kernel/src/vdi_backend.rs:1128@set_planes`); nothing links it to
+  (`kernel/src/lib.rs:1376@apply_vdi_planes`, `kernel/src/vdi_backend.rs:1196@set_planes`); nothing links it to
   this call. **No dependency on the VDI depth setting today.**
 
 ## Open points

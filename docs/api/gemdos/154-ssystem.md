@@ -202,7 +202,7 @@ because 2016-2022 are taken.
   scan line (the hardware pitch). May exceed `width * bpp / 8`"
   (`tos-api/src/host.rs:576@stride_bytes`). Kernel source of the value:
   `kernel/src/host_env.rs:302@stride_bytes` = `vdi_backend::stride_bytes()` =
-  `active_fb().stride_px() * 4` (`kernel/src/vdi_backend.rs:1051@stride_bytes`).
+  `active_fb().stride_px() * 4` (`kernel/src/vdi_backend.rs:1121@stride_bytes`).
   Do not derive it from 2013 and 2015.
 - **`raspi4b` (`board-rpi4`).** The pitch the VideoCore reports in the mailbox "get pitch"
   tag (`kernel/src/drivers/bcm2711/framebuffer.rs:274@pitch`, request slot
@@ -217,7 +217,7 @@ because 2016-2022 are taken.
   (`kernel/src/drivers/qemu_virt/ramfb.rs:193@stride`). Return value = `width * 4`.
 - **Before the display is up.** `Host::screen()` is `None` when
   `vdi_backend::available()` is false (width or height 0,
-  `kernel/src/vdi_backend.rs:1033@available`; `kernel/src/host_env.rs:289@screen`).
+  `kernel/src/vdi_backend.rs:1104@available`; `kernel/src/host_env.rs:289@screen`).
   The mode answers `ERROR`, exactly as 2013-2015 do (board table row below;
   `tos-api/src/gemdos/ssystem.rs:189@S_NEWTOS_SCRWIDTH`, where `None` becomes
   `ERROR`). Hostless (unit test): `ERROR`.

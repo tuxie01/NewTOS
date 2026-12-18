@@ -6,29 +6,34 @@
 //! 6×6, 8×8 or 8×16, or a header of a loaded chain, chosen by
 //! `vst_font`/`vst_height`/`vst_point`), one glyph per `INTIN` character code,
 //! with horizontal/vertical alignment and the text effects
-//! (thicken/light/skew/underline/outline) from `style`. Glyphs blit
-//! transparently in `text_color`; rotation is limited to the four right
+//! (thicken/light/skew/underline/outline) from `style`. Glyphs blit in
+//! `text_color` and the writing mode; rotation is limited to the four right
 //! angles (only `chup == 0` is drawn horizontally here).
+//!
+//! **Effects.** A glyph with thicken (a non-zero weight), skew or outline takes
+//! [`effect`], EmuTOS' buffered 16-bit path stage by stage (TASK/V41). `F_LIGHT`
+//! changes no glyph cell in a 16-bit mode, only the underline (TASK/V39); the
+//! plain path below draws every other glyph.
 //!
 //! **Scaling (magnification).** When `vst_height`/`vst_point` request a
 //! size that is not an exact ring match, the workstation is marked
 //! [`scaled`](super::vwk::Vwk::scaled) with a DDA fraction
 //! ([`dda_inc`](super::vwk::Vwk::dda_inc), `0xFFFF` = exact double). The
-//! render path then DDA-scales the raw glyph *before* the effect stage —
-//! EmuTOS `text_blt()`'s order `scale → pre_blit → rotate`
-//! (`vdi_textblit.c`): [`scale_glyph`] duplicates/drops rows and doubles
-//! bits per the DDA, [`build_cell`] bakes the effects onto the scaled
-//! glyph, [`rotate_cell`] turns it, and [`blit_cell`] outputs it.
+//! render path then DDA-scales the raw glyph first — EmuTOS `text_blt()`'s
+//! order `scale → pre_blit → rotate` (`vdi_textblit.c`): [`scale_glyph`]
+//! duplicates/drops rows and doubles bits per the DDA, [`rotate_cell`] turns
+//! the glyph, and [`blit_cell`] outputs it.
 //! The pen moves by [`glyph_advance`] (`char_resize`); a glyph whose cell lies
 //! wholly outside the clip window is neither scaled nor drawn
 //! ([`wholly_clipped`]), so the horizontal DDA `XDDA` moves only for the glyphs
 //! [`scale_glyph`] scales (TASK/V31).
 //!
 //! **Working store.** EmuTOS scales and assembles into the scratch buffer of the
-//! workstation (`SCRTCHP`, the caller's after `vst_load_fonts`). NewTOS assembles
-//! into its own [`GlyphStore`], which bounds a glyph cell to
-//! [`WIDE_WORDS`] words × [`MAX_ROWS`] rows, 512 × 512 pixels
-//! (`docs/COMPATIBILITY.md` "GDOS font chain").
+//! workstation (`SCRTCHP`, the caller's after `vst_load_fonts`). NewTOS reads a
+//! glyph into its own [`GlyphStore`], which bounds the glyph to [`WIDE_WORDS`]
+//! words × [`MAX_ROWS`] rows, 512 × 512 pixels (`docs/COMPATIBILITY.md` "GDOS
+//! font chain"); the effect path stages its cells in the scratch buffer as
+//! EmuTOS does ([`effect`]).
 //!
 //! **Row width.** The assembly is written once and instantiated for two row
 //! widths: a cell that fits [`NARROW_SIDE`] × [`NARROW_SIDE`] ([`fits_narrow`]) —
@@ -43,6 +48,8 @@ use super::font::{self, SysFont, F_HORZ_OFF};
 use super::primitives::line_clip;
 use super::vwk::Vwk;
 use super::Vdipb;
+
+mod effect;
 
 // Text effect bits (`vst_effects`, EmuTOS `vdi_defs.h:118-122`).
 const T_THICKEN: i16 = 0x01;
@@ -84,44 +91,7 @@ fn row_set<const N: usize>(r: &mut Row<N>, x: usize) {
     }
 }
 
-/// A row moved `n` pixels right; what leaves the row is gone.
-#[inline]
-fn row_shr<const N: usize>(r: &Row<N>, n: usize) -> Row<N> {
-    let (words, bits) = (n / 64, (n % 64) as u32);
-    let mut out = [0; N];
-    for i in words..N {
-        out[i] = r[i - words] >> bits;
-        if bits != 0 && i > words {
-            out[i] |= r[i - words - 1] << (64 - bits);
-        }
-    }
-    out
-}
-
-/// A row moved one pixel left.
-#[inline]
-fn row_shl1<const N: usize>(r: &Row<N>) -> Row<N> {
-    let mut out = [0; N];
-    for i in 0..N {
-        out[i] = r[i] << 1;
-        if i + 1 < N {
-            out[i] |= r[i + 1] >> 63;
-        }
-    }
-    out
-}
-
-/// `a |= b`.
-#[inline]
-fn row_or<const N: usize>(a: &mut Row<N>, b: &Row<N>) {
-    for (x, y) in a.iter_mut().zip(b.iter()) {
-        *x |= *y;
-    }
-}
-
-/// A row mask covering the leftmost `w` pixels. Used to keep the thicken smear
-/// inside a monospace glyph's own width (EmuTOS leaves `delx` unchanged for `MONO`
-/// fonts, so the overstrike never widens the cell).
+/// A row mask covering the leftmost `w` pixels.
 #[inline]
 fn width_mask<const N: usize>(w: i16) -> Row<N> {
     let mut out = [0; N];
@@ -144,24 +114,15 @@ struct GlyphStore<const N: usize, const R: usize> {
     raw: [Row<N>; R],
     /// The DDA-scaled glyph.
     scaled: [Row<N>; R],
-    /// Source of the effect stage: thicken and skew applied.
-    source: [Row<N>; R],
-    /// The cell, effects applied.
-    cell: [Row<N>; R],
-    /// The cell, rotated.
+    /// The glyph, rotated.
     rotated: [Row<N>; R],
-    /// The skew shift of each row ([`skew_shifts`]).
-    shifts: [i16; R],
 }
 
 impl<const N: usize, const R: usize> GlyphStore<N, R> {
     const ZERO: Self = Self {
         raw: [[0; N]; R],
         scaled: [[0; N]; R],
-        source: [[0; N]; R],
-        cell: [[0; N]; R],
         rotated: [[0; N]; R],
-        shifts: [0; R],
     };
 }
 
@@ -173,6 +134,8 @@ struct GlyphStores {
     wide: GlyphStore<WIDE_WORDS, MAX_ROWS>,
     /// A cell packed for the backend.
     bytes: [u8; MAX_ROWS * WIDE_BYTES],
+    /// The effect path's scratch ([`effect`]).
+    fx: effect::EffectStore,
 }
 
 struct StoreCell(UnsafeCell<GlyphStores>);
@@ -183,6 +146,7 @@ static STORE: StoreCell = StoreCell(UnsafeCell::new(GlyphStores {
     narrow: GlyphStore::ZERO,
     wide: GlyphStore::ZERO,
     bytes: [0; MAX_ROWS * WIDE_BYTES],
+    fx: effect::EffectStore::ZERO,
 }));
 
 /// The working store of one text call.
@@ -515,161 +479,14 @@ fn scale_glyph<const N: usize, const R: usize>(
     SrcSize { w, h: d as i16 }
 }
 
-/// Per-glyph-row rightward skew shift, driven by the font's `skew`
-/// bit-mask exactly as EmuTOS' `skew_msk` (`vdi_tblit.S:1279`). The blit
-/// runs bottom (row `fh-1`) to top (row 0); before each scanline the mask
-/// rotates left one bit and, when a 1 rolls out of bit 15, the running
-/// shift bumps by one pixel. The total lean over the cell therefore equals
-/// the number of set skew bits in the top `fh` bits. For a scaled glyph
-/// `fh` is the scaled row count, so the 16-bit mask cycles more often and
-/// the lean grows in step with the scaled `left_offset + right_offset`.
-/// Fills the first `fh` entries of `shifts`, returns the lean (the top row's shift).
-fn skew_shifts<const R: usize>(f: &SysFont, fh: usize, shifts: &mut [i16; R]) -> i16 {
-    let mut mask = f.skew;
-    let mut shift = 0i16;
-    for k in 0..fh {
-        let carry = mask & 0x8000 != 0; // old bit 15 (rol.w sets carry from it)
-        mask = mask.rotate_left(1);
-        if carry {
-            shift += 1;
-        }
-        shifts[fh - 1 - k] = shift; // current (bottom-up) scanline
-    }
-    shift
-}
-
-/// One row of the effect buffer, or nothing for an out-of-range row index.
-#[inline]
-fn row_or_zero<const N: usize, const R: usize>(src: &[Row<N>; R], g: i32, fh: usize) -> Row<N> {
-    if g >= 0 && (g as usize) < fh {
-        src[g as usize]
-    } else {
-        [0; N]
-    }
-}
-
-/// The size of an assembled glyph cell: `h` rows, `cell_w` pixels wide. This is the
-/// buffer EmuTOS' `pre_blit` produces — the glyph with thicken/skew/outline/light
-/// already applied — ready to be blitted directly (`chup == 0`) or
-/// transformed by [`rotate_cell`] before the blit (`chup != 0`).
+/// The size of a glyph cell: `h` rows, `cell_w` pixels wide — the glyph as the
+/// plain path blits it (`chup == 0`) or [`rotate_cell`] turns it first.
 #[derive(Clone, Copy)]
 struct CellSize {
-    /// Effective cell width in pixels (glyph advance + skew + outline).
+    /// Cell width in pixels: the glyph's (possibly scaled) `DELX`.
     cell_w: i16,
     /// Number of rows in the cell.
     h: i16,
-}
-
-/// Assemble one (already raw-or-scaled) source glyph into a cell in `work`
-/// with the active text effects baked in — EmuTOS `pre_blit`
-/// (`vdi_textblit.c:352-436`): thicken + skew build the source, `outline()`
-/// turns it into a hollow contour, and the light mask dims it. `f` supplies
-/// the (possibly scaled) effect metrics; `src` supplies the glyph geometry.
-/// Position-independent: the caller places the result (directly for
-/// `chup == 0`, or after [`rotate_cell`] for a right angle).
-fn build_cell<const N: usize, const R: usize>(
-    rows: &[Row<N>; R],
-    src: SrcSize,
-    f: &SysFont,
-    style: i16,
-    shifts: &mut [i16; R],
-    work_src: &mut [Row<N>; R],
-    work: &mut [Row<N>; R],
-) -> CellSize {
-    let fh = (src.h.max(0) as usize).min(R);
-    let outline = style & T_OUTLINE != 0;
-    let skew = style & T_SKEW != 0;
-    let mono = f.mono();
-
-    // 1. Build the source rows: each glyph row placed at its skew offset,
-    //    with the bold overstrike (thicken) baked in. Leftmost pixel = bit 63.
-    let lean = if skew { skew_shifts(f, fh, shifts) } else { 0 };
-    let wmask: Row<N> = width_mask(src.w);
-    let weight = if style & T_THICKEN != 0 { (f.thicken.max(0) as usize).min(N * 64) } else { 0 };
-    for (row, out) in work_src.iter_mut().take(fh).enumerate() {
-        let mut b = rows[row];
-        if weight != 0 {
-            // Bold: overstrike the source `weight` pixels to the right
-            // (EmuTOS smears by `WEIGHT = fnt_ptr->thicken`, the scaled
-            // thicken). A MONO font keeps its advance (`upda_dst`), so it is
-            // masked to the glyph's own width and only fattens the glyph; a
-            // proportional one grows by the weight (`text_blt`).
-            let orig = b;
-            for k in 1..=weight {
-                row_or(&mut b, &row_shr(&orig, k));
-            }
-            if mono {
-                for (x, m) in b.iter_mut().zip(wmask.iter()) {
-                    *x &= *m;
-                }
-            }
-        }
-        *out = if skew { row_shr(&b, shifts[row].max(0) as usize) } else { b };
-    }
-
-    // 2. Outline (hollow contour) or the plain source.
-    let h;
-    if outline {
-        // Inset the glyph one pixel right so its left border fits inside the
-        // word, then dilate-and-erase: a pixel is set iff it is background yet
-        // has a set 8-neighbour (EmuTOS `outline()`, `vdi_textblit.c:266-345`:
-        // `result & ~curr`, hollow letters). Two extra rows hold the top and
-        // bottom borders.
-        for s in work_src.iter_mut().take(fh) {
-            *s = row_shr(s, OUTLINE_THICKNESS as usize);
-        }
-        h = (fh + 2).min(R);
-        for (b, out) in work.iter_mut().take(h).enumerate() {
-            let g = b as i32 - 1; // buffer row b holds glyph row b-1
-            let cur = row_or_zero(work_src, g, fh);
-            let above = row_or_zero(work_src, g - 1, fh);
-            let below = row_or_zero(work_src, g + 1, fh);
-            let mut neigh = row_shl1(&cur);
-            row_or(&mut neigh, &row_shr(&cur, 1));
-            for r in [&above, &below] {
-                row_or(&mut neigh, r);
-                row_or(&mut neigh, &row_shl1(r));
-                row_or(&mut neigh, &row_shr(r, 1));
-            }
-            for (x, c) in neigh.iter_mut().zip(cur.iter()) {
-                *x &= !*c;
-            }
-            *out = neigh;
-        }
-    } else {
-        h = fh;
-        work[..fh].copy_from_slice(&work_src[..fh]);
-    }
-
-    // 3. Light: AND each row with the checker mask, phase anchored at the
-    //    cell bottom — EmuTOS blits bottom→top and rotates `lite_msk` per
-    //    scanline (`vdi_tblit.S:1249`), so the bottom row uses the unrotated
-    //    mask. Applied after outlining, matching `screen_blit`'s order.
-    if style & T_LIGHT != 0 {
-        let l = f.lighten as u64;
-        let lite = (l << 48) | (l << 32) | (l << 16) | l; // 0x5555_5555_5555_5555
-        for (b, row) in work.iter_mut().take(h).enumerate() {
-            let m = if (h - 1 - b) & 1 == 0 { lite } else { !lite };
-            for x in row.iter_mut() {
-                *x &= m;
-            }
-        }
-    }
-
-    // 4. Effective cell width (glyph advance + thicken of a proportional font +
-    //    skew extent + outline pixels).
-    //    A font's offsets need not add up to the lean its mask gives: EmuTOS'
-    //    `screen_blit16` slides its window along with the lean, so ink past
-    //    `DELX` still lands (probe TXQ3); here the cell grows to hold it.
-    let skew_total = if skew { f.left_offset.wrapping_add(f.right_offset).max(lean) } else { 0 };
-    let mut cell_w = src.w.wrapping_add(skew_total);
-    if !mono {
-        cell_w = cell_w.wrapping_add(weight as i16);
-    }
-    if outline {
-        cell_w = cell_w.wrapping_add(OUTLINE_THICKNESS * 2);
-    }
-    CellSize { cell_w, h: h as i16 }
 }
 
 /// What the pen does behind one glyph.
@@ -694,11 +511,10 @@ struct TextCall<'a> {
 }
 
 /// Whether the cell of glyph `gcode` fits [`NARROW_SIDE`] × [`NARROW_SIDE`] at every
-/// stage of [`assemble_and_blit`], rotated too. Bounds, not the exact size: the DDA
-/// at most doubles a dimension ([`resize`], [`scale_glyph`]), a skew adds at most one
-/// pixel per row, a cell's width may also come from the font's own offsets
-/// ([`build_cell`]). A negative `DELX` takes the wide rows: scaled, it is a large
-/// `UWORD`.
+/// stage of [`assemble_and_blit`] and [`effect::glyph`], rotated too. Bounds, not the
+/// exact size: the DDA at most doubles a dimension ([`resize`], [`scale_glyph`]), a
+/// skew adds at most one pixel per row, a cell's width may also come from the font's
+/// own offsets. A negative `DELX` takes the wide rows: scaled, it is a large `UWORD`.
 fn fits_narrow(call: &TextCall, gcode: u16) -> bool {
     let (vwk, f) = (call.vwk, call.f);
     let delx = table_width(call.pb, call.base, gcode as i16) as i32;
@@ -716,22 +532,24 @@ fn fits_narrow(call: &TextCall, gcode: u16) -> bool {
     delx >= 0 && w <= side && rows + outline <= side
 }
 
-/// Assemble one character's cell (raw → optional DDA scale → effects) into
-/// `st.cell`. Scaling moves `xdda` ([`scale_glyph`]).
+/// Read one character's glyph into `st.raw`, DDA-scaled into `st.scaled` when the
+/// workstation is scaled (`vwk.scaled` says which holds the cell). Scaling moves
+/// `xdda` ([`scale_glyph`]). A plain glyph is its own cell: thicken with a weight
+/// of 0 is cancelled (`vdi_textblit.c:1311-1316`), light changes no 16-bit cell
+/// (`_text.md` "F_LIGHT in a 16-bit mode", TASK/V39) and every other effect takes
+/// [`effect`].
 fn make_glyph<const N: usize, const R: usize>(
     st: &mut GlyphStore<N, R>,
     call: &TextCall,
     gcode: u16,
     xdda: &mut u16,
 ) -> CellSize {
-    let (pb, base, f, vwk) = (call.pb, call.base, call.f, call.vwk);
+    let (pb, base, vwk) = (call.pb, call.base, call.vwk);
     let mut size = raw_glyph(pb, base, gcode, &mut st.raw);
-    let scaled = vwk.scaled;
-    if scaled {
+    if vwk.scaled {
         size = scale_glyph(&st.raw, size, vwk.dda_inc, vwk.t_sclsts, xdda, &mut st.scaled);
     }
-    let rows = if scaled { &st.scaled } else { &st.raw };
-    build_cell(rows, size, f, vwk.style, &mut st.shifts, &mut st.source, &mut st.cell)
+    CellSize { cell_w: size.w, h: size.h }
 }
 
 /// The pen's move behind glyph `gcode` — EmuTOS `text_blt`'s `upda_dst`
@@ -830,12 +648,13 @@ fn assemble_and_blit<const N: usize, const R: usize>(
         return advance; // `goto upda_dst`
     }
     let cell = make_glyph(st, call, gcode, xdda);
+    let rows = if call.vwk.scaled { &st.scaled } else { &st.raw };
     let chup = call.vwk.chup;
     if matches!(chup, 900 | 1800 | 2700) {
-        let rot = rotate_cell(&st.cell, cell, chup, &mut st.rotated);
+        let rot = rotate_cell(rows, cell, chup, &mut st.rotated);
         blit_cell(call, &st.rotated, bytes, rot, x, y);
     } else {
-        blit_cell(call, &st.cell, bytes, cell, x, y);
+        blit_cell(call, rows, bytes, cell, x, y);
     }
     advance
 }
@@ -849,7 +668,15 @@ fn output_glyph(
     place: impl FnOnce(i16) -> (i16, i16),
 ) -> Advance {
     let gcode = font::map_code(call.base, code);
-    if fits_narrow(call, gcode) {
+    let narrow = fits_narrow(call, gcode);
+    if effect::takes_effect_path(call) {
+        return if narrow {
+            effect::glyph(&mut st.narrow, &mut st.fx, &mut st.bytes, call, gcode, xdda, place)
+        } else {
+            effect::glyph(&mut st.wide, &mut st.fx, &mut st.bytes, call, gcode, xdda, place)
+        };
+    }
+    if narrow {
         assemble_and_blit(&mut st.narrow, &mut st.bytes, call, gcode, xdda, place)
     } else {
         assemble_and_blit(&mut st.wide, &mut st.bytes, call, gcode, xdda, place)
@@ -1614,10 +1441,15 @@ mod tests {
     }
 
     /// Stores for a whole run, so stale rows of the previous glyph are in place.
+    /// The narrow rows run each glyph from a copy of the wide rows' effect scratch:
+    /// a stage may read stale scratch bytes past its cell, as EmuTOS does, so both
+    /// widths start a glyph from the same bytes.
     struct Pair {
         narrow: Box<GlyphStore<1, NARROW_SIDE>>,
         wide: Box<GlyphStore<WIDE_WORDS, MAX_ROWS>>,
         bytes: Box<[u8; MAX_ROWS * WIDE_BYTES]>,
+        fx_narrow: Box<effect::EffectStore>,
+        fx_wide: Box<effect::EffectStore>,
     }
 
     fn pair() -> Pair {
@@ -1626,22 +1458,33 @@ mod tests {
             narrow: Box::new(GlyphStore::ZERO),
             wide: Box::new(GlyphStore::ZERO),
             bytes: Box::new([0xEE; MAX_ROWS * WIDE_BYTES]),
+            fx_narrow: Box::new(effect::EffectStore::ZERO),
+            fx_wide: Box::new(effect::EffectStore::ZERO),
         };
-        for r in p.narrow.raw.iter_mut().chain(p.narrow.scaled.iter_mut()) {
+        for r in p.narrow.raw.iter_mut().chain(p.narrow.scaled.iter_mut()).chain(p.narrow.rotated.iter_mut()) {
             *r = [!0; 1];
         }
-        for r in p.narrow.source.iter_mut().chain(p.narrow.cell.iter_mut()).chain(p.narrow.rotated.iter_mut()) {
-            *r = [!0; 1];
-        }
-        p.narrow.shifts = [0x55; NARROW_SIDE];
-        for r in p.wide.raw.iter_mut().chain(p.wide.scaled.iter_mut()) {
+        for r in p.wide.raw.iter_mut().chain(p.wide.scaled.iter_mut()).chain(p.wide.rotated.iter_mut()) {
             *r = [!0; WIDE_WORDS];
         }
-        for r in p.wide.source.iter_mut().chain(p.wide.cell.iter_mut()).chain(p.wide.rotated.iter_mut()) {
-            *r = [!0; WIDE_WORDS];
-        }
-        p.wide.shifts = [0x55; MAX_ROWS];
         p
+    }
+
+    /// One glyph in the given row width, the way [`output_glyph`] dispatches it.
+    #[allow(clippy::too_many_arguments)]
+    fn one_glyph<const N: usize, const R: usize>(
+        st: &mut GlyphStore<N, R>,
+        fx: &mut effect::EffectStore,
+        bytes: &mut [u8; MAX_ROWS * WIDE_BYTES],
+        call: &TextCall,
+        gcode: u16,
+        xdda: &mut u16,
+    ) -> Advance {
+        if effect::takes_effect_path(call) {
+            effect::glyph(st, fx, bytes, call, gcode, xdda, |pen| (pen, 7))
+        } else {
+            assemble_and_blit(st, bytes, call, gcode, xdda, |pen| (pen, 7))
+        }
     }
 
     /// For each code of a run: where [`fits_narrow`] holds, the narrow and the wide
@@ -1662,16 +1505,17 @@ mod tests {
         for &code in codes {
             let gcode = font::map_code(base, code);
             let an = fits_narrow(&call_n, gcode).then(|| {
-                assemble_and_blit(&mut *stores.narrow, &mut stores.bytes, &call_n, gcode, &mut xn, |pen| (pen, 7))
+                stores.fx_narrow.copy_from(&stores.fx_wide);
+                one_glyph(&mut *stores.narrow, &mut stores.fx_narrow, &mut stores.bytes, &call_n, gcode, &mut xn)
             });
-            let aw = assemble_and_blit(&mut *stores.wide, &mut stores.bytes, &call_w, gcode, &mut xw, |pen| (pen, 7));
+            let aw = one_glyph(&mut *stores.wide, &mut stores.fx_wide, &mut stores.bytes, &call_w, gcode, &mut xw);
             let Some(an) = an else {
                 xn = xw;
-                wide.0.lock().unwrap().pop();
+                wide.0.lock().unwrap().clear();
                 continue;
             };
             assert_eq!((an.pen, an.hor, xn), (aw.pen, aw.hor, xw), "code {code} style {:#x} chup {}", v.style, v.chup);
-            let (n, w) = (narrow.0.lock().unwrap().pop(), wide.0.lock().unwrap().pop());
+            let (n, w) = (core::mem::take(&mut *narrow.0.lock().unwrap()), core::mem::take(&mut *wide.0.lock().unwrap()));
             assert_eq!(n, w, "code {code} style {:#x} chup {}", v.style, v.chup);
             checked += 1;
         }
@@ -1728,6 +1572,77 @@ mod tests {
             }
         }
         assert!(checked > 10_000, "the bound must let cases through: {checked}");
+    }
+
+    /// Every glyph of `codes` in the narrow rows, as [`v_gtext`] draws it: the blits
+    /// of each glyph, its advance and the DDA accumulator behind it.
+    fn run_blits(pb: &Vdipb, stores: &mut Pair, base: &SysFont, v: &Vwk, codes: &[i16]) -> Vec<(Vec<Blit>, i16, u16)> {
+        let scaled_hdr;
+        let f = if v.scaled {
+            scaled_hdr = scaled_header(base, v.dda_inc, v.t_sclsts);
+            &scaled_hdr
+        } else {
+            base
+        };
+        let rec = Recorder::default();
+        let call = TextCall { pb, vwk: v, backend: &rec, base, f, clip: ClipRect::OFF };
+        let mut xdda = 0x7fffu16;
+        let mut out = Vec::new();
+        for &code in codes {
+            let gcode = font::map_code(base, code);
+            assert!(fits_narrow(&call, gcode));
+            let a = one_glyph(&mut *stores.narrow, &mut stores.fx_narrow, &mut stores.bytes, &call, gcode, &mut xdda);
+            out.push((core::mem::take(&mut *rec.0.lock().unwrap()), a.pen, xdda));
+        }
+        out
+    }
+
+    /// The effect path's shortcut for the common glyph gives the pixels of the
+    /// stages in the scratch buffer, which a caller's buffer (decision D1) forces:
+    /// thicken, skew and both, every built-in font and scale.
+    #[test]
+    fn effect_shortcut_equals_the_scratch_stages() {
+        let pb = kernel_pb();
+        let buf: &'static mut [u8] = Vec::leak(vec![0u8; 160 * 1024]);
+        let scratch =
+            crate::vdi::vwk::TextScratch { addr: buf.as_mut_ptr() as u64, offset: 0x4000, owner: font::FontOwner::Kernel };
+        let mut stores = pair();
+        let codes: Vec<i16> = (0..256).step_by(3).collect();
+        for id in font::RING {
+            for scale in SCALES {
+                for style in [T_THICKEN, T_SKEW, T_THICKEN | T_SKEW, T_SKEW | T_LIGHT, T_THICKEN | T_UNDERLINE] {
+                    let own = vwk(style, 0, scale);
+                    let mut caller = own;
+                    caller.scratch = Some(scratch);
+                    let a = run_blits(&pb, &mut stores, font::font(id), &own, &codes);
+                    let b = run_blits(&pb, &mut stores, font::font(id), &caller, &codes);
+                    assert_eq!(a, b, "{id:?} scale {scale:?} style {style:#x}");
+                }
+            }
+        }
+    }
+
+    /// `F_LIGHT` changes no glyph cell in a 16-bit mode (TASK/V39, `_text.md`
+    /// "F_LIGHT in a 16-bit mode"): with and without it every glyph is the same, at
+    /// every effect, scale and right angle.
+    #[test]
+    fn light_changes_no_glyph() {
+        let pb = kernel_pb();
+        let mut stores = pair();
+        let codes: Vec<i16> = (32..128).step_by(5).collect();
+        for id in font::RING {
+            for scale in SCALES {
+                for style in [0, T_THICKEN, T_SKEW, T_OUTLINE, T_THICKEN | T_SKEW | T_OUTLINE] {
+                    for chup in [0, 900, 1800, 2700] {
+                        let plain = vwk(style, chup, scale);
+                        let light = vwk(style | T_LIGHT, chup, scale);
+                        let a = run_blits(&pb, &mut stores, font::font(id), &plain, &codes);
+                        let b = run_blits(&pb, &mut stores, font::font(id), &light, &codes);
+                        assert_eq!(a, b, "{id:?} scale {scale:?} style {style:#x} chup {chup}");
+                    }
+                }
+            }
+        }
     }
 
     /// The bound itself: 64 × 64 fits, one more does not, in either direction. A

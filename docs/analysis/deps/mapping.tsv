@@ -1468,7 +1468,9 @@ vrt_cpyfm16	vdi/vdi_raster.c	kernel/src/vdi_backend.rs	pel_to_device32	mapped	fg
 vrt_cpyfm16	vdi/vdi_raster.c	kernel/src/vdi_backend.rs	blit_mono	mapped	mono source expanded onto the screen
 vrt_cpyfm16	vdi/vdi_raster.c	tos-api/src/vdi/raster.rs	put_mem	mapped	the destination pixel at y * dst_width + x (:1249-1250) for any x, dropped outside the fd_h rows (V26)
 vrt_cpyfm16	vdi/vdi_raster.c	tos-api/src/vdi/raster.rs	get_mem	mapped	MD_XOR reads the destination pixel (*q = ~*q), 0 outside the fd_h rows (V26)
-normal_blit	vdi/vdi_tblit.S	kernel/src/vdi_backend.rs	draw_glyph_sized	mapped	the glyph cell blit with the writing mode; the cell itself (scaling, effects, rotation) is built in text.rs build_cell/blit_cell
+normal_blit	vdi/vdi_tblit.S	kernel/src/vdi_backend.rs	draw_glyph_sized	mapped	the plain glyph cell blit with the writing mode (a 16-bit mode never blits normal_blit to the screen; the cell is built in text.rs make_glyph)
+normal_blit	vdi/vdi_tblit.S	tos-api/src/vdi/text/effect.rs	glyph	mapped	pre_blit's call: thicken (smear by WEIGHT) and the two skew loops into the one-plane scratch cell, STYLE & (F_SKEW|F_THICKEN) only (V41, R2, R5)
+normal_blit	vdi/vdi_tblit.S	tos-api/src/vdi/text/effect.rs	fast	mapped	the same cell for the common glyph without the scratch buffer, same pixels (V41)
 adjust_mono_values	vdi/vdi_col.c	-	-	design:hardware:video-shifter	ST/STE monochrome DAC fudge factors (palette path, v_planes == 1); the Pi has no ST shifter
 adjust_tt_colnum	vdi/vdi_col.c	-	-	design:hardware:video-shifter	TT shifter palette bank handling; the Pi has no TT shifter
 fivebits2vdi	vdi/vdi_col.c	tos-api/src/vdi/vwk.rs	fivebits2vdi	mapped	5-bit gun back to 0..1000
@@ -1503,26 +1505,33 @@ direct_screen_blit	vdi/vdi_textblit.c	kernel/src/vdi_backend.rs	draw_glyph_sized
 direct_screen_blit16	vdi/vdi_textblit.c	kernel/src/vdi_backend.rs	draw_glyph_sized	mapped	truecolor direct blit; the general path of NewTOS draws the same cell (equal output not measured)
 do_clip	vdi/vdi_textblit.c	kernel/src/vdi_backend.rs	draw_glyph_sized	mapped	trims the cell to the clip window; NewTOS clips per pixel in the backend
 do_clip	vdi/vdi_textblit.c	tos-api/src/vdi/line.rs	glyph_unclipped	mapped	without CLIP do_clip cuts nothing: the whole cell goes to the store (V30)
-merge_byte	vdi/vdi_textblit.c	tos-api/src/vdi/text.rs	build_cell	mapped	helper of outline (18-bit neighbour window); NewTOS outlines on rows of u64 words
-outline	vdi/vdi_textblit.c	tos-api/src/vdi/text.rs	build_cell	mapped	outline effect step of the cell builder
-pre_blit	vdi/vdi_textblit.c	tos-api/src/vdi/text.rs	build_cell	mapped	thicken, skew, light and outline into an intermediate cell
-rotate	vdi/vdi_textblit.c	tos-api/src/vdi/text.rs	rotate_cell	mapped	chup 900/1800/2700
+do_clip	vdi/vdi_textblit.c	tos-api/src/vdi/text/effect.rs	do_clip	mapped	an effect cell cut as a rectangle in WORD arithmetic before the slide (R9, V41)
+merge_byte	vdi/vdi_textblit.c	tos-api/src/vdi/text/effect.rs	outline	mapped	helper of outline (18-bit neighbour window), folded into the row loop on the scratch bytes (V41)
+outline	vdi/vdi_textblit.c	tos-api/src/vdi/text/effect.rs	outline	mapped	in place on the scratch cell, the last row reads its own result (R3, V41)
+pre_blit	vdi/vdi_textblit.c	tos-api/src/vdi/text/effect.rs	glyph	mapped	thicken, skew and outline into the scratch cell at buffa, stride from LOFF+ROFF (R4); F_LIGHT never reaches it (V39, V41)
+rotate	vdi/vdi_textblit.c	tos-api/src/vdi/text.rs	rotate_cell	mapped	chup 900/1800/2700 of a plain glyph
+rotate	vdi/vdi_textblit.c	tos-api/src/vdi/text/effect.rs	rotate	mapped	an effect cell: chup 1800 word reverse, 900/2700 transpose into the other scratch buffer (V41)
 scale	vdi/vdi_textblit.c	tos-api/src/vdi/text.rs	scale_glyph	mapped	DDA magnify; the spacing loop moves XDDA also at 0xFFFF and gives the scaled width, no at-least-1 (K14, V31)
+scale	vdi/vdi_textblit.c	tos-api/src/vdi/text/effect.rs	put_scale_stage	mapped	scale's output in the scratch buffer at SCRPT2 for the effect stages, d_next of the unscaled width (V41)
 scaledown	vdi/vdi_textblit.c	tos-api/src/vdi/text.rs	scale_row_down	mapped	-
 scaleup	vdi/vdi_textblit.c	tos-api/src/vdi/text.rs	scale_row_up	mapped	-
 screen_blit	vdi/vdi_textblit.c	kernel/src/vdi_backend.rs	draw_glyph_sized	mapped	glyph cell to the screen with the writing mode; the planar branch (v_planes <= 8) is ADR-024 and has no code
 screen_blit16	vdi/vdi_textblit.c	kernel/src/vdi_backend.rs	draw_glyph_sized	mapped	truecolor cell blit, replace background is pen 0
 screen_blit16	vdi/vdi_textblit.c	tos-api/src/vdi/line.rs	glyph_unclipped	mapped	clip off: each cell pixel at v_bas_ad + DESTX*2 + (UWORD)(DESTY+DELY-1)*v_lin_wr upward = store index y*stride+x, run-on into the neighbouring row, cut outside the logical screen (COMPATIBILITY, V30)
+screen_blit16	vdi/vdi_textblit.c	tos-api/src/vdi/text/effect.rs	blit16	mapped	an effect cell: the sliding window bottom-up (R1, R6, R7), rows with their slide to the backend (V41)
+screen_blit16	vdi/vdi_textblit.c	kernel/src/vdi_backend.rs	draw_glyph_rows	mapped	the slid rows of an effect cell, every pixel inside the clip rectangle (D2, V41)
 shift_and_update	vdi/vdi_textblit.c	tos-api/src/vdi/text.rs	scale_row_up	mapped	destination bit/word stepping of the scalers; NewTOS packs into a row of u64 words
 shift_and_update	vdi/vdi_textblit.c	tos-api/src/vdi/text.rs	scale_row_down	mapped	destination bit/word stepping of the scalers; NewTOS packs into a row of u64 words
-text_blt	vdi/vdi_textblit.c	tos-api/src/vdi/text.rs	make_glyph	mapped	per-character driver: scale, effects
+text_blt	vdi/vdi_textblit.c	tos-api/src/vdi/text.rs	make_glyph	mapped	per-character driver of a plain glyph: scale; thicken with WEIGHT 0 cancelled (:1311-1316)
 text_blt	vdi/vdi_textblit.c	tos-api/src/vdi/text.rs	raw_glyph	mapped	the glyph from FBASE at SOURCEX/DELX; a chain's table is a byte stream read through read_mem (V33)
 text_blt	vdi/vdi_textblit.c	tos-api/src/vdi/text.rs	horizontal_at	mapped	position of the character blit (chup 0)
-text_blt	vdi/vdi_textblit.c	tos-api/src/vdi/text.rs	output_glyph	mapped	per-character driver: picks one-word or eight-word rows for the cell, NewTOS has no scratch buffer (V44)
-text_blt	vdi/vdi_textblit.c	tos-api/src/vdi/text.rs	assemble_and_blit	mapped	per-character blit: scale, effects, rotate, blit in the rows picked (V44)
+text_blt	vdi/vdi_textblit.c	tos-api/src/vdi/text.rs	output_glyph	mapped	per-character driver: the effect path for thicken/skew/outline (V41), else picks one-word or eight-word rows for the cell (V44)
+text_blt	vdi/vdi_textblit.c	tos-api/src/vdi/text.rs	assemble_and_blit	mapped	per-character blit of a plain glyph: scale, rotate, blit in the rows picked (V44)
 text_blt	vdi/vdi_textblit.c	tos-api/src/vdi/text.rs	glyph_advance	mapped	upda_dst: the pen move from char_resize(XDDA, DELX) taken on entry, outline, WEIGHT (V31)
 text_blt	vdi/vdi_textblit.c	tos-api/src/vdi/text.rs	fits_narrow	mapped	whether a cell fits the one-word rows, no EmuTOS counterpart in itself: a speed path of the driver, same pixels (V44)
 text_blt	vdi/vdi_textblit.c	tos-api/src/vdi/text.rs	output_text_rotated	mapped	per-character blit and position (chup 900/1800/2700)
+text_blt	vdi/vdi_textblit.c	tos-api/src/vdi/text/effect.rs	glyph	mapped	text_blt from check_clip on for a glyph with effects: scale, pre_blit, rotate, do_clip, screen_blit16 on the scratch bytes, the caller's buffer of vst_load_fonts (D1, V41)
+text_blt	vdi/vdi_textblit.c	tos-api/src/vdi/text/effect.rs	takes_effect_path	mapped	the pre_blit gate in a 16-bit mode: F_THICKEN with WEIGHT != 0, F_SKEW, F_OUTLINE (V41)
 bios_conws	vdi/vdi_esc.c	tos-api/src/vdi/escape.rs	puts	mapped	string through the VT52 automaton
 crawio	vdi/vdi_esc.c	tos-api/src/gemdos/console.rs	rawio	mapped	Crawio call
 esc_exit	vdi/vdi_esc.c	tos-api/src/vdi/escape.rs	esc_exit	mapped	-
@@ -1584,14 +1593,14 @@ vdi_vst_effects	vdi/vdi_text.c	tos-api/src/vdi/attributes.rs	vst_effects	mapped	
 vdi_vst_font	vdi/vdi_text.c	tos-api/src/vdi/attributes.rs	vst_font	mapped	opcode 21; ring walk, re-applies the size through select_point/select_height (V33)
 vdi_vst_height	vdi/vdi_text.c	tos-api/src/vdi/attributes.rs	vst_height	mapped	opcode 12
 vdi_vst_height	vdi/vdi_text.c	tos-api/src/vdi/attributes.rs	select_height	mapped	the size walk over the ring; shared with vst_font (V33)
-vdi_vst_load_fonts	vdi/vdi_text.c	tos-api/src/vdi/attributes.rs	vst_load_fonts	mapped	opcode 119; R1-R5; a NULL chain answers 0 (D2); the scratch cells are not read (docs/COMPATIBILITY.md, GDOS font chain)
+vdi_vst_load_fonts	vdi/vdi_text.c	tos-api/src/vdi/attributes.rs	vst_load_fonts	mapped	opcode 119; R1-R5; a NULL chain answers 0 (D2); scrtchp/scrpt2 from CONTRL[7..] at the caller's pointer width for the effect path (V41 D1)
 vdi_vst_load_fonts	vdi/vdi_text.c	tos-api/src/vdi/mod.rs	contrl_font_chain	mapped	the chain cell at the caller's pointer width (D1)
 vdi_vst_load_fonts	vdi/vdi_text.c	tos-api/src/vdi/font.rs	set_stdform	mapped	flags |= F_STDFORM in the caller's header
 vdi_vst_load_fonts	vdi/vdi_text.c	tos-api/src/vdi/font.rs	head	mapped	Fonthead in the caller's ABI (D3); the owner's rights or resolve_kva (read_mem)
 vdi_vst_point	vdi/vdi_text.c	tos-api/src/vdi/attributes.rs	vst_point	mapped	opcode 107
 vdi_vst_point	vdi/vdi_text.c	tos-api/src/vdi/attributes.rs	select_point	mapped	the size walk over the ring; shared with vst_font (V33)
 vdi_vst_rotation	vdi/vdi_text.c	tos-api/src/vdi/attributes.rs	vst_rotation	mapped	opcode 13
-vdi_vst_unload_fonts	vdi/vdi_text.c	tos-api/src/vdi/attributes.rs	vst_unload_fonts	mapped	opcode 120; R11, cur_font stays
+vdi_vst_unload_fonts	vdi/vdi_text.c	tos-api/src/vdi/attributes.rs	vst_unload_fonts	mapped	opcode 120; R11, cur_font stays; the workstation's own scratch buffer back (:1359-1360, V41)
 arb_corner	vdi/vdi_misc.c	tos-api/src/vdi/attributes.rs	vs_clip	mapped	inline: the only EmuTOS caller is vdi_vs_clip (vdi_control.c:240); vs_clip swaps x1>x2 and y1>y2 in place
 arb_line	vdi/vdi_misc.c	tos-api/src/vdi/gdp.rs	rbox	mapped	inline: the only EmuTOS caller is vdi_gdp.c:240 (v_rbox/v_rfbox); rbox swaps x1>x2 and y1<y2 in place (the LL/UR order)
 get_start_addr	vdi/vdi_misc.c	-	-	design:ADR-024@docs/MEMORY.md:2272	byte address of word column x, row y in the planar screen (v_planes_shift, v_lin_wr); NewTOS has no bit-planes (ADR-024), its cursor/fill go through RasterBackend pixels

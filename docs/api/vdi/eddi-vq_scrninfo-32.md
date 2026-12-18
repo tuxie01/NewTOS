@@ -118,7 +118,7 @@ not a claim about the Enhancer; the measurement against the real EdDI at 16 plan
 
 What must agree with the `vq_scrninfo` answer at the 32 setting. "Anchor" is the NewTOS site
 that produces the value; the setting is `backend.planes()`, set once at boot
-(`kernel/src/vdi_backend.rs:44@PLANES`, `kernel/src/vdi_backend.rs:1125@set_planes`;
+(`kernel/src/vdi_backend.rs:44@PLANES`, `kernel/src/vdi_backend.rs:1196@set_planes`;
 `kernel/src/bootargs.rs:165@VDI_PLANES_WIDE`) **[C]**.
 
 | Observable | Value at 32 | Agrees with `vq_scrninfo`? | Where it comes from |
@@ -211,7 +211,7 @@ must take 32, `tos-api/tests/vdi_eddi_scrninfo.rs:237@PLANES`).
 | Function / site | Anchor | What changes | Slice note |
 |---|---|---|---|
 | `DEVICE_PLANES` constant | `tos-api/src/vdi/eddi.rs:52@DEVICE_PLANES` | the table no longer depends on one constant; 16 and 32 each have their own gun layout (`GUN_BITS`, `RED_LSB`, `GREEN_LSB`, `BLUE_LSB`, `GENLOCK_BIT`, `ORDER_FALCON`, `eddi.rs:57-66@GUN_BITS`: 16-plane constants stay, 32-plane ones are added: 8, 16, 8, 0, none, `1`) | the `u32` pixel layout for 32 can reuse the pixel-word layout of V63 (R1) |
-| gate | `tos-api/src/vdi/eddi.rs:79@is_scrninfo` (line 82 `backend.planes() == DEVICE_PLANES`) | true for 16 **and** `VDI_PLANES_WIDE` (`tos-api/src/vdi/backend.rs:736@VDI_PLANES_WIDE`); any other count keeps falling through to `vq_extnd` **[I]** | after V66 a 32-plane boot no longer answers this call with `INQ_TAB` (`100-v_opnvwk.md` §4) |
+| gate | `tos-api/src/vdi/eddi.rs:79@is_scrninfo` (line 82 `backend.planes() == DEVICE_PLANES`) | true for 16 **and** `VDI_PLANES_WIDE` (`tos-api/src/vdi/backend.rs:763@VDI_PLANES_WIDE`); any other count keeps falling through to `vq_extnd` **[I]** | after V66 a 32-plane boot no longer answers this call with `INQ_TAB` (`100-v_opnvwk.md` §4) |
 | `scrninfo_table` | `tos-api/src/vdi/eddi.rs:110@scrninfo_table` | builds the 273 words of section 2 for the setting; today it takes no argument and the test calls it so (`tos-api/tests/vdi_eddi_scrninfo.rs:154@scrninfo_table`); an argument or a second function is the developer's | the 16 output is bit-for-bit today's |
 | `vq_scrninfo` | `tos-api/src/vdi/eddi.rs:156@vq_scrninfo` | gets the plane count from the backend (it receives only `pb` today) | output counts `272` / `0` unchanged |
 | dispatch | `tos-api/src/vdi/mod.rs:504@scrninfo`, `:521@scrninfo` | passes the backend to `vq_scrninfo` if the signature needs it | |

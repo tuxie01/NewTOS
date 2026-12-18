@@ -252,7 +252,7 @@ allocation and no free-handle scan; the physical handle is fixed).
   `measurements/measurement-2026-10-06-zview-m4/checks/k1-evidence.txt`).
 - `v_opnwk`'s `vwk_ptr[2..] = NULL` (`vdi_control.c:545-546`; earlier text cited
   `:544-545`, off by one) is **not**
-  reproduced by `vwk::open_physical` (`tos-api/src/vdi/vwk.rs:373@open_physical`,
+  reproduced by `vwk::open_physical` (`tos-api/src/vdi/vwk.rs:396@open_physical`,
   open point, not part of K1; VDI-WK-006, PLAUSIBLE, measuring case in `TASK/SPEC04.md`). In the
   AES's own sequence it only shows when a virtual workstation is still open
   at the first session start (an AUTO program that never called

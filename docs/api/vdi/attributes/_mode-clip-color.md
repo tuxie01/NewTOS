@@ -219,7 +219,7 @@ pens, and every place a pen becomes a pixel (ADR-038 point 4, V64)". For `vs_col
 - The clamped copy (0..1000) becomes the pen's pixel `0x00RRGGBB` with `q = (c * 255 + 500) / 1000`
   per gun (ADR-038 point 4, the EmuTOS rule `vdi_col.c:588-591` with 255 for 31).
 - The 16-plane path (`vs_color16`, `references/emutos/vdi/vdi_col.c:620-649`; NewTOS
-  `tos-api/src/vdi/attributes.rs:492@vs_color`) is not changed.
+  `tos-api/src/vdi/attributes.rs:483@vs_color`) is not changed.
 
 ### Open points
 

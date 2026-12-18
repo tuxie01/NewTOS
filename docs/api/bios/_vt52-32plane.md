@@ -35,7 +35,7 @@ being `phys_work.ext->palette[fg]`/`[bg]` when the workstation exists, else `fal
 `scroll_down` are `memmove` of whole cell rows followed by `blank_out` of one row (`:706-725,733-752`).
 
 At the 32 setting the 16-bit seam works, but not at 8 bits per gun: `write_row_rgb565` expands each 5-bit gun back to 8
-(`kernel/src/vdi_backend.rs:979@write_row_rgb565`, `word_to_device`), so every console pixel is a 5-bit-replicated colour
+(`kernel/src/vdi_backend.rs:1047@write_row_rgb565`, `word_to_device`), so every console pixel is a 5-bit-replicated colour
 and differs from the pen pixel of V64 by up to 5 per gun (`docs/api/vdi/raster/_raster.md` P9) **[C]** for the seam,
 **[calc]** for the difference.
 
@@ -43,7 +43,7 @@ and differs from the pen pixel of V64 by up to 5 per gun (`docs/api/vdi/raster/_
 
 | # | Rule | EmuTOS rule it generalises | Label |
 |---|---|---|---|
-| C1 | **Row format.** A console cell row is 8 raw 32-bit store words `0xXXRRGGBB` (the cell is 8 pixels wide at both fonts, `[bg; 8]` in `tos-api/src/vdi/escape.rs:271@cell_xfer`; EmuTOS `:137-180`), written through the raw rectangle seam `write_device_rect(x, y, w, h, &[u32])` (`tos-api/src/vdi/backend.rs:495@write_device_rect`: raw words, off-screen dropped, no flush, panics if `src` holds fewer than `w * h` words) and read through `read_device_rect` (`tos-api/src/vdi/backend.rs:469@read_device_rect`). No 16-bit seam is used at 32. One row per call or one cell per call is the developer's | `UWORD` rows | [N] |
+| C1 | **Row format.** A console cell row is 8 raw 32-bit store words `0xXXRRGGBB` (the cell is 8 pixels wide at both fonts, `[bg; 8]` in `tos-api/src/vdi/escape.rs:271@cell_xfer`; EmuTOS `:137-180`), written through the raw rectangle seam `write_device_rect(x, y, w, h, &[u32])` (`tos-api/src/vdi/backend.rs:522@write_device_rect`: raw words, off-screen dropped, no flush, panics if `src` holds fewer than `w * h` words) and read through `read_device_rect` (`tos-api/src/vdi/backend.rs:496@read_device_rect`). No 16-bit seam is used at 32. One row per call or one cell per call is the developer's | `UWORD` rows | [N] |
 | C2 | **Colour.** `fg` and `bg` are the registers `ch & 0x0f` as today (reverse video swaps them, `M_REVID`); each resolves to the **pen pixel** `0x00RRGGBB` of pen `REV_MAP_COL[reg]` in the physical workstation's table once it is open (`VwkExt.palette` holds the pixel at 32, `tos-api/src/vdi/vwk.rs:219@palette`; V64 P3, X = 0). No `pen_word`: the 5-bit projection disappears at 32 | `palette[fg]` (`conout.c:162-166`) | [N] |
 | C3 | **Colour before the workstation exists** (the boot console, `kernel/src/fbcon.rs:34@init`): `FALCON_DEFAULT_PALETTE[reg]` expanded to a pixel by `rgb565_to_device`, i.e. each 5-bit gun replicated to 8 bits, X = 0 (the 16 words all have bit 5 clear **[calc]**, so X = 0). That is the pixel the 16-plane screen shows for the same word, so the boot console is the same picture at both settings | `falcon_default_palette[fg & 0xf]` (`conout.c:169-170`) | [I] (the choice; the alternative is in Question 1) |
 | C4 | **Cursor.** `neg_cell` complements every raw word of the cell, all 32 bits (`!word`), 8 words per row, `cell height` rows; a second call restores the cell bit for bit; nothing is saved. EmuTOS complements all 16 bits of each `UWORD`, the overlay bit included (`conout.c:305-313`); the 32-bit analogue complements X too, which is harmless because every read masks X (V63 R5) | `*addr = ~*addr` | [I] |
@@ -89,7 +89,7 @@ glyph was drawn with **[calc: top 5 bits `10111`, replicated `(23 << 3) | (23 >>
 
 `Con::word`, `cell_xfer`, `neg_cell` and `blank_out` change in **one commit** (section 2, "Why C4 must change
 together"). There is no buffer shared with another site: the row arrays are local to each function, and the raw seam
-panics, not overruns, when a slice is shorter than `w * h` (`tos-api/src/vdi/backend.rs:469@read_device_rect`); the V62
+panics, not overruns, when a slice is shorter than `w * h` (`tos-api/src/vdi/backend.rs:496@read_device_rect`); the V62
 overrun hazard does not exist here. The change is independent of the colour-icon commit
 (`docs/api/vdi/raster/_raster.md`, section "32-plane setting: AES colour icons ... (V67)" §4) and needs only what V64
 (pen pixel) and V59 (the raw rectangle seam, `read_device_rect`/`write_device_rect`) already provide.

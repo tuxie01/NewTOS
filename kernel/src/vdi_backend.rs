@@ -759,6 +759,74 @@ impl RasterBackend for VdiScreen {
         Self::clean(fb, x0 as u32, y0 as u32, x1 as u32, y1 as u32);
     }
 
+    /// The slanted cell of a skewed glyph (TASK/V41). A cell that lies wholly on
+    /// the screen and inside the clip rectangle goes through the NEON expansion
+    /// with one cache clean for the whole box: the rows `c, c + p, c + 2p, ...`
+    /// of a cell whose shift grows by the same `k` every `p` rows lie on a sheared
+    /// grid, a store of `p` rows and `k` pixels per row, so `p` expansions draw it
+    /// (the 8×16 font's skew mask `0x5555` gives `p = 2`); a cell without such a
+    /// `p` goes row by row. Any other cell goes through
+    /// [`draw_glyph_sized`](RasterBackend::draw_glyph_sized) a row at a time, which
+    /// clips (or, with clipping off, runs on into the next row) as for any glyph.
+    #[allow(clippy::too_many_arguments)]
+    fn draw_glyph_rows(
+        &self,
+        x: i16,
+        y: i16,
+        glyph: &[u8],
+        cell_w: i16,
+        cell_h: i16,
+        shift: &[i16],
+        fg: Pel,
+        mode: WriteMode,
+        clip: ClipRect,
+    ) {
+        if cell_w <= 0 || cell_h <= 0 {
+            return;
+        }
+        let fb = active_fb();
+        let (w, h) = (cell_w as usize, cell_h as usize);
+        let bpr = w.div_ceil(8);
+        let (lo, hi) = shift[..h].iter().fold((i16::MAX, i16::MIN), |(a, b), &s| (a.min(s), b.max(s)));
+        let (x0, x1) = (x as i32 + lo as i32, x as i32 + hi as i32 + w as i32 - 1);
+        let (y0, y1) = (y as i32, y as i32 + h as i32 - 1);
+        let on_screen = x0 >= 0 && y0 >= 0 && x1 < fb.width() as i32 && y1 < fb.height() as i32;
+        let in_clip = clip == ClipRect::OFF
+            || (x0 >= clip.xmn as i32 && y0 >= clip.ymn as i32 && x1 <= clip.xmx as i32 && y1 <= clip.ymx as i32);
+        if !on_screen || !in_clip || glyph.len() < h * bpr {
+            for r in (0..h).rev() {
+                let row = glyph.get(r * bpr..(r + 1) * bpr).unwrap_or(&[]);
+                self.draw_glyph_sized(x.wrapping_add(shift[r]), y.wrapping_add(r as i16), row, cell_w, 1, fg, mode, clip);
+            }
+            return;
+        }
+        let ex = raster_expand::Expand { mode, fg: Self::pel_to_rgb(fg), bg: Self::pel_to_rgb(0) };
+        let stride = fb.stride_px() as usize;
+        // The period `p`: the shift of row `r + p` minus that of row `r` is one `k`
+        // (`<= 0`: the top row leans furthest). `p = h` puts every row on its own.
+        let p = [1usize, 2, 4, 8, 16]
+            .into_iter()
+            .find(|&p| p >= h || (p..h).all(|r| shift[r] - shift[r - p] == shift[p] - shift[0]))
+            .unwrap_or(h);
+        let k = if p < h { (shift[p] - shift[0]) as isize } else { 0 };
+        for c in (0..p.min(h)).rev() {
+            let base_px = (y as usize + c) * stride + (x as i32 + shift[c] as i32) as usize;
+            // SAFETY: pixel `(x + shift[c], y + c)` lies in the store (the slanted box
+            // is on the screen, checked above).
+            let base = unsafe { fb.pixels().add(base_px) };
+            let surface = raster_kernel::Surface { base, stride_px: (p * stride).wrapping_add_signed(k) };
+            let area = raster_kernel::Area { x: 0, y: 0, w, h: (h - c).div_ceil(p) };
+            let src = raster_expand::Bits { base: glyph[c * bpr..].as_ptr(), stride_bytes: p * bpr, bit: 0, unit: raster_expand::Unit::Byte };
+            // SAFETY: row `j` of the area is cell row `c + j * p` at
+            // `(x + shift[c + j * p], y + c + j * p)`, on the screen (checked above);
+            // its `bpr` source bytes lie in `glyph` (`glyph.len() >= h * bpr`, checked),
+            // a kernel buffer outside the store; the single IRQ-off VDI trap path is the
+            // only writer.
+            unsafe { raster_expand::expand(surface, area, src, &ex) };
+        }
+        Self::clean(fb, x0 as u32, y0 as u32, x1 as u32, y1 as u32);
+    }
+
     fn blit_mono(&self, dst: Rect, src: MonoSrc, fg: Pel, bg: Pel, mode: WriteMode, clip: ClipRect) {
         let fb = active_fb();
         // Destination box ∩ clip ∩ screen.

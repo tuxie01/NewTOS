@@ -10,7 +10,8 @@ use super::backend::RasterBackend;
 use super::font::{self, FontRef, SysFontId};
 use super::req_col;
 use super::text;
-use super::vwk::{self, validate_color_index, Vwk};
+use super::vwk::{self, validate_color_index, TextScratch, Vwk};
+use crate::bdos::process::Abi;
 use super::Vdipb;
 
 // Line / marker / text attribute bounds (EmuTOS `vdi_defs.h`).
@@ -410,9 +411,12 @@ pub fn vst_point(pb: &Vdipb, vwk: &mut Vwk) {
 /// header, then the chain becomes `font_ring[2]`.
 ///
 /// A NULL chain — gemlib's binding always passes one — answers 0 and changes
-/// nothing (decision D2; EmuTOS dereferences it, no defined result). The scratch
-/// pointer and offset in `CONTRL` are not read: NewTOS' text path has its own
-/// working store (`docs/COMPATIBILITY.md` "GDOS font chain").
+/// nothing (decision D2; EmuTOS dereferences it, no defined result). With a chain
+/// the scratch pointer (`CONTRL[7..]` at the caller's width) and the offset `WORD`
+/// behind it become the workstation's text scratch buffer (`vwk->scrtchp`,
+/// `vwk->scrpt2`, `vdi_text.c:1314-1315`), where the effect path of `v_gtext`
+/// stages its cells (TASK/V41 decision D1). A NULL scratch pointer keeps the
+/// workstation's own buffer (EmuTOS would write low memory).
 pub fn vst_load_fonts(pb: &Vdipb, vwk: &mut Vwk) {
     pb.set_contrl(4, 1);
     if vwk.loaded_fonts != 0 {
@@ -426,6 +430,12 @@ pub fn vst_load_fonts(pb: &Vdipb, vwk: &mut Vwk) {
     }
     vwk.loaded_fonts = first;
     let owner = font::owner_of_caller(pb);
+    let scratch = pb.contrl_ptr(0);
+    let offset_slot = match pb.abi() {
+        Abi::Lp64 => 11,
+        Abi::Ilp32 => 9,
+    };
+    vwk.scratch = (scratch != 0).then(|| TextScratch { addr: scratch, offset: pb.contrl(offset_slot), owner });
     let mut id: i16 = -1;
     let mut count: i16 = 0;
     let mut cur = first;
@@ -455,9 +465,11 @@ pub fn vst_load_fonts(pb: &Vdipb, vwk: &mut Vwk) {
 
 /// Opcode 120 — `vst_unload_fonts` (EmuTOS `vdi_text.c:1353-1363`, R11): reads no
 /// input, frees nothing, checks nothing. `cur_font` stays: a workstation drawing in
-/// a loaded font keeps it until the next `vst_font` (measured, probe TXG).
+/// a loaded font keeps it until the next `vst_font` (measured, probe TXG). The text
+/// scratch buffer goes back to the workstation's own (`:1359-1360`).
 pub fn vst_unload_fonts(vwk: &mut Vwk) {
     vwk.loaded_fonts = 0;
+    vwk.scratch = None;
     font::clear_loaded_ring();
 }
 

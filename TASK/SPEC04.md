@@ -16,7 +16,7 @@ Aus `docs/audits/2026-11-07-v18-t3-vdi-workstation.md` (§8, Nebenbefunde):
 
 ## Erledigt (Researcher, 2026-11-08)
 
-1. **COMPATIBILITY:** zwei Eintraege am Ende von "Sanctioned deviations" in `docs/COMPATIBILITY.md`: *`v_opnwk` with a video-mode request does not switch modes* (K23; EmuTOS `vdi/vdi_control.c:506-525`; Messung `vdi-v18-t3.tsv` Fall 13, wkprobe Z; ADR-017 Rev. 2) und *`v_opnwk` while the physical workstation is open* (VDI-WK-005; EmuTOS `vdi_control.c:562`, `vdi/vdi_misc.c:88,119-133`; Messung wkprobe W9, Laeufe `measurements/measurement-2026-11-07-v18-t3/probe/e1`, `n1`). Der zweite Eintrag sagt ausdruecklich, dass das **Nichtleeren der virtuellen Slots** (`vdi_control.c:545-546`, NewTOS `tos-api/src/vdi/vwk.rs:373@open_physical`) *nicht* gebilligt ist (VDI-WK-006).
+1. **COMPATIBILITY:** zwei Eintraege am Ende von "Sanctioned deviations" in `docs/COMPATIBILITY.md`: *`v_opnwk` with a video-mode request does not switch modes* (K23; EmuTOS `vdi/vdi_control.c:506-525`; Messung `vdi-v18-t3.tsv` Fall 13, wkprobe Z; ADR-017 Rev. 2) und *`v_opnwk` while the physical workstation is open* (VDI-WK-005; EmuTOS `vdi_control.c:562`, `vdi/vdi_misc.c:88,119-133`; Messung wkprobe W9, Laeufe `measurements/measurement-2026-11-07-v18-t3/probe/e1`, `n1`). Der zweite Eintrag sagt ausdruecklich, dass das **Nichtleeren der virtuellen Slots** (`vdi_control.c:545-546`, NewTOS `tos-api/src/vdi/vwk.rs:396@open_physical`) *nicht* gebilligt ist (VDI-WK-006).
 2. **mapping.tsv:** `vdi_v_opnwk -> open_physical` Text berichtigt (loescht die virtuellen Slots *nicht*); `build_vwk_chain` -> `design:ADR-030@docs/MEMORY.md:2823` (die Kette ist nur ueber den Line-A-Zeiger `CUR_WORK` erreichbar, den ADR-030 nicht modelliert; K26 nicht messbar). `cargo xtask deps --check-mapping`: 1966 Zeilen, sauber.
 3. **Graph:** Befund unten ("Generator-Defekte"), kein Code geschrieben.
 4. **Spec:** `docs/api/vdi/input/_mouse.md` (Kopf: der VBL-Zeichenweg ist nicht mehr "reimplement freely", sondern beobachtbar, Zitate `vdi_asm.S:496-534`, `vdi_mouse.c:668-686`, `:602`; neuer Absatz in den NewTOS-Notizen; Entscheidung bleibt [V55](V55.md)); `docs/api/vdi/workstation/101-v_clsvwk.md` § `v_clswk` war nach V53 schon richtig, ergaenzt um `vdimouse_exit` -> `vblqueue[0] = vb_draw` (`:631`) und `statvec`-Rueckgabe (`:636-641`); `docs/api/vdi/workstation/01-v_opnwk.md`: Verweis auf die beiden Eintraege, Zitat `vwk_ptr[2..] = NULL` von `:544-545` auf `:545-546` berichtigt (um eins verrutscht).
@@ -34,7 +34,7 @@ Der Graph kommt nicht aus `cargo xtask`, sondern aus `tools/deps/gen-deps.py` (x
 
 ## VDI-WK-006 — Messfall (Entwurf, nicht gefahren)
 
-Frage: schliesst das erste `v_opnwk` einer Sitzung ein virtuelles Workstation, das ein AUTO-Programm offen liess? EmuTOS ja (`vwk_ptr[2..] = NULL`, `vdi/vdi_control.c:545-546`); NewTOS gelesen nein (`tos-api/src/vdi/vwk.rs:373@open_physical` setzt nur `t[0]`).
+Frage: schliesst das erste `v_opnwk` einer Sitzung ein virtuelles Workstation, das ein AUTO-Programm offen liess? EmuTOS ja (`vwk_ptr[2..] = NULL`, `vdi/vdi_control.c:545-546`); NewTOS gelesen nein (`tos-api/src/vdi/vwk.rs:396@open_physical` setzt nur `t[0]`).
 
 Aufbau (zwei kleine Programme, ein Probenlauf je Seite, kein Tabellenfall: eine DUMPVDI-Tabelle laeuft erst nach dem AES-Start):
 

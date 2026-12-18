@@ -324,6 +324,33 @@ pub trait RasterBackend: Sync {
         clip: ClipRect,
     );
 
+    /// Blit a slanted cell: row `r` (0 = top) of the `cell_w`-wide × `cell_h`-tall
+    /// glyph is drawn `shift[r]` pixels right of `x`, at `y + r` — the window of
+    /// EmuTOS' `screen_blit16` that slides right as it goes up a skewed glyph
+    /// (`vdi/vdi_textblit.c:1068-1078`, TASK/V41). Each row is drawn as
+    /// [`draw_glyph_sized`](Self::draw_glyph_sized) draws a one-row cell, `glyph`
+    /// in its format, rows from the bottom up as EmuTOS does. `shift.len() >=
+    /// cell_h`.
+    #[allow(clippy::too_many_arguments)]
+    fn draw_glyph_rows(
+        &self,
+        x: i16,
+        y: i16,
+        glyph: &[u8],
+        cell_w: i16,
+        cell_h: i16,
+        shift: &[i16],
+        fg: Pel,
+        mode: WriteMode,
+        clip: ClipRect,
+    ) {
+        let bpr = (cell_w.max(0) as usize).div_ceil(8);
+        for r in (0..cell_h.max(0) as usize).rev() {
+            let row = &glyph[r * bpr..(r + 1) * bpr];
+            self.draw_glyph_sized(x.wrapping_add(shift[r]), y.wrapping_add(r as i16), row, cell_w, 1, fg, mode, clip);
+        }
+    }
+
     /// Blit a fixed 8-wide × 16-tall monochrome glyph — the system-font
     /// cell size used by the AES/desktop/console text paths. Forwards to
     /// [`draw_glyph_sized`](Self::draw_glyph_sized) with `(cell_w, cell_h)

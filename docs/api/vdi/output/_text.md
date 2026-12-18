@@ -433,9 +433,9 @@ only (`:419`); `screen_blit16` reads neither `STYLE` nor `lite_msk` (`:967-1179`
 `STYLE` has the light bit (`vdi_tblit.S:472-485`, `:1246-1261`), which a 16-bit mode never
 calls with it. So in a 16-bit mode a light glyph is drawn exactly as a plain one (cell and
 all other effects unchanged). **Not light:** the underline, which uses `LN_MASK = lighten`
-(`vdi_text.c:513-516`, section Underline) - unchanged and already equal (V30). NewTOS `build_cell`
-step 3 (`tos-api/src/vdi/text.rs:570@build_cell`, "Light") must go for the effect path and the
-plain path alike (V39: TUE, TUEw, TVF, TVG, TVH, TVI, TWA).
+(`vdi_text.c:513-516`, section Underline) - unchanged and already equal (V30). NewTOS has no
+light step on either path (`tos-api/src/vdi/text.rs:541@make_glyph`,
+`tos-api/src/vdi/text/effect.rs:753@glyph`; V39: TUE, TUEw, TVF, TVG, TVH, TVI, TWA).
 
 ### Scratch buffers (owner D1)
 
@@ -512,27 +512,37 @@ the four D2 cases; TUE, TUEw, TVF, TVG, TVH, TVI, TWA equal (V39); `vdi-all` unc
 - Rotation is limited to right angles on the screen driver (`chup` ∈
   {0,900,1800,2700}; 3600 folds to 0), matching `vst_rotation`.
 
-## NewTOS implementation notes (Phase 12)
+## NewTOS implementation notes
 
-- The bring-up font is the single fixed system bitmap face used by the
-  framebuffer text path; `cur_font` resolves to it until a real font
-  subsystem lands, so size scaling is limited to integer doubling — but
-  `v_gtext` must still honour the alignment/effect/rotation attributes.
+- Fonts: the three built-in system fonts and the chain of `vst_load_fonts`
+  (`tos-api/src/vdi/font.rs`); scaling is EmuTOS' DDA (`scale`, `char_resize`),
+  any size the ring offers.
 - Char codes arrive **one per `INTIN` WORD**; the binding does not pack
   bytes. Length is `CONTRL[3]`, not a NUL.
 - Glyph blit honours `wrt_mode` and clips to `vwk->{xmn..ymx}_clip`;
   target framebuffer = `vwk->device` (ADR-011). Effects (`style`) and
   rotation (`chup`) are read here, set by
   [`vst_effects`](../attributes/_text.md) / `vst_rotation`.
+- A plain glyph (no effect, or thicken with a weight of 0) is its own cell, scaled and
+  rotated in row stores (`tos-api/src/vdi/text.rs:637@assemble_and_blit`).
+- A glyph with thicken, skew or outline takes the effect path
+  (`tos-api/src/vdi/text/effect.rs:753@glyph`, section "Text effects in a 16-bit mode"): the
+  stages run in EmuTOS' order on a byte image of the scratch memory, with the caller's buffer
+  of `vst_load_fonts` when there is one (D1: `CONTRL[7..]` at the caller's pointer width, the
+  offset `CONTRL[11]` LP64 / `CONTRL[9]` ILP32, `tos-api/src/vdi/attributes.rs:420@vst_load_fonts`),
+  otherwise two halves of 68 KiB that never overlap, taken from the heap at the first glyph
+  that needs them. A glyph without outline and rotation on the workstation's own buffer, whose
+  cell needs no cut, takes a shortcut with the same pixels
+  (`tos-api/src/vdi/text/effect.rs:649@fast`). The rows are blitted with their slide through
+  `draw_glyph_rows` (`tos-api/src/vdi/backend.rs:335@draw_glyph_rows`,
+  `kernel/src/vdi_backend.rs:772@draw_glyph_rows`), every pixel inside the clip rectangle (D2).
 
 ## Open points
 
 - **Planar path not specified (out of scope):** `v_planes <= 8` draws skew, bold and light through `normal_blit` straight onto the screen (`text_blt` gate `:1373-1378`, `screen_blit` `:1225-1231`); only the 16-bit path is written down. The TT oracle runs that path. Needs its own pass if a planar mode is ever offered.
-- **Skew model is inferred, not derived:** "row `k` is `lean(k)` pixels right" for both skew loops follows from the mask shifts of `skewop`/`skewopw` (`vdi/vdi_tblit.S:1278-1327`, `:1334-1393`), but the fringe-mask bookkeeping (`nxt_word`, `wnxt_wrd`, `inc_rite`, the `thknopwf` count refresh `:1186-1214`) was not traced line by line; the measured scratch candidate (V41 RUNINFO, 42 of 904 cases differ, all attributed elsewhere) is the evidence. A bold+skew glyph wider than 16 columns, `weight > 1`, loaded fonts: verify through the TY/ZE cases.
+- **Skew model is inferred, not derived:** "row `k` is `lean(k)` pixels right" for both skew loops follows from the mask shifts of `skewop`/`skewopw` (`vdi/vdi_tblit.S:1278-1327`, `:1334-1393`), but the fringe-mask bookkeeping (`nxt_word`, `wnxt_wrd`, `inc_rite`, the `thknopwf` count refresh `:1186-1214`) was not traced line by line; the measured scratch candidate (V41 RUNINFO, 42 of 904 cases differ, all attributed elsewhere) is the evidence. A bold+skew glyph wider than 16 columns, `weight > 1`, loaded fonts: verify through the TY/ZE cases. The implementation of TASK/V41 is equal to the oracle in every TY and ZA-ZG case of the VDPROBE run (986 cases; differing only K5D, TVZ, TPH and the four D2 cases; receipt `TASK/V41-STATUS-UNFINISHED.MD`).
 - **D2 reading is inferred:** "draw what EmuTOS draws (do_clip rectangle, then the slide), drop pixels outside the clip rectangle". The owner text only says "stays in the clip rectangle". Left/top/bottom overruns and the R7(b) `x < 0` write were not measured (clip-overrun.txt covers the right side only).
-- **D1 mapping to NewTOS memory:** EmuTOS' `CONTRL[7..8]` is a 32-bit pointer to caller memory; how NewTOS (LP64) gives the effect path the caller's scratch bytes (and what `vst_load_fonts` hands over today) is not settled by the source; the developer needs the lead's answer before building the overlap (Y145/Y149).
-- **Default scratch size:** the built-in fonts fit `SCRATCHBUF_SIZE` by a compile-time check (`vdi_text.c:120-121`); a NewTOS effect cell for a larger font without a caller buffer has no EmuTOS counterpart (it would overrun `deftxbuf`). Behaviour there is undefined in the source.
-- **Negative or absurd metrics:** `DELX`, `weight`, `LOFF + ROFF` negative or larger than the buffer (V33 `v33_absurd_metrics_do_not_panic`): the source does no bounds check anywhere in this path; NewTOS needs its own bound, not specified here.
+- **D1 mapping to NewTOS memory (settled by the lead, TASK/V41 "Spec gate"):** the scratch pointer is read with `contrl_ptr` at the caller's pointer width, the offset follows it; the stages fetch the bytes they read from that memory and write back every byte of the glyph's span. Plain (no-effect) glyphs that `scale` or `rotate` do not write the caller's buffer, which EmuTOS' `scale`/`rotate` do (`:681`, `:451`): only the effect path follows D1.
+- **Default scratch size:** the built-in fonts fit `SCRATCHBUF_SIZE` by a compile-time check (`vdi_text.c:120-121`); a NewTOS effect cell for a larger font without a caller buffer has no EmuTOS counterpart (it would overrun `deftxbuf`). Behaviour there is undefined in the source; NewTOS uses two halves that do not overlap.
+- **Negative or absurd metrics:** `DELX`, `weight`, `LOFF + ROFF` negative or larger than the buffer (V33 `v33_absurd_metrics_do_not_panic`): the source does no bounds check anywhere in this path. NewTOS's own bound: a cell wider or taller than 1024 pixels, a negative width or no rows is not drawn; a stage byte outside the 136 KiB window is neither read (0) nor written.
 - **Scaled (DDA) glyphs with effects:** the order is cited (`scale` first), proportional fonts scaled or rotated with effects and DDA scale-down with effects were not measured (V41 RUNINFO, "NOT MEASURED").
-- **Stale NewTOS notes below:** "NewTOS implementation notes (Phase 12)" (single bring-up font, integer doubling only) predate the font subsystem; not in this scope, not corrected.
-- **Existing NewTOS pointers for the developer:** `tos-api/src/vdi/text.rs:570@build_cell` (mono mask = R2, `row_or_zero` last row = R3, light step = V39, `shifts`/`skew_shifts` = R5/R1), `tos-api/src/vdi/backend.rs:315@draw_glyph_sized` and `kernel/src/vdi_backend.rs:678@draw_glyph_sized` (rectangular cell, clip per call; a row-wise entry with a per-row shift is needed for R1).
