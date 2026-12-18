@@ -1,0 +1,6 @@
+DUMPBIOS build 50f4, record format 3
+pointer 4 bytes, word order 1
+BIOS.TSV: 5 cases, CRC 1405B640
+running 5 cases
+all 5 cases ran
+BIOS.BIN: 5 records, 1632 bytes

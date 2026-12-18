@@ -1,0 +1,36 @@
+BIOS25 tester run (phase test), commit 50f4fcedb (branch bios25), verdict PASS
+Scope: the new peek table tosdump/cases/bios-sysvars-hw-r1.tsv on NewTOS against both new oracle references, the oracle reproduction, and the comment-only re-pointing.
+Machine: Ingo's Mac mini; macOS 27.3; Claude Code 2.1.351; host_clang Apple clang version 21.0.0 (clang-2100.5.3.3)
+Clone: target-agents/agent-a09554bb7542b2512/wt (detached 50f4fcedb), 6.0G; scratch target-agents/agent-a09554bb7542b2512/s 1.8M
+Commands: method/commands.sh. Outputs in serial/.
+
+Results
+1. Oracle reproduction (tools/hatari-oracle.sh, DUMPBIOS.PRG built from 50f4fcedb, build id 50f4):
+   tt and falcontc, one run each. BIN differs from the frozen reference only in header bytes 13-16 (build id 50f4 vs 6bd1);
+   `cmp -i 32` identical on both; tosdiff vs the frozen reference: 0 of 5 differ on both. (Second run per profile not repeated;
+   the developer's RUNINFO has two byte-identical.)
+   Values (serial/oracle-*-decoded.txt): tt _seekrate 3, _fverify 0xFF, _sshiftmod 4, _nflops 2, _longframe 1;
+   falcontc 3, 0xFF, 3, 2, 1. Matches the receipt.
+2. NewTOS (cargo xtask tosdump, QEMU raspi4b, release kernel): "desktop up after DUMPBIOS.NAP, rc=0", BOOT-SERIAL 0 EXC/PANIC lines;
+   all five cells 0 (serial/newtos-decoded.txt); tosdiff vs tt: 5 of 5 differ, vs falcontc: 5 of 5 differ = exactly the five known differences
+   (DEVIATIONS rows 90-93).
+3. Regression bar bios-sysvars-r1.tsv on NewTOS: 0 of 54 differ against both references.
+4. Frozen references: git diff main...50f4fcedb -- tosdump/reference shows only 4 added files (A); no M/D.
+5. Comments: grep of tos-api/src, sdk/libc/tests, sdk/libc/overlay/include, sdk/run-host-tests.sh finds no _boot-init.md cite of section 7/7a/7c;
+   the remaining cites (loader.rs:951, 1201, 1221) are file/section 4/5 cites. The diff of tos-api and sdk is comment-only (no non-comment +/- lines).
+6. Builds: qemu-virt exit 0, 159 warning lines; rpi4 exit 0, 159 (baseline 159). Clippy not re-run (comment-only change to code).
+7. cargo xtask test: exit 0, 2656 passed / 0 failed / 7 ignored (baseline 2656/0/7, docs/STATUS.md).
+
+Failures: none.
+Drove: all of the above on qemu raspi4b (storage, no input needed) and Hatari tt/falcontc.
+Could not verify / not run: second oracle repeat per profile, clippy, full desktop boot beyond the tosdump run (kernel code untouched).
+Real-Pi4-only: none (page-0 reads of cells NewTOS never writes).
+Out-of-scope observations: none new (developer's three in its receipt stand).
+
+Image manifest (method/card.img.manifest, NewTOS hw run): optional_missing none
+Gitignored outputs (sha256):
+ 1f05c55c7b98b4507741b2c0c76b53a95d1514740acf33984f42c721fb4f49f7  target-agents/agent-a09554bb7542b2512/s/or-falcontc/BIOS.BIN
+ 9c43b8bb9788918faabd4bed8b44d02a0ac9004a5e7c71ad0cc9fa25475740d7  target-agents/agent-a09554bb7542b2512/s/or-tt/BIOS.BIN
+ 562585bd94f4c3a91d70abe090964eee3f641355a91195461b6c893e140ddf21  target-agents/agent-a09554bb7542b2512/s/nt-hw/BIOS.BIN
+ fcb38b93251bcfe3ad7fee85672266c69d1ee340f946ad9e84083f03c8f4716d  target-agents/agent-a09554bb7542b2512/s/nt-reg/BIOS.BIN
+ DUMPBIOS.NAP ca4fe9541678c773d93890074faffd21343cdf2cd7718587fb1a72429abc7176; hw card image after the run 2d38bea4aaaf5a888656624195339ea1c6a03fa2bebd75e64ed8a7621c94fa8f
