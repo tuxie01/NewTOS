@@ -38,3 +38,9 @@ Acceptance also: the four rows match the ticket states and the V70 measurement
 V45 rows and an A76 row are in. Three rows without a sanction or a live ticket went to TASK/SPEC05.md. The
 `v_get_pixel` after `v_clrwk` row is the state of 2026-09-06, not re-measured. Documentation-only ticket: stays OPEN
 until the owner closes it.
+
+## Added from V41 (2026-12-18)
+
+Two "read" findings of the V41 developer receipt (`TASK/V41-STATUS-UNFINISHED.MD`, section "Proposed rows") are covered by
+`docs/COMPATIBILITY.md` but have no `docs/DEVIATIONS.md` row yet: the `vst_load_fonts` scratch buffer with plain scaled
+or rotated text, and a font effect cell wider than 1024 px. Add a row for each, or state why none is needed.
