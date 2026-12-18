@@ -1,0 +1,9 @@
+BIOS25 per case: value a program reads, zero-extended from the cell's width (decoded.txt of each side)
+case  cell   name        width  tt (oracle)  falcontc (oracle)  NewTOS raspi4b  vs tt  vs falcontc
+  25  $440   _seekrate   W      0x0003       0x0003             0x0000          DIFF   DIFF
+  26  $444   _fverify    W      0x00FF       0x00FF             0x0000          DIFF   DIFF
+  27  $44C   _sshiftmod  B      0x04         0x03               0x00            DIFF   DIFF
+  29  $4A6   _nflops     W      0x0002       0x0002             0x0000          DIFF   DIFF
+  31  $59E   _longframe  W      0x0001       0x0001             0x0000          DIFF   DIFF
+Sources: runs/oracle-tt-1/decoded.txt, runs/oracle-falcontc-1/decoded.txt, runs/newtos-bios-sysvars-hw-r1/decoded.txt;
+tosdiff reports runs/newtos-bios-sysvars-hw-r1/tosdiff-*.txt (5 of 5 differ against each reference).

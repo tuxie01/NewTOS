@@ -1,0 +1,47 @@
+command   cargo xtask tosdump bios tosdump/cases/bios-sysvars-hw-r1.tsv --out /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a1ce0928b68296a99/scr/newtos-bios-sysvars-hw-r1 --reference /Volumes/Daten/Development/PiRusTOS/.claude/worktrees/agent-a1ce0928b68296a99/tosdump/reference/EMUTOS-1a7484ab-BIOS-sysvars-hw.BIN --reference /Volumes/Daten/Development/PiRusTOS/.claude/worktrees/agent-a1ce0928b68296a99/tosdump/reference/EMUTOS-1a7484ab-BIOS-sysvars-hw-falcontc.BIN --scratch /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a1ce0928b68296a99/scr/scratch
+cwd       /Volumes/Daten/Development/PiRusTOS/.claude/worktrees/agent-a1ce0928b68296a99
+tree      /Volumes/Daten/Development/PiRusTOS/.claude/worktrees/agent-a1ce0928b68296a99 (measured: kernel, dumper)
+harness   /Volumes/Daten/Development/PiRusTOS/.claude/worktrees/agent-a1ce0928b68296a99 (instruments: mkcard, mktestdisk, tosdiff, biostrace-check)
+commit    6bd1f37896c50e16e2d032db4da3959e95f8d9bd
+dirty     12 path(s) in git status --porcelain
+   M docs/TOS-REFERENCE-DUMPER.md
+   M sdk/libc/overlay/include/mint/sysvars.h
+   M sdk/libc/tests/sysvars-layout.c
+   M sdk/run-host-tests.sh
+   M tos-api/src/bdos/process/loader.rs
+   M tosdump/cases/COVERAGE-BIOS.md
+  ?? measurements/measurement-2026-12-18-bios25/
+  ?? tosdump/cases/bios-sysvars-hw-r1.tsv
+  ?? tosdump/reference/EMUTOS-1a7484ab-BIOS-sysvars-hw-falcontc.BIN
+  ?? tosdump/reference/EMUTOS-1a7484ab-BIOS-sysvars-hw-falcontc.LOG
+  ?? tosdump/reference/EMUTOS-1a7484ab-BIOS-sysvars-hw.BIN
+  ?? tosdump/reference/EMUTOS-1a7484ab-BIOS-sysvars-hw.LOG
+harness commit 6bd1f37896c50e16e2d032db4da3959e95f8d9bd
+features  (none)
+bootargs  serial=on (the default; no --bootargs)
+table     /Volumes/Daten/Development/PiRusTOS/.claude/worktrees/agent-a1ce0928b68296a99/tosdump/cases/bios-sysvars-hw-r1.tsv sha256 4216b456d9cc9239d553f40288082c5b69d7ebc51863fda0a180625c4c105204
+table     names the unit token u:0: no; a program path x:<path>: no
+profile   none (no disk round): no DISKUNIT.TXT, no PROGEXT.TXT (the table needs neither)
+target/   own (5 artifact dep-info files checked before the build)
+building  kernel (cargo xtask build --board rpi4 --release) in the measured tree …
+target/   own (5 artifact dep-info files checked after the build)
+kernel8.img /Volumes/Daten/Development/PiRusTOS/.claude/worktrees/agent-a1ce0928b68296a99/target/aarch64-unknown-none-softfloat/release/kernel8.img
+kernel8.img sha256 2992e9cba22b58af426243767e0f601a05d782688cac85633a674d84430ea0e1
+kernel ELF  sha256 b269ae72164484e25181379e965863f08447104bc78a7ef7a2dec4735fc442c3 (/Volumes/Daten/Development/PiRusTOS/.claude/worktrees/agent-a1ce0928b68296a99/target/aarch64-unknown-none-softfloat/release/kernel)
+building  DUMPBIOS.NAP (tosdump/build-dumpbios-newtos.sh) in the measured tree …
+dumper build id 6bd1
+DUMPBIOS.NAP sha256 67fe37fa54534de297886fd0fd40207bc13f8f30a9cd9a00345ee2e798c3604e
+card.img.manifest: image_sha256 6a75bd7a3dac7354480677e9ddd98ba7fde76456445e7890de3bc2271cd18ff7
+card.img.manifest: optional_missing none
+card      /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a1ce0928b68296a99/scr/scratch/tosdump-7865/card.img sha256 6a75bd7a3dac7354480677e9ddd98ba7fde76456445e7890de3bc2271cd18ff7 (booted as an APFS clone)
+qemu      raspi4b, -append serial=on, time limit 480 s
+run       ended normally after 19 s: desktop up after DUMPBIOS.NAP, rc=0
+card after the run sha256 7e51c9c67b43358d3d22d510fda0b449b007e3fb02577cc98c4a80ba24ee9b7e
+BIOS.BIN 1632 bytes, sha256 955d7e5679251a9452dcf9bc911c5606e5f33cb6e18a26b4561c62607b7ff263
+BIOS.LOG 163 bytes, sha256 35832e7e10021d6ef20e149064b7f37f540921a503008f98eeda6f9bf9141b59
+tosdiff   /Volumes/Daten/Development/PiRusTOS/.claude/worktrees/agent-a1ce0928b68296a99/tosdump/host/build/tosdiff sha256 d8110c50f7b0ecb46ff617cecfebf6fc3f51ed519af2f3171329c366fce8cdd2
+tosdiff --validate: exit 0 BIOS.BIN: area BIOS, 5 records of 320 bytes, build 6bd1, case CRC 1405B640
+tosdiff EMUTOS-1a7484ab-BIOS-sysvars-hw.BIN vs NEWTOS.BIN: exit 1, 5 of 5 cases differ
+tosdiff EMUTOS-1a7484ab-BIOS-sysvars-hw-falcontc.BIN vs NEWTOS.BIN: exit 1, 5 of 5 cases differ
+total     30 s
+result    run complete (differences above are findings, not failures)

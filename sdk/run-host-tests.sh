@@ -226,7 +226,7 @@ report bconmap-layout $rc "mintlib tree absent"
 
 # sysvars-layout (SDK04 point 3): the overlay <mint/sysvars.h> -- every
 # LONG/pointer page-0 cell a 4-byte unsigned type at its docs/api address
-# (docs/api/bios/_boot-init.md section 7), OSHEADER 48 bytes with every offset,
+# (docs/api/bios/_sysvars-contract.md section 4), OSHEADER 48 bytes with every offset,
 # the NEWTOS_COOKIE slot 8 bytes -- and <mint/ostruct.h>'s _MD/_MPB (32/24,
 # getmpb O1 = A) and _KBDVECS (8-byte slots, 22-kbdvbase.md B1); all
 # _Static_assert, compiled for the target. With mintlib's pristine sysvars.h

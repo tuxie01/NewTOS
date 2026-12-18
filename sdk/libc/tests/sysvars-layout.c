@@ -3,8 +3,8 @@
  * (the overlay sdk/libc/overlay/include/mint/sysvars.h, TASK/SDK04 point 3)
  * against the wire layout of the TOS system variables.
  *
- * Contract: docs/api/bios/_boot-init.md section 7 (the $380-$5B4 table from
- * EmuTOS tosvars.ld, with the width of every cell), docs/api/structures/
+ * Contract: docs/api/bios/_sysvars-contract.md section 4 (the per-cell table
+ * of EmuTOS tosvars.ld, with the width of every cell), docs/api/structures/
  * osheader.md "Binary layout" (48 bytes) and docs/api/bios/_cookie-jar.md
  * "Structure" ({ULONG tag; ULONG value}, 8 bytes). The NewTOS writer is
  * populate_sysvars / write_cookie_jar in tos-api/src/bdos/process/loader.rs

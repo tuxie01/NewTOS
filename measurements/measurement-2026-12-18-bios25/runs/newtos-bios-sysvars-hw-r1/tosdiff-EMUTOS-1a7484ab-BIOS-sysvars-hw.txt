@@ -1,0 +1,18 @@
+EMUTOS-1a7484ab-BIOS-sysvars-hw.BIN vs NEWTOS.BIN -- area BIOS, 5 cases from bios-sysvars-hw-r1.tsv
+
+case 25  peek $440:2  _seekrate $440 W -- bios/floppy.c:309 (DD_STEPRATE_3MS)
+    ret                      EXACT   EMUTOS-1a7484ab-BIOS-sysvars-hw.BIN = 0x0000000000000003 (3)   NEWTOS.BIN                          = 0x0000000000000000 (0)
+
+case 26  peek $444:2  _fverify $444 W -- bios/floppy.c:308 (0xff)
+    ret                      EXACT   EMUTOS-1a7484ab-BIOS-sysvars-hw.BIN = 0x00000000000000FF (255)   NEWTOS.BIN                          = 0x0000000000000000 (0)
+
+case 27  peek $44C:1  _sshiftmod $44C B -- screen.c:564,580,1327, videl.c:651
+    ret                      EXACT   EMUTOS-1a7484ab-BIOS-sysvars-hw.BIN = 0x0000000000000004 (4)   NEWTOS.BIN                          = 0x0000000000000000 (0)
+
+case 29  peek $4A6:2  _nflops $4A6 W -- bios/floppy.c:319,386
+    ret                      EXACT   EMUTOS-1a7484ab-BIOS-sysvars-hw.BIN = 0x0000000000000002 (2)   NEWTOS.BIN                          = 0x0000000000000000 (0)
+
+case 31  peek $59E:2  _longframe $59E W -- bios/processor.S:261
+    ret                      EXACT   EMUTOS-1a7484ab-BIOS-sysvars-hw.BIN = 0x0000000000000001 (1)   NEWTOS.BIN                          = 0x0000000000000000 (0)
+
+5 of 5 cases differ

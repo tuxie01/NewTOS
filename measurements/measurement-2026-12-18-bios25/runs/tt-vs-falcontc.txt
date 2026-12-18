@@ -1,0 +1,7 @@
+BIOS.BIN vs BIOS.BIN -- area BIOS, 5 cases from bios-sysvars-hw-r1.tsv
+
+case 27  peek $44C:1  _sshiftmod $44C B -- screen.c:564,580,1327, videl.c:651
+    ret                      EXACT   BIOS.BIN = 0x0000000000000004 (4)   BIOS.BIN = 0x0000000000000003 (3)
+
+1 of 5 cases differ
+exit 1

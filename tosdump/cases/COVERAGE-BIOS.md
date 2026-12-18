@@ -501,3 +501,13 @@ references stay as they are. Which cells are equal (the equality classes) is cas
 of the probe `tosdump/probes/bvprobe.c`; its tosdiff form is TASK/TOOL72.md. References
 `tosdump/reference/EMUTOS-1a7484ab-BIOS-bconvec` (TT) and `-BIOS-bconvec-falcontc`, produced by
 the BIOS22 tester run of 2026-11-27 (commit `8fe888eea`).
+
+## Hardware-class system variables -- `bios-sysvars-hw-r1.tsv` (BIOS25, 2026-12-18)
+
+Five cells of class "hardware" (`docs/api/bios/_sysvars-contract.md` section 4, rows
+`$440`, `$444`, `$44C`, `$4A6`, `$59E`): `_seekrate`, `_fverify`, `_sshiftmod`, `_nflops`,
+`_longframe`, one `peek` case each at the cell's own width, all `EXACT`. NewTOS writes none of
+them; each difference is a row of `docs/DEVIATIONS.md`. The same admission as
+`bios-sysvars-r1.tsv` above; a separate table, so that table, its CRC and its references stay
+as they are. References `tosdump/reference/EMUTOS-1a7484ab-BIOS-sysvars-hw` (TT) and
+`-BIOS-sysvars-hw-falcontc`, `measurements/measurement-2026-12-18-bios25/RUNINFO.TXT`.

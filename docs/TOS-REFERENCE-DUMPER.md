@@ -1316,6 +1316,13 @@ A second peek table, `tosdump/cases/bios-bconvec-r1.tsv` (TASK/BIOS22), reads th
 `EMUTOS-1a7484ab-BIOS-bconvec` (TT) and `-BIOS-bconvec-falcontc`,
 the BIOS22 tester run of 2026-11-27 (commit `8fe888eea`, its `RUNINFO.TXT` records the sha256).
 
+A third peek table, `tosdump/cases/bios-sysvars-hw-r1.tsv` (TASK/BIOS25), reads five
+cells of class "hardware" that NewTOS does not write (`_seekrate`, `_fverify`,
+`_sshiftmod`, `_nflops`, `_longframe`; `docs/DEVIATIONS.md` has a row for each), all
+`EXACT`: a NewTOS value that differs is the documented difference of the row. References
+`EMUTOS-1a7484ab-BIOS-sysvars-hw` (TT) and `-BIOS-sysvars-hw-falcontc`,
+`measurements/measurement-2026-12-18-bios25/RUNINFO.TXT`.
+
 ### Input check on NewTOS: the BIOS/XBIOS argument tracer (added 2026-10-28, TOOL08)
 
 A result comparison counts only if the arguments that **arrived** match the

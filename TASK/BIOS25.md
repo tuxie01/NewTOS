@@ -1,6 +1,6 @@
 # BIOS25 — Oracle read cases for the hardware-class system variables; code cites to the old `_boot-init.md` §7
 
-Status: OPEN (2026-12-17) | Priority: P3
+Status: IMPLEMENTED (2026-12-18) | Priority: P3 | Commit: self | Missing: tester run of the table on both oracle profiles and NewTOS; DEVIATIONS rows 90-93 set to measured (lead)
 
 Type: developer (tosdump table, comment cites), then tester. Follow-up of TASK/SPEC08.md; at the end of the queue.
 

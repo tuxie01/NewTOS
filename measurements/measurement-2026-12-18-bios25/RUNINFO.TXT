@@ -1,0 +1,84 @@
+measurement-2026-12-18-bios25 -- BIOS25: five hardware-class system variables as a tosdump table (peek cases), on the pinned oracle and on NewTOS
+==================================================================================================================================
+Developer, TASK/BIOS25, 2026-12-18. Agent developer-a1ce0928b68296a99. Tree: branch bios25 from main 6bd1f3789, the BIOS25
+change-set (committed with this run; the dumpers carry build id 6bd1, the first four hex digits of HEAD at build time).
+No product behaviour changed: the only product-code edits are comments (tos-api/src/bdos/process/loader.rs,
+sdk/libc/overlay/include/mint/sysvars.h, sdk/libc/tests/sysvars-layout.c, sdk/run-host-tests.sh). No hardware, no real
+card, nothing flashed, no hdiutil/diskutil. One Hatari or QEMU at a time.
+Host: macOS; host_clang Apple clang version 21.0.0 (clang-2100.5.3.3) (clang --version line 1, and the host_clang line of
+both card manifests below).
+
+WHAT / WHY
+  docs/DEVIATIONS.md has rows for _nflops ($4A6), _seekrate ($440) with _fverify ($444), _sshiftmod ($44C) and _longframe
+  ($59E), class "hardware" of docs/api/bios/_sysvars-contract.md section 4. Their values were read from source only
+  (marked "read"). This run measures what a program reads on both sides with the BIOS21 peek case, in a new table
+  tosdump/cases/bios-sysvars-hw-r1.tsv (5 cases, all EXACT, each cell at its own width: UBYTE sshiftmod, WORD nflops,
+  fverify, seekrate, references/emutos/include/tosvars.h:47,56,59,60; WORD longframe, references/emutos/bios/processor.h:94).
+  Existing tables and frozen references are unchanged.
+
+INPUTS
+  ROM        tools/oracle/etos512de-1a7484ab.img 323c87bbff65096e54a8dc00b474f6924a950ebf25cc9513bd53d495a2d2750c
+  Hatari     2.6.1 (tools/oracle/oracle.env ORACLE_HATARI), tools/oracle/hatari.cfg unchanged, profiles tt and falcontc of
+             tools/hatari-oracle.sh (both with Hatari's default floppy drives; profile disk was not used)
+  table      tosdump/cases/bios-sysvars-hw-r1.tsv sha256 4216b456d9cc9239d553f40288082c5b69d7ebc51863fda0a180625c4c105204,
+             CRC 1405B640, 5 cases (25, 26, 27, 29, 31)
+  DUMPBIOS.PRG (m68k, build 6bd1, make -C tosdump dumpbios-m68k) 2eeb349a091d9b6499b36589998bb365f585c0bcb0d24377ed96f20bc1beded0
+  DUMPBIOS.NAP (AArch64, build 6bd1, built by cargo xtask tosdump) 67fe37fa54534de297886fd0fd40207bc13f8f30a9cd9a00345ee2e798c3604e
+  kernel     rpi4 release of this tree (no features), built by cargo xtask tosdump:
+             kernel8.img 2992e9cba22b58af426243767e0f601a05d782688cac85633a674d84430ea0e1,
+             ELF b269ae72164484e25181379e965863f08447104bc78a7ef7a2dec4735fc442c3
+  tosdiff    tosdump/host/build/tosdiff d8110c50f7b0ecb46ff617cecfebf6fc3f51ed519af2f3171329c366fce8cdd2
+
+SCRATCH (gitignored)
+  Worktree: .claude/worktrees/agent-a1ce0928b68296a99 (the harness worktree of this agent, branch bios25; its target/ holds
+  the release kernel above). Run outputs and a second cargo target dir: target-agents/agent-a1ce0928b68296a99/ (4.8G by
+  du -sh: target 4.8G, scr 4.3M). scr/old holds a first draft of the oracle and NewTOS runs with a longer comment in case
+  27 (table CRC 7DB620B9; same five values on every side); superseded because tosdiff cut that case's header, not cited.
+
+METHOD (method/)
+  oracle-runs.sh   the new table, tt and falcontc, two runs each; decoded.txt per run (decode-peek.py, copied from
+                   measurements/measurement-2026-11-20-bios21/method/); cmp of the two runs; tosdiff --selfcheck of run 1;
+                   tt against falcontc
+  newtos-runs.sh   cargo xtask tosdump bios on QEMU raspi4b (-append serial=on): the new table against its two references,
+                   and bios-sysvars-r1.tsv against its own as the regression bar
+  Reproduce: method/<script> <worktree> <scratch>.
+
+ORACLE REFERENCES (tosdump/reference/, copies of run 1)
+  EMUTOS-1a7484ab-BIOS-sysvars-hw            BIN 1c73dc2d727ad4a376fdb6ff908ebdf03350a4191592b6f2e21319d76a85d0a6
+                                             LOG 64ef0ddc51a8335dd496489161eea0d4082da52588457bd49ec584d1d59fa265
+  EMUTOS-1a7484ab-BIOS-sysvars-hw-falcontc   BIN 20e32730da9ad58d8c088fdebd1c88846b7cd3f4cef08a00813805a88fe8f1b9
+                                             LOG 64ef0ddc51a8335dd496489161eea0d4082da52588457bd49ec584d1d59fa265
+  run 1 vs run 2: byte-identical on both profiles (runs/cmp-tt.txt, runs/cmp-falcontc.txt; runs/oracle-bin.sha256).
+  tosdiff --selfcheck: both pass (runs/selfcheck-*.txt). tt vs falcontc: 1 of 5 differ, case 27 _sshiftmod (tt 4, falcontc 3;
+  runs/tt-vs-falcontc.txt) -- the machine's video mode, so each profile keeps its own reference.
+
+RESULT PER CASE (runs/per-case.txt)
+  case  cell  name        width  tt      falcontc  NewTOS
+    25  $440  _seekrate   W      0x0003  0x0003    0x0000
+    26  $444  _fverify    W      0x00FF  0x00FF    0x0000
+    27  $44C  _sshiftmod  B      0x04    0x03      0x00
+    29  $4A6  _nflops     W      0x0002  0x0002    0x0000
+    31  $59E  _longframe  W      0x0001  0x0001    0x0000
+  tt _sshiftmod 4 is TT_MEDIUM (references/emutos/include/biosdefs.h:128), set by references/emutos/bios/screen.c:564 on a
+  TT shifter with a colour monitor; falcontc 3 is FALCON_REZ (biosdefs.h:127), set by references/emutos/bios/videl.c:655
+  for a non-ST-compatible Videl mode. _nflops 2: Hatari's two default floppy drives on both profiles.
+
+NEWTOS (runs/newtos-*/, QEMU raspi4b; both runs "ended normally ... desktop up after DUMPBIOS.NAP, rc=0"; BOOT-SERIAL 0 lines EXC/PANIC)
+  bios-sysvars-hw-r1  vs EMUTOS-1a7484ab-BIOS-sysvars-hw: 5 of 5 cases differ; vs -falcontc: 5 of 5 (tosdiff exit 1 each;
+                      every difference is the NewTOS 0 of a DEVIATIONS row, none is a new finding)
+  bios-sysvars-r1     vs EMUTOS-1a7484ab-BIOS-sysvars: 0 of 54 differ; vs -falcontc: 0 of 54 (unchanged from
+                      measurements/measurement-2026-11-20-bios21/RUNINFO.TXT)
+  Card manifests (runs/newtos-*/card.img.manifest), optional_missing quoted verbatim from each:
+    newtos-bios-sysvars-hw-r1  image_sha256 6a75bd7a3dac7354480677e9ddd98ba7fde76456445e7890de3bc2271cd18ff7  "optional_missing none"
+                               card after the run 7e51c9c67b43358d3d22d510fda0b449b007e3fb02577cc98c4a80ba24ee9b7e
+    newtos-bios-sysvars-r1     image_sha256 e0e1d587bc45bcb24b43723b307350d9547e9b3c02d2fac614e73494a6028eae  "optional_missing none"
+                               card after the run 9315baba0ca873d26cf04808f3a71459528052882941d32f03928732ef4eb015
+  NewTOS BIOS.BIN: runs/newtos-bin.sha256 (bios-sysvars-hw-r1 955d7e5679251a9452dcf9bc911c5606e5f33cb6e18a26b4561c62607b7ff263).
+
+HOST CHECKS
+  make -C tosdump host-test: exit 0, 0 FAIL; the reference self-check covers 56 references, the two new ones included
+  (runs/host-test.txt).
+  sdk/libc/tests/sysvars-layout.sh: "sysvars-layout: layout matches docs/api", "ostruct-layout: layout matches docs/api"
+  (sysvars.h comments edited only).
+  cargo xtask test (full): exit 0, 2656 passed / 0 failed / 7 ignored (sum of "test result" lines; runs/xtask-test-results.txt).
+  Builds and clippy: runs/build-clippy.txt (both boards exit 0, 159 warning lines each; clippy tos-api 118, baseline 118).

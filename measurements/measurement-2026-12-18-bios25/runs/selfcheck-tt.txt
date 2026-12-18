@@ -1,0 +1,4 @@
+self-check BIOS.BIN -- area BIOS, 5 cases from bios-sysvars-hw-r1.tsv
+
+self-check, BIOS.BIN: the oracle passes every relational rule (5 cases)
+exit 0

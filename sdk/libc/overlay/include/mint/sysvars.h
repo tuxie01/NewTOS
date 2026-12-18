@@ -11,8 +11,8 @@
  * the wire, so every LONG and every pointer cell is a FIXED 32-bit type.
  *
  * The page-0 cells are TOS-canonical: a LONG or a pointer is 4 bytes, a WORD
- * 2 bytes, at the classic address (docs/api/bios/_boot-init.md section 7, the
- * full $380-$5B4 table from EmuTOS tosvars.ld; the NewTOS writer is
+ * 2 bytes, at the classic address (docs/api/bios/_sysvars-contract.md section
+ * 4, the full table from EmuTOS tosvars.ld; the NewTOS writer is
  * populate_sysvars in tos-api/src/bdos/process/loader.rs, one 4-byte
  * wr_long per LONG cell). Pristine mintlib declares the LONG/pointer cells
  * as `long *`, `unsigned long *`, `void **` or `void (**)()`: 8 bytes on
@@ -37,7 +37,7 @@
  * Also fixed-width here, each with _Static_assert on every offset and on
  * the size: OSHEADER (48 bytes, docs/api/structures/osheader.md "Binary
  * layout"; mintlib's pointer members made it 96 on LP64), the post-mortem
- * dump at $384 (docs/api/bios/_boot-init.md section 7a), and the new
+ * dump at $384 (docs/api/bios/_sysvars-contract.md section 4), and the new
  * NEWTOS_COOKIE slot (8 bytes, docs/api/bios/_cookie-jar.md "Structure").
  * Field names stay mintlib's, so existing readers (os_version, ...) compile
  * unchanged.
@@ -66,7 +66,7 @@ __BEGIN_DECLS
 
 #define PROC_LIVES_MAGIC 0x12345678L	/* proc_lives if dump is valid */
 #define proc_lives	((volatile __UINT32_TYPE__ *) 0x380L)
-/* $384-$3EB, docs/api/bios/_boot-init.md section 7a: proc_dregs@$384,
+/* $384-$3EB, docs/api/bios/_sysvars-contract.md section 4: proc_dregs@$384,
  * proc_aregs@$3A4, proc_enum@$3C4, proc_usp@$3C8, proc_stk@$3CC (16 WORDs).
  * Every register is a 32-bit LONG on the wire. */
 struct __post_mortem_dump {
@@ -155,7 +155,7 @@ typedef struct {
 #define _p_cookies	((volatile __UINT32_TYPE__ *) 0x5A0L)
 
 /* Every LONG/pointer cell above is 4 bytes, every WORD cell 2
- * (docs/api/bios/_boot-init.md section 7c). */
+ * (docs/api/bios/_sysvars-contract.md section 4, column Size). */
 _Static_assert(sizeof(*_hz_200) == 4 && sizeof(*_sysbase) == 4 &&
 	       sizeof(*_p_cookies) == 4 && sizeof(*ramtop) == 4 &&
 	       sizeof(*etv_term) == 4 && sizeof(*_v_bas_ad) == 4 &&

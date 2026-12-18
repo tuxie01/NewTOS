@@ -1,0 +1,31 @@
+# bios-sysvars-hw-r1.tsv -- DUMPBIOS, five system variables of class
+# "hardware" (TASK/BIOS25): _seekrate, _fverify, _sshiftmod, _nflops and
+# _longframe, the rows $440, $444, $44C, $4A6 and $59E of the contract table
+# docs/api/bios/_sysvars-contract.md section 4. NewTOS writes none of them
+# (the reason is in that table); docs/DEVIATIONS.md has a row for each. This
+# table measures the value a program reads on both sides, so the rows can
+# say "measured". Against EmuTOS 1a7484ab (references/emutos,
+# docs/analysis/ORACLE.md).
+#
+# Form: docs/TOS-REFERENCE-DUMPER.md section 6, "System variables: the peek
+# case": peek:<addr>:<width> reads one cell of the cell's own type
+# (references/emutos/include/tosvars.h:47,56,59,60: UBYTE sshiftmod, WORD
+# nflops, fverify, seekrate; references/emutos/bios/processor.h:94: WORD
+# longframe, stored by move.w at bios/processor.S:261) inside a Supexec
+# callback, read-only. Every case is EXACT: the oracle value per profile is
+# the reference, and a NewTOS value that differs is the documented
+# difference of the DEVIATIONS row, not a new finding.
+#
+# A separate table, so bios-sysvars-r1.tsv and its frozen references stay as
+# they are. One table per round: the case id is the physical line number and
+# the dump header carries the CRC of this file, so it is frozen once measured.
+# References: tosdump/reference/EMUTOS-1a7484ab-BIOS-sysvars-hw (tt) and
+# -BIOS-sysvars-hw-falcontc.
+# ---- $440-$44C floppy and Shifter -- bios/floppy.c:308-309, bios/screen.c:564,580,1327, bios/videl.c:651
+peek:0x440:2	-	EXACT	-	_seekrate $440 W -- bios/floppy.c:309 (DD_STEPRATE_3MS)
+peek:0x444:2	-	EXACT	-	_fverify $444 W -- bios/floppy.c:308 (0xff)
+peek:0x44C:1	-	EXACT	-	_sshiftmod $44C B -- screen.c:564,580,1327, videl.c:651
+# ---- $4A6 the floppy count -- bios/floppy.c:319,386
+peek:0x4A6:2	-	EXACT	-	_nflops $4A6 W -- bios/floppy.c:319,386
+# ---- $59E the stack-frame format -- bios/processor.S:261
+peek:0x59E:2	-	EXACT	-	_longframe $59E W -- bios/processor.S:261

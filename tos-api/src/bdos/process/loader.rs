@@ -1137,7 +1137,7 @@ fn wr_word(buf: &mut [u8], off: usize, v: u16) {
 ///   * an **OSHEADER instance** at [`OSHEADER_VA`]
 ///     (`docs/api/structures/osheader.md`),
 ///   * the **classic system variables** at their fixed `$400`-region
-///     addresses (`docs/api/bios/_boot-init.md` §7, EmuTOS `tosvars.ld`),
+///     addresses (`docs/api/bios/_sysvars-contract.md` §4, EmuTOS `tosvars.ld`),
 ///   * a **cookie jar** at [`COOKIE_JAR_VA`], mirroring the kernel jar
 ///     ([`crate::cookie`]) in the classic `{tag, value}` array form
 ///     (`docs/api/bios/_cookie-jar.md`) so `_p_cookies`@0x5A0 reaches a
@@ -1210,7 +1210,7 @@ fn populate_sysvars(tpa: &mut [u8], pd: u64) {
     // (osheader.md §os_dummy).
     wr_long(tpa, oh + 0x2C, u32::from_be_bytes(*b"NTOS"));
 
-    // ── Classic system variables ($400 region, _boot-init.md §7; EmuTOS
+    // ── Classic system variables ($400 region, _sysvars-contract.md §4; EmuTOS
     //    tosvars.ld + memory.S) ─────────────────────────────────────────
     // memvalid/memval2/memval3: RAM-config validity magics (cold-boot sets
     // them at the end of memconf).
@@ -1242,7 +1242,7 @@ fn populate_sysvars(tpa: &mut [u8], pd: u64) {
     wr_long(tpa, 0x46E, crate::bios::reset::RESET_ENTRY_VA as u32);
     // cmdload ($482): load COMMAND.PRG instead of the ROM shell when != 0;
     // boot-config flag, default 0 (ROM-shell path, EmuTOS `bios.c:850` gate,
-    // `_boot-init.md` §7c). NewTOS has no COMMAND.PRG override, so 0.
+    // `_sysvars-contract.md` §4 row $482). NewTOS has no COMMAND.PRG override, so 0.
     wr_word(tpa, 0x482, 0);
     // conterm ($484, BYTE): console attribute bits, boot default 7 = keyclick
     // + key-repeat + system-bell on (EmuTOS `bios/ikbd.c:1100`). Bit 3

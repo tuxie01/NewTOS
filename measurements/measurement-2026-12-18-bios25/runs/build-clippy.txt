@@ -1,0 +1,3 @@
+qemu-virt: cargo xtask build --board qemu-virt (CARGO_TARGET_DIR=target-agents/agent-a1ce0928b68296a99/target) exit 0, 159 'warning' lines
+rpi4: cargo xtask build --board rpi4 (worktree target/) exit 0, 159 'warning' lines, kernel8.img e7a529ad66426c01479f60dbf87edb41bc7a0d4d1ba260266228bf138d10c866
+clippy -p tos-api --all-targets: exit 0, 118 'warning' lines (baseline 118, measurements/measurement-2026-11-20-bios21-test/RUNINFO.TXT item 3), none in loader.rs

@@ -1,0 +1,5 @@
+ 25 trap 257 $440:2 EXACT    0x00000003  _seekrate $440 W -- bios/floppy.c:309 (DD_STEPRATE_3MS)
+ 26 trap 257 $444:2 EXACT    0x000000FF  _fverify $444 W -- bios/floppy.c:308 (0xff)
+ 27 trap 257 $44C:1 EXACT    0x00000004  _sshiftmod $44C B -- screen.c:564,580,1327, videl.c:651
+ 29 trap 257 $4A6:2 EXACT    0x00000002  _nflops $4A6 W -- bios/floppy.c:319,386
+ 31 trap 257 $59E:2 EXACT    0x00000001  _longframe $59E W -- bios/processor.S:261
