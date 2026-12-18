@@ -44,3 +44,5 @@ until the owner closes it.
 Two "read" findings of the V41 developer receipt (`TASK/V41-STATUS-UNFINISHED.MD`, section "Proposed rows") are covered by
 `docs/COMPATIBILITY.md` but have no `docs/DEVIATIONS.md` row yet: the `vst_load_fonts` scratch buffer with plain scaled
 or rotated text, and a font effect cell wider than 1024 px. Add a row for each, or state why none is needed.
+
+V45 is OBSOLETE since 2026-12-18 (fixed by V41): its `docs/DEVIATIONS.md` row goes.
