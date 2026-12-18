@@ -146,7 +146,7 @@ from the older table.
 | `0x48E` | `_themd` | 16B | `bios/biosmem.c:144-147` (inside `Getmpb`); handed out as `mp_mfl` `:149`; afterwards live BDOS state (head of `pmd.mp_mfl`, split by `bdos/iumem.c:100-135`) | `tos-api/src/bdos/process/loader.rs:2283@wr_long` (four LONGs) | **served** | The 16-byte m68k `MD` with the extent at load: `{0, membot, memtop - membot, 0}` (decision Q5 (b)). Measured on the oracle as a running program reads it (probe C12, `measurements/measurement-2026-11-20-bios20-test/RUNINFO.TXT`): tt the same field classes (link 0, start `membot`, length `memtop - membot`, owner 0), falcontc a length other than `memtop - membot`; the inference "the first allocated block" (`docs/api/bios/_sysvars-counters-contract.md` section 11) is not what the run measured. `Getmpb` keeps its own 32-byte LP64 answer (`docs/api/bios/00-getmpb.md` V1). Served since BIOS20. |
 | `0x49E` | `____md` | 4B | none | none (zero page) | **served** | No EmuTOS reference; 0 on both sides. |
 | `0x4A2` | `_savptr` | L | `bios/bios.c:359`, `bios/kprint.c:587`, `bios/vectors.S:1317,1356`; read `:1283,1335` | none | **hardware** | Register-save stack of the m68k BIOS/XBIOS trampoline; NewTOS dispatches by SVC (`docs/api/bios/_dispatcher.md:167`; ADR-031 row on m68k vectors). |
-| `0x4A6` | `_nflops` | W | `bios/floppy.c:319,386`; read `:1343,1358` | none | **hardware** | 0 floppies is the true answer of a machine without floppy controller (ADR-012 `_FDC` absent, `docs/COMPATIBILITY.md:1698`; `:1971`). EmuTOS on a floppy-less machine also computes 0 (`bios/floppy.c:319,386`, inferred). |
+| `0x4A6` | `_nflops` | W | `bios/floppy.c:319,386`; read `:1343,1358` | none | **hardware** | 0 floppies is the true answer of a machine without floppy controller (ADR-012 `_FDC` absent, `docs/COMPATIBILITY.md:1698`; `:1971`). EmuTOS counts the drives it finds (`bios/floppy.c:319,386`); measured 2 on both oracle profiles (`tosdump/cases/bios-sysvars-hw-r1.tsv` case 29, `measurements/measurement-2026-12-18-bios25-test/RUNINFO.TXT`), so NewTOS's 0 differs (`docs/DEVIATIONS.md`). |
 | `0x4A8` | `_con_state` | L | `bios/vt52.c:190-331,950`; read `:153-159` | none | **free** | EmuTOS-private VT52 state-machine pointer, read only inside `vt52.c`; points into m68k code (`docs/COMPATIBILITY.md` audit rubric item 2). NewTOS VT52 is native (`docs/api/bios/_vt52.md`). |
 | `0x4AC` | `_save_row` | W | `bios/vt52.c:263`; read `:279` | none | **free** | VT52 `ESC Y` scratch, read only in `vt52.c`. |
 | `0x4AE` | `sav_context` | L | none | none (zero page) | **served** | No EmuTOS reference; 0 on both sides. |
@@ -346,9 +346,9 @@ It is a code ticket, not built here.
 ## Open points
 
 - STOP: no STOP-block. Everything in the table is read from source; no value
-  was measured in this run (no QEMU/Hatari run, by the handover).
-- Inferred, not read: `_nflops` on a floppy-less EmuTOS computes 0 (from
-  `bios/floppy.c:319,386`); `_nvbls`/`_vblsem` "coherent with an empty queue";
+  was measured in this run (no QEMU/Hatari run, by the handover). Since BIOS25 the
+  five "hardware" cells are measured (`tosdump/cases/bios-sysvars-hw-r1.tsv`).
+- Inferred, not read: `_nvbls`/`_vblsem` "coherent with an empty queue";
   `_bufl` "NewTOS GEMDOS has its own cache" (the NewTOS BDOS was not read in
   this run); `_dskbufp`/`_pun_ptr`/`_themd` weights; the `free` class itself
   (my reading of the COMPATIBILITY audit rubric, the lead may fold it into
