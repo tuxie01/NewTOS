@@ -1905,6 +1905,15 @@ first 12,000 draws in every one outside XOR mode, so a cut leaves the same pictu
 long XOR fills (up to 4.35 million draws) changed the screen to their end. Host tests
 `tos-api/src/vdi/contour.rs` (`tests`, red on the code without the brake).
 
+**Skewed text stays inside the clip rectangle (TASK/V41 D2, owner 2026-11-08).** EmuTOS cuts a
+skewed glyph cell as a rectangle (`do_clip`) and then slides the window right as it draws up the
+glyph, so the top rows can land up to `LOFF + ROFF` pixels past the right clip edge
+(`docs/api/vdi/output/_text.md`, "Text effects in a 16-bit mode"; measured: probes ZD010 64 px,
+ZD011 13, ZD014 72, ZD015 16, `measurements/measurement-2026-12-18-v41/RUNINFO.TXT`). NewTOS draws
+the same pixels as EmuTOS and drops those outside the clip rectangle. **Observable:** only for
+italic text cut by the right edge of a clip rectangle; row in `docs/DEVIATIONS.md`. The left, top
+and bottom edges are an inferred reading of D2, not measured.
+
 **`v_opnwk` with a video-mode request does not switch modes** — K23 of the V18 part 3
 audit, accepted 2026-11-08 ([SPEC04](../TASK/SPEC04.md)); the ground is ADR-017
 Revision 2 ("there is no runtime resolution switch", `docs/MEMORY.md`) and the
