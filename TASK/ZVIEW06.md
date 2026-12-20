@@ -74,3 +74,12 @@ report carries the `crash-walk` block and the ladder line):
 The image files from the reporter. Without them step 1 cannot start; steps 2
 and 3 can start from the addresses above if the card's zView build is still
 at hand.
+
+## Cause established and fix chosen (owner, 2026-12-20)
+
+Cause run `measurements/measurement-2026-12-20-zview06/RUNINFO.TXT` (receipt `TASK/ZVIEW06-STATUS-UNFINISHED.MD`):
+upstream `gifldg.c` frees a frame buffer twice when the last row of a slightly damaged GIF fails to decode; NewTOS
+unmaps the freed block, so the second free faults. Not the port, not NewTOS. The owner chose option **A+**: a patch
+file for `gifldg.c` under `sdk/zview/overlay/` (clear the freed buffer, leave the frame loop, interlaced branch
+included) plus re-enabling zView's `IMG_NO_VALID` alert in the existing `sdk/zview/overlay/zview/winimg.c` patch.
+Expected: the reporter's files give zView's own "doesn't support this image format" alert, as on the reporter's Milan.
