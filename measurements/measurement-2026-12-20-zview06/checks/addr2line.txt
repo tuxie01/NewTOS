@@ -1,0 +1,19 @@
+# gifldg.c (main tree sdk/zview/build/tree, no overlay for gif) recompiled by method/cc-gifldg-g.sh:
+#   build-zview.sh codec flags + -g  -> gifldg-g.o ; same flags + -g0 -> gifldg-nog.o
+# .text of the shipped object sdk/zview/build/obj/codecs/gif_gifldg.o vs both:
+#   -g0: identical (2300 bytes)
+#   -g : first difference at .text offset 0x790 = after reader_init (obj .text 0x4..0x780), so reader_init's line table holds for the shipped bytes
+# GIF.NLD VMA = gifldg.o .text offset + 0x1044 (link map: gif_gifldg.o .text at 0x1044)
+VMA 0x1710 (obj 0x6cc): reader_init zview/plugins/gif/gifldg.c:174 
+VMA 0x1784 (obj 0x740): reader_init zview/plugins/gif/gifldg.c:342 
+VMA 0x1788 (obj 0x744): reader_init zview/plugins/gif/gifldg.c:0 
+# every bl free in gifldg.o (relocation R_AARCH64_CALL26 free), with its source line:
+  bl free at obj 0x254 (GIF.NLD VMA 0x1298): reader_init zview/plugins/gif/gifldg.c:0 
+  bl free at obj 0x47c (GIF.NLD VMA 0x14c0): reader_init zview/plugins/gif/gifldg.c:0 
+  bl free at obj 0x490 (GIF.NLD VMA 0x14d4): reader_init zview/plugins/gif/gifldg.c:242 
+  bl free at obj 0x6cc (GIF.NLD VMA 0x1710): reader_init zview/plugins/gif/gifldg.c:174 
+  bl free at obj 0x708 (GIF.NLD VMA 0x174c): reader_init zview/plugins/gif/gifldg.c:336 
+  bl free at obj 0x740 (GIF.NLD VMA 0x1784): reader_init zview/plugins/gif/gifldg.c:342 
+  bl free at obj 0x888 (GIF.NLD VMA 0x18cc): reader_quit zview/plugins/gif/gifldg.c:458 
+  bl free at obj 0x8c0 (GIF.NLD VMA 0x1904): reader_quit zview/plugins/gif/gifldg.c:464 
+# (the four row-loop frees, gifldg.c:201/209/225/233, are merged by the compiler into the shared blocks at VMA 0x1298/0x14c0, line 0)

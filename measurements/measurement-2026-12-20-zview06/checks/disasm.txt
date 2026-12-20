@@ -1,0 +1,68 @@
+# GIF.NLD (shipped 0.7.1/0.7.2 build, sha256 01af8fe8f36dbf69c7a1f4ee5fc09fa20108b473d66ae3b5ef74e6eda1f9d745), link map sdk/zview/build/link-GIF.NLD.map (main tree, gitignored):
+            1048             1048      77c     1                 reader_init
+            17c4             17c4       54     1                 reader_get_txt
+            1d84             1d84      300     1                 free
+            2084             2084      154     4         /Volumes/Daten/Development/PiRusTOS/sdk/libshare/libshare.a(realloc.o):(.text)
+            2084             2084        0     1                 $x
+            2084             2084      154     1                 realloc
+
+# llvm-objdump -d, free() up to the faulting load (VMA 0x1db8)
+0000000000001d84 <free>:
+    1d84: b4000c20     	cbz	x0, 0x1f08 <free+0x184>
+    1d88: f000008a     	adrp	x10, 0x14000 <_myctype+0x160>
+    1d8c: aa0003e9     	mov	x9, x0
+    1d90: b985a148     	ldrsw	x8, [x10, #0x5a0]
+    1d94: 71009d1f     	cmp	w8, #0x27
+    1d98: 540000cc     	b.gt	0x1db0 <free+0x2c>
+    1d9c: 1100050b     	add	w11, w8, #0x1
+    1da0: b905a14b     	str	w11, [x10, #0x5a0]
+    1da4: d503201f     	nop
+    1da8: 100b544a     	adr	x10, 0x18830 <__lst_free>
+    1dac: f8287949     	str	x9, [x10, x8, lsl #3]
+    1db0: aa0903ea     	mov	x10, x9
+    1db4: 5281578b     	mov	w11, #0xabc             // =2748
+    1db8: f85e8d48     	ldr	x8, [x10, #-0x18]!
+    1dbc: 72b4238b     	movk	w11, #0xa11c, lsl #16
+    1dc0: eb0b011f     	cmp	x8, x11
+    1dc4: 54000a21     	b.ne	0x1f08 <free+0x184>
+
+# llvm-objdump -d, reader_init error path (X30 = VMA 0x1788 = return address of the bl at 0x1784)
+0000000000001048 <reader_init>:
+    170c: f94047e0     	ldr	x0, [sp, #0x88]
+    1710: 9400019d     	bl	0x1d84 <free>
+    1714: f94013f9     	ldr	x25, [sp, #0x20]
+    1718: f9400bfc     	ldr	x28, [sp, #0x10]
+    171c: 13003f28     	sxth	w8, w25
+    1720: 7100051f     	cmp	w8, #0x1
+    1724: 5400018b     	b.lt	0x1754 <reader_init+0x70c>
+    1728: 2a1903e8     	mov	w8, w25
+    172c: aa1f03f3     	mov	x19, xzr
+    1730: 92403d14     	and	x20, x8, #0xffff
+    1734: 14000004     	b	0x1744 <reader_init+0x6fc>
+    1738: 91000673     	add	x19, x19, #0x1
+    173c: eb14027f     	cmp	x19, x20
+    1740: 540000a2     	b.hs	0x1754 <reader_init+0x70c>
+    1744: f8737b80     	ldr	x0, [x28, x19, lsl #3]
+    1748: b4ffff80     	cbz	x0, 0x1738 <reader_init+0x6f0>
+    174c: 9400018e     	bl	0x1d84 <free>
+    1750: 17fffffa     	b	0x1738 <reader_init+0x6f0>
+    1754: 13003f48     	sxth	w8, w26
+    1758: 7100051f     	cmp	w8, #0x1
+    175c: 5400018b     	b.lt	0x178c <reader_init+0x744>
+    1760: 2a1a03e8     	mov	w8, w26
+    1764: aa1f03f3     	mov	x19, xzr
+    1768: 92403d14     	and	x20, x8, #0xffff
+    176c: 14000004     	b	0x177c <reader_init+0x734>
+    1770: 91000673     	add	x19, x19, #0x1
+    1774: eb14027f     	cmp	x19, x20
+    1778: 540000a2     	b.hs	0x178c <reader_init+0x744>
+    177c: f8737ae0     	ldr	x0, [x23, x19, lsl #3]
+    1780: b4ffff80     	cbz	x0, 0x1770 <reader_init+0x728>
+    1784: 94000180     	bl	0x1d84 <free>
+    1788: 17fffffa     	b	0x1770 <reader_init+0x728>
+    178c: 2a1f03f4     	mov	w20, wzr
+    1790: aa1603e0     	mov	x0, x22
+    1794: aa1f03e1     	mov	x1, xzr
+    1798: 94000946     	bl	0x3cb0 <DGifCloseFile>
+
+# source lines: gifldg.c recompiled with -g added (method: checks/addr2line.txt header); its reader_init bytes equal the shipped object's

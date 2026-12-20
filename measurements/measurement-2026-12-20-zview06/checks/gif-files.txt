@@ -1,0 +1,34 @@
+# host: GIF structure and LZW pixel count (method/gifwalk.py, method/giflzw.py)
+== card-in/FROG.GIF 20707 b'GIF87a'
+ screen 312x200 flags=e7 gct=1 size=256 bg=0 aspect=0
+ image @781 left=0 top=0 312x200 flags=00 lct=0 interlace=0
+  lzw min code size=8 subblocks=79 bytes=19834 end@20705
+ trailer @20706, trailing bytes 0
+== card-in/ENLWFIS.GIF 10309 b'GIF87a'
+ screen 164x123 flags=e7 gct=1 size=256 bg=0 aspect=0
+ image @781 left=0 top=0 164x123 flags=00 lct=0 interlace=0
+  lzw min code size=8 subblocks=39 bytes=9476 end@10307
+ trailer @10308, trailing bytes 0
+== card-in/ENLWOFIS.GIF 5542 b'GIF87a'
+ screen 164x120 flags=e6 gct=1 size=128 bg=0 aspect=0
+ image @397 left=0 top=0 164x120 flags=00 lct=0 interlace=0
+  lzw min code size=7 subblocks=22 bytes=5110 end@5540
+ trailer @5541, trailing bytes 0
+card-in/FROG.GIF 312x200=62400 mcs=8 codes=14160 pixels=62399 left_bits=7 []
+card-in/ENLWFIS.GIF 164x123=20172 mcs=8 codes=6786 pixels=20171 left_bits=5 []
+card-in/ENLWOFIS.GIF 164x120=19680 mcs=7 codes=3684 pixels=19679 left_bits=0 []
+card-in/FROGH199.GIF 312x199=62088 mcs=8 codes=14160 pixels=62399 left_bits=7 []
+
+# host: pinned giflib 6.1.3 row by row as reader_init does (method/gifrows.c)
+card-in/FROG.GIF: screen 312x200
+  image 312x200: DGifGetLine row 199 of 200 (the last row = 199): GIF_ERROR, Error=113 (Image EOF detected before image complete)
+  DGifGetRecordType: GIF_ERROR, Error=107 (Wrong record type detected)
+card-in/ENLWFIS.GIF: screen 164x123
+  image 164x123: DGifGetLine row 122 of 123 (the last row = 122): GIF_ERROR, Error=113 (Image EOF detected before image complete)
+  DGifGetRecordType: GIF_ERROR, Error=107 (Wrong record type detected)
+card-in/ENLWOFIS.GIF: screen 164x120
+  image 164x120: DGifGetLine row 119 of 120 (the last row = 119): GIF_ERROR, Error=113 (Image EOF detected before image complete)
+  DGifGetRecordType: GIF_ERROR, Error=107 (Wrong record type detected)
+card-in/FROGH199.GIF: screen 312x199
+  image 312x199: all 199 rows GIF_OK
+  TERMINATE_RECORD_TYPE

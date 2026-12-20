@@ -1,0 +1,33 @@
+== r1-frog (crash pc=0x1b97db8 far=0x1db6d58; dump pc region 0x1b70000+0x60000, fault region 0x1db4000+0x4000)
+BMP.NLD        .text (45936 bytes) not in the dump
+DEGAS.NLD      .text (46260 bytes) not in the dump
+EUREKA.NLD     .text (44844 bytes) not in the dump
+GIF.NLD        .text (57816 bytes) found at PA 0x1b97000 (VMA 0x1000) -> load base 0x1b96000, pc - base = VMA 0x1db8 (inside .text)
+GODPAINT.NLD   .text (44608 bytes) found at PA 0x1bc5000 (VMA 0x1000) -> load base 0x1bc4000, pc - base = VMA 0x-2c248 (outside .text)
+IMG.NLD        .text (49788 bytes) not in the dump
+JPG.NLD        .text (383796 bytes) not in the dump
+NEO.NLD        .text (45020 bytes) not in the dump
+PNG.NLD        .text (278332 bytes) not in the dump
+TGA.NLD        .text (45820 bytes) not in the dump
+== r2-enlwfis (crash pc=0x1b97db8 far=0x1db5fa8; dump pc region 0x1b70000+0x60000, fault region 0x1db3000+0x4000)
+BMP.NLD        .text (45936 bytes) not in the dump
+DEGAS.NLD      .text (46260 bytes) not in the dump
+EUREKA.NLD     .text (44844 bytes) not in the dump
+GIF.NLD        .text (57816 bytes) found at PA 0x1b97000 (VMA 0x1000) -> load base 0x1b96000, pc - base = VMA 0x1db8 (inside .text)
+GODPAINT.NLD   .text (44608 bytes) found at PA 0x1bc5000 (VMA 0x1000) -> load base 0x1bc4000, pc - base = VMA 0x-2c248 (outside .text)
+IMG.NLD        .text (49788 bytes) not in the dump
+JPG.NLD        .text (383796 bytes) not in the dump
+NEO.NLD        .text (45020 bytes) not in the dump
+PNG.NLD        .text (278332 bytes) not in the dump
+TGA.NLD        .text (45820 bytes) not in the dump
+== r3-enlwofis (crash pc=0x1b97db8 far=0x1db6570; dump pc region 0x1b70000+0x60000, fault region 0x1db4000+0x4000)
+BMP.NLD        .text (45936 bytes) not in the dump
+DEGAS.NLD      .text (46260 bytes) not in the dump
+EUREKA.NLD     .text (44844 bytes) not in the dump
+GIF.NLD        .text (57816 bytes) found at PA 0x1b97000 (VMA 0x1000) -> load base 0x1b96000, pc - base = VMA 0x1db8 (inside .text)
+GODPAINT.NLD   .text (44608 bytes) found at PA 0x1bc5000 (VMA 0x1000) -> load base 0x1bc4000, pc - base = VMA 0x-2c248 (outside .text)
+IMG.NLD        .text (49788 bytes) not in the dump
+JPG.NLD        .text (383796 bytes) not in the dump
+NEO.NLD        .text (45020 bytes) not in the dump
+PNG.NLD        .text (278332 bytes) not in the dump
+TGA.NLD        .text (45820 bytes) not in the dump

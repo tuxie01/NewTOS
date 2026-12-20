@@ -1,0 +1,206 @@
+measurement-2026-12-20-zview06 -- TASK/ZVIEW06 (zView: Bus Error while
+loading certain images, GitHub #18). Root-cause run only, no product change.
+Developer evidence; the tester's verdict is separate.
+
+RESULT IN ONE LINE
+  Reproduced 3/3 in QEMU raspi4b with the reporter's three GIFs: the crash is
+  a double free in upstream zView's GIF codec (gifldg.c reader_init). The
+  three files are GIFs whose LZW stream ends one pixel early, so the last
+  DGifGetLine fails; the error branch frees the frame buffer but still counts
+  the frame, and the error exit frees it a second time. By then libshare's
+  first free() has handed the whole block back to GEMDOS (Mfree), and
+  NewTOS's memory protection unmaps freed memory. So the second free()'s read
+  of the chunk header at ptr-0x18 faults. On a machine without memory
+  protection that read returns the stale VAL_FREE header and free() returns
+  at once, which hides the defect.
+
+DATE / TREE
+  2026-12-20. Branch zview06 = main bb94c8c75, no tracked change besides this
+  directory and the receipt. Host macOS, QEMU 11.0.2, one QEMU at a time.
+  host_clang (card manifest line verbatim):
+  `host_clang Apple clang version 21.0.0 (clang-2100.5.3.3)`.
+  No SD card, no Pi, no hdiutil/diskutil. Nothing posted on GitHub.
+
+INPUTS
+  Reporter's images: GitHub issue tuxie01/NewTOS #18, comment by the reporter
+  of 2026-11-21T19:39:10Z, three <img> attachments (the comment has exactly
+  three: FROG, ENLWOFIS, ENLWFIS). Downloaded read-only with curl from
+  https://github.com/user-attachments/assets/<id>, which redirects to the
+  S3 object `<n>-<id>.GIF` with Content-Type image/gif. The S3 object name
+  keeps the upper-case .GIF upload name and the bytes are GIF87a (no
+  re-encode, which would have given PNG/JPEG or a different size), so each
+  file is taken as the original upload:
+    FROG.GIF     20707 B  GIF87a 312x200, 256-colour global map
+                 sha256 ac6cc305eaec14b7d76740d079a74a71d5770d041a076be3464b04ad09143d2b
+                 asset 405f7b0f-7469-4060-afee-42c264397f1f
+    ENLWFIS.GIF  10309 B  GIF87a 164x123, 256-colour global map
+                 sha256 d80a8d4fb5d9f22dc65c2ba42ce261d797f90ce255dd46ee64dcbc9adc9af0d0
+                 asset 78a116b4-ddbe-44ac-877c-864a6a3baea9
+    ENLWOFIS.GIF  5542 B  GIF87a 164x120, 128-colour global map
+                 sha256 77e25f9b4f904421a090e4f9b5af6ae50efa51aad96d274cee3c8b3cc482643b
+                 asset be2cb91d-e49b-401b-83f6-1aa193f9406c
+  They are not committed (third-party pictures). Control image made from FROG
+  by method/mk-control.py (screen + image height 200 -> 199, all other bytes
+  equal): FROGH199.GIF sha256 02d6615051a79ef7af852ac75f0421396b8b78140ee9d75b99f96b2fd04468d1.
+
+  zView under test = the main tree's sdk/zview/build/dist/ZVIEW (gitignored),
+  the build shipped in releases 0.7.1 and 0.7.2 (FILES.TSV of
+  measurements/measurement-2026-11-08-rel072-package/package/ lists the same
+  sha256):
+    ZVIEW.NAP           38444d741a1db7f68d62aa2e05e6a3d8555f41bd10ebefb4b2224004f62e4d9d
+    CODECS\GIF.NLD      01af8fe8f36dbf69c7a1f4ee5fc09fa20108b473d66ae3b5ef74e6eda1f9d745
+    link-GIF.NLD.map    e8ce46a41352c784918a03df9bb877afc59252787d809980e801e5bceedddc1f
+    obj/codecs/gif_gifldg.o 290c3cecd82280884a906ba1132c4ff7bb4ab26487871a27a3d3f886a5191ab0
+    sdk/libshare/libshare.a 1dd5ae2fed609df89aab2841c7135ba454031428833929aeac92fbc4df842ed4
+    sdk/giflib/libgif.a     055eaf0179a44eb059cd209efefa78bbc63b7aeedefc42638eb3f572c10682e4
+  Release 0.7 shipped another GIF.NLD (f06b5fc9..., same size 104776,
+  measurements/measurement-2026-11-04-rel07-package/package/FILES.TSV). That
+  binary is not at hand. The reporter's addresses match the 0.7.1/0.7.2 map
+  exactly (below).
+
+  Kernel: `cargo xtask build --board rpi4 --release` on bb94c8c75, kernel8.img
+  sha256 3e32456184b6d1459f13e991a070802555f060e4908ab549ef73ad26e18f334f.
+  Launcher: method/build-zvlaunch.sh builds the unchanged test helper
+  measurements/measurement-2026-10-06-zview-m4/method/zvlaunch.c against the
+  current SDK, ZVLAUNCH.NAP sha256
+  2f4e90e9e5a16cce5a1e85b5e00aa28456c1e591628766a348634ab8d100bc7e. #Z cannot
+  pass an argument, so the launcher reads C:\ZVARG.TXT and starts
+  C:\ZVIEW\ZVIEW.NAP with it via shel_write(SHW_EXEC) after Dsetpath.
+
+METHOD
+  method/runs.sh -> method/run.sh per run: a fresh card from tools/mkcard.sh
+  (the call is in run.sh: C:\ZVLAUNCH.NAP, C:\ZVARG.TXT, C:\ZVIEW\{ZVIEW.NAP,
+  ZVIEW.RSC, CODECS\*.NLD, ICONS\*.GOD}, C:\IMAGES\*.GIF, method/NEWDESK.INF
+  with `#Z 01 C:\ZVLAUNCH.NAP@`), `qemu-system-aarch64 -M raspi4b -no-reboot
+  -display none -append <bootargs>`, QMP screendump. On a [crash] line the
+  script also takes two physical-memory dumps (pmemsave; the user pools are
+  mapped VA = PA, serial "[mm] user address space: pools mapped VA = PA"):
+  384 KiB around pc and 16 KiB around the fault page. Card manifests:
+  method/card-<run>.manifest. Each has `optional_missing none` (verbatim line)
+  and `switch n/a`.
+  After each run the card is deleted. Its sha256 after the run:
+    r1-frog 2ae022b3643d8fe99967f21cf573bc540be69e657bc4c62243b334fb81ae8d95
+    r2-enlwfis edc0d32ab9bd6fb67781f9535aafda3423dc54e58b928b86fa286f95de37f851
+    r3-enlwofis ca861c010b545a7e3c0529fc60c0a0040534204986eb3659109fbd85e551bc67
+    r4-frogh199 866a28f3fc592333bba2360b027f420054909208d612fce0ed2e81810b21dfac
+    r5-frog-mpoff 2ae022b3643d8fe99967f21cf573bc540be69e657bc4c62243b334fb81ae8d95
+  (r1 was run twice with the same card sha256: the first time without the
+  memory dumps, then again by runs.sh. Only the second run's log is kept.)
+
+RUNS (serial/<run>.log, screendumps/<run>.png; r4's screendump shows the
+reporter's picture and is therefore not committed: kept in the agent
+directory as run/r4-frogh199.png, sha256
+0563889d2b1a94d43ec617ce82c7719460bfa3058554b16ba6d9892b31b08f4b)
+  r1-frog      `serial=on` (memprot on)  C:\IMAGES\FROG.GIF
+               Bus Error esr=92000007, "Memory violation: free memory, read
+               (translation fault, level 3)", pc=1b97db8 addr=1db6d58
+               X0=1db6d70 (= addr+0x18) X30=1b97788, 10 codec starts before.
+  r2-enlwfis   `serial=on`  C:\IMAGES\ENLWFIS.GIF
+               same report, pc=1b97db8 addr=1db5fa8 X0=1db5fc0 X30=1b97788
+  r3-enlwofis  `serial=on`  C:\IMAGES\ENLWOFIS.GIF
+               same report, pc=1b97db8 addr=1db6570 X0=1db6588 X30=1b97788
+  r4-frogh199  `serial=on`  control, C:\IMAGES\FROGH199.GIF
+               no crash. zView shows the frog, window title
+               C:\IMAGES\FROGH199.GIF, info "312x199x8 | 256 colors | GIF"
+  r5-frog-mpoff `serial=on memprot=off`  C:\IMAGES\FROG.GIF
+               no crash in 90 s, no picture window, no alert. zView stays at
+               its menu bar (r5 screendump), which is the
+               reader_init-returns-FALSE path. With this upstream source,
+               zView shows no message on that path: winimg.c:998-1003 has
+               `// errshow( "", IMG_NO_VALID);` commented out (IMG_NO_VALID is
+               the RSC string "zView doesn't support this image format",
+               zaes.c:651-652). The reporter's Milan zView shows that alert,
+               so it is a build where the call is active.
+
+ANALYSIS (checks/)
+  1. Module at pc (checks/module-at-pc.txt, method/find-module.py): GIF.NLD's
+     .text (57816 B) appears byte for byte in physical memory at 0x1b97000,
+     so its load base is 0x1b96000 and pc = VMA 0x1db8. The NewTOS LDG load
+     path delivered the module intact.
+     Reporter's photos: pc 1f7fdb8 - block 1f7e000 = VMA 0x1db8,
+     X30 1f7f788 -> VMA 0x1788. Same instruction and same return address.
+     Their block 1f7e000-1fab000 (0x2d000 B) = GIF.NLD's bss end 0x1ce30
+     plus libshare's default 64 KiB stack, page-rounded.
+  2. Function (checks/disasm.txt, link map): VMA 0x1db8 lies in libshare free()
+     (0x1d84-0x2083). The instruction is `ldr x8, [x10, #-0x18]!` followed by
+     `cmp` with 0xa11c0abc = VAL_ALLOC, i.e.
+     sdk/libshare/overlay/malloc.c:221-224@VAL_ALLOC
+     (`r--; if (r->valid != VAL_ALLOC) return;`; struct mem_chunk is 24 bytes on
+     LP64, so X0 - 0x18 = addr). X30 = VMA 0x1788 is the return address of
+     the `bl free` at 0x1784. checks/addr2line.txt (gifldg.c recompiled with
+     -g; reader_init's bytes equal the shipped object, and with -g0 the whole
+     .text is equal) gives gifldg.c:342, `free( ( void*)img.image_buf[i]);`
+     in reader_init's `if( error)` exit.
+  3. Why the address is free memory (checks/chunks-after-fault.txt): the
+     dumped memory still holds the state libshare's first free() left.
+     sbrk block at 0x1db5000: VAL_BORDER, ALLOC_SIZE 0x2ffe0 (FROG) /
+     0xffe0 (ENLW*). The remainder at 0x1db5020 is VAL_FREE with the whole
+     size (merged), and the chunk at X0-0x18 is VAL_FREE, size 0, next 0.
+     That is malloc.c's merge-before branch, which ends in `ldg_Free (o)`
+     (sdk/libshare/overlay/malloc.c:304@ldg_Free) -> Mfree
+     (sdk/ldg/overlay/src/devel/ldgutil.c:214-215@ldg_Free). NewTOS's Mfree
+     drops the block's rights (tos-api/src/bdos/mem/traps.rs:793@on_freed).
+     The block came from sbrk -> ldg_Malloc -> Mxalloc
+     (sdk/libshare/overlay/sbrk.c:89@ldg_Malloc,
+     sdk/ldg/overlay/src/devel/ldgutil.c:179-181@Mxalloc).
+     The address arithmetic predicts the fault offsets:
+     n = (bytes + 24 + 7) & ~7, sz = n + 32 rounded up to mintlib's 8 KiB
+     page, header = base + sz - n.
+     FROG 936*202 -> 0xd58, ENLWFIS 492*125 -> 0xfa8, ENLWOFIS 492*122 ->
+     0x1570. Measured: 1db6d58, 1db5fa8, 1db6570. Reporter: 2015d58
+     (FROG-sized), 2044fa8 and 2014fa8 (ENLWFIS-sized).
+  4. Why the codec frees twice (checks/gif-files.txt; source z-tools 04805b7,
+     zview/plugins/gif/gifldg.c, no overlay):
+     - Each file's LZW stream decodes to width*height - 1 pixels, then EOI
+       (method/giflzw.py). The pinned giflib (method/gifrows.c built against
+       sdk/giflib/giflib-6.1.3 on the host) returns GIF_ERROR from
+       DGifGetLine on the LAST row with Error 113 D_GIF_ERR_EOF_TOO_SOON
+       (dgif_lib.c:892-898). The next DGifGetRecordType gives 107
+       D_GIF_ERR_WRONG_RECORD. FROGH199: all 199 rows GIF_OK, TERMINATE.
+     - gifldg.c:222-227 (8-bit, non-interlaced): error = 1;
+       free(img.image_buf[img.imagecount]); break. The pointer stays in
+       image_buf[]. :240-244 frees line_buffer, then :246 runs img.imagecount++
+       anyway. :111-114 DGifGetRecordType fails -> error = 1 -> break.
+       :331-347 `if (error)` frees image_buf[0..imagecount-1]: :342 frees the
+       same buffer again, and that is the faulting call.
+     - The same pattern is in the interlaced branch (:198-211), where the
+       `break` leaves only the j loop. The i loop goes on and decodecolormap
+       writes into the freed buffer. Not triggered by these files (all three
+       are non-interlaced). It is in the same code.
+     - th-otto/zview master 1cf03620ec35 (read-only check, zview/plugins/gif/
+       gif.c, sha256 bbb5d822..., not kept in the repo): the same pattern is
+       there. free at :278, imagecount++ at :299, free_info at :396 frees
+       image_buf[] again. Upstream has no fix to take.
+
+VERDICT
+  Upstream codec defect (zView GIF.NLD reader_init: a frame buffer freed on a
+  row error stays counted and is freed again on the error exit). A machine
+  without memory protection hides it: the stale header still reads
+  VAL_FREE, free() returns, reader_init returns FALSE. That matches the
+  Milan's "zView doesn't support this image format" and r5 here.
+  Not the port: no overlay touches gifldg.c. The libshare overlays change
+  only the static block's alignment (malloc.c) and sbrk's parameter type
+  (sbrk.c). LP64 changes only the header size (24 vs 12 bytes), not the
+  logic.
+  Not NewTOS's LDG load or free path: GIF.NLD runs byte-identical to the
+  file, and Mfree withdrawing a freed block is the memory-protection design
+  (traps.rs:762@mfree). The files themselves are slightly damaged (EOI one
+  pixel early). That is the trigger, not the defect.
+
+SCRATCH (agent directory /Volumes/Daten/Development/PiRusTOS/target-agents/
+agent-a8ddb3a640e53615b, 238M at the end, gitignored; removed with the agent)
+  out/kernel8-rpi4.img  3e32456184b6d1459f13e991a070802555f060e4908ab549ef73ad26e18f334f
+  out/ZVLAUNCH.NAP      2f4e90e9e5a16cce5a1e85b5e00aa28456c1e591628766a348634ab8d100bc7e
+  run/pcregion-r1-frog.bin      134370d5c6cce2af79ac335b36f48f8dfc99bfb0bb95d117bee1ecad83c87d79
+  run/pcregion-r2-enlwfis.bin   a30eda42c2efde6f98e50952f06b1fe3fba8bc19eea8a6cabc2769bac3c92f22
+  run/pcregion-r3-enlwofis.bin  e400e230eb1f5ac50ddf42dba62b2cbb9c869048a95c74774a9183f8b0594cd6
+  run/faultpage-r1-frog.bin     8fb4381707eb0cfeca257ed7c3936f3d1785a0ec71293a25fcb043a68cd3d83e
+  run/faultpage-r2-enlwfis.bin  9dc333c81adf7215d274fe5cf3d54817217de5b3102c038c53a0c6f2beb0c1b7
+  run/faultpage-r3-enlwofis.bin 15518ed793db4c6ae66cf93e9f544f05ef23af9005a8005854ffa2d1c42773b8
+  obj/gifldg-g.o        71c9ec12e7a770f84b831e3217ba282d7e42fa0fc8428e10c8bc4befd6c45a6e
+  host/gifrows          1a67b6f79d40665f345e8065bc0e9ab18cf402f91ed376c04086412d13001445
+  upstream-check/gif.c  bbb5d8226c5360de19bae3e09a1f9b224f67c27b6ddfc9586cf270d308810c42
+  run/r4-frogh199.png   0563889d2b1a94d43ec617ce82c7719460bfa3058554b16ba6d9892b31b08f4b
+  card-in/*.GIF         sha256 under INPUTS
+  The worktree's target/ is a symlink to <agent dir>/target (programs/build.sh
+  needs ../target/programs, so CARGO_TARGET_DIR is not used).

@@ -1,0 +1,10 @@
+struct mem_chunk at the libshare sbrk block (base, remainder) and at X0-0x18, read from physical memory after the fault (method/chunk-at.py)
+r1-frog     0x1db5000: valid=0xb04d0abc (VAL_BORDER) next=0x1db5020 size=0x20 alloc_size=0x2ffe0
+r1-frog     0x1db5020: valid=0xf4ee0abc (VAL_FREE) next=0x0 size=0x2ffe0 alloc_size=0x0
+r1-frog     0x1db6d58: valid=0xf4ee0abc (VAL_FREE) next=0x0 size=0x0 alloc_size=0x0
+r2-enlwfis  0x1db5000: valid=0xb04d0abc (VAL_BORDER) next=0x1db5020 size=0x20 alloc_size=0xffe0
+r2-enlwfis  0x1db5020: valid=0xf4ee0abc (VAL_FREE) next=0x0 size=0xffe0 alloc_size=0x0
+r2-enlwfis  0x1db5fa8: valid=0xf4ee0abc (VAL_FREE) next=0x0 size=0x0 alloc_size=0x0
+r3-enlwofis 0x1db5000: valid=0xb04d0abc (VAL_BORDER) next=0x1db5020 size=0x20 alloc_size=0xffe0
+r3-enlwofis 0x1db5020: valid=0xf4ee0abc (VAL_FREE) next=0x0 size=0xffe0 alloc_size=0x0
+r3-enlwofis 0x1db6570: valid=0xf4ee0abc (VAL_FREE) next=0x0 size=0x0 alloc_size=0x0
