@@ -1,19 +1,35 @@
 /*
- * NewTOS/AArch64 overlay (TASK/ZVIEW-M4, sdk/zview/build-zview.sh). The
- * pristine file is z-tools-04805b7/zview/winimg.c (z-tools commit 04805b7).
- * ONE change: upstream lines 969-970 in WindView() are removed,
+ * NewTOS/AArch64 overlay (TASK/ZVIEW-M4, TASK/ZVIEW06,
+ * sdk/zview/build-zview.sh). The pristine file is z-tools-04805b7/zview/
+ * winimg.c (z-tools commit 04805b7). TWO changes, both in WindView():
  *
- *   upstream:  if( strncmp( "PDF", extention, 3) == 0)
- *                  return WindPdf( filename);
+ *  1. Upstream lines 969-970 are removed (TASK/ZVIEW-M4),
  *
- * Why: NewTOS builds zView WITHOUT its PDF module (xpdf 3.04 C++ +
- * freetype, zview/Makefile:15,35,64-72; winpdf.c, pdf_load.c and
- * pdflib.cc are not compiled). A .PDF name now takes the path of every
- * other extension: pic_load() asks the codecs (pic_load.c:222-255), none
- * handles "PDF", and WindView() returns NULL without a window -- the same,
- * silent, outcome upstream gives any file no codec reads (the errshow at
- * the pic_load failure is commented out upstream, winimg.c:1001). No PDF
- * function is replaced by a dummy (docs/sdk/13-zview.md, "PDF").
+ *       upstream:  if( strncmp( "PDF", extention, 3) == 0)
+ *                      return WindPdf( filename);
+ *
+ *     Why: NewTOS builds zView WITHOUT its PDF module (xpdf 3.04 C++ +
+ *     freetype, zview/Makefile:15,35,64-72; winpdf.c, pdf_load.c and
+ *     pdflib.cc are not compiled). A .PDF name now takes the path of every
+ *     other extension: pic_load() asks the codecs (pic_load.c:222-255),
+ *     none handles "PDF", and WindView() returns NULL without a window,
+ *     after the alert of change 2. No PDF function is replaced by a dummy
+ *     (docs/sdk/13-zview.md, "PDF").
+ *
+ *  2. Upstream line 1001, the alert at the pic_load() failure, is active
+ *     again (TASK/ZVIEW06):
+ *
+ *       upstream:  // errshow( "", IMG_NO_VALID);
+ *       here:      errshow( "", IMG_NO_VALID);
+ *
+ *     Why: with the line commented out, a file no codec can read (a
+ *     truncated GIF, an unknown type) gives no window and no message at
+ *     all. The reporter of GitHub #18 got IMG_NO_VALID from zView on a
+ *     Milan for his damaged GIFs, the RSC alert "zView doesn't support
+ *     this image format." (errshow, zaes.c:651-652). Those GIFs now open
+ *     (overlay plugins/gif/gifldg.c, change B). The browser's thumbnails
+ *     call pic_load() directly (catalog/catalog.c:126), not WindView(),
+ *     and stay silent, as upstream.
  */
 #include "general.h"
 #include "prefs.h"
@@ -1012,7 +1028,7 @@ WINDOW *WindView( char *filename)
 	if ( !pic_load( filename, extention, img))
 	{
 		gfree( windata);
-		// errshow( "", IMG_NO_VALID);
+		errshow( "", IMG_NO_VALID);
 		graf_mouse( ARROW, NULL);
 		return NULL;
 	}

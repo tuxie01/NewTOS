@@ -1,0 +1,33 @@
+$ ZVIEW_GIF_SRC=sdk/zview/z-tools-04805b7/zview/plugins/gif/gifldg.c sdk/zview/tests/gif-host.sh
+gifldg.c under test: sdk/zview/z-tools-04805b7/zview/plugins/gif/gifldg.c
+giflib: sdk/giflib/giflib-6.1.3
+=================================================================
+==38357==ERROR: AddressSanitizer: attempting double-free on 0x620000002080 in thread T0:
+    #0 0x0001036d5368 in free+0x7c (libclang_rt.asan_osx_dynamic.dylib:arm64e+0x41368)
+    #1 0x000102cf18f0 in reader_init gifldg.c:342
+    #2 0x000102cf3578 in run gif-host.c:144
+    #3 0x000102cf2f84 in main gif-host.c:198
+    #4 0x000194b1cf8c in start+0x19f8 (dyld:arm64e+0x31f8c)
+
+0x620000002080 is located 0 bytes inside of 3840-byte region [0x620000002080,0x620000002f80)
+freed by thread T0 here:
+    #0 0x0001036d5368 in free+0x7c (libclang_rt.asan_osx_dynamic.dylib:arm64e+0x41368)
+    #1 0x000102cf16f4 in reader_init gifldg.c
+    #2 0x000102cf3578 in run gif-host.c:144
+    #3 0x000102cf2f84 in main gif-host.c:198
+    #4 0x000194b1cf8c in start+0x19f8 (dyld:arm64e+0x31f8c)
+
+previously allocated by thread T0 here:
+    #0 0x0001036d5274 in malloc+0x78 (libclang_rt.asan_osx_dynamic.dylib:arm64e+0x41274)
+    #1 0x000102cf0d44 in reader_init gifldg.c:159
+    #2 0x000102cf3578 in run gif-host.c:144
+    #3 0x000102cf2f84 in main gif-host.c:198
+    #4 0x000194b1cf8c in start+0x19f8 (dyld:arm64e+0x31f8c)
+
+SUMMARY: AddressSanitizer: double-free gifldg.c:342 in reader_init
+==38357==ABORTING
+ok   intact                 reader_init() TRUE, 40x30, 1200 pixels from the data, 0 background, 0 wrong
+ok   intact-interlaced      reader_init() TRUE, 40x30, 1200 pixels from the data, 0 background, 0 wrong
+ok   intact-mono            reader_init() TRUE, 40x30, 1200 pixels from the data, 0 background, 0 wrong
+sdk/zview/tests/gif-host.sh: line 59: 38357 Abort trap: 6           ASAN_OPTIONS="detect_stack_use_after_return=0:detect_leaks=0" "$W/gif-host" "$W/files"
+exit=134

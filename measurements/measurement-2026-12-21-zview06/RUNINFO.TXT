@@ -1,0 +1,133 @@
+measurement-2026-12-21-zview06 -- TASK/ZVIEW06 (zView: Bus Error while
+loading certain images, GitHub #18). Fix run: owner option A+ (no double free
+in the GIF codec, zView's IMG_NO_VALID alert active again) plus option B
+(GIF data that ends early is displayed, missing pixels in the GIF background
+colour). Developer evidence; the tester's verdict is separate.
+
+RESULT IN ONE LINE
+  22 runs in QEMU raspi4b, no crash. The reporter's three GIFs display (r1-r3,
+  also with memprot=off, r5). The control file r4 shows the same screen as in
+  the cause run. A GIF cut inside its LZW data gives zView's "doesn't support
+  this image format" alert (c1). An intact interlaced GIF (s2) and all 15
+  shipped samples display. Host harness sdk/zview/tests/gif-host.sh: 13/13 on
+  the patch; the pristine gifldg.c stops with ASan double-free at
+  gifldg.c:342.
+
+DATE / TREE
+  2026-12-21, by developer-a12432a72c64617a6. Branch zview06 = main 1b90a1ffb
+  plus the ZVIEW06 change set (sdk/zview/overlay/zview/plugins/gif/gifldg.c
+  new, sdk/zview/overlay/zview/winimg.c, sdk/zview/tests/gif-host*,
+  docs/sdk/13-zview.md, TASK/ZVIEW06.md), in the harness worktree
+  .claude/worktrees/agent-a12432a72c64617a6. Host macOS, QEMU raspi4b, one
+  QEMU at a time. host_clang (manifest line verbatim, all 22 manifests):
+  `host_clang Apple clang version 21.0.0 (clang-2100.5.3.3)`.
+  No SD card, no Pi, no hdiutil/diskutil. Nothing posted on GitHub.
+
+INPUTS (gitignored; sha256)
+  The reporter's GIFs, downloaded again read-only from GitHub #18 (asset ids
+  and origin: measurements/measurement-2026-12-20-zview06/RUNINFO.TXT,
+  INPUTS). The sha256 values match that run:
+    FROG.GIF      ac6cc305eaec14b7d76740d079a74a71d5770d041a076be3464b04ad09143d2b
+    ENLWFIS.GIF   d80a8d4fb5d9f22dc65c2ba42ce261d797f90ce255dd46ee64dcbc9adc9af0d0
+    ENLWOFIS.GIF  77e25f9b4f904421a090e4f9b5af6ae50efa51aad96d274cee3c8b3cc482643b
+    FROGH199.GIF  02d6615051a79ef7af852ac75f0421396b8b78140ee9d75b99f96b2fd04468d1
+                  (control: the cause run's method/mk-control.py)
+  Synthetic files from method/mk-interlaced.py (Pillow):
+    TI.GIF     aaee529746482650b4a356db0a2ac264c234148c729a8dd248847df34d44699d
+               96x64, 256 colours, interlaced, intact
+    TICUT.GIF  3b850e203fafff81ceefc5ad97d55ac4ab46852d1d1db3750b487b6090ee9d31
+               TI.GIF cut after 6 of its 12 data sub-blocks; the pinned
+               giflib fails DGifGetLine at call 29 of 64 (pass 3) with 102
+               D_GIF_ERR_READ_FAILED (host check with the cause run's
+               method/gifrows.c), i.e. an error other than EOF_TOO_SOON
+  Kernel: `cargo xtask build --board rpi4 --release` of this tree,
+    kernel8.img 05f65b953e64aa145952a3de4b6406adba370ada37c51e8138e9f25819cffbcd
+  Launcher: the cause run's method/build-zvlaunch.sh,
+    ZVLAUNCH.NAP 2f4e90e9e5a16cce5a1e85b5e00aa28456c1e591628766a348634ab8d100bc7e
+    (byte-identical to the cause run's)
+  zView: sdk/zview/build-zview.sh of this tree (sdk/zview/build/dist/ZVIEW).
+  Two builds were byte-identical:
+    ZVIEW.NAP       5419a3dd1769efc6c778357af277fed95aa492f4d190dd53b4aaad6dfd9a5db5
+    CODECS/GIF.NLD  cb164af243b5e2d0debf5f4807adcbeb27ea75ea9033c85b3e09dd4f94288f2c
+    ZVIEW.RSC       7252fc16fb320c6a8dc778f1a226c5ce7d2763b351a0fb1c4f63c193b09a635b
+    other codecs    BMP 76302c79... DEGAS ac68b685... EUREKA e8dc522c...
+                    GODPAINT dc57b5d9... IMG 7d4b4d78... JPG 0c5390ef...
+                    NEO 5c8954b9... PNG c3b78bbe... TGA 219cc8f9...
+                    (full values in method/card-*.manifest)
+  The same tree without the change (the two overlays reverted, built the same
+  way) differs only in GIF.NLD (661286aa37702955200d17ffddeea4870848a1b3568390daf363827109149da6)
+  and ZVIEW.NAP (f33933471a77aad2470f11e7ce037042adf8dd6c1771fd994372628467d14db4).
+  The other dist files are identical. Compiler warnings: the same 11 files and
+  38 lines as the main tree's build; gifldg.c and winimg.c add none.
+
+METHOD
+  method/prepare.sh fills $AGENT_DIR (kernel, launcher, control and
+  synthetic GIFs; it checks the reporter's files). method/runs.sh then calls
+  method/run.sh per run. Each run: a fresh card from tools/mkcard.sh (the
+  call is in run.sh; card manifests: method/card-<run>.manifest, each with
+  `optional_missing none` verbatim and `switch n/a`), NEWDESK.INF #Z =
+  C:\ZVLAUNCH.NAP (the cause run's method/NEWDESK.INF), which starts
+  C:\ZVIEW\ZVIEW.NAP with the image. `qemu-system-aarch64 -M raspi4b
+  -no-reboot -display none -append <bootargs>`.
+  End marker (lead instruction 2026-12-21: no fixed waits): after the ten codec
+  starts on the serial line, a QMP screendump is taken every 2 s, and the run
+  ends when three in a row are identical. A crash line ends the run at once
+  (with memory dumps, as in the cause run). Each run took 22-23 s; the 120 s
+  cap was never reached. After each run the card is deleted; its sha256 after
+  the run is in the run log below.
+
+RUNS (serial/<run>.log; screendumps/<run>.png. r1-r5 show the reporter's
+pictures and are NOT committed: they stay in the agent directory as
+committed-run-private/<run>.png, sha256 below)
+  run            bootargs                  image                    result
+  r1-frog        serial=on                 C:\IMAGES\FROG.GIF       picture window "C:\IMAGES\FROG.GIF",
+                                                                    info "312x200x8 | 256 colors | GIF", no crash
+                                                                    screendump 5242cf32e9fa631ec0cf1bb09329b80560dfd426f32845e7ece713bda7893cfb
+  r2-enlwfis     serial=on                 C:\IMAGES\ENLWFIS.GIF    picture window, "164x123x8 | 256 colors", no crash
+                                                                    screendump 635d5302a6398d1fa612543c8e10e985977304cccd692d84ea9c99e9dd0990d7
+  r3-enlwofis    serial=on                 C:\IMAGES\ENLWOFIS.GIF   picture window, "164x120x7 | 128 colors", no crash
+                                                                    screendump d4c9201b9f251e009dd84b27e4557bda8d7a9ff7d54572999d72e4a3f412a15e
+  r4-frogh199    serial=on                 C:\IMAGES\FROGH199.GIF   picture window "312x199x8 | 256 colors | GIF"
+                                                                    screendump 0563889d2b1a94d43ec617ce82c7719460bfa3058554b16ba6d9892b31b08f4b
+                                                                    = the cause run's r4 screendump, byte-identical
+  r5-frog-mpoff  serial=on memprot=off     C:\IMAGES\FROG.GIF       same screendump as r1 (5242cf32...)
+  c1-ticut       serial=on                 C:\IMAGES\TICUT.GIF      zView alert "zView doesn't support this image
+                                                                    format.", no window, no crash
+  s2-ti          serial=on                 C:\IMAGES\TI.GIF         picture window "96x64x8 | 256 ..."
+  p-<sample>     serial=on                 C:\ZVIEW\SAMPLES\<15>    picture window for each of T.GIF T.GOD T.JPG
+                                                                    T.NEO T.PC1 T.PI1 T.RAW T1.IMG T24.BMP T24.TGA
+                                                                    T4.IMG T8.BMP TPAL.PNG TRGB.PNG TRLE.TGA.
+                                                                    Identical screendumps where the picture and the
+                                                                    (cut) window title are the same: T24.BMP = T24.TGA
+                                                                    = TRLE.TGA, T.RAW = T8.BMP = TPAL.PNG = TRGB.PNG
+  No serial log has a Bus Error, [crash] or panic line.
+  Card sha256 after each run (card deleted afterwards):
+    r1 37d3513d... r2 d4324f84... r3 cfddea43... r4 ae308742... r5 37d3513d...
+    c1 7c8a7738... s2 dc5aaf4b... (full values: serial/runs.log, the output of method/runs.sh)
+
+PIXELS FILLED WITH BACKGROUND (option B), per reporter file
+  Each file's LZW data ends after width*height - 1 pixels (cause run,
+  checks/gif-files.txt): FROG 62399 of 62400, ENLWFIS 20171 of 20172, ENLWOFIS
+  19679 of 19680. So 1 pixel per file gets the background colour: the last
+  pixel of the bottom row (FROG row 199 col 311, ENLWFIS row 122 col 163,
+  ENLWOFIS row 119 col 163). The background index is 0 in all three (logical
+  screen descriptor byte 11), and global map entry 0 is RGB (0,0,0).
+  The host harness checks the fill rule pixel by pixel (checks/gif-host-patch.txt:
+  1 to 1197 background pixels per case, 0 wrong).
+
+CHECKS
+  checks/gif-host-patch.txt     sdk/zview/tests/gif-host.sh on the patch: 13 ok, exit 0
+  checks/gif-host-upstream.txt  the same harness on the pristine z-tools gifldg.c:
+                                ASan "attempting double-free" in reader_init
+                                gifldg.c:342 on the first short file, exit 134
+  Earlier developer runs of the same day (agent directory smoke-aplus/, smoke/,
+  fixed 75 s waits, not committed): the A+ build gave the alert for r1-r3 and
+  TICUT and showed r4, TI and three samples; the A+B build gave the same
+  screens as this run for r1-r5, c1, s2 and T.GIF. Both used the same
+  dist sha256 as listed for their build.
+
+SCRATCH (agent directory /Volumes/Daten/Development/PiRusTOS/target-agents/
+agent-a12432a72c64617a6, 3.4M at the end, gitignored; removed with the agent)
+  out/kernel8-rpi4.img, out/ZVLAUNCH.NAP, card-in/*.GIF, synth/*.GIF: sha256 under INPUTS
+  committed-run-private/r1-frog.png ... r5-frog-mpoff.png: sha256 under RUNS
+  The worktree's target/ and sdk/zview/build/ (7.3M) are inside the harness worktree.

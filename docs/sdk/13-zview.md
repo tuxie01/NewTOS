@@ -1,6 +1,6 @@
 # 13 — zView (LDG version): the image viewer and its ten codecs
 
-Stand 2026-10-07, TASK/ZVIEW-M4. Design input:
+As of 2026-10-07, TASK/ZVIEW-M4 (overlays: 2026-12-20, TASK/ZVIEW06). Design input:
 `docs/analysis/zview-ldg-2026-10-04.md` (P-ZVIEW, P-CODEC),
 `docs/analysis/ldg-after-arch03-2026-10-06.md` (G7). Evidence for every
 "verified" below: `measurements/measurement-2026-10-06-zview-m4/RUNINFO.TXT`.
@@ -8,7 +8,7 @@ Stand 2026-10-07, TASK/ZVIEW-M4. Design input:
 zView 1.0.1 (Zorro, Miro Kropacek; GPL, codecs LGPL 2.1) is the z-tools image
 viewer in its **LDG version**: a WinDom program that loads its image codecs at
 run time as LDG modules. On NewTOS it is `ZVIEW.NAP` plus ten codec modules
-`CODECS\*.NLD`, built from the upstream sources (kept unchanged as an archive) plus 13 per-program patch files, §3 —
+`CODECS\*.NLD`, built from the upstream sources (kept unchanged as an archive) plus 15 per-program patch files, §3 —
 **without the PDF module**.
 
 > **K1 was fixed in the kernel by `78aa445` (2026-10-07): the AES now opens its physical workstation and `graf_handle` returns it; the product `ZVIEW.NAP` shows pictures. The text below is the original diagnosis, kept as history.**
@@ -30,7 +30,7 @@ run time as LDG modules. On NewTOS it is `ZVIEW.NAP` plus ten codec modules
 |---|---|
 | Source pin | `sdk/zview/z-tools-04805b7.tar.xz` — a `git archive` subset of z-tools commit `04805b7` (zview/, common/, `ztask/gmem.{c,h}`; without the PDF fonts, the m68k goodies, HypView); command, origin and licence in `sdk/zview/zview-sources.sha256` |
 | Build | `sdk/zview/build-zview.sh` (extract, shadow tree + overlays, compile, link, map check, stack patch, RSC, dist, samples) |
-| Overlays | `sdk/zview/overlay/zview/…` — 14 files, §3 |
+| Overlays | `sdk/zview/overlay/zview/…` — 15 files, §3 |
 | Prelude | `sdk/zview/include/zview-ints.h` (`-DHAVE_INTS_DEFINED -include …`) |
 | Samples | `sdk/zview/samples/gen-samples.py` → `sdk/zview/build/samples/{IMAGES,expected}` (15 synthesised files, no third-party pictures) |
 | Output | `sdk/zview/build/dist/ZVIEW/` = `ZVIEW.NAP`, `ZVIEW.RSC`, `ICONS\*.GOD`, `CODECS\*.NLD` |
@@ -63,13 +63,13 @@ Codecs are linked like their makefiles (`-lshare -lldg` + image library) with
 `ls_check_module_map` (`sdk/libshare/libshare-link.sh`): libshare's
 allocator only. Two builds are byte-identical.
 
-## 3. Overlays (14 files)
+## 3. Overlays (15 files)
 
 | File | Kind | Change |
 |---|---|---|
 | `sdk/zview/overlay/zview/plugins.c` | ADR-018 | codec suffix `"ldg"` → `"nld"` (`:96`) |
 | `sdk/zview/overlay/zview/main.c` | PDF omission | `if (pdf_initialised) pdf_exit();` removed (`:48-49`) |
-| `sdk/zview/overlay/zview/winimg.c` | PDF omission | `if PDF return WindPdf(…)` removed (`:969-970`) |
+| `sdk/zview/overlay/zview/winimg.c` | PDF omission + upstream alert | `if PDF return WindPdf(…)` removed (`:969-970`); `// errshow( "", IMG_NO_VALID);` at the `pic_load` failure active again (`:1001`): a file no codec reads gives zView's alert "zView doesn't support this image format." instead of nothing, as the reporter's Milan zView does (TASK/ZVIEW06, GitHub #18) |
 | `sdk/zview/overlay/zview/av_prot.c` | message pointer (endianness + width) | `VA_START` command pointer read as the hi/lo WORD pair (`:91`), the convention of the WinDom overlays |
 | `sdk/zview/overlay/zview/custom_font.c` | endianness | `draw_text()` builds each glyph's 1-plane MFDB WORD by WORD (row in bits 15..8, rows from `my_font_8[]` big-endian) instead of upstream's byte walk (`:182-183`, `:188-195`), which on little-endian put every row into bits 7..0 — outside the copied columns, so the browser drew no file/folder names (TASK/ZVIEW01; host test `sdk/zview/tests/custom-font-host.c`) |
 | `sdk/zview/overlay/zview/zvdi/color.c` | endianness (+ one LP64 mask) | `remap_color()` takes R, G, B from the `int32` 0x00RRGGBB by shifts and compares the `SRGB` entries field by field; `color_lookup()` assembles `idx << 24 \| RGB` from the fields and tests `0xFFFFFFnn` with a 32-bit mask (upstream: big-endian byte view, red matched to green, blue to black; `~0xFFuL` 64-bit). Reached only on ≤ 8-plane screens, latent on NewTOS (16 planes, ADR-024); fixed after the host measurement `sdk/zview/tests/color-host.sh` (pristine: 38 of 41 checks fail; TASK/SDK04 S3) |
@@ -81,9 +81,12 @@ allocator only. Two builds are byte-identical.
 | `sdk/zview/overlay/zview/plugins/img/xp32.c` | **m68k assembly** → AArch64 | `plane2packed24` (xp32.S, 166 lines) in C; the m68k palette stride 4 is `sizeof(COLOR_MAP)` there (measured with m68k-atari-mint-gcc 7.5.0), `&palette[i]` here |
 | `sdk/zview/overlay/zview/plugins/jpg/jpgldg.c` | LP64 | `FILE *` in the `int32` `_priv_var` via explicit casts (user addresses < 2 GiB, [05](05-abi-pitfalls.md) A2); `Getcookie` targets `long` |
 | `sdk/zview/overlay/zview/plugins/jpg/jpgdsp.c` | **m68k assembly** → AArch64 | the five DSP-driver register-call macros as C calls through the driver table (unreachable: no `_JPD` cookie) |
+| `sdk/zview/overlay/zview/plugins/gif/gifldg.c` | upstream defect (double free) + **behaviour change** (short GIF data) | `reader_init()`, TASK/ZVIEW06, GitHub #18. **A:** a frame buffer freed on a `DGifGetLine` error (`:201`, `:209`, `:225`, `:233`) is set to `NULL`, the interlaced pass loop is left too (after `:213`), and the frame loop is left before the failed frame is counted (`:246`). Upstream frees that buffer again in its error exit (`:342`); NewTOS has unmapped it by then (libshare → `Mfree`), so the GIFs of #18 crashed with a Bus Error (`measurements/measurement-2026-12-20-zview06/RUNINFO.TXT`). Such errors now end in zView's alert (`winimg.c` above). **B** (owner 2026-12-21, differs from upstream zView): when the image data ends early (`D_GIF_ERR_EOF_TOO_SOON`), the frame is kept — decoded pixels as they are, every pixel the data does not reach in the GIF's background colour (`SBackGroundColor`, index 0 if outside the map), no further records read — and `reader_init()` returns TRUE; upstream returns FALSE. Each row is filled with the background index before `DGifGetLine`, because giflib writes only the pixels it decodes. Host test `sdk/zview/tests/gif-host.sh` (13 checks under ASan; the pristine file stops with ASan's double free at `:342`) |
 
 Each file's header names the upstream lines and the reason. Endian-neutral
-and left alone: bmp, tga (byte-wise parsers), png, gif, jpg (library-based).
+and left alone: bmp, tga (byte-wise parsers), png, jpg (library-based); gif
+is library-based too, its overlay is the ZVIEW06 defect fix and short-data
+change, not a port change.
 
 **LP64 sweep of the rest (read, not changed).** (The M4 sweep missed `custom_font.c`'s byte walk over a WORD table — found by the user on the Pi, TASK/ZVIEW01, overlay above.) No other pointer/integer
 casts (clang reported none besides `chrono.c`'s `Super` token, harmless: the
@@ -103,8 +106,9 @@ Not built. zView's PDF module is xpdf 3.04 (C++, ~40 objects) + freetype
 (`Makefile:15,35,64-72`); neither is ported. Instead of stubbing the eleven
 `pdflib.h` functions, the two call sites into PDF code are removed (overlays
 `main.c`, `winimg.c`) and `pdf_load.c`/`winpdf.c` are not compiled. A `.PDF`
-file then takes the path of every format no codec reads: `pic_load` fails and
-no window opens (silently, as upstream does for unknown types). The browser
+file then takes the path of every format no codec reads: `pic_load` fails,
+zView shows its alert "zView doesn't support this image format." (the
+`winimg.c` overlay, TASK/ZVIEW06) and no window opens. The browser
 still shows its PDF icon; the PDF tab of the preferences dialog still stores
 its two settings.
 

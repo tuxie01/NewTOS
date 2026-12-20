@@ -1,0 +1,44 @@
+card r1-frog after: 37d3513db66eac5f62f4487f16e8a4d0f4d0ef10a74007f30d84a7396d84f8ac
+end r1-frog: screen stable after 23s, screendump 5242cf32e9fa631ec0cf1bb09329b80560dfd426f32845e7ece713bda7893cfb
+card r2-enlwfis after: d4324f841284feb8bacff971d6eccc9878b4293bbe0c6b30a5d5b2e6da16e0e4
+end r2-enlwfis: screen stable after 23s, screendump 635d5302a6398d1fa612543c8e10e985977304cccd692d84ea9c99e9dd0990d7
+card r3-enlwofis after: cfddea43d1201d12230a0495588a7ff240c400dcbf000734c2e2d2197ef0b09c
+end r3-enlwofis: screen stable after 22s, screendump d4c9201b9f251e009dd84b27e4557bda8d7a9ff7d54572999d72e4a3f412a15e
+card r4-frogh199 after: ae3087421db5017e89f1e3c83c22829cb2e4647860c396a71580f99ed06f5725
+end r4-frogh199: screen stable after 23s, screendump 0563889d2b1a94d43ec617ce82c7719460bfa3058554b16ba6d9892b31b08f4b
+card r5-frog-mpoff after: 37d3513db66eac5f62f4487f16e8a4d0f4d0ef10a74007f30d84a7396d84f8ac
+end r5-frog-mpoff: screen stable after 23s, screendump 5242cf32e9fa631ec0cf1bb09329b80560dfd426f32845e7ece713bda7893cfb
+card c1-ticut after: 7c8a77384a8f7f58c4802805abb7d24e7e45463138370a9010b166a4cff0a4ae
+end c1-ticut: screen stable after 22s, screendump bdd550f47874f9e774c82f6272c7424a85d3ccc13d2209e28c24467d52408287
+card s2-ti after: dc5aaf4b75e308a86ba880726f16f89871bcfa943f2e1bd063b0872f4af834d0
+end s2-ti: screen stable after 22s, screendump ca757bf6603e620640989673547a5eaca65501745089aaba1496f01bdd4aefb1
+card p-t-gif after: 22338746ff45f7eb73c2e58ad0ea48d537c1fb8c5a7ec1bb391a0e0b30dd8113
+end p-t-gif: screen stable after 23s, screendump 070cbd1d1640c8789af98e68ed27ee40fc9f9a942b6d8492ee5a87429a5ec5c4
+card p-t-god after: 1fff67ccd18913e7569c46c9e94b0aeea76be498f21e37f059a9506b52bbf463
+end p-t-god: screen stable after 23s, screendump 3978f8ff232548c9f50b2427941361158f935fc3dd8da3b89e37c5fc6ab3ef7f
+card p-t-jpg after: 1ba75cfac994033f6ee64aead55e6d33b150a4958cdbdd6fc56af6649cf04b46
+end p-t-jpg: screen stable after 22s, screendump fb71f801cf417daab0f44924cfa51af52458d83b4b83bb64978164536028941e
+card p-t-neo after: 27e2571b8b05d12121fc9738cc27c9feaec9cbf7c11e82a9039ba632674a385d
+end p-t-neo: screen stable after 22s, screendump 0e7963d66e4975be2c61ffe79f96c61f86d5eb45ecb55c67bde6b5311f644c37
+card p-t-pc1 after: 2896d199b4580776ac50e2ef0cb0fa17bfc1d194a5bcf5e74e7f314038f5a822
+end p-t-pc1: screen stable after 22s, screendump 6bc6dac00ad5820a3644dc4657947d7aea0bea0bb0c37fa7af70028eee80b0b6
+card p-t-pi1 after: 97074118a510b058825d6eaa0415d72781b68f1e058a6b864f857e49308ac7a7
+end p-t-pi1: screen stable after 23s, screendump ec5dcfed2f9ccb434df3eaf9ea8bdf99508aa29eab95eff295baa0506b80f8ac
+card p-t-raw after: 6a91967e782fd3b0985948b76dfa78731a7af1e256789c1e16d8af0b60b99b23
+end p-t-raw: screen stable after 23s, screendump 321102ade4bc560e2c4757188cfeffd547731314f3e23d702dcc8424acc6cb4e
+card p-t1-img after: 8fd497e78e736c81e60acdc1d3e5ad3014651bb519c5172571d4e0059161fc57
+end p-t1-img: screen stable after 23s, screendump f689a5cc3c6fc9b52d4a90af15559e84a297113f46ae6065027afd06746021c6
+card p-t24-bmp after: ec43eeb3fef69debede5790ace12ca8e443a0a4cdcc75d4b0cf5a1fa7386a19f
+end p-t24-bmp: screen stable after 23s, screendump 552ade8a31f24e66f7b7227418ba9e3048d299bb0f09ab2134f55389b8275819
+card p-t24-tga after: 9bf427875bea3d4832785d416659c02a7006cb1dbaf87a37f1a45d3a7ae8da76
+end p-t24-tga: screen stable after 23s, screendump 552ade8a31f24e66f7b7227418ba9e3048d299bb0f09ab2134f55389b8275819
+card p-t4-img after: e5677f2c2a5a657c8c8112bd40847fb3af6335f1edd7bc89de3d07690ad74378
+end p-t4-img: screen stable after 22s, screendump 39f63265b1409fc76d66e1893e6c82d6ec5a5bc617b59cef07506fa48d7d9c5e
+card p-t8-bmp after: 77983fe2e92ce812e75056bf76607f6975f5a3727f03fd51681e88137904b881
+end p-t8-bmp: screen stable after 23s, screendump 321102ade4bc560e2c4757188cfeffd547731314f3e23d702dcc8424acc6cb4e
+card p-tpal-png after: a2c3b3a2e63fe19ab44338b03e295b9dbd302d59347574cf4bad5199c5b4cc89
+end p-tpal-png: screen stable after 23s, screendump 321102ade4bc560e2c4757188cfeffd547731314f3e23d702dcc8424acc6cb4e
+card p-trgb-png after: d2145a3b894d88973acec23c81b9214e4d80e046624329abcc1bcbde9052519d
+end p-trgb-png: screen stable after 23s, screendump 321102ade4bc560e2c4757188cfeffd547731314f3e23d702dcc8424acc6cb4e
+card p-trle-tga after: b8c7678f2d7e4fa1df04cb55e53ba235f9316fd4f3f37b2fc16fa542275f663d
+end p-trle-tga: screen stable after 22s, screendump 552ade8a31f24e66f7b7227418ba9e3048d299bb0f09ab2134f55389b8275819
