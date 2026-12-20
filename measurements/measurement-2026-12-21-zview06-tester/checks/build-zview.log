@@ -1,0 +1,114 @@
+libc.a out of date [libc.a missing] -- running build-libc.sh…
+  compiled OK=627  skipped=4  (of 631)
+  skipped (did not compile for AArch64/LP64):
+      gmp/support.c
+      mintlib/crtinit.c
+      mintlib/syscall.c
+      tz/dumpstate.c
+  failures match libc/expected-failures.txt: 4 today, 4 recorded, 0 new
+  archived -> /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a15bb30db5c35882c/wt/sdk/libc/libc.a (1305954 bytes)
+  (full log: libc/build/build-libc.log)
+gemlib.a out of date [gemlib.a missing] -- running build-gemlib.sh…
+  compiled OK=578  skipped=0  (of 578)
+  failures match gemlib/expected-failures.txt: 0 today, 0 recorded, 0 new
+  archived -> /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a15bb30db5c35882c/wt/sdk/gemlib/gemlib.a (743378 bytes)
+  (full log: gemlib/build/build-gemlib.log)
+libwindom1.a out of date [libwindom1.a missing] -- running build-windom.sh…
+  compiled OK=198  FAILED=0  (files with warnings: 16)
+  (full log: windom/build/build-windom.log)
+libm.a out of date [libm.a missing] -- running build-libm.sh…
+  compiled OK=256  skipped=0  (of 256)
+  failures match libm/expected-failures.txt: 0 today, 0 recorded, 0 new
+  archived -> /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a15bb30db5c35882c/wt/sdk/libm/libm.a (688110 bytes)
+  defined symbols: 403  dangling references: 25 (build/dangling.txt)
+  (full log: libm/build/build-libm.log)
+libldg.a out of date [libldg.a missing] -- running build-ldg.sh…
+  compiled OK=4  FAILED=0  (files with warnings: 0)
+  archived -> /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a15bb30db5c35882c/wt/sdk/ldg/libldg.a (10228 bytes)
+  exported symbols: _ldg_adr_regctx _ldg_nb_regctx ldg_Calloc ldg_close ldg_cookie ldg_cpush ldg_error ldg_find ldg_Free ldg_getpath ldg_init ldg_libpath ldg_load ldg_Malloc ldg_open ldg_Realloc ldg_unload ldg_version set_error 
+  (full log: ldg/build/build-ldg.log)
+libshare.a out of date [libshare.a missing] -- running build-libshare.sh…
+  compiled OK=7  FAILED=0  (files with warnings: 0)
+  (full log: libshare/build/build-libshare.log)
+libz.a out of date [libz.a missing] -- running build-zlib.sh…
+  compiled OK=15  FAILED=0  (files with warnings: 0)
+  (full log: zlib/build/build-zlib.log)
+libpng.a out of date [libpng.a missing] -- running build-libpng.sh…
+  compiled OK=18  FAILED=0  (files with warnings: 0)
+  (full log: libpng/build/build-libpng.log)
+libjpeg.a out of date [libjpeg.a missing] -- running build-libjpeg.sh…
+  compiled OK=46  FAILED=0  (files with warnings: 0)
+  (full log: libjpeg/build/build-libjpeg.log)
+libexif.a out of date [libexif.a missing] -- running build-libexif.sh…
+  compiled OK=25  FAILED=0  (files with warnings: 1)
+  (full log: libexif/build/build-libexif.log)
+libgif.a out of date [libgif.a missing] -- running build-giflib.sh…
+  compiled OK=8  FAILED=0  (files with warnings: 0)
+  (full log: giflib/build/build-giflib.log)
+extracting pristine z-tools-04805b7 from z-tools-04805b7.tar.xz (sha256 verified)…
+clang : Apple clang version 21.0.0 (clang-2100.5.3.3)
+
+  overlay: zview/av_prot.c
+  overlay: zview/custom_font.c
+  overlay: zview/main.c
+  overlay: zview/plugins.c
+  overlay: zview/plugins/degas/degasldg.c
+  overlay: zview/plugins/eureka/rawldg.c
+  overlay: zview/plugins/gif/gifldg.c
+  overlay: zview/plugins/godpaint/godldg.c
+  overlay: zview/plugins/img/imgldg.c
+  overlay: zview/plugins/img/xp32.c
+  overlay: zview/plugins/jpg/jpgdsp.c
+  overlay: zview/plugins/jpg/jpgldg.c
+  overlay: zview/plugins/neochrome/neoldg.c
+  overlay: zview/winimg.c
+  overlay: zview/zvdi/color.c
+shadow tree: /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a15bb30db5c35882c/wt/sdk/zview/build/tree (overlays: 15)
+  skip (PDF module): zview/pdf_load.c
+  skip (PDF module): zview/winpdf.c
+zView: compiled 53 files (Makefile OBJ minus pdf_load.o winpdf.o, plus ztask/gmem.c)
+LINK OK -> ZVIEW.NAP (522640 bytes, SharedObject (0x3), undefined symbols: 0)
+  _stksize at 0x667d0: 65536 -> 524288
+LINK OK -> BMP.NLD (91048 bytes, SharedObject (0x3), undefined symbols: 0)
+  allocator: libshare only (calloc.o chdir.o libshare.o malloc.o realloc.o sbrk.o ); none of libc.a's mintlib__malloc.o mintlib__calloc.o mintlib__realloc.o mintlib__posix_memalign.o unix__sbrk.o
+LINK OK -> DEGAS.NLD (90904 bytes, SharedObject (0x3), undefined symbols: 0)
+  allocator: libshare only (calloc.o chdir.o libshare.o malloc.o realloc.o sbrk.o ); none of libc.a's mintlib__malloc.o mintlib__calloc.o mintlib__realloc.o mintlib__posix_memalign.o unix__sbrk.o
+LINK OK -> EUREKA.NLD (91064 bytes, SharedObject (0x3), undefined symbols: 0)
+  allocator: libshare only (calloc.o chdir.o libshare.o malloc.o realloc.o sbrk.o ); none of libc.a's mintlib__malloc.o mintlib__calloc.o mintlib__realloc.o mintlib__posix_memalign.o unix__sbrk.o
+LINK OK -> GODPAINT.NLD (89568 bytes, SharedObject (0x3), undefined symbols: 0)
+  allocator: libshare only (calloc.o chdir.o libshare.o malloc.o realloc.o sbrk.o ); none of libc.a's mintlib__malloc.o mintlib__calloc.o mintlib__realloc.o mintlib__posix_memalign.o unix__sbrk.o
+LINK OK -> IMG.NLD (94712 bytes, SharedObject (0x3), undefined symbols: 0)
+  allocator: libshare only (calloc.o chdir.o libshare.o malloc.o realloc.o sbrk.o ); none of libc.a's mintlib__malloc.o mintlib__calloc.o mintlib__realloc.o mintlib__posix_memalign.o unix__sbrk.o
+LINK OK -> NEO.NLD (89680 bytes, SharedObject (0x3), undefined symbols: 0)
+  allocator: libshare only (calloc.o chdir.o libshare.o malloc.o realloc.o sbrk.o ); none of libc.a's mintlib__malloc.o mintlib__calloc.o mintlib__realloc.o mintlib__posix_memalign.o unix__sbrk.o
+LINK OK -> TGA.NLD (90344 bytes, SharedObject (0x3), undefined symbols: 0)
+  allocator: libshare only (calloc.o chdir.o libshare.o malloc.o realloc.o sbrk.o ); none of libc.a's mintlib__malloc.o mintlib__calloc.o mintlib__realloc.o mintlib__posix_memalign.o unix__sbrk.o
+LINK OK -> GIF.NLD (105144 bytes, SharedObject (0x3), undefined symbols: 0)
+  allocator: libshare only (calloc.o chdir.o libshare.o malloc.o realloc.o sbrk.o ); none of libc.a's mintlib__malloc.o mintlib__calloc.o mintlib__realloc.o mintlib__posix_memalign.o unix__sbrk.o
+LINK OK -> PNG.NLD (408512 bytes, SharedObject (0x3), undefined symbols: 0)
+  allocator: libshare only (calloc.o chdir.o libshare.o malloc.o realloc.o sbrk.o ); none of libc.a's mintlib__malloc.o mintlib__calloc.o mintlib__realloc.o mintlib__posix_memalign.o unix__sbrk.o
+LINK OK -> JPG.NLD (715208 bytes, SharedObject (0x3), undefined symbols: 0)
+  allocator: libshare only (calloc.o chdir.o libshare.o malloc.o realloc.o sbrk.o ); none of libc.a's mintlib__malloc.o mintlib__calloc.o mintlib__realloc.o mintlib__posix_memalign.o unix__sbrk.o
+codecs: 10 built (tiff not built: libtiff + liblzma are not in the SDK)
+converted /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a15bb30db5c35882c/wt/sdk/zview/build/tree/zview/zview.rsc -> /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a15bb30db5c35882c/wt/sdk/zview/build/dist/ZVIEW/ZVIEW.RSC: 15 trees, 246 objects, 41 tedinfo, 2 bitblk, 0 iconblk, 9 ciconblk, 15 cicon, 44 frstr, 0 frimg (21606 bytes, RSHDR vrsn 4) [LP64/32B-OBJECT, NRSC v13]
+samples -> /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a15bb30db5c35882c/wt/sdk/zview/build/samples/IMAGES (15 files)
+warnings: 11 files (list: /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a15bb30db5c35882c/wt/sdk/zview/build/warnings.txt)
+dist -> /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a15bb30db5c35882c/wt/sdk/zview/build/dist/ZVIEW
+    ZVIEW/CODECS/BMP.NLD
+    ZVIEW/CODECS/DEGAS.NLD
+    ZVIEW/CODECS/EUREKA.NLD
+    ZVIEW/CODECS/GIF.NLD
+    ZVIEW/CODECS/GODPAINT.NLD
+    ZVIEW/CODECS/IMG.NLD
+    ZVIEW/CODECS/JPG.NLD
+    ZVIEW/CODECS/NEO.NLD
+    ZVIEW/CODECS/PNG.NLD
+    ZVIEW/CODECS/TGA.NLD
+    ZVIEW/ICONS/FILE.GOD
+    ZVIEW/ICONS/FOLDER.GOD
+    ZVIEW/ICONS/IMAGE.GOD
+    ZVIEW/ICONS/PDF.GOD
+    ZVIEW/ICONS/PRG.GOD
+    ZVIEW/ICONS/SMALL.GOD
+    ZVIEW/ZVIEW.NAP
+    ZVIEW/ZVIEW.RSC

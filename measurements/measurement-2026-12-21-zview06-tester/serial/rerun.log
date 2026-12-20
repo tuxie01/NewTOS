@@ -1,0 +1,9 @@
+qemu-system-aarch64: terminating on signal 15 from pid 9414 (<unknown process>)
+card r3-enlwofis after: 41782ac2b5443e7eadcbf2faa14f8b1aa6778bb2b271efcfc9f0bcd70c12fda6
+end r3-enlwofis: screen stable after 24s, screendump d4c9201b9f251e009dd84b27e4557bda8d7a9ff7d54572999d72e4a3f412a15e
+qemu-system-aarch64: terminating on signal 15 from pid 10321 (<unknown process>)
+card r4-frogh199 after: 99a8b3906b3bf9a05dee82e5ab6d99d65538ebd5cba1104477211e77f298a18a
+end r4-frogh199: screen stable after 24s, screendump 0563889d2b1a94d43ec617ce82c7719460bfa3058554b16ba6d9892b31b08f4b
+qemu-system-aarch64: terminating on signal 15 from pid 11229 (<unknown process>)
+card r5-frog-mpoff after: eeca5077e056e4dc2f0715e968fa4fb1955f275ae477e56a5a4e685b0502c53c
+end r5-frog-mpoff: screen stable after 23s, screendump 5242cf32e9fa631ec0cf1bb09329b80560dfd426f32845e7ece713bda7893cfb

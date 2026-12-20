@@ -1,0 +1,149 @@
+qemu-system-aarch64: terminating on signal 15 from pid 81306 (<unknown process>)
+card r1-frog after: eeca5077e056e4dc2f0715e968fa4fb1955f275ae477e56a5a4e685b0502c53c
+end r1-frog: screen stable after 23s, screendump 5242cf32e9fa631ec0cf1bb09329b80560dfd426f32845e7ece713bda7893cfb
+qemu-system-aarch64: terminating on signal 15 from pid 82619 (<unknown process>)
+card r2-enlwfis after: fd6a763ee3cd1b287e6e306c904f9b84b284811e3bb0d5c4a81b3e273811461b
+end r2-enlwfis: screen stable after 23s, screendump 635d5302a6398d1fa612543c8e10e985977304cccd692d84ea9c99e9dd0990d7
+Traceback (most recent call last):
+  File "/Volumes/Daten/Development/PiRusTOS/target-agents/agent-a15bb30db5c35882c/wt/measurements/measurement-2026-12-20-zview06/method/qmp.py", line 11, in <module>
+    f.readline()
+    ~~~~~~~~~~^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socket.py", line 738, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+OSError: [Errno 57] Socket is not connected
+shasum: /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a15bb30db5c35882c/scratch/run/sample-r3-enlwofis.png: No such file or directory
+Traceback (most recent call last):
+  File "/Volumes/Daten/Development/PiRusTOS/target-agents/agent-a15bb30db5c35882c/wt/measurements/measurement-2026-12-20-zview06/method/qmp.py", line 11, in <module>
+    f.readline()
+    ~~~~~~~~~~^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socket.py", line 738, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+OSError: [Errno 57] Socket is not connected
+shasum: /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a15bb30db5c35882c/scratch/run/sample-r3-enlwofis.png: No such file or directory
+Traceback (most recent call last):
+  File "/Volumes/Daten/Development/PiRusTOS/target-agents/agent-a15bb30db5c35882c/wt/measurements/measurement-2026-12-20-zview06/method/qmp.py", line 11, in <module>
+    f.readline()
+    ~~~~~~~~~~^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socket.py", line 738, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+OSError: [Errno 57] Socket is not connected
+shasum: /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a15bb30db5c35882c/scratch/run/sample-r3-enlwofis.png: No such file or directory
+Traceback (most recent call last):
+  File "/Volumes/Daten/Development/PiRusTOS/target-agents/agent-a15bb30db5c35882c/wt/measurements/measurement-2026-12-20-zview06/method/qmp.py", line 11, in <module>
+    f.readline()
+    ~~~~~~~~~~^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socket.py", line 738, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+OSError: [Errno 57] Socket is not connected
+qemu-system-aarch64: terminating on signal 15 from pid 83739 (<unknown process>)
+card r3-enlwofis after: 41782ac2b5443e7eadcbf2faa14f8b1aa6778bb2b271efcfc9f0bcd70c12fda6
+shasum: /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a15bb30db5c35882c/wt/measurements/measurement-2026-12-21-zview06-tester/screendumps/r3-enlwofis.png: No such file or directory
+end r3-enlwofis: screen stable after 66s, screendump 
+Traceback (most recent call last):
+  File "/Volumes/Daten/Development/PiRusTOS/target-agents/agent-a15bb30db5c35882c/wt/measurements/measurement-2026-12-20-zview06/method/qmp.py", line 11, in <module>
+    f.readline()
+    ~~~~~~~~~~^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socket.py", line 738, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+OSError: [Errno 57] Socket is not connected
+shasum: /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a15bb30db5c35882c/scratch/run/sample-r4-frogh199.png: No such file or directory
+Traceback (most recent call last):
+  File "/Volumes/Daten/Development/PiRusTOS/target-agents/agent-a15bb30db5c35882c/wt/measurements/measurement-2026-12-20-zview06/method/qmp.py", line 11, in <module>
+    f.readline()
+    ~~~~~~~~~~^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socket.py", line 738, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+OSError: [Errno 57] Socket is not connected
+shasum: /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a15bb30db5c35882c/scratch/run/sample-r4-frogh199.png: No such file or directory
+Traceback (most recent call last):
+  File "/Volumes/Daten/Development/PiRusTOS/target-agents/agent-a15bb30db5c35882c/wt/measurements/measurement-2026-12-20-zview06/method/qmp.py", line 11, in <module>
+    f.readline()
+    ~~~~~~~~~~^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socket.py", line 738, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+OSError: [Errno 57] Socket is not connected
+shasum: /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a15bb30db5c35882c/scratch/run/sample-r4-frogh199.png: No such file or directory
+Traceback (most recent call last):
+  File "/Volumes/Daten/Development/PiRusTOS/target-agents/agent-a15bb30db5c35882c/wt/measurements/measurement-2026-12-20-zview06/method/qmp.py", line 11, in <module>
+    f.readline()
+    ~~~~~~~~~~^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socket.py", line 738, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+OSError: [Errno 57] Socket is not connected
+qemu-system-aarch64: terminating on signal 15 from pid 85329 (<unknown process>)
+card r4-frogh199 after: 99a8b3906b3bf9a05dee82e5ab6d99d65538ebd5cba1104477211e77f298a18a
+shasum: /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a15bb30db5c35882c/wt/measurements/measurement-2026-12-21-zview06-tester/screendumps/r4-frogh199.png: No such file or directory
+end r4-frogh199: screen stable after 65s, screendump 
+qemu-system-aarch64: -qmp unix:/Volumes/Daten/Development/PiRusTOS/target-agents/agent-a15bb30db5c35882c/scratch/run/q-r5-frog-mpoff.sock,server=on,wait=off: UNIX socket path '/Volumes/Daten/Development/PiRusTOS/target-agents/agent-a15bb30db5c35882c/scratch/run/q-r5-frog-mpoff.sock' is too long
+Path must be less than 104 bytes
+Traceback (most recent call last):
+  File "/Volumes/Daten/Development/PiRusTOS/target-agents/agent-a15bb30db5c35882c/wt/measurements/measurement-2026-12-20-zview06/method/qmp.py", line 11, in <module>
+    f.readline()
+    ~~~~~~~~~~^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socket.py", line 738, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+OSError: [Errno 57] Socket is not connected
+grep: /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a15bb30db5c35882c/wt/measurements/measurement-2026-12-21-zview06-tester/serial/r5-frog-mpoff.log: No such file or directory
+card r5-frog-mpoff after: eeca5077e056e4dc2f0715e968fa4fb1955f275ae477e56a5a4e685b0502c53c
+shasum: /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a15bb30db5c35882c/wt/measurements/measurement-2026-12-21-zview06-tester/screendumps/r5-frog-mpoff.png: No such file or directory
+end r5-frog-mpoff: qemu exited after 13s, screendump 
+qemu-system-aarch64: terminating on signal 15 from pid 88715 (<unknown process>)
+card c1-ticut after: f1b6aad71ac9ac46d31cb5005ebdac268208ba1c2147dc771db6f2279baf6a12
+end c1-ticut: screen stable after 24s, screendump bdd550f47874f9e774c82f6272c7424a85d3ccc13d2209e28c24467d52408287
+qemu-system-aarch64: terminating on signal 15 from pid 91310 (<unknown process>)
+card s2-ti after: 7db6e719823cfd0cd706cd0dda133a74437f0251bd5e703ee689ec957a0c7cf7
+end s2-ti: screen stable after 24s, screendump ca757bf6603e620640989673547a5eaca65501745089aaba1496f01bdd4aefb1
+qemu-system-aarch64: terminating on signal 15 from pid 93120 (<unknown process>)
+card p-t-gif after: c2a12820c4cf26033459132984ae7817ba883787ad29fd24a1289a6e2e82bf47
+end p-t-gif: screen stable after 23s, screendump 070cbd1d1640c8789af98e68ed27ee40fc9f9a942b6d8492ee5a87429a5ec5c4
+qemu-system-aarch64: terminating on signal 15 from pid 94848 (<unknown process>)
+card p-t-god after: 9fc53b0349c8cb25620b2c980840fe24de3d005e380862516be067a6f534fcbd
+end p-t-god: screen stable after 24s, screendump 3978f8ff232548c9f50b2427941361158f935fc3dd8da3b89e37c5fc6ab3ef7f
+qemu-system-aarch64: terminating on signal 15 from pid 96368 (<unknown process>)
+card p-t-jpg after: e79c897ab5195ac281e4e5eeaa6ce601108c1f1c12e37371a0148fe00a3fc4fd
+end p-t-jpg: screen stable after 23s, screendump fb71f801cf417daab0f44924cfa51af52458d83b4b83bb64978164536028941e
+qemu-system-aarch64: terminating on signal 15 from pid 97291 (<unknown process>)
+card p-t-neo after: 82109949e4a9b8dc9e63990d444725df3f6923685e840ec2548af7517b2f102a
+end p-t-neo: screen stable after 24s, screendump 0e7963d66e4975be2c61ffe79f96c61f86d5eb45ecb55c67bde6b5311f644c37
+qemu-system-aarch64: terminating on signal 15 from pid 98206 (<unknown process>)
+card p-t-pc1 after: cbc0bb96ad56c58db65412759392c31e34f7bb097ea9a0b54770fc8140620119
+end p-t-pc1: screen stable after 24s, screendump 6bc6dac00ad5820a3644dc4657947d7aea0bea0bb0c37fa7af70028eee80b0b6
+qemu-system-aarch64: terminating on signal 15 from pid 99293 (<unknown process>)
+card p-t-pi1 after: 148d80dd7fbe486010d18c60f6f60e68e8731c57bcb2e9a5bcc39d7706aea509
+end p-t-pi1: screen stable after 24s, screendump ec5dcfed2f9ccb434df3eaf9ea8bdf99508aa29eab95eff295baa0506b80f8ac
+qemu-system-aarch64: terminating on signal 15 from pid 305 (<unknown process>)
+card p-t-raw after: 84cea59faffa67c239547a104ba10b252f357476c09a64f7b960d12b0dafbd44
+end p-t-raw: screen stable after 23s, screendump 321102ade4bc560e2c4757188cfeffd547731314f3e23d702dcc8424acc6cb4e
+qemu-system-aarch64: terminating on signal 15 from pid 1458 (<unknown process>)
+card p-t1-img after: aba9ff58ee96f71d7e5d6fccf630e0b4c4d356226f66636ee637325f4e48c6b4
+end p-t1-img: screen stable after 22s, screendump f689a5cc3c6fc9b52d4a90af15559e84a297113f46ae6065027afd06746021c6
+qemu-system-aarch64: terminating on signal 15 from pid 2433 (<unknown process>)
+card p-t24-bmp after: 30899a90f2401a08f857c37a99481e22c2629411f37afe3ad1394a848be7d549
+end p-t24-bmp: screen stable after 23s, screendump 552ade8a31f24e66f7b7227418ba9e3048d299bb0f09ab2134f55389b8275819
+qemu-system-aarch64: terminating on signal 15 from pid 3352 (<unknown process>)
+card p-t24-tga after: 3a54480e1e8c160c653cae0913b424e6e7f13356bf42c2723aa6c39e88568f3b
+end p-t24-tga: screen stable after 23s, screendump 552ade8a31f24e66f7b7227418ba9e3048d299bb0f09ab2134f55389b8275819
+qemu-system-aarch64: terminating on signal 15 from pid 4347 (<unknown process>)
+card p-t4-img after: e52e1c92d04fb5fbe57a4593a867840fde3687ba6be4769005849abb4cb63d64
+end p-t4-img: screen stable after 24s, screendump 39f63265b1409fc76d66e1893e6c82d6ec5a5bc617b59cef07506fa48d7d9c5e
+qemu-system-aarch64: terminating on signal 15 from pid 5261 (<unknown process>)
+card p-t8-bmp after: 26b0d5551219c754676d12606c64c3b22c0cbc3f61359e3e8cd075ad6102a58a
+end p-t8-bmp: screen stable after 24s, screendump 321102ade4bc560e2c4757188cfeffd547731314f3e23d702dcc8424acc6cb4e
+qemu-system-aarch64: terminating on signal 15 from pid 6177 (<unknown process>)
+card p-tpal-png after: 4d542e44d48b172a32ac4c25dccedf0b4d51c1e2a29ca3fee88d69cb1364cde5
+end p-tpal-png: screen stable after 24s, screendump 321102ade4bc560e2c4757188cfeffd547731314f3e23d702dcc8424acc6cb4e
+qemu-system-aarch64: terminating on signal 15 from pid 7554 (<unknown process>)
+card p-trgb-png after: 069401eed671a73fee7d56e78818f6a40df7a99fa3c496ba7f61ce466dda3ad9
+end p-trgb-png: screen stable after 24s, screendump 321102ade4bc560e2c4757188cfeffd547731314f3e23d702dcc8424acc6cb4e
+qemu-system-aarch64: terminating on signal 15 from pid 8476 (<unknown process>)
+card p-trle-tga after: 4a91db8d25f3c953cf0609318a77393e16213b9635a5e2dc29b2a0ec2496247a
+end p-trle-tga: screen stable after 23s, screendump 552ade8a31f24e66f7b7227418ba9e3048d299bb0f09ab2134f55389b8275819

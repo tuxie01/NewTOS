@@ -1,0 +1,8 @@
+warning: `tos-api` (lib) generated 64 warnings
+warning: `kernel` (lib) generated 93 warnings
+    Finished `dev` profile [optimized + debuginfo] target(s) in 5.31s
+virt-exit 0
+    Finished `dev` profile [optimized + debuginfo] target(s) in 2.06s
+xtask: objcopy → /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a15bb30db5c35882c/wt/target/aarch64-unknown-none-softfloat/debug/kernel8.img
+xtask: kernel8.img for the card: /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a15bb30db5c35882c/wt/target/aarch64-unknown-none-softfloat/debug/kernel8.img
+rpi4-exit 0

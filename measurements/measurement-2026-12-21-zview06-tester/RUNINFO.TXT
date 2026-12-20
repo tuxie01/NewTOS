@@ -1,0 +1,85 @@
+measurement-2026-12-21-zview06-tester -- TASK/ZVIEW06, tester run on commit
+62847a7b6 (branch zview06): zView GIF codec patch (single free, short GIFs shown
+with background, other decode errors give zView's alert) and re-enabled
+IMG_NO_VALID alert.
+
+VERDICT: PASS (QEMU raspi4b; real-Pi4-only items listed below stay open).
+
+MACHINE  Ingo's Mac mini; macOS 27.3; Claude Code 2.1.353;
+         host_clang (all 22 card manifests, verbatim): Apple clang version 21.0.0 (clang-2100.5.3.3)
+TREE     detached worktree /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a15bb30db5c35882c/wt
+         at 62847a7b6 (2.2G whole agent dir, du -sh; scratch 2.0M). No hdiutil/diskutil, nothing posted.
+
+COMMANDS (board / outcome)
+ 1 cargo xtask worktree-setup                              ok
+ 2 sdk/zview/build-zview.sh                                exit 0 (checks/build-zview.log)
+ 3 sdk/zview/tests/gif-host.sh (patch)                     exit 0, 13 ok, "0 failed" (checks/gif-host-patch.txt)
+ 4 ZVIEW_GIF_SRC=<z-tools gifldg.c> sdk/zview/tests/gif-host.sh (pristine)
+                                                           exit 134, ASan double-free in reader_init gifldg.c:342
+                                                           (checks/gif-host-pristine.txt) -- fails as required
+ 5 cargo xtask build --board qemu-virt                     OK  (checks/builds.log; kernel untouched by the change,
+ 6 cargo xtask build --board rpi4                          OK   existing warnings only, no clippy run on it)
+ 7 method/prepare.sh (cargo xtask build --board rpi4 --release, launcher, control + synthetic GIFs)  exit 0
+ 8 method/runs.sh = 22 QEMU raspi4b runs (copy of the developer's scripts, unchanged; one QEMU at a time)
+ 9 re-run of r3, r4, r5 (see below)
+ Upstream unchanged: tar xJf sdk/zview/z-tools-04805b7.tar.xz vs the extracted tree: diff -rq empty;
+ sha256 of the tarball in zview-sources.sha256: OK; git diff 1b90a1ffb..62847a7b6 touches neither tarball,
+ pin file nor build-zview.sh.
+
+QEMU RUNS (serial/<run>.log, screendumps/<run>.png; run.sh end marker = 3 identical screendumps in a row)
+ r1 FROG.GIF        picture window "312x200x8 | 256 colors | GIF" (viewed), no crash
+ r2 ENLWFIS.GIF     picture window 164x123x8, no crash
+ r3 ENLWOFIS.GIF    picture window "164x120x7 | 128 colors" (viewed), no crash
+ r4 FROGH199.GIF    control, window "312x199x8" (viewed)
+ r5 FROG.GIF, bootargs "serial=on memprot=off"   same screendump as r1
+ c1 TICUT.GIF       alert "zView doesn't support this image format." (viewed), no window, no crash
+ s2 TI.GIF          interlaced intact: picture window
+ p-* all 15 shipped C:\ZVIEW\SAMPLES: T.GIF (viewed: 64x48x7 colour bars/checker), T.GOD T.JPG T.NEO T.PC1
+    T.PI1 T.RAW T1.IMG T24.BMP T24.TGA T4.IMG T8.BMP TPAL.PNG TRGB.PNG TRLE.TGA: all end "screen stable" with a picture window.
+ grep -ciE "bus error|[crash]|panic|exception" over serial/*.log: 0 in every log.
+ All 22 screendump sha256 are byte-identical to the developer's run
+ (measurements/measurement-2026-12-21-zview06/RUNINFO.TXT), incl. r4 = the cause run's r4 screendump.
+ r1-r5 screendumps show third-party pictures: not committed, kept in agent scratch (scratch/private/):
+   r1/r5 5242cf32e9fa631ec0cf1bb09329b80560dfd426f32845e7ece713bda7893cfb
+   r2 635d5302a6398d1fa612543c8e10e985977304cccd692d84ea9c99e9dd0990d7
+   r3 d4c9201b9f251e009dd84b27e4557bda8d7a9ff7d54572999d72e4a3f412a15e
+   r4 0563889d2b1a94d43ec617ce82c7719460bfa3058554b16ba6d9892b31b08f4b
+ Card sha256 after each run: serial/runs.log, serial/rerun.log (cards deleted afterwards).
+ Not done: a "same as on main" screen comparison for the 14 non-GIF samples (no main-tree build run); the
+ developer's RUNINFO states only GIF.NLD and ZVIEW.NAP differ from main, and every sample displays a window.
+
+SCRIPT PROBLEM (harness, not the patch)
+ In runs.sh r3, r4 and r5 failed to take screendumps: QMP socket path
+ <agent dir>/scratch/run/q-<tag>.sock exceeds the 104-byte macOS limit for long tags ("Path must be less than
+ 104 bytes"; r3/r4 gave "Socket is not connected", r5 QEMU did not start). The three runs were repeated
+ with AGENT_DIR=<agent dir>/s (symlink to scratch) so the path fits; results are the ones listed above
+ (serial/rerun.log). serial/runs.log keeps the failed first attempts (their serial logs/screendumps were overwritten
+ by the re-runs). Suggest the developer's run.sh put the socket in a short path.
+
+INPUTS (gitignored; sha256)
+ Reporter GIFs, downloaded read-only from github.com/user-attachments/assets/<id> (ids per
+ measurements/measurement-2026-12-20-zview06/RUNINFO.TXT), match the cause run:
+   FROG.GIF ac6cc305eaec14b7d76740d079a74a71d5770d041a076be3464b04ad09143d2b
+   ENLWFIS.GIF d80a8d4fb5d9f22dc65c2ba42ce261d797f90ce255dd46ee64dcbc9adc9af0d0
+   ENLWOFIS.GIF 77e25f9b4f904421a090e4f9b5af6ae50efa51aad96d274cee3c8b3cc482643b
+   FROGH199.GIF 02d6615051a79ef7af852ac75f0421396b8b78140ee9d75b99f96b2fd04468d1
+   TI.GIF aaee529746482650b4a356db0a2ac264c234148c729a8dd248847df34d44699d
+   TICUT.GIF 3b850e203fafff81ceefc5ad97d55ac4ab46852d1d1db3750b487b6090ee9d31
+ scratch/out/kernel8-rpi4.img b7902c1073d91679b1aa65fa6caa8a8b29ada8258b4fb28b4ea294d2be27d47a
+ scratch/out/ZVLAUNCH.NAP 2f4e90e9e5a16cce5a1e85b5e00aa28456c1e591628766a348634ab8d100bc7e (= developer's)
+ zView build in wt/sdk/zview/build/dist/ZVIEW (own path):
+   ZVIEW.NAP 082f5c9cee93a46cf68ccca777c3d547a174d68b5d1acd557f39c7ad63659485
+   CODECS/GIF.NLD c5b1c6090b84653a07574fcf914a6c3e15f04ec917fda02826be53baffa7316f
+   ZVIEW.RSC 7252fc16... (= developer's)
+ Other codecs differ from the developer's hashes too (BMP f82615b7... DEGAS 27c66733... EUREKA 6fcba218...
+ GODPAINT 6e6f39b0... IMG e979ba28... JPG 824df291... NEO 9db008c5... PNG b463538a... TGA f46572d1...):
+ the build is not byte-reproducible across checkout paths (the developer's two builds in one path were identical).
+ Screens and host test results are nevertheless identical.
+ Card manifests: method/card-*.manifest (22), each with "optional_missing none" verbatim.
+
+NOT DRIVEN / REAL-Pi4-ONLY
+ Real Pi 4 hardware (cache coherence, TTBR0 wedge QUIRK-001, HDMI, USB-HID input) not run; the Bus Error was
+ a memory-protection effect reproduced on QEMU in the cause run, silicon not confirmed. Interactive use of
+ zView (opening via File menu, qemu-virt input) not driven. Reporter's own SD card not tested.
+OUT-OF-SCOPE OBSERVATIONS
+ None beyond the socket-path script issue above.

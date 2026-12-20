@@ -1,0 +1,16 @@
+gifldg.c under test: /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a15bb30db5c35882c/wt/sdk/zview/overlay/zview/plugins/gif/gifldg.c
+giflib: /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a15bb30db5c35882c/wt/sdk/giflib/giflib-6.1.3
+ok   intact                 reader_init() TRUE, 40x30, 1200 pixels from the data, 0 background, 0 wrong
+ok   intact-interlaced      reader_init() TRUE, 40x30, 1200 pixels from the data, 0 background, 0 wrong
+ok   intact-mono            reader_init() TRUE, 40x30, 1200 pixels from the data, 0 background, 0 wrong
+ok   short-1px              reader_init() TRUE, 40x30, 1199 pixels from the data, 1 background, 0 wrong
+ok   short-rows             reader_init() TRUE, 40x30, 1017 pixels from the data, 183 background, 0 wrong
+ok   short-row0             reader_init() TRUE, 40x30, 3 pixels from the data, 1197 background, 0 wrong
+ok   short-interlaced-p4    reader_init() TRUE, 40x30, 1076 pixels from the data, 124 background, 0 wrong
+ok   short-interlaced-p2    reader_init() TRUE, 40x30, 209 pixels from the data, 991 background, 0 wrong
+ok   short-mono             reader_init() TRUE, 40x30, 1190 pixels from the data, 10 background, 0 wrong
+ok   short-mono-interlaced  reader_init() TRUE, 40x30, 601 pixels from the data, 599 background, 0 wrong
+ok   truncated              reader_init() FALSE (zView: "doesn't support this image format")
+ok   truncated-interlaced   reader_init() FALSE (zView: "doesn't support this image format")
+ok   truncated-header       reader_init() FALSE (zView: "doesn't support this image format")
+gif-host: 0 failed
