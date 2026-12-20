@@ -1,6 +1,6 @@
 # ZVIEW06 — zView: Bus Error while loading certain images (GitHub #18)
 
-Status: IMPLEMENTED (2026-12-21) | Priority: P2 | Commit: self | Missing: tester run (reporter GIFs r1-r5, control c1, samples, host test gif-host.sh)
+Status: DONE (2026-12-21) | Priority: P2 | Commit: 86b4cd858 | Receipt: ZVIEW06-STATUS-DONE.MD
 
 Title: zView: Bus Error while loading certain images (GitHub #18)
 
