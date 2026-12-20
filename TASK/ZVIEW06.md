@@ -83,3 +83,12 @@ unmaps the freed block, so the second free faults. Not the port, not NewTOS. The
 file for `gifldg.c` under `sdk/zview/overlay/` (clear the freed buffer, leave the frame loop, interlaced branch
 included) plus re-enabling zView's `IMG_NO_VALID` alert in the existing `sdk/zview/overlay/zview/winimg.c` patch.
 Expected: the reporter's files give zView's own "doesn't support this image format" alert, as on the reporter's Milan.
+
+## Fix changed to option B (owner, 2026-12-21)
+
+The owner: for the user it is better if zView still shows the picture. Option **B** on top of A+: a GIF whose data ends
+too soon (`D_GIF_ERR_EOF_TOO_SOON` on the last rows) is shown with the missing pixels as background, as Papillon, Smurf
+and Vision do; every other decode error frees once and ends in zView's own "doesn't support this image format" alert.
+This is a behaviour change versus upstream zView, named in the patch file and `docs/sdk/13-zview.md`.
+Acceptance: the reporter's three GIFs display without a Bus Error; a control GIF that fails otherwise shows the alert;
+pictures zView showed before still show.
