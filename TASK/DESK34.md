@@ -1,6 +1,6 @@
 # DESK34 — A subdirectory opens a new window instead of navigating in the same one
 
-Status: IMPLEMENTED (2026-12-21) | Priority: P1 | Commit: c0906fe4f | Missing: none
+Status: DONE (2026-12-21) | Priority: P1 | Commit: 846ba999b | Receipt: DESK34-STATUS-DONE-2.MD
 
 Migrated (owner batch 16, 2026-11-11, to PARKED), evidence: was IMPLEMENTED with a placeholder commit, NOT VERIFIED: no cited file of the ticket/receipt is touched by c0906fe4f (fix(desk): a folder navigates its window, a GEM ap), named by body
 
