@@ -1,0 +1,65 @@
+TOOL78 - developer run, 2026-12-21: VDIBENCH 3.2 (native NewTOS port) once in QEMU raspi4b at 16 and at 32 planes
+Agent: developer a6bae13e6f8d0ba85 (this is the developer's run the ticket asks for, not the tester's acceptance)
+
+What: VDIBAUTO.NAP (the unattended build of the port, patch 0006) started by NEWDESK.INF #Z on a fresh card per depth;
+it runs all 48 tests (3 passes of 2 s each), saves C:\VDIBENCH.VBR under the preset name, loads that file back as its
+baseline, checks every test reads back equal (median, spread, calls), runs "Vergleich mit Baseline", writes
+C:\VDIBAUTO.LOG and exits with the verdict code (0 = OK). Why: TASK/TOOL78 Work 3 and acceptance 2.
+
+Machine: Ingo's Mac mini, macOS 27.3; host clang Apple clang version 21.0.0 (clang-2100.5.3.3); QEMU 11.0.2.
+Tree: branch tool78 of worktree /Volumes/Daten/Development/PiRusTOS/.claude/worktrees/agent-a6bae13e6f8d0ba85
+      (based on main 12d189032; the harness created the worktree there, not under target-agents/), size 2.1G (du -sh,
+      incl. target/ and the SDK library builds). Scratch: /Volumes/Daten/Development/PiRusTOS/target-agents/
+      agent-a6bae13e6f8d0ba85, 1.7M (du -sh; the cards are deleted after each run).
+
+== How ==
+1. sdk/libc/build-libc.sh, sdk/gemlib/build-gemlib.sh, sdk/libm/build-libm.sh, sdk/compiler-rt/build-compiler-rt.sh
+   (fresh worktree), then sdk/apps/build-vdibench.sh: 6 patches applied exactly, both programs warning-free
+   (-O2 -Wall -Wextra). Run twice: identical sha256 both times (byte-reproducible from the same checkout).
+2. cargo xtask build --board rpi4 --release -> target/aarch64-unknown-none-softfloat/release/kernel8.img.
+3. method/run.sh 16 1800, then method/run.sh 32 1800. Each: tools/mkcard.sh <card> method/NEWDESK.INF
+   VDIBAUTO.NAP=sdk/apps/vdibench/build/VDIBAUTO.NAP (defaults: 64 MiB, label NTCARD); QEMU raspi4b,
+   -append "serial=on vdiplanes=<n>", serial to serial/vdiplanes<n>.log; end marker = the shell line
+   "sh_ldapp: 'C:\VDIBAUTO.NAP' exited with rc=<n>" (polled every 5 s, no fixed sleep); one QMP screendump 120 s
+   after the program start; afterwards VDIBENCH.VBR and VDIBAUTO.LOG copied out with mcopy (C: at LBA 63).
+   No icount: QEMU wall-clock time, so the numbers carry host load (see vq_extnd at 32 planes).
+
+== Results ==
+                          vdiplanes=16                      vdiplanes=32
+boot line                 [vdi] VDI depth: 16 planes        [vdi] VDI depth: 32 planes
+exit line                 exited with rc=0 (~305 s)         exited with rc=0 (~305 s)
+crash/panic/exception     none                              none
+tests run                 48 of 48                          48 of 48
+.VBR                      results/vdiplanes16-VDIBENCH.VBR  results/vdiplanes32-VDIBENCH.VBR
+selftest line             97C26986 pixel=B0628427 calls=462 OK   09E1BA46 pixel=92E3B977 calls=462 OK
+read back (own baseline)  48 tests equal                    48 tests equal
+log                       results/vdiplanes16-VDIBAUTO.LOG  results/vdiplanes32-VDIBAUTO.LOG
+screendump (test 21/48)   screendumps/vdiplanes16-midrun.png   screendumps/vdiplanes32-midrun.png
+Both logs end "result: OK 0"; the only alert is "[1][Gespeichert:|C:\VDIBENCH.VBR][ OK ]".
+Header lines specific to NewTOS (as docs/sdk/18-vdibench.md section 4 says): timebase "_hz_200 (1/200 s) (check 5, 0)",
+cpu "none 0", fpu "none $00000000 (?)", mch "_MCH $FFFFFFFF", tt4x/nvdi "no", tos $0404, aes $0340, screen 640x480 Getrez 2.
+Noise: vq_extnd at 32 planes has spread 58.8 % (min 9.70 us, max 17.87 us; 16 planes 9.01 us, 0.7 %): the first test of
+the run under wall-clock QEMU. QEMU timings measure the emulator, not the Pi: the per-call values of 16 and 32 planes
+differ by a few percent at most; the real comparison is the owner's Pi run (TASK/PITEST02.md).
+
+== Not driven ==
+VDIBENCH.NAP (the interactive build) was not started: QEMU raspi4b has no input, qemu-virt no drive. It is the same
+patched source without patch 0006's #ifdef VB_AUTORUN code. The 68k arm of the patched source was not compiled
+(/opt/cross-mint has no mintlib headers on this host: math.h missing).
+
+== Manifests (optional_missing, verbatim) ==
+method/card-vdiplanes16.manifest: optional_missing none; host_clang Apple clang version 21.0.0 (clang-2100.5.3.3)
+method/card-vdiplanes32.manifest: optional_missing none; host_clang Apple clang version 21.0.0 (clang-2100.5.3.3)
+
+== Gitignored outputs cited (sha256) ==
+target/aarch64-unknown-none-softfloat/release/kernel8.img  6a33a41f244dabcc6b135a529d2a16357cad08fc42acb4bfc52922ea56d4b1a8
+sdk/apps/vdibench/build/VDIBAUTO.NAP (212192 B)            322a3939e57ec715e35d4de021166c06c31f64640ee5b37dff538a6db82e0808
+sdk/apps/vdibench/build/VDIBENCH.NAP                       96695b58cb9915ccc26fd72ac20ab76d0d2902a31f663cf20630afad8dc795d8
+card before each run (manifest image_sha256)               503475ca1f98c221be4c526e89defbf1e2517b8ac04e07362046624cd90c98d0
+card vdiplanes16 after the run                             a13e5339d5d03ad26fba7db9ab10cf9e3c6dd1a45e64ff9cdc9a9a3452b1a3d2
+card vdiplanes32 after the run                             2664d94bdfff79019c6ec202736791b3ee555c3d7c6b4fc246e30a7d324fb3c8
+Committed here: results/vdiplanes16-VDIBENCH.VBR 73224c11ecb381cafcfbe719f687370271030049d3dd8eecc2ce2c6f26a72c3c,
+results/vdiplanes32-VDIBENCH.VBR 66f674208bd90477e56c8c168e6a1037c47d530ec231b1955c2975384b020b07,
+results/vdiplanes16-VDIBAUTO.LOG df32c983fb7df17eb5e7b937a31acace38ed4c50bd90703ae23e407dfa187ecf,
+results/vdiplanes32-VDIBAUTO.LOG 2db106aa120ff585aaa241356d4388535a4f2ea01d898de1bdd6475a338394cd.
+method/qmp.py is a copy of measurements/measurement-2026-12-20-zview06/method/qmp.py.

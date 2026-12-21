@@ -1,0 +1,57 @@
+NewTOS patch 0005 for outname.c (VDIBENCH 3.2, TASK/TOOL78): AES calls through gemlib.
+
+Why: outname.c has its own 68k AES binding (trap #2, d0 = 200) for
+appl_init/shel_read/appl_exit, which does not assemble for AArch64. On
+NewTOS the same three calls go through gemlib (mt_appl_init/mt_shel_read/
+mt_appl_exit) with a global array of their own, with the original's rule
+for "no AES". VDIBENCH itself never takes this path (it hands its own
+shel_read command to on_progdir); the 68k binding stays under #else.
+
+--- a/outname.c
++++ b/outname.c
+@@ -35,12 +35,37 @@
+ #include <stdio.h>
+ #include <string.h>
+ #include "outname.h"
++#ifdef __NEWTOS__
++#include <gem.h>
++#endif
+ 
+ #define SHBUF 256		/* shel_read copies CMDLEN = 128 bytes */
+ #define FA_ALL 0x37		/* read-only, hidden, system, folder, archive */
+ #define E_FILNF (-33)
+ #define E_NMFIL (-49)
+ 
++#ifdef __NEWTOS__
++/*
++ * NewTOS (patch 0005): the 68k trap #2 binding below does not exist on
++ * AArch64; the same three calls go through gemlib with a global array of
++ * their own, so the AES state of a caller with its own appl_init is not
++ * touched. Same rule: no AES if global[0] stays 0 or appl_init fails.
++ */
++static int a_shel_read(char *cmd, char *tail)
++{
++	short g[15];
++	short id;
++	int ok;
++
++	memset(g, 0, sizeof(g));
++	id = mt_appl_init(g);
++	if (g[0] == 0 || id < 0)
++		return 0;
++	ok = mt_shel_read(cmd, tail, g) != 0;
++	mt_appl_exit(g);
++	return ok;
++}
++#else
+ /* ---- AES binding (trap #2, d0 = 200) ---- */
+ 
+ static short a_contrl[5], a_global[15], a_intin[16], a_intout[16];
+@@ -78,6 +103,7 @@
+ 	a_call(19, 0, 1, 0);			/* appl_exit */
+ 	return ok;
+ }
++#endif
+ 
+ /* ---- folder of the program ---- */
+ 

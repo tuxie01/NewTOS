@@ -1,0 +1,181 @@
+NewTOS patch 0006 for VDIBENCH 3.2 (TASK/TOOL78): unattended run, VDIBAUTO.NAP only.
+
+Why: QEMU raspi4b has no keyboard or mouse, so the menu, the file selector
+and the alerts cannot be answered there. Everything this patch adds is under
+#ifdef VB_AUTORUN, which only the second build of build-vdibench.sh sets
+(VDIBAUTO.NAP); VDIBENCH.NAP is the interactive program without it. The run:
+Test starten, Ergebnisse speichern (preset name, file selector skipped),
+Baseline laden of the same file, an exact read-back check of every test
+(median, spread, calls), Vergleich mit Baseline, end. Alerts and both text
+windows go to VDIBAUTO.LOG beside the program; the exit code is the verdict
+(0 OK, 2 no results, 3 no file name, 4 read back incomplete, 5 values differ).
+
+--- a/vdibench.c
++++ b/vdibench.c
+@@ -88,6 +88,41 @@
+ #include <string.h>
+ #include "outname.h"
+ 
++#ifdef VB_AUTORUN
++/*
++ * NewTOS test rig (patch 0006, TASK/TOOL78). The build with -DVB_AUTORUN
++ * (VDIBAUTO.NAP) needs no input: "Test starten", "Ergebnisse speichern"
++ * under the preset name, "Baseline laden" of that same file, a check that
++ * every test reads back with the values in memory, "Vergleich mit
++ * Baseline", end. The file selector is not shown (fsel answers with the
++ * preset), alerts are not shown but logged, and the log is written to the
++ * first free VDIBAUTO.LOG (VDIBAU01.LOG ..) in the folder of the program.
++ * The exit code is the verdict: 0 = all of it done and read back equal.
++ * The build without the switch (VDIBENCH.NAP) does not contain any of it.
++ */
++static int vb_auto;
++static char vb_log[32768];
++static size_t vb_len;
++
++static void vb_printf(const char *fmt, ...)
++{
++	va_list ap;
++
++	va_start(ap, fmt);
++	vsnprintf(vb_log + vb_len, sizeof(vb_log) - vb_len, fmt, ap);
++	va_end(ap);
++	vb_len += strlen(vb_log + vb_len);
++}
++
++static int vb_alert(int def, const char *s)
++{
++	vb_printf("alert: %s\r\n", s);
++	return def;
++}
++#undef form_alert
++#define form_alert(d, s) vb_alert(d, s)
++#endif
++
+ #ifndef BUILD_INFO
+ #define BUILD_INFO "unknown"
+ #endif
+@@ -2368,7 +2403,11 @@
+ 	cmd[0] = 0;
+ 	shel_read(cmd, tail);
+ 	cmd[sizeof(cmd) - 1] = 0;
++#ifdef VB_AUTORUN
++	on_progdir(fs_pdir, "VDIBAUTO", cmd);
++#else
+ 	on_progdir(fs_pdir, "VDIBENCH", cmd);
++#endif
+ 	snprintf(fs_path, sizeof(fs_path), "%s*.VBR", fs_pdir);
+ }
+ 
+@@ -2451,6 +2490,11 @@
+ 	short button = 0, ok;
+ 	char *p;
+ 
++#ifdef VB_AUTORUN
++	if (vb_auto)
++		ok = button = 1;                /* the preset, as if OK */
++	else
++#endif
+ 	if (aes_global[0] >= 0x0140)
+ 		ok = fsel_exinput(fs_path, fs_file, &button, title);
+ 	else
+@@ -2678,8 +2722,79 @@
+ 	}
+ 	text_results();
+ 	text_open(&tw_res);
++}
++
++#ifdef VB_AUTORUN
++static int vb_rc;
++
++static void vb_lines(const struct twin *tw)
++{
++	int i;
++
++	vb_printf("---%s\r\n", tw->title);
++	for (i = 0; i < tw->n; i++)
++		vb_printf("%s\r\n", tw->ln[i].s);
+ }
+ 
++/* the unattended run (see the top of the file); returns the exit code */
++static int vb_batch(void)
++{
++	char name[220];
++	int i, j, bad = 0;
++
++	vb_auto = 1;
++	vb_printf("VDIBAUTO %s, %s: unattended run (NewTOS patch 0006)\r\n", VERSION, BUILD_INFO);
++	run();
++	if (!have_cur) {
++		vb_printf("result: FAIL 2 (no results)\r\n");
++		return 2;
++	}
++	vb_lines(&tw_res);
++	do_save();
++	if (!fsel("", name, sizeof(name))) {
++		vb_printf("result: FAIL 3 (no file name)\r\n");
++		return 3;
++	}
++	vb_printf("file: %s\r\n", name);
++	do_load();
++	vb_printf("baseline: %s\r\n", base_file);
++	if (nbase != ncur || base_ver != 2) {
++		vb_printf("result: FAIL 4 (read back %d of %d tests, format %d)\r\n", nbase, ncur, base_ver);
++		return 4;
++	}
++	for (i = 0; i < ncur; i++) {
++		j = find_base(cur[i].name);
++		if (j < 0 || base[j].med100 != cur[i].med100 || base[j].spr10 != cur[i].spr10 ||
++		    base[j].calls10 != cur[i].calls10) {
++			vb_printf("read back differs: %s\r\n", cur[i].name);
++			bad++;
++		}
++	}
++	if (bad) {
++		vb_printf("result: FAIL 5 (%d tests differ)\r\n", bad);
++		return 5;
++	}
++	vb_printf("read back: %d tests equal (median, spread, calls)\r\n", ncur);
++	do_compare();
++	vb_lines(&tw_res);
++	vb_printf("result: OK 0\r\n");
++	return 0;
++}
++
++static void vb_writelog(void)
++{
++	char path[ON_PATHLEN];
++	long fh;
++
++	fh = on_create(path, fs_pdir, "VDIBAUTO.LOG");
++	if (fh < 0)
++		return;
++	vb_printf("log: %s\r\n", path);
++	Fwrite((short)fh, (long)vb_len, vb_log);
++	Fclose((short)fh);
++}
++#endif
++
+ /* ---- main ---- */
+ 
+ static int quit;
+@@ -2771,6 +2886,11 @@
+ 	dlg_build();
+ 	menu_bar(menu, 1);
+ 	graf_mouse(ARROW, NULL);
++#ifdef VB_AUTORUN
++	vb_rc = vb_batch();
++	vb_writelog();
++	quit = 1;
++#endif
+ 
+ 	while (!quit) {
+ 		ev = evnt_multi(MU_MESAG | MU_KEYBD, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+@@ -2792,5 +2912,8 @@
+ 	menu_bar(menu, 0);
+ 	v_clsvwk(hU);
+ 	appl_exit();
++#ifdef VB_AUTORUN
++	return vb_rc;
++#endif
+ 	return 0;
+ }

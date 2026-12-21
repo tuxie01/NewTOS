@@ -1,0 +1,131 @@
+NewTOS patch 0002 for VDIBENCH 3.2 (TASK/TOOL78): 32-bit values on LP64.
+
+Why: on AArch64 LP64 unsigned long has 64 bits. (1) FNV-1a and xorshift32
+relied on 32-bit wrap-around: without it the self-test hashes and the
+coordinate sequence of every drawing test would differ from the 68k build,
+and the results would no longer compare per test with the TT runs.
+(2) The page-0 reads (_hz_200, _sysbase, phystop, ramtop, ramvalid, the
+cookie jar) read 8 bytes and fused two system variables; a cookie slot is two
+32-bit LONGs (docs/sdk/05-abi-pitfalls.md B1, B2). All of them are uint32_t
+now, which is what they are on the 68k too.
+
+--- a/vdibench.c
++++ b/vdibench.c
+@@ -82,6 +82,7 @@
+ #include <osbind.h>
+ #include <math.h>
+ #include <stdarg.h>
++#include <stdint.h>
+ #include <stdio.h>
+ #include <stdlib.h>
+ #include <string.h>
+@@ -114,10 +115,16 @@
+ 
+ /* ---- system values (supervisor) ---- */
+ 
++/*
++ * NewTOS (patch 0002): a system variable is a 32-bit LONG and a cookie
++ * slot two of them; on AArch64 LP64 `long` is 8 bytes, so every page-0
++ * read below is a 32-bit read (uint32_t, as on the 68k) and widened
++ * without sign. docs/sdk/05-abi-pitfalls.md B1, B2.
++ */
+ static unsigned long hz200_v;
+ static long do_hz200(void)
+ {
+-	hz200_v = *(volatile unsigned long *)0x4ba;
++	hz200_v = *(volatile uint32_t *)0x4ba;
+ 	return 0;
+ }
+ static unsigned long hz200(void)
+@@ -132,27 +139,27 @@
+ static unsigned long os_date, st_ram, tt_ram;
+ static long do_sys(void)
+ {
+-	const unsigned long *c;
++	const uint32_t *c;
+ 	unsigned long sysbase, rt;
+ 	int i;
+ 
+-	sysbase = *(volatile unsigned long *)0x4f2;
+-	os_ver = *(volatile unsigned short *)(sysbase + 2);
++	sysbase = *(volatile uint32_t *)0x4f2;
++	os_ver = *(volatile unsigned short *)(uintptr_t)(sysbase + 2);
+ 	/* date (BCD $MMDDYYYY) from the header at os_beg */
+-	os_date = *(volatile unsigned long *)(*(volatile unsigned long *)(sysbase + 8) + 0x18);
+-	st_ram = *(volatile unsigned long *)0x42e;              /* phystop */
+-	rt = *(volatile unsigned long *)0x5a4;                  /* ramtop */
+-	if (*(volatile unsigned long *)0x5a8 == 0x1357bd13UL && rt > 0x01000000UL)
++	os_date = *(volatile uint32_t *)(uintptr_t)(*(volatile uint32_t *)(uintptr_t)(sysbase + 8) + 0x18);
++	st_ram = *(volatile uint32_t *)0x42e;                   /* phystop */
++	rt = *(volatile uint32_t *)0x5a4;                       /* ramtop */
++	if (*(volatile uint32_t *)0x5a8 == 0x1357bd13UL && rt > 0x01000000UL)
+ 		tt_ram = rt - 0x01000000UL;
+-	c = *(const unsigned long * volatile *)0x5a0;
++	c = (const uint32_t *)(uintptr_t)*(volatile uint32_t *)0x5a0;
+ 	for (i = 0; c != 0 && i < 128 && c[0] != 0; i++, c += 2) {
+ 		if (c[0] == C_TT4X && c[1] != 0) {
+ 			has_tt4x = 1;
+-			tt4x_feat = ((const unsigned long *)c[1])[2];
++			tt4x_feat = ((const uint32_t *)(uintptr_t)c[1])[2];
+ 		} else if (c[0] == C_NVDI) {
+ 			has_nvdi = 1;
+ 			if (c[1] != 0)
+-				nvdi_ver = *(const unsigned short *)c[1];
++				nvdi_ver = *(const unsigned short *)(uintptr_t)c[1];
+ 		} else if (c[0] == C_CPU) {
+ 			has_cpu = 1;
+ 			ck_cpu = c[1];
+@@ -489,10 +496,13 @@
+ static int self_on;                     /* st() hashes */
+ static short sx0, sy0, s_w;             /* self test band */
+ 
++/* NewTOS (patch 0002): FNV-1a 32 bit also where unsigned long has 64 bits */
+ static unsigned long fnv(unsigned long h, unsigned short w)
+ {
+-	h = (h ^ (w >> 8)) * 16777619UL;
+-	return (h ^ (w & 0xff)) * 16777619UL;
++	uint32_t x = (uint32_t)h;
++
++	x = (x ^ (w >> 8)) * 16777619U;
++	return (x ^ (w & 0xff)) * 16777619U;
+ }
+ 
+ static void prefill(void)
+@@ -926,7 +936,7 @@
+ 		d = *tcdr;
+ 		p2 = *iprb & 0x20;
+ 	} while (p1 != p2);
+-	h = *(volatile unsigned long *)0x4ba;
++	h = *(volatile uint32_t *)0x4ba;
+ 	__asm__ volatile("move.w %0,%%sr" : : "d"(sr) : "cc");
+ 	if (d > TC_DIV)                 /* 0 (seen at the reload) = 192 of the next tick */
+ 		now_bad = 1;
+@@ -1065,11 +1075,16 @@
+ static short sq_op, sq_np, sq_ni, blit_kind;
+ static unsigned long rs;
+ 
++/* NewTOS (patch 0002): xorshift32 also where unsigned long has 64 bits,
++   so the coordinates are the ones of the 68k build */
+ static unsigned long xs32(void)
+ {
+-	rs ^= rs << 13;
+-	rs ^= rs >> 17;
+-	rs ^= rs << 5;
++	uint32_t x = (uint32_t)rs;
++
++	x ^= x << 13;
++	x ^= x >> 17;
++	x ^= x << 5;
++	rs = x;
+ 	return rs;
+ }
+ 
+@@ -1080,7 +1095,7 @@
+ 
+ static void seed_test(void)
+ {
+-	rs = SEED ^ ((unsigned long)(cur_t + 1) * SEED_MUL);
++	rs = (uint32_t)(SEED ^ ((unsigned long)(cur_t + 1) * SEED_MUL));
+ 	if (rs == 0)
+ 		rs = SEED;
+ }

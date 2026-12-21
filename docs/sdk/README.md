@@ -60,6 +60,7 @@ by that pass). If a line number does not match, search by the quoted text.
 | [16-newtos-cc.md](16-newtos-cc.md) | The compiler wrapper `sdk/bin/newtos-cc`, the Makefile include `sdk/mk/newtos.mk`, the templates `sdk/templates/{gem-hello,console-hello}`: options, libraries, PRGFLAGS/protection, byte identity with the scripts, what is untested — TASK/SDK01 D |
 | [15-host-checklist.md](15-host-checklist.md) | Checklist for a second Mac: which gitignored files to copy, which tools and versions, proof builds — written to be handed to an agent for verification |
 | [17-linux-test.md](17-linux-test.md) | The Linux test of the Rust-free C path: packages, `sdk/host-report.sh` (builds libraries, host tests, two programs, QED, TeraDesk into one report), expected results against the Mac reference, clang 14 vs. a newer LLVM, what to send back — TASK/SDK01 K |
+| [18-vdibench.md](18-vdibench.md) | VDIBENCH 3.2, the owner's per-call VDI benchmark, as `VDIBENCH.NAP` and the unattended `VDIBAUTO.NAP`: the unchanged originals, the six patches and why, the build, what a NewTOS `.VBR` says differently from a TT one, how to put it on the card — TASK/TOOL78 |
 
 ## Thirty-second version
 

@@ -1,0 +1,69 @@
+NewTOS patch 0003 for VDIBENCH 3.2 (TASK/TOOL78): time base without the MFP.
+
+Why: NewTOS has no MFP 68901; reading TCDCR/TCDR/IPRB ($FFFFFA1D..) would
+fault, and the 68k status-register asm does not exist on AArch64. The clock
+is _hz_200 alone, the original's own fallback (5 ms unit, same scale: the
+2 s windows of 400 ticks and the pro-rata last block are unchanged).
+tb_check reports the new reason 5 "kein MFP", so the .VBR line reads
+"timebase: _hz_200 (1/200 s) (check 5, 0)". The 68k code stays under #else.
+
+--- a/vdibench.c
++++ b/vdibench.c
+@@ -922,8 +922,18 @@
+ static int now_bad, use_mfp;
+ static unsigned char tcdcr_v;
+ 
++/*
++ * NewTOS (patch 0003): there is no MFP. The clock is _hz_200 alone, the
++ * fallback of the original (unit 5 ms, same scale); tb_check1 reports
++ * reason 5 ("kein MFP") without touching an MFP register.
++ */
+ static long do_now(void)
+ {
++#ifdef __NEWTOS__
++	now_h = *(volatile uint32_t *)0x4ba;
++	now_m = now_h * TC_DIV;
++	return 0;
++#else
+ 	volatile unsigned char *iprb = (volatile unsigned char *)MFP_IPRB;
+ 	volatile unsigned char *tcdr = (volatile unsigned char *)MFP_TCDR;
+ 	unsigned short sr;
+@@ -943,6 +953,7 @@
+ 	now_h = h;
+ 	now_m = (h + (p1 ? 1 : 0)) * TC_DIV + (TC_DIV - d);
+ 	return 0;
++#endif
+ }
+ 
+ static long do_tcdcr(void)
+@@ -971,7 +982,8 @@
+ }
+ 
+ /* result of tb_check: 0 MFP ok, 1 timer C mode, 2 TCDR value, 3 time
+-   went back, 4 count per 20 ticks; tb_val: TCDCR, step or count */
++   went back, 4 count per 20 ticks, 5 no MFP (NewTOS); tb_val: TCDCR,
++   step or count */
+ static int tb_why;
+ static long tb_val;
+ 
+@@ -980,6 +992,11 @@
+ 	unsigned long a, h, last;
+ 
+ 	use_mfp = 0;
++#ifdef __NEWTOS__
++	tb_val = 0;
++	tb_why = 5;
++	return;
++#endif
+ 	Supexec(do_tcdcr);
+ 	tb_val = tcdcr_v;
+ 	tb_why = 1;
+@@ -1024,7 +1041,7 @@
+ static void tb_line(char *s, size_t n)
+ {
+ 	static const char *const why[] = { "ok", "Timer-C-Modus", "TCDR-Wert", "R" A_ue "cksprung",
+-		"Z" A_ae "hlung/20 Ticks" };
++		"Z" A_ae "hlung/20 Ticks", "kein MFP" };
+ 
+ 	snprintf(s, n, "%s (MFP-Pr" A_ue "fung: %s, %ld)", use_mfp ? "MFP Timer C" : "_hz_200",
+ 	         why[tb_why], tb_val);

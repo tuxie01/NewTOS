@@ -1,0 +1,27 @@
+# VDIBench -- provenance of the original sources (TASK/TOOL78).
+#
+# VDIBENCH is the owner's own GEM VDI benchmark from the TT4X project (tickets
+# VDI00/VDI00b/VDI00c/TOOL04 there). It has no public download, so the original
+# files are tracked unchanged in sdk/apps/vdibench/upstream/ and pinned here;
+# sdk/apps/build-vdibench.sh checks them against this file before it builds.
+#
+#   vdibench.c  version 3.2 (2026-11-15), copied from the owner's tree
+#               Taifun2/tf-bench/vdibench-3.2/vdibench.c (not a git tree).
+#               3.2 = the TT4X 3.1 file (TOS3.06/tt4x, tools/tests/vdibench/
+#               vdibench.c) plus Taifun2/tf-bench/vdibench-3.2/
+#               vdibench-3.1-to-3.2.diff (sha256 7ddf2ee301fbae2de4de514877e2
+#               1054354cea5730fe6c0f1b71bad9c43e3331): checked byte for byte
+#               on 2026-12-21. The 68k build of 3.2 there, VDIBENCH.PRG, has
+#               sha256 b72cc2b1d5a9606de7922c2f798878fa320be47fc283763febc7a38a68042117.
+#   outname.c   the result-file naming module the 3.x Makefile links
+#   outname.h   (../common/outname.c), TT4X git commit
+#               cd90795ac0e7e40924e7df4d613f5ff223f4f76f (2026-11-13, TOOL04),
+#               working tree clean at that commit on 2026-12-21.
+#
+# The files are used unchanged; the NewTOS patches are
+# sdk/overlays/vdibench/*.patch, applied in name order to a copy in
+# sdk/apps/vdibench/build/src/. Check by hand:
+#     (cd sdk/apps/vdibench/upstream && grep -v '^#' ../../vdibench-sources.sha256 | shasum -a 256 -c)
+352f082dd812a76a3b0e5ab5e347965d36f4843ff3a445a6a8db315b6ce5567e  vdibench.c
+17ceb4672f2da25190a7055e1c72d8ed83d9c272359c1b7042225c703bd9f642  outname.c
+7cd415bcc982ada5de67505423cfeb7328027aba4ee45352f204049c218a6b84  outname.h

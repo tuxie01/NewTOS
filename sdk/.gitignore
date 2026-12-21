@@ -115,6 +115,14 @@
 !/apps/present/sample/SLIDES.TXT
 !/apps/present/sample/*.py
 
+# ...and vdibench, the owner's own GEM VDI benchmark (TASK/TOOL78): its
+# original sources (upstream/, unchanged, pinned in sdk/apps/vdibench-sources.sha256)
+# are tracked, because they have no public download; the NewTOS patches are
+# in sdk/overlays/vdibench/, build/ (the .NAP files) is not tracked.
+!/apps/vdibench/
+/apps/vdibench/*
+!/apps/vdibench/upstream/
+
 # ...and doom, OURS as well: the GEM platform layer for doomgeneric
 # (TASK/PORT06). The doomgeneric tree itself is vendored, untracked, under
 # Applications/doomgeneric; the build output stays excluded.

@@ -1,0 +1,22 @@
+NewTOS patch 0004 for VDIBENCH 3.2 (TASK/TOOL78): memory blit source for 16 and 32 planes.
+
+Why: the "vro_cpyfm 32x32 mem" tests describe src_mem as a 32x32 form with
+the screen's planes, but the array holds 8 planes (written for the TT).
+NewTOS draws in 16 or 32 planes (vdiplanes=), so the VDI read 2 or 4 KiB
+from a 1 KiB array, past its end. The array now holds 32 planes; its fill
+pattern is the same formula, so for up to 8 planes the bytes the VDI reads
+are the original ones.
+
+--- a/vdibench.c
++++ b/vdibench.c
+@@ -1081,7 +1081,9 @@
+ 
+ static GRECT work;                      /* work area of the bench window */
+ static short txt_cw, txt_ch;
+-static short src_mem[32 * 2 * 8];       /* 32x32, up to 8 planes */
++/* NewTOS (patch 0004): the memory source of "vro_cpyfm mem" holds 32x32
++   pixels of the screen's planes, and NewTOS draws in 16 or 32 planes */
++static short src_mem[32 * 2 * 32];      /* 32x32, up to 32 planes */
+ static short src_mono[32 * 2];
+ static short mfdb_scr[MFDB_W], mfdb_mem[MFDB_W], mfdb_mono[MFDB_W];
+ static int fails;

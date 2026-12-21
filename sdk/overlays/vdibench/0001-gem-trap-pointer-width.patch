@@ -1,0 +1,124 @@
+NewTOS patch 0001 for VDIBENCH 3.2 (TASK/TOOL78): the VDI trap and the pointer slots.
+
+Why: vdi_trap() is 68k inline assembler (trap #2, d0 = 115, d1 = block); on
+NewTOS the GEM trap is svc #2 with x0 = 115 and x1 = the block of five native
+pointers (docs/sdk/05-abi-pitfalls.md A1). A pointer in contrl[] and in an
+MFDB takes the caller's pointer width (8 bytes on AArch64 LP64): the second
+pointer of vro_cpyfm/vrt_cpyfm is at contrl[7 + 4], not contrl[9], and the
+WORD fields of an MFDB start at word 4, not 2 (tos-api/src/vdi/mod.rs
+contrl_ptr, tos-api/src/vdi/raster.rs Mfdb::read). The original stores both
+pointers with memcpy(sizeof(void *)), so on LP64 they overlapped and ran
+past contrl[12]. The indices are written as NPTRW expressions that give the
+original numbers on the 68k; the 68k assembler stays under #else.
+
+--- a/vdibench.c
++++ b/vdibench.c
+@@ -182,16 +182,38 @@
+ 
+ /* ---- VDI binding of the self test and of the benchmark loops ---- */
+ 
+-static short contrl[12];
++/*
++ * NewTOS (patch 0001): a pointer in contrl[] and in an MFDB takes the
++ * caller's own pointer width, NPTRW WORDs (2 on the 68k, 4 on AArch64
++ * LP64): the second pointer of contrl[] is at contrl[7 + NPTRW], the WORD
++ * fields of an MFDB start at word NPTRW (NewTOS kernel: tos-api/src/vdi/
++ * mod.rs contrl_ptr, tos-api/src/vdi/raster.rs Mfdb::read). On the 68k
++ * every index below is the original one.
++ */
++#define NPTRW ((int)(sizeof(void *) / sizeof(short)))
++#define C_PTR2 (7 + NPTRW)                     /* contrl[9] on the 68k */
++#define MF(i) (NPTRW - 2 + (i))                 /* MFDB word i of the 68k layout */
++#define MFDB_W (8 + NPTRW)                      /* MFDB in WORDs: 10 on the 68k */
++
++static short contrl[7 + 2 * NPTRW + 1];         /* 12 on the 68k */
+ static short intin[128], ptsin[256], intout[128], ptsout[128];
+ static void *vpb[5] = { contrl, intin, ptsin, intout, ptsout };
+ 
+ static void vdi_trap(void)
+ {
++#ifdef __NEWTOS__
++	/* GEM trap on NewTOS: svc #2, x0 = 115 (VDI), x1 = the block of five
++	   native pointers (docs/sdk/05-abi-pitfalls.md A1, as gemlib's vdi()) */
++	register long x0 __asm__("x0") = 115;
++	register void *x1 __asm__("x1") = vpb;
++
++	__asm__ volatile("svc #2" : "+r"(x0) : "r"(x1) : "memory", "cc");
++#else
+ 	register void *pb __asm__("d1") = vpb;
+ 
+ 	__asm__ volatile("move.w #115,%%d0\n\ttrap #2"
+ 	                 : "+r"(pb) : : "d0", "d2", "a0", "a1", "a2", "memory", "cc");
++#endif
+ }
+ 
+ static void vdic(short op, short nptsin, short nintin, short h)
+@@ -671,7 +693,7 @@
+ 
+ static void pix_sum(void)
+ {
+-	short src[10], dst[10];
++	short src[MFDB_W], dst[MFDB_W];
+ 	unsigned long i, w;
+ 	short x, y;
+ 
+@@ -682,16 +704,16 @@
+ 	memset(src, 0, sizeof(src));        /* fd_addr 0 = the screen */
+ 	memset(dst, 0, sizeof(dst));
+ 	set_ptr(dst, pix_row);
+-	dst[2] = s_w;
+-	dst[3] = 1;
+-	dst[4] = s_w / 16;
+-	dst[5] = 0;                         /* device specific format */
+-	dst[6] = scr_planes;
++	dst[MF(2)] = s_w;
++	dst[MF(3)] = 1;
++	dst[MF(4)] = s_w / 16;
++	dst[MF(5)] = 0;                     /* device specific format */
++	dst[MF(6)] = scr_planes;
+ 	vs_clip(hU, 0, NULL);
+ 	for (y = 0; y < SELF_H; y++) {
+ 		memset(pix_row, 0, sizeof(pix_row));
+ 		set_ptr(&contrl[7], src);
+-		set_ptr(&contrl[9], dst);
++		set_ptr(&contrl[C_PTR2], dst);
+ 		intin[0] = 3;
+ 		ptsin[0] = x;
+ 		ptsin[1] = sy0 + y;
+@@ -1034,7 +1056,7 @@
+ static short txt_cw, txt_ch;
+ static short src_mem[32 * 2 * 8];       /* 32x32, up to 8 planes */
+ static short src_mono[32 * 2];
+-static short mfdb_scr[10], mfdb_mem[10], mfdb_mono[10];
++static short mfdb_scr[MFDB_W], mfdb_mem[MFDB_W], mfdb_mono[MFDB_W];
+ static int fails;
+ static char fail_msg[80];
+ 
+@@ -1095,12 +1117,12 @@
+ static void set_mfdb(short *m, void *addr, short planes)
+ {
+ 	set_ptr(m, addr);
+-	m[2] = 32;
+-	m[3] = 32;
+-	m[4] = 2;
+-	m[5] = 0;
+-	m[6] = planes;
+-	m[7] = m[8] = m[9] = 0;
++	m[MF(2)] = 32;
++	m[MF(3)] = 32;
++	m[MF(4)] = 2;
++	m[MF(5)] = 0;
++	m[MF(6)] = planes;
++	m[MF(7)] = m[MF(8)] = m[MF(9)] = 0;
+ }
+ 
+ static void loop_op(int n, short op, short np, short ni)
+@@ -1303,7 +1325,7 @@
+ static void b_blit(int n)
+ {
+ 	set_ptr(&contrl[7], blit_kind == 0 ? mfdb_scr : blit_kind == 1 ? mfdb_mem : mfdb_mono);
+-	set_ptr(&contrl[9], mfdb_scr);
++	set_ptr(&contrl[C_PTR2], mfdb_scr);
+ 	intin[0] = blit_kind == 2 ? 1 : 3;
+ 	intin[1] = 1;
+ 	intin[2] = 0;
