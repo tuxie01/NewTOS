@@ -1,0 +1,158 @@
+VDIBAUTO 3.2, clang 21.0.0 -O2 -Wall -Wextra, NewTOS AArch64: unattended run (NewTOS patch 0006)
+--- VDIBENCH: Ergebnisse 
+VDIBENCH 3.2, Lauf 2026-12-21 00:05:02
+TOS $0404, AES $0340
+Bildschirm 640x480, 32 Ebenen, Getrez 2
+TT4X: nein
+NVDI: nein
+CPU ?, FPU ?
+Selbsttest 09E1BA46, Pixel 92E3B977, 462 Aufrufe, OK
+3 Durchg„nge je 2 s, Zeitbasis _hz_200 (5 ms), Laufzeit 289 s
+ops/s = Median, Relation = aktuell / Baseline, g = grob (< 20 Aufrufe je 2 s)
+
+Test                            ops/s  Relation  Streuung
+ VDI-Abfragen
+vq_extnd                     110253.6         -      1.4% 
+vq_extnd1                    112359.6         -      3.6% 
+vqt_attributes               114155.3         -      6.5% 
+vql_attributes               113378.7         -     17.0% 
+vq_key_s                     127388.5         -      2.7% 
+ VDI-Attribute
+vsl_color                    127226.5         -      1.6% 
+vsl_type                     129032.3         -      1.6% 
+vsf_color                    129366.1         -      1.5% 
+vswr_mode                    130548.3         -      0.4% 
+ Linien
+v_pline 2 horizontal         116279.1         -      0.2% 
+v_pline 2 vertical            65274.2         -      3.6% 
+v_pline 2 diagonal            51786.6         -      0.4% 
+v_pline 3 corner              71428.6         -      0.4% 
+v_pline 3 diagonal            61349.7         -      0.9% 
+ Text 8x16
+v_gtext 8x16 x16 noclip       33344.4         -      2.0% 
+v_gtext 8x16 x16 clipin       32883.9         -      5.1% 
+v_gtext 8x16 x16 clipcut      45558.1         -      0.2% 
+v_gtext 8x16 x+n noclip       30845.2         -      2.5% 
+v_gtext 8x16 x+n clipin       31094.5         -      0.2% 
+v_gtext 8x16 x+n clipcut      42589.4         -      1.9% 
+v_gtext 8x16 mix noclip       31250.0         -      2.3% 
+v_gtext 8x16 mix clipin       30931.0         -      0.1% 
+v_gtext 8x16 mix clipcut      42247.6         -      1.0% 
+ Text 8x8
+v_gtext 8x8 x16 noclip        40257.6         -      0.1% 
+v_gtext 8x8 x16 clipin        39698.3         -      0.2% 
+v_gtext 8x8 x16 clipcut       54259.4         -      1.8% 
+v_gtext 8x8 x+n noclip        38956.0         -      1.4% 
+v_gtext 8x8 x+n clipin        37565.7         -      3.8% 
+v_gtext 8x8 x+n clipcut       50658.6         -      1.8% 
+v_gtext 8x8 mix noclip        40436.7         -      1.8% 
+v_gtext 8x8 mix clipin        39666.8         -      0.2% 
+v_gtext 8x8 mix clipcut       51652.9         -      1.9% 
+ Blits
+vro_cpyfm 32x32 scr x16       66050.2         -      4.8% 
+vro_cpyfm 32x32 scr x+n       63979.5         -      0.4% 
+vro_cpyfm 32x32 scr mix       64143.7         -      1.1% 
+vro_cpyfm 32x32 mem x16       39246.5         -      0.6% 
+vro_cpyfm 32x32 mem x+n       37467.2         -      2.3% 
+vro_cpyfm 32x32 mem mix       37608.1         -      2.2% 
+vrt_cpyfm 32x32 x16           72727.3         -      3.0% 
+vrt_cpyfm 32x32 x+n           69881.2         -      0.3% 
+vrt_cpyfm 32x32 mix           65963.1         -     22.9% 
+vr_recfl 32x32 x16            75358.0         -     18.1% 
+vr_recfl 32x32 x+n            68918.0         -     12.8% 
+vr_recfl 32x32 mix            75018.8         -      6.5% 
+ Fenster/AES
+wind_open+close                1083.5         -      5.5% 
+wind_set move                  2863.0         -      1.0% 
+objc_draw dialog               3409.9         -      3.1% 
+form_dial+objc_draw            2246.5         -      2.3% 
+alert: [1][Gespeichert:|C:\VDIBENCH.VBR][ OK ]
+file: C:\VDIBENCH.VBR
+baseline: C:\VDIBENCH.VBR (48 Tests, Format 2)
+read back: 48 tests equal (median, spread, calls)
+--- VDIBENCH: Vergleich mit Baseline 
+Baseline C:\VDIBENCH.VBR (48 Tests, Format 2)
+  date: 2026-12-21 00:05:02
+  tos: $0404
+  screen: 640x480, 32 planes, Getrez 2
+  tt4x: no
+  nvdi: no
+  selftest: 09E1BA46 pixel=92E3B977 calls=462 result=OK
+  timebase: _hz_200 (1/200 s) (check 5, 0)
+Aktuell: Lauf 2026-12-21 00:05:02
+  TOS $0404, AES $0340
+  NVDI: nein
+  Selbsttest 09E1BA46, Pixel 92E3B977, 462 Aufrufe, OK
+  3 Durchg„nge je 2 s, Zeitbasis _hz_200 (5 ms), Laufzeit 289 s
+
+Baseline = 100 %. Balken: voll = schneller, Raster = langsamer,
+Rahmen/~ = im Rauschen (Žnderung < Streuung), g = grob
+Test                        Baseline   Aktuell Aktuell
+                               ops/s     ops/s       %
+ VDI-Abfragen
+vq_extnd                    110253.6  110253.6  100.0% ~ 
+vq_extnd1                   112359.6  112359.6  100.0% ~ 
+vqt_attributes              114155.3  114155.3  100.0% ~ 
+vql_attributes              113378.7  113378.7  100.0% ~ 
+vq_key_s                    127388.5  127388.5  100.0% ~ 
+ VDI-Attribute
+vsl_color                   127226.5  127226.5  100.0% ~ 
+vsl_type                    129032.3  129032.3  100.0% ~ 
+vsf_color                   129366.1  129366.1  100.0% ~ 
+vswr_mode                   130548.3  130548.3  100.0% ~ 
+ Linien
+v_pline 2 horizontal        116279.1  116279.1  100.0% ~ 
+v_pline 2 vertical           65274.2   65274.2  100.0% ~ 
+v_pline 2 diagonal           51786.6   51786.6  100.0% ~ 
+v_pline 3 corner             71428.6   71428.6  100.0% ~ 
+v_pline 3 diagonal           61349.7   61349.7  100.0% ~ 
+ Text 8x16
+v_gtext 8x16 x16 noclip      33344.4   33344.4  100.0% ~ 
+v_gtext 8x16 x16 clipin      32883.9   32883.9  100.0% ~ 
+v_gtext 8x16 x16 clipcut     45558.1   45558.1  100.0% ~ 
+v_gtext 8x16 x+n noclip      30845.2   30845.2  100.0% ~ 
+v_gtext 8x16 x+n clipin      31094.5   31094.5  100.0% ~ 
+v_gtext 8x16 x+n clipcut     42589.4   42589.4  100.0% ~ 
+v_gtext 8x16 mix noclip      31250.0   31250.0  100.0% ~ 
+v_gtext 8x16 mix clipin      30931.0   30931.0  100.0% ~ 
+v_gtext 8x16 mix clipcut     42247.6   42247.6  100.0% ~ 
+ Text 8x8
+v_gtext 8x8 x16 noclip       40257.6   40257.6  100.0% ~ 
+v_gtext 8x8 x16 clipin       39698.3   39698.3  100.0% ~ 
+v_gtext 8x8 x16 clipcut      54259.4   54259.4  100.0% ~ 
+v_gtext 8x8 x+n noclip       38956.0   38956.0  100.0% ~ 
+v_gtext 8x8 x+n clipin       37565.7   37565.7  100.0% ~ 
+v_gtext 8x8 x+n clipcut      50658.6   50658.6  100.0% ~ 
+v_gtext 8x8 mix noclip       40436.7   40436.7  100.0% ~ 
+v_gtext 8x8 mix clipin       39666.8   39666.8  100.0% ~ 
+v_gtext 8x8 mix clipcut      51652.9   51652.9  100.0% ~ 
+ Blits
+vro_cpyfm 32x32 scr x16      66050.2   66050.2  100.0% ~ 
+vro_cpyfm 32x32 scr x+n      63979.5   63979.5  100.0% ~ 
+vro_cpyfm 32x32 scr mix      64143.7   64143.7  100.0% ~ 
+vro_cpyfm 32x32 mem x16      39246.5   39246.5  100.0% ~ 
+vro_cpyfm 32x32 mem x+n      37467.2   37467.2  100.0% ~ 
+vro_cpyfm 32x32 mem mix      37608.1   37608.1  100.0% ~ 
+vrt_cpyfm 32x32 x16          72727.3   72727.3  100.0% ~ 
+vrt_cpyfm 32x32 x+n          69881.2   69881.2  100.0% ~ 
+vrt_cpyfm 32x32 mix          65963.1   65963.1  100.0% ~ 
+vr_recfl 32x32 x16           75358.0   75358.0  100.0% ~ 
+vr_recfl 32x32 x+n           68918.0   68918.0  100.0% ~ 
+vr_recfl 32x32 mix           75018.8   75018.8  100.0% ~ 
+ Fenster/AES
+wind_open+close               1083.5    1083.5  100.0% ~ 
+wind_set move                 2863.0    2863.0  100.0% ~ 
+objc_draw dialog              3409.9    3409.9  100.0% ~ 
+form_dial+objc_draw           2246.5    2246.5  100.0% ~ 
+
+ Geometrisches Mittel
+VDI-Abfragen                                    100.0%
+VDI-Attribute                                   100.0%
+Linien                                          100.0%
+Text 8x16                                       100.0%
+Text 8x8                                        100.0%
+Blits                                           100.0%
+Fenster/AES                                     100.0%
+Gesamt (48 Tests)                               100.0%
+result: OK 0
+log: C:\VDIBAUTO.LOG

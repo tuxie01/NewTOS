@@ -1,0 +1,17 @@
+kernel8.img eaab87232feadc09b40bc4b0a1628f076b1838ed2537334e05a7e4b6b3a879e2
+VDIBAUTO.NAP 034c8c264a7200d48b728c5aef2de3b2a420f7c284f3d44b92e1d00bbed4f6d2
+end: exit line after ~305s (program started at ~20s)
+[shell] sh_ldapp: 'C:\VDIBAUTO.NAP' exited with rc=0
+qemu-system-aarch64: terminating on signal 15 from pid 32987 (<unknown process>)
+card vdiplanes32 after: dfdcd4f1b9ed55eb7b3d4b47874463c28154027f46eaeb289b2ddf0a7300651a
+ Volume in drive : is NTCARD     
+ Volume Serial Number is 4E54-4344
+Directory for ::/
+
+VDIBAUTO NAP    212192 2026-10-17  12:00 
+NEWDESK  INF       397 2026-10-17  12:00 
+VDIBENCH VBR      3213 2026-12-21   0:05 
+VDIBAUTO LOG      7807 2026-12-21   0:05 
+        4 files             223 609 bytes
+                         66 684 928 bytes free
+

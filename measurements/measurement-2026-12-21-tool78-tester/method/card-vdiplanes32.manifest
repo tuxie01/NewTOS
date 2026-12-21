@@ -1,0 +1,12 @@
+# NewTOS SD image manifest v1 -- written by tools/mkcard.sh
+image /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a1f2773b5ecb2529e/run/card-vdiplanes32.img
+image_sha256 6f8e90b86299e26f6da4bf41986c4459e2931154f4fe3cd3b16262f9571be03e
+size_mib 64
+created 2026-12-21T11:29:58Z
+host_clang Apple clang version 21.0.0 (clang-2100.5.3.3)
+host_cflow /opt/homebrew/bin/cflow (GNU cflow) 1.8
+switch n/a
+optional_missing none
+# file <sha256> <bytes> <path on the card> / metadata <path> (macOS, not hashed)
+file da5adc1773f194766bc9887bac52b03828e7cffb045da38ad3d45299035c67ed 397 C:\NEWDESK.INF
+file 034c8c264a7200d48b728c5aef2de3b2a420f7c284f3d44b92e1d00bbed4f6d2 212192 C:\VDIBAUTO.NAP

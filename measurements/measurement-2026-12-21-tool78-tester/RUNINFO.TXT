@@ -1,0 +1,40 @@
+TOOL78 tester run, 2026-12-21: VDIBENCH 3.2 native port, commit 0208ba740 (branch tool78), acceptance points 1-3. Verdict PASS (point 4, the Pi run, is the owner's).
+Agent: tester a1f2773b5ecb2529e. Machine: Ingo's Mac mini, macOS 27.3, Claude Code 2.1.353, host clang Apple clang version 21.0.0 (clang-2100.5.3.3), QEMU raspi4b.
+Tree: detached worktree /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a1f2773b5ecb2529e/wt at 0208ba740, 2.0G (du -sh of the agent dir).
+Directory name has the suffix -tester because the developer's measurement-2026-12-21-tool78 sits on branch tool78.
+
+== Commands and outcomes ==
+1. sha256 of /Volumes/Daten/Development/Taifun2/tf-bench/vdibench-3.2/vdibench.c (read only) = 352f082dd812a76a3b0e5ab5e347965d36f4843ff3a445a6a8db315b6ce5567e = recorded value in sdk/apps/vdibench-sources.sha256 (and the tracked upstream copy is checked by the build script): OK.
+2. sdk/libc, gemlib, libm, compiler-rt build scripts (fresh worktree): OK.
+3. sdk/apps/build-vdibench.sh run three times: 6 patches applied exactly each time, 0 warning lines (third run grepped), identical output of runs 1 and 2 (cmp of the printed sha256 lines):
+   VDIBENCH.NAP 20fcca232c7901f102ef4057a44760f31f981de3b366fbfae9e7773d4adbb597
+   VDIBAUTO.NAP 034c8c264a7200d48b728c5aef2de3b2a420f7c284f3d44b92e1d00bbed4f6d2
+   (third run after the kernel builds: same hashes). Byte-reproducible from the same checkout: PASS.
+   These differ from the developer's hashes (322a3939..., 96695b58...); docs/sdk/18-vdibench.md section 2 says this is expected between checkouts (libc.a carries the checkout path). Not a defect.
+4. cargo xtask build --board rpi4 --release: OK. --board qemu-virt --release: OK (kernel warnings only, 93, none new from this commit: it touches no kernel code). Rebuilt rpi4 before the boot runs.
+5. method/run.sh 16 1800 (qemu raspi4b, vdiplanes=16) and 32 1800 (vdiplanes=32): developer's script with paths changed to this tree (diff = the three path lines). Each: exit line "sh_ldapp: 'C:\VDIBAUTO.NAP' exited with rc=0" after ~305 s, 0 PANIC/EXC/crash lines in serial, boot line "VDI depth: 16 / 32 planes", VDIBENCH.VBR (3210 B, 66 lines) and VDIBAUTO.LOG written on the card and copied out; log: "read back: 48 tests equal (median, spread, calls)", "result: OK 0"; selftest 97C26986 (16) / 09E1BA46 (32) result=OK; timebase _hz_200. Hashes of the selftest equal the developer's run. Mid-run screendump at 32 planes inspected visually: bench window "VDIBENCH 21/48: v_gtext 8x16 mix noclip (3/3)", text rendered, no corruption beyond the intended overlapping test pattern. (16 planes screendump captured, not separately viewed.)
+   Whether the program's compare reads the .VBR back is the program's own check (read back equal) in the log.
+   mkcard: tools/mkcard.sh <card> NEWDESK.INF VDIBAUTO.NAP=... (inside run.sh).
+
+== Drove vs. could not verify ==
+Drove: points 1-3 above, both depths, unattended build VDIBAUTO.NAP.
+Not driven: the interactive VDIBENCH.NAP (no input on raspi4b, no drive on qemu-virt; same source, only patch 0006 #ifdef differs); menu/Datei-Baseline laden path by hand; 68k arm of the source (not compiled: no mintlib headers).
+Point 3 (docs/sdk names program, patches, card steps): docs/sdk/18-vdibench.md read; doc-check 0 failures.
+Timings are wall-clock QEMU and measure the emulator (spread of single tests varies with host load), not the Pi.
+
+== Real-Pi-only items ==
+1. The real-Pi run of VDIBENCH.NAP / VDIBAUTO.NAP (TASK/PITEST02.md sheet): per-call timings on silicon, HDMI display, the interactive menu with USB input.
+
+== Out-of-scope observations ==
+none.
+
+== Manifests (optional_missing verbatim) ==
+method/card-vdiplanes16.manifest: optional_missing none; host_clang Apple clang version 21.0.0 (clang-2100.5.3.3); image_sha256 6f8e90b86299e26f6da4bf41986c4459e2931154f4fe3cd3b16262f9571be03e
+method/card-vdiplanes32.manifest: optional_missing none; same host_clang and image_sha256
+
+== Gitignored outputs cited ==
+kernel8.img (rpi4 release, .../wt/target/aarch64-unknown-none-softfloat/release/kernel8.img) eaab87232feadc09b40bc4b0a1628f076b1838ed2537334e05a7e4b6b3a879e2
+VDIBENCH.NAP (wt/sdk/apps/vdibench/build) 20fcca232c7901f102ef4057a44760f31f981de3b366fbfae9e7773d4adbb597
+VDIBAUTO.NAP 034c8c264a7200d48b728c5aef2de3b2a420f7c284f3d44b92e1d00bbed4f6d2
+card after run 16: 5ea75fa7779c252ccad8afb84ec37e2f6f9daa806d5340cad77e1a3fb74c376c
+Committed results (sha256): vdiplanes16-VDIBENCH.VBR b8e301a3ac295c0476b66a9ad7a133d6774796fc433a8a8cd1854bc09d74d3e9, vdiplanes32-VDIBENCH.VBR 895a683f5da78804feca5c3ba2bfb9f600fa195f13dade00676b4ed2f434a9f8, vdiplanes16-VDIBAUTO.LOG ef349ee9..., vdiplanes32-VDIBAUTO.LOG 8bd2617c... (see results/).
