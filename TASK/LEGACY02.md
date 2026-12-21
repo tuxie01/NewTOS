@@ -1,6 +1,6 @@
 # LEGACY02 — the 72 legacy-parked VDI, AES and desktop tickets: done at main, still open, or overtaken
 
-Status: OPEN (2026-12-21) | Priority: P2
+Status: OBSOLETE (2026-12-21) | Priority: P2 | Reason: owner 2026-12-21: sweep complete, 65 DONE and 7 OBSOLETE (audits c1e3c6e8b, 0d588e815); findings in TOOL79 and LEGACY03 | Target: LEGACY03
 
 Type: audit (read-only, no product change). Owner decision 2026-12-21: before the remaining VDI/AES/desktop work is
 planned, every legacy ticket of these groups parked at the migration of 2026-11-11 with "legacy, evidence unverified"
@@ -50,3 +50,7 @@ docs/audits/2026-12-21-legacy02-part-b.md (landed 0d588e815). 65 DONE AT MAIN, 7
 - The findings become [TOOL79](TOOL79.md) (LEGACY02B-001, P2) and [LEGACY03](LEGACY03.md) (LEGACY02A-001,
   LEGACY02B-002, LEGACY02B-003, P4).
 - Batches: part A (28 tickets); part B in two halves (A05 to A29, A32 to A109).
+
+## Status history
+
+- 2026-12-21: set to OBSOLETE by `cargo xtask set-status` (was "Status: OPEN (2026-12-21) | Priority: P2")
