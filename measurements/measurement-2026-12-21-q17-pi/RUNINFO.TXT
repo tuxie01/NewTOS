@@ -1,0 +1,33 @@
+RUNINFO Q17 on the Pi, 2026-12-21 (accessory scene) plus DESK09 on the owner's word
+Scope: read the owner's four Q17 photos, accept A56 A113 A116 A117 and, on the owner's explicit word, DESK09. A115 judged, not accepted.
+Machine: Ingo's Mac mini; macOS 27.3; Claude Code 2.1.353; host_clang (card.manifest): Apple clang version 21.0.0 (clang-2100.5.3.3)
+Tester agent-abf087aeeb4ed4fed. Nothing built, no QEMU, no card or Pi access. Source: TASK/PITEST02.md section "Q17 on the Pi,
+2026-12-21 (owner, photos)" (commit b3a4ad28d). Kernel kern1221.img (sha256 4991649e..., card.manifest, "optional_missing none"), 16 planes,
+C:\ACC\ = A116ACC.NAC, A117ACC.NAC, SYSACC.NAC (lead's note).
+Photos (screendumps/, sha256 verified with shasum -c, 12M; photos of the screen by the owner, not QEMU dumps):
+ 2c0f3518a87e801a00853e99233aa8aa1de9018b3c4ba3d787ca32367771eabf q17a-desk-menu.jpg
+ 3ae79ab61815402a681b2227359a0ad1b3ffb0246102de5a545481764b4a3b4d q17b-a116w-part1-sharp.png
+ ac4134b703fbdf80f6d23e10b6501a72585183ec66ddb7502661d27854c77cf7 q17b-a116w-part2-blurred.png (double exposure, partly unreadable)
+ 7882ba07f97e00fc22e1df807cae72030daeee19da1403be23d97d64967515f2 q17c-desktop-info.jpg
+Commands: none run; I opened each photo with Read and read it.
+What I read myself:
+ part1 (sharp): "A116W: #1 appl_init id 0 -> 0" (A56); "#2 appl_find A116ACC 0 -> 2" (A113); "#3 P1 write START1 -> 1"; "A116ACC: #33 deaf 3s";
+   "#4..#11 P1 write acc msg 1..8 -> 1"; "#12 P1 write acc msg 9 begin"; "A116ACC: #34 reading 9", reads 1..9; "#13 P1 write acc msg 9
+   returned 9 -> 1"; "#14 P2 write START2 -> 1"; "#15..#22 P2 write self msg 1..8 -> 1"; "#23 P2 write self msg 9 begin 9 -> 0".
+ part2 (blurred): same lines again plus "A116ACC: #46 P2 appl_read" overlaid, "#24 P2 write self msg 9 returned 9 -> 1" legible only
+   in parts, then "#25.. P2 evnt_mesag type 28944 -> 33..40" (messages in order). The last line of the program is not on a photo; the lead reads no hang.
+ q17a: Desk menu: "Desktop info...", separator, "System Info", "A117 probe" (System Info above A117 probe).
+ q17c: Desktop info dialog "- NewTOS - Version NewTOS 0.7.2 ... OK" is displayed.
+Verdicts:
+ A56 PASS: A116W "#1 appl_init id 0 -> 0" (application chain gets ap_id 0).
+ A113 PASS: "#2 appl_find A116ACC 0 -> 2" (first accessory ap_id 2). The second accessory's id 3 ("A117ACC: up apid 3") is not on a photo.
+ A116 PASS: msg 9 to the accessory returned -> 1 after the accessory read (#13); P2 self msg 9 returned (#24, partly blurred, evnt_mesag lines follow);
+   no hang. Part 2 is a double exposure: #24 is legible only in fragments.
+ A117 PASS on the visible criterion: the Desk entry "Desktop info..." opens the info dialog. "The accessory sees no MN_SELECTED" is NOT
+   visible without a serial adapter (no "msg 10" line could be read): not shown, accepted on the dialog.
+ DESK09 PASS on the owner's explicit word (2026-12-21, TASK/PITEST02.md): Save desktop and the cold start "work, done several times".
+   No photo or file of this session; the word is the evidence.
+ A115 NOT accepted: the Desk menu shows System Info above A117 probe; the load order A116ACC, A117ACC, SYSACC is the lead's reading of how the
+   files were copied in, not on a photo. The wake order is not visible. Partial.
+Out of scope: SYSINFO02 (owner: Esc does not close the choice list; decision pending, not touched).
+Real-Pi-only: the whole scene.
