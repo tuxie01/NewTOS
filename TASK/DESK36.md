@@ -1,6 +1,6 @@
 # DESK36 — While dragging, the target under the pointer is not highlighted
 
-Status: IMPLEMENTED (2026-12-21) | Priority: P2 | Commit: 081ef4be5 | Missing: none
+Status: DONE (2026-12-21) | Priority: P2 | Commit: 846ba999b | Receipt: DESK36-STATUS-DONE-2.MD
 
 Migrated (owner batch 19, 2026-11-11, to PARKED), evidence: was IMPLEMENTED with a placeholder commit, NOT VERIFIED: no cited file of the ticket/receipt is touched by 081ef4be5 (feat(desk): desktop background behind an app, drag), named by body
 
