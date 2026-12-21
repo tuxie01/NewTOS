@@ -1,0 +1,8 @@
+libc.a absent -- running build-libc.sh first…
+clang : Apple clang version 21.0.0 (clang-2100.5.3.3)
+lld   : /Users/ingouhlemann/.rustup/toolchains/nightly-2026-04-15-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/rust-lld
+
+  CC  probes/snprobe.c
+
+LINK OK -> ../out/nap/SNPROBE.NAP (150216 bytes)
+undefined symbols in the final image (goal 0): 0

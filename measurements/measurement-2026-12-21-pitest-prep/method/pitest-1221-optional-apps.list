@@ -1,0 +1,8 @@
+# pitest-1221-optional-apps.list -- rebuilt at main, byte-different from the card, NOT needed by TESTBLATT.md. Separate on purpose:
+# the lead decides whether to write them. Same format as pitest-1221-card.list. The card builds are older (QED.NAP 7 Nov); no
+# source change to these programs is known since (see RUNINFO.TXT, "Other card files"), so a difference may be the build only.
+C:\Apps\QED\QED.NAP               | measurements/measurement-2026-12-21-pitest-prep/payload/qed/QED.NAP                 | sdk/apps/build-qed.sh
+C:\Apps\QED\qed.rsc               | measurements/measurement-2026-12-21-pitest-prep/payload/qed/qed.rsc                 | sdk/apps/build-qed.sh
+C:\Apps\HYPVIEW\HYP_VIEW.NAP      | measurements/measurement-2026-12-21-pitest-prep/payload/hypview/HYP_VIEW.NAP        | sdk/apps/build-hypview.sh
+C:\Apps\HYPVIEW\hyp_view.rsc      | measurements/measurement-2026-12-21-pitest-prep/payload/hypview/hyp_view.rsc        | sdk/apps/build-hypview.sh
+C:\PITEST\AWPROBE.NAP             | measurements/measurement-2026-12-21-pitest-prep/payload/extra/AWPROBE.NAP           | tosdump/build-awprobe-newtos.sh

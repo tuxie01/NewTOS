@@ -1,0 +1,5 @@
+# NewTOS kernels for tools/sync-card.sh -- written by tools/sync-card.sh kernels
+created 2026-12-21T07:52:29Z
+commit b78fa68dbd9a8cdb23e77ec58473758074eda560 tree_dirty=no kernel_inputs_dirty=no
+host_rustc rustc 1.97.0-nightly (a5c825cd8 2026-04-14)
+kernel kern1221.img 4991649e8ac8892252a58b84468443cfbded45f1dd32274b29feda6169f5053b features=none board=rpi4 profile=release cmd=cargo xtask build --board rpi4 --release

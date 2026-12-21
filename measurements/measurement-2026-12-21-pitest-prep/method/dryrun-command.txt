@@ -1,0 +1,1 @@
+tools/sync-card.sh sync --list measurements/measurement-2026-12-21-pitest-prep/method/pitest-1221-card.list --boot /Volumes/BOOT BOOT --drive C /Volumes/BOOT BOOT --kernels measurements/measurement-2026-12-21-pitest-prep/kernels --active kern1221.img

@@ -1,0 +1,109 @@
+measurement-2026-12-21-pitest-prep -- preparation of the real-Pi session of 2026-12-21 (TASK/PITEST02, umbrella)
+=================================================================================================================
+Tester (agent a191f38e3f0df32c5), 2026-12-21. Preparation only: nothing was written to any card (no --write, no unmount, no hdiutil/diskutil
+call by me, no password prompt), no hardware run, nothing posted. No PASS/FAIL claim for any Pi check.
+
+SCOPE (one sentence): the release kernel of main b78fa68db, every card file whose build output at main differs from the Pi card (probes, TeraDesk,
+PRESENT, zView with the ZVIEW06 fix), the ZVIEW06 test pictures, the sync-card lists with a dry run against the inserted card, and the owner's test
+sheet TESTBLATT.md.
+
+ENVIRONMENT
+  machine      Ingo’s Mac mini (scutil --get ComputerName)
+  macOS        27.3
+  Claude Code  2.1.353 (Claude Code)
+  host_clang   Apple clang version 21.0.0 (clang-2100.5.3.3)   (clang --version line 1; no image was booted, so no image manifest exists)
+  tree         main b78fa68dbd9a8cdb23e77ec58473758074eda560, detached worktree /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a191f38e3f0df32c5/wt
+               (cargo xtask worktree-setup run). Agent dir /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a191f38e3f0df32c5 = 1.9G (du -sh): wt, out, pics.
+               Removed by accept / scratch-clean. In the worktree sdk/apps/teradesk, qed and hypview are real copies of the main tree's gitignored
+               inputs (the setup links them; building through the link would write into the main tree). Main tree: git status clean before my commit.
+
+WHICH MOUNT IS THE PI CARD
+  /Volumes/BOOT = /dev/disk10s1 (msdos) per `mount`; sync-card.sh's own volume check: "volume C BOOT MS-DOS_FAT16 disk10s1 boot". Content seen through the
+  dry run: C:\CARDMAN.TXT, kernel8.img, kern1112.img, kern1119.img, kerns03.img, PITEST\, Apps\..., config.txt, start4.elf: the Pi card (the lead named it).
+  Its state: C:\CARDMAN.TXT read (card manifest of 2026-11-19, tree 94cc9549f, kernel kern1119.img of afc2bb1c0); C:\CMDLINE.TXT = "vdiplanes=32" (13 bytes);
+  the dry run reports boot_cmdline vdiplanes=32. NEWTOS1..5 were not read or listed by me. (The card was disk12 / "BOOT 1" on 2026-11-19; the disk number is not stable.)
+  Read-only reads of mine on the card: CMDLINE.TXT, CARDMAN.TXT, `ls`/`find` of the tree, sha256/size/mtime of the app and probe files named below.
+
+COMMANDS (board, outcome)
+ 1 git worktree add --detach <agent dir>/wt b78fa68db; cargo xtask worktree-setup                          ok
+ 2 tools/sync-card.sh kernels <agent dir>/out/kernels kern1221.img=none   (cargo xtask build --board rpi4 --release, features none)
+                                                                                         rpi4 OK, exit 0; copied to kernels/ (KERNELS.TXT, build-kern1221.log)
+ 3 tosdump/build-{snprobe,scrninfo,vdidraw,dumpbios,dumprast}-newtos.sh <out>.NAP; sdk/build.sh sdk/examples/sndtone.c   all exit 0, 0 undefined symbols
+                                                                                         (libc.a was absent in the worktree; the scripts built it: method/build-*.log)
+ 4 sdk/apps/build-teradesk.sh                                                            exit 0
+ 5 sdk/apps/present/build-present.sh                                                     exit 0
+ 6 sdk/zview/build-zview.sh                                                              exit 0 (ZVIEW06 fix 86b4cd858 is in the tree)
+ 7 sdk/apps/build-qed.sh                                                                 exit 0
+ 8 sdk/apps/build-hypview.sh                                                             first try exit 1: libclang_rt.builtins.a missing; sdk/compiler-rt/build-compiler-rt.sh
+                                                                                         exit 0, repeated: exit 0 (method/build-hypview.log is the second run)
+ 9 tosdump/build-awprobe-newtos.sh, build-dcprobe-newtos.sh                              exit 0 (comparison only, not listed)
+10 GitHub download, curl -L, of the three reporter GIFs (assets of tuxie01/NewTOS#18 named in measurements/measurement-2026-12-20-zview06/RUNINFO.TXT);
+   mk-control.py (FROGH199.GIF); mk-interlaced.py (TI.GIF, TICUT.GIF): all sha256 equal the ones in the ZVIEW06 runs (below)
+   (my first download call had a shell word-splitting slip and fetched the GitHub HTML page; deleted, repeated correctly; file(1) says GIF87a)
+11 tools/sync-card.sh sync (dry run, no --write)  list pitest-1221-card.list            exit 0: 7 new, 10 changed, 8 same, 122 extra, 0 optional missing, 0 error(s)
+                                                  method/dryrun-command.txt, dryrun-output.txt
+12 same with pitest-1221-optional-apps.list                                              exit 0: 1 new (kernel), 4 changed, 2 same, 134 extra
+                                                  method/dryrun-optional-command.txt, dryrun-optional-output.txt (extra lines filtered)
+13 QEMU raspi4b smoke of the kernel, no card, `-append serial=on`, 25 s, killed by me     serial/qemu-raspi4b-kern1221-nocard.log: "[fb] VideoCore fb up: 640x480",
+                                                  "[sound] no PWM clock ... no sound backend, _SND absent", "[desk] desktop up (0 drives)", 0 EXC/PANIC.
+No test failed; nothing red.
+
+KERNEL (kernels/KERNELS.TXT)
+  commit b78fa68dbd9a8cdb23e77ec58473758074eda560 tree_dirty=no kernel_inputs_dirty=no, rustc 1.97.0-nightly (a5c825cd8 2026-04-14), features none, release
+  kernels/kern1221.img (gitignored, *.img)  1677608 B  sha256 4991649e8ac8892252a58b84468443cfbded45f1dd32274b29feda6169f5053b
+  card name kern1221.img (KERN1221.IMG); the active copy becomes kernel8.img (dry run: "new C:\kern1221.img", "changed C:\kernel8.img").
+  The card's kernel8.img now is kern1119.img (8bceb17f...); the write saves it to card-before/ first.
+
+WHAT THE LIST CONTAINS (method/pitest-1221-card.list; sha256 of every payload file: method/sha256-payload.txt, files are committed under payload/)
+  changed (build at main differs from the card): SNPROBE.NAP, SCRNINFO.NAP, VDIDRAW.NAP, DUMPBIOS.NAP, DUMPRAST.NAP, TeraDesk DESKTOP.NAP, PRESENT.NAP,
+         ZVIEW.NAP, CODECS\GIF.NLD, kernel8.img. Only ZVIEW.NAP + GIF.NLD (ZVIEW06) and the kernel have a known source change (git log afc2bb1c0..HEAD
+         -- sdk: 86b4cd858 zview, 123527d57 tosdump peek table, d92d67e75 libc build guard). For the others I could not tell source change from build path or
+         library state: these NAPs embed the build path (strings: "agent-a191..." in DESKTOP.NAP, PRESENT.NAP; same length as the old path, 1060 bytes differ in
+         DESKTOP.NAP) and the ZVIEW06 tester found the same for all zView codecs. The files are listed because the brief says "differs", not because I proved a source change.
+  same (not rewritten): SNDTONE.NCP (byte-equal, deterministic without paths), BIOS.TSV, RASTER.TSV, desktop.rsc, icons.rsc, cicons.rsc, SLIDES.TXT, TEST.PNG.
+  new: C:\Bilder\ZVIEW06\{FROG,ENLWFIS,ENLWOFIS,FROGH199,TI,TICUT}.GIF, C:\kern1221.img.
+  zView: the other nine codecs (BMP DEGAS EUREKA GODPAINT IMG JPG NEO PNG TGA) and ZVIEW.RSC are NOT in the list. My build of every codec differs from the card's by sha256,
+         but the ZVIEW06 receipts (developer and tester) state that only ZVIEW.NAP and GIF.NLD differ in content; the card keeps its codecs. I did not diff the codecs' code
+         myself. ZVIEW.RSC and ICONS equal the card's.
+  Not in the list (separate list pitest-1221-optional-apps.list, the lead decides): QED.NAP (card build of 7 Nov, mine 544408 B vs 544280 B), HYP_VIEW.NAP (card
+         280560 B, mine 280608 B), AWPROBE.NAP (card 144896 B, mine 144944 B). qed.rsc and hyp_view.rsc equal the card's. The accessory copy C:\AC\HYPVIEW.NA of HYP_VIEW.NAP
+         is not in any list. sdk/ has no change to QED or HypView since 2026-11-19 (git log), so these three may differ only by the build.
+  Compared, differ, deliberately not listed: C:\AUTO\DCPROBE.NC (card 146432 B, mine 146464 B; it runs at every boot, a rewrite is not needed for this session).
+  Not compared (no build output at main to compare against, or third party): AC\SYSACC.NAC, AC\XSHOT.NAC, VDIMODRN.NAP, Apps\EDWORD, Apps\daleks-newtos,
+         PITEST\KPROBE.NAP, GNPROBE.NAP, GNSUPER.NAP, FBENCH.NAP (third party). Equal to the main tree's old build outputs (read-only sha256): DOOM.NAP (86abca15...),
+         COREMARK CORE.NCP / COREVAL.NCP; those programs were not rebuilt.
+  Pictures: not committed (third-party GitHub attachments and files derived from FROG.GIF). They stay in <agent dir>/pics/ (dl/, synth/); the list names these absolute paths, so
+         the lead must run the write before `accept`/scratch-clean removes them, or recreate them (recipe: line 10 above; the sha256 below prove a correct recreation).
+
+GITIGNORED OUTPUTS CITED (path, size, sha256)
+  measurements/measurement-2026-12-21-pitest-prep/kernels/kern1221.img   1677608 B (1.6M)  4991649e8ac8892252a58b84468443cfbded45f1dd32274b29feda6169f5053b
+  target-agents/agent-a191f38e3f0df32c5/pics/dl/FROG.GIF       20707 B   ac6cc305eaec14b7d76740d079a74a71d5770d041a076be3464b04ad09143d2b
+  target-agents/agent-a191f38e3f0df32c5/pics/dl/ENLWFIS.GIF    10309 B   d80a8d4fb5d9f22dc65c2ba42ce261d797f90ce255dd46ee64dcbc9adc9af0d0
+  target-agents/agent-a191f38e3f0df32c5/pics/dl/ENLWOFIS.GIF    5542 B   77e25f9b4f904421a090e4f9b5af6ae50efa51aad96d274cee3c8b3cc482643b
+  target-agents/agent-a191f38e3f0df32c5/pics/dl/FROGH199.GIF             02d6615051a79ef7af852ac75f0421396b8b78140ee9d75b99f96b2fd04468d1
+  target-agents/agent-a191f38e3f0df32c5/pics/synth/TI.GIF      3745 B    aaee529746482650b4a356db0a2ac264c234148c729a8dd248847df34d44699d
+  target-agents/agent-a191f38e3f0df32c5/pics/synth/TICUT.GIF             3b850e203fafff81ceefc5ad97d55ac4ab46852d1d1db3750b487b6090ee9d31
+  The committed payload files are not gitignored (hashes: method/sha256-payload.txt). Build outputs inside the worktree (wt/sdk/zview/build/dist, wt/sdk/apps/*/build) are gitignored,
+  their copies are the payload files.
+
+TESTBLATT.md
+  Self-contained sheet, German (the owner's language, pattern of the 2026-11-19 sheet): Part 1 at vdiplanes=32 (how the card stands), Part 2 at the standard start, Part 3 the rest
+  (serial adapter, pitch, SND03). New steps N1 (ZVIEW06: FROG/ENLWFIS/ENLWOFIS show, FROGH199 shows, TICUT gives the alert, no Bus Error, TI intact), N2/N3 (Fbench text lines at
+  32 and at 16 planes; 16-plane references of C:\Apps\FBENCH\P16.FBP of 2026-11-19 quoted; no 32-plane value was recorded then), N4 (text with effects: no card program draws
+  effects in replace mode, so the sheet can only ask for photos of the Fbench screens and of dialog text), 2.4 (A106 via TeraDesk Video options, steps from HW checklist point 33).
+  The expected values in N1 are QEMU values from measurements/measurement-2026-12-21-zview06-tester/RUNINFO.TXT; the sheet says so.
+
+DROVE vs. COULD NOT VERIFY
+  Drove: the builds, the sha256 comparison against the card, the dry runs, a no-card QEMU smoke boot of the kernel, the recreation of the pictures (hashes equal).
+  Could not verify: everything in the sheet on silicon; that the new ZVIEW.NAP / GIF.NLD of my build work (the ZVIEW06 tester ran another build of the same source in QEMU; mine is a
+  different path build, not booted); that the new probes and TeraDesk/PRESENT builds run (not booted; previous builds ran in QEMU on 2026-11-19); whether the old ZVIEW.NAP crashes
+  on the Pi at all; whether the card's old files differ from my builds only by path.
+REAL-Pi4-ONLY ITEMS: the whole sheet (HDMI, USB-HID input, Fbench/PRESENT times, sound pitch, QUIRK-001 TTBR0 wedge, cache coherence at 32 planes, the bootloader sector-0 issue of
+  2026-11-19, zView Bus Error on silicon, A106 on silicon): 6 groups (zView, V41/V39 text, A106, SCRNINFO/bios-r1 defaults, Fbench/PRESENT, serial/sound items).
+
+OUT-OF-SCOPE OBSERVATIONS
+  - sdk/build.sh writes crt0.o and app.o into the current directory (the worktree root); removed by me (worktree only).
+  - sdk/apps/build-hypview.sh needs sdk/compiler-rt/libclang_rt.builtins.a, which worktree-setup does not provide (fresh worktree: build-compiler-rt.sh first).
+  - The build output of the NAPs embeds the build path, so "differs from the card" is not a source diff (see above); a path-independent build would make this comparison exact.
+  - Card volume number changed (disk12 -> disk10); the 2026-11-19 sheet's "/Volumes/BOOT 1" paths no longer apply, the new sheet uses /Volumes/BOOT.
+  - build-kern1221.log holds 159 'warning' lines (existing warnings, no clippy run: not in scope).

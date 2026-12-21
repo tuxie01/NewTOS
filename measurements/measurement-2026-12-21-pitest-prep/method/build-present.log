@@ -1,0 +1,5 @@
+LINK OK -> /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a191f38e3f0df32c5/wt/sdk/apps/present/build/PRESENT.NAP (430784 bytes)
+  Type: SharedObject (0x3)
+  undefined symbols (goal 0): 0
+  relocation types:  352 R_AARCH64_RELATIVE 
+/Volumes/Daten/Development/PiRusTOS/target-agents/agent-a191f38e3f0df32c5/wt/sdk/apps/present/build/TEST.PNG 83863 bytes

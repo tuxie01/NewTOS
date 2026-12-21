@@ -1,0 +1,14 @@
+card disk10
+volume C BOOT MS-DOS_FAT16 disk10s1 boot
+  changed  C:\Apps\QED\QED.NAP <- measurements/measurement-2026-12-21-pitest-prep/payload/qed/QED.NAP
+  same     C:\Apps\QED\qed.rsc <- measurements/measurement-2026-12-21-pitest-prep/payload/qed/qed.rsc
+  changed  C:\Apps\HYPVIEW\HYP_VIEW.NAP <- measurements/measurement-2026-12-21-pitest-prep/payload/hypview/HYP_VIEW.NAP
+  same     C:\Apps\HYPVIEW\hyp_view.rsc <- measurements/measurement-2026-12-21-pitest-prep/payload/hypview/hyp_view.rsc
+  changed  C:\PITEST\AWPROBE.NAP <- measurements/measurement-2026-12-21-pitest-prep/payload/extra/AWPROBE.NAP
+  new      C:\kern1221.img <- measurements/measurement-2026-12-21-pitest-prep/kernels/kern1221.img
+  changed  C:\kernel8.img <- measurements/measurement-2026-12-21-pitest-prep/kernels/kern1221.img
+sync-card: warning: 134 file(s) on the card are not in the list (extra, left untouched)
+boot_config_kernel kernel=kernel8.img
+boot_cmdline vdiplanes=32
+summary: 1 new, 4 changed, 2 same, 134 extra, 0 optional missing, 0 error(s)
+dry run: nothing written (add --write to copy 5 file(s))

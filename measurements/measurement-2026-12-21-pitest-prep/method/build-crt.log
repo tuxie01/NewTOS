@@ -1,0 +1,12 @@
+extracting pristine compiler-rt-21.1.8.src from compiler-rt-21.1.8.src.tar.xz (sha256 verified)…
+clang : Apple clang version 21.0.0 (clang-2100.5.3.3)
+ar    : /opt/homebrew/opt/llvm/bin/llvm-ar
+
+GENERIC_TF_SOURCES: 26 files
+GENERIC_SOURCES: 119 files
+BF16_SOURCES: 5 files
+compiled OK=151  FAILED=0  (files with warnings: 0)
+
+archived -> /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a191f38e3f0df32c5/wt/sdk/compiler-rt/libclang_rt.builtins.a (183430 bytes)
+defined symbols: 170  external references: 0 (build/external.txt: libc/libm/other-library symbols the archive needs)
+self-contained: no external references
