@@ -1,0 +1,13 @@
+RUNINFO DESK43 Pi counter-check (Q19), 2026-12-21
+Scope: accept DESK43 on its open item "Pi counter-check of the EmuCON fallback with a broken NEWDESK" (TASK/DESK43.md, Missing line).
+Machine: Ingo's Mac mini; macOS 27.3; Claude Code 2.1.353; host_clang (card.manifest line 6): Apple clang version 21.0.0 (clang-2100.5.3.3)
+Tester agent-abf087aeeb4ed4fed. Nothing built, no QEMU, no card or Pi access, no files from the Pi: this step writes none.
+Source: TASK/PITEST02.md section "Q19 on the Pi, 2026-12-21 (owner)" (commit 08e81d1ec): the lead put C:\KERNDESK.IMG in place as
+kernel8.img; owner: "test bestanden, wie erwartet kommt die gewuenschte Meldung und NewTOS landet in EmuCON" (line
+"No desktop: NEWDESK could not be loaded (GEMDOS error -66)." then the console). Afterwards kern1221.img was copied back.
+Image: card.manifest (copy of measurements/measurement-2026-12-21-pitest-queue-card/card.manifest), "optional_missing none";
+KERNDESK.IMG: file a95e6766dc3e8dedf7011531d1a4ca88e095bf4a01c5c0cfe4edd664ad5c9a83 1677608 C:\KERNDESK.IMG (QEMU reference of the same
+kernel: measurements/measurement-2026-12-21-pitest-queue/serial/qemu-kerndesk.log).
+Commands: none run by me; evidence is the owner's observation only (no photo, no serial log).
+Verdict: PASS for DESK43's Pi counter-check (message and EmuCON fallback seen on the Pi). Not verified: "no hang, one load attempt only" beyond
+the owner's word. Real-Pi-only: the whole step.
