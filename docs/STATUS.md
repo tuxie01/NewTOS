@@ -199,7 +199,7 @@ hand-maintained; **only** what the user expressly names goes onto it.
 timings); screen dumps at log marks, one QEMU at a time. Scratch rule: CLAUDE.md
 (*Placement rules*).
 
-**Way of working:** one task per agent; since 2026-11-07 (user) at most two workers at the same time, with separate tasks and files, aware of each other. Since 2026-11-11 (owner, after TOOL52) tooling tickets run on ONE worker slot only, one after another (TOOL54, TOOL48, TOOL49, TOOL53, TOOL43, TOOL45); the other slot is development, starting with the legacy ticket clean-up (LEGACY01). The Lead does not
+**Way of working:** one task per agent; since 2026-12-22 (owner) only ONE worker at a time, whatever its role (before that two, since 2026-11-07). The Lead does not
 build himself; he checks afterwards, commits and writes here. Workers touch
 neither card nor Pi and commit only when the Lead demands it.
 
