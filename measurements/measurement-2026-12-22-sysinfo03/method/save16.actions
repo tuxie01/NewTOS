@@ -1,0 +1,25 @@
+100 parkbr
+400 move 26 9
+800 nop
+1100 move 60 66
+1400 down
+1403 up
+2400 nop
+2700 move 486 399
+3000 down
+3003 up
+3400 move 486 383
+3800 nop
+4200 down
+4203 up
+4800 nop
+5100 move 73 455
+5400 down
+5403 up
+6200 nop
+6500 key 1C
+6506 key 9C
+7400 nop
+7700 key 1C
+7706 key 9C
+8600 nop

@@ -1,0 +1,5 @@
+== CMDLINE.TXT 29 bytes
+00000000: 636f 6e73 6f6c 653d 7474 7931 2073 6572  console=tty1 ser
+00000010: 6961 6c3d 6f6e 2071 7569 6574 0a         ial=on quiet.
+== CMDLINE.BAK absent
+== CMDLINE.NEW absent

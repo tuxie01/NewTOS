@@ -1,0 +1,76 @@
+SYSINFO03 tester run -- the VDI colour depth in System Info, developer commit 97ea813d2 (branch sysinfo03)
+=========================================================================================================
+Scope: host tests and QEMU raspi4b drive of the accessory (Desk menu, mouse on the drop-down, Save, both directions,
+backup file, dialog at 16 and 32 planes) plus build/boot baseline. Phase test; no accept (not landed, real Pi open).
+Verdict: PARTIAL -- every acceptance item except the real Pi 4 one PASSES; the real Pi 4 item was not run.
+
+Machine: Ingo’s Mac mini; macOS 27.3; Claude Code 2.1.354 (Claude Code); host_clang Apple clang version 21.0.0 (clang-2100.5.3.3)
+Tree under test: detached worktree target-agents/agent-a4b934e05ab8d7d3e/wt at 97ea813d2 (clean, unmodified).
+Injector tree: target-agents/agent-a4b934e05ab8d7d3e/inj, same commit + tools/inject-arm.py (input source only,
+reset after each build by method/arm.sh, never committed).
+
+COMMANDS (board; outcome)
+ 1. cargo xtask worktree-setup (wt)                                   OK
+ 2. sdk/gemlib/build-gemlib.sh, libm/build-libm.sh, compiler-rt/build-compiler-rt.sh, libshare/build-libshare.sh,
+    zview/build-zview.sh (all in wt; libc built by build-gemlib)      each exit 0
+ 3. sdk/run-host-tests.sh (host)                                      38 passed, 0 failed, 0 skipped, including
+    rt-host, ldbl-host, custom-font-host, libshare-host, newtos-cc-host and sysacc-cmdline-host (checks/sdk-host-tests.txt)
+ 4. cargo xtask test (host)                                           2658 passed, 0 failed, 7 ignored
+    (docs/STATUS.md baseline 2656/0/7 of 2026-12-17; the commit changes no Rust file)
+ 5. cargo xtask build --board qemu-virt --release / --board rpi4 --release      OK / OK
+    (a first attempt with CARGO_TARGET_DIR exported in my shell failed in programs/build.sh; my environment,
+    not the tree; repeated without it)
+ 6. sdk/build.sh sdk/examples/sysacc.c                                no warning; SYSACC.NAC sha256 as in the receipt
+    (085cc27e652d6ecf8f5b7c038f42ee40ffac78621b02d7e2deadfab626a253b6)
+ 7. cargo xtask doc-check TASK/SYSINFO03.md TASK/SYSINFO03-STATUS-UNFINISHED.MD  0 failures
+ 8. boot, rpi4: unmodified release kernel8.img, qemu-system-aarch64 -M raspi4b, -append serial=on, card (step 9
+    layout), 45 s: "[desk] desktop up (1 drives)", 0 EXC/PANIC (serial/boot-rpi4.log)
+    boot, qemu-virt: cargo xtask run --board qemu-virt --headless, 60 s: "[desk] desktop up (0 drives)",
+    0 EXC/PANIC (serial/boot-virt.log)
+ 9. rpi4, the drive: bash method/arm.sh save32; bash method/arm.sh save16; bash method/save.sh
+    Card: tools/mkcard.sh (method/card.sh, method/card.img.manifest), 640 x 480, C:\ACC\SYSACC.NAC + C:\SYSACC2.NAC,
+    C:\CMDLINE.TXT = "console=tty1 serial=on quiet\n".
+    save32: -append "console=tty1 serial=on quiet": Desk menu, System Info, mouse on the VDI drop-down, "32-plane
+      true colour", Save, Return on the alert, Return (OK).
+    save16: same card, -append = the CMDLINE.TXT saved by save32: the same path, "16-plane high colour".
+    0 EXC/PANIC in both serial logs.
+
+ACCEPTANCE
+ a. Host test of the token handling (absent, 16, 32, invalid, beside other tokens): PASS (step 3).
+ b. Choose 32, Save: PASS. C:\CMDLINE.TXT = "console=tty1 serial=on quiet vdiplanes=32\n" (42 B), CMDLINE.BAK =
+    the seed byte for byte (29 B), CMDLINE.NEW absent (checks/files-after-save32.txt, files-before.txt).
+    Alert: "For the next start: VDI colour depth: 32-plane true colour" (screendumps/save32-confirm.png).
+    Choose 16, Save: PASS. CMDLINE.TXT = "console=tty1 serial=on quiet\n", no vdiplanes token, CMDLINE.BAK = the
+    42-byte file before it (checks/files-after-save16.txt).
+ c. The dialog says the setting takes effect at the next cold start: PASS ("Takes effect at the next cold start.").
+ d. Read-only page shows the running depth: PASS. "Colour depth 32-bit, VDI 16 planes" and Running now "16-plane high
+    colour" (save32-dialog.png); booted with the saved vdiplanes=32 (serial: "[vdi] VDI depth: 32 planes"):
+    "VDI 32 planes" / "32-plane true colour" (save16-dialog.png).
+ e. Dialog at both depths, 640 x 480: PASS, looked at. All nine setting rows, the status line, the note and Save /
+    Cancel / OK are readable and uncut, below the menu bar (save32-dialog.png 16 planes, save16-dialog.png 32).
+    Drop-down: two choices, the current one checked over its button (save32-popup.png); with 32 current it opens
+    one item higher over the Serial console button (save16-popup.png), inside the dialog, and is restored.
+    Dialog closed, desktop restored (save32-closed.png).
+ f. cargo xtask test green, SDK host tests green, doc-check 0 failures: PASS (steps 3, 4, 7).
+ g. Real Pi 4: the owner switches the depth, the next cold start uses it: NOT RUN.
+
+NOT DRIVEN / COULD NOT VERIFY
+  - The firmware reading the saved C:\CMDLINE.TXT: QEMU takes the arguments from -append, not from the file.
+  - qemu-virt: booted only; it has no C:, so no accessory and no file.
+  - Cancel on the alert / dialog Cancel were not driven (not part of this change).
+REAL-PI4-ONLY (1 item): switch the depth in the accessory on the Pi and see the next cold start use it (includes the
+  firmware reading the saved file, real mouse/keyboard, HDMI).
+OUT-OF-SCOPE OBSERVATIONS: none.
+
+IMAGES: method/card.img.manifest (card.img; boot.img and cal.img are bit-identical at creation):
+  optional_missing none
+
+GITIGNORED OUTPUTS (under target-agents/agent-a4b934e05ab8d7d3e/; wt and inj are its clones; size du -sh, sha256)
+  whole directory: 8,2G   wt: 6,1G   inj: 1,8G
+  bin/save32.img 1,6M 6a018e61a7761e8a0cb352370a3b56f63d5df0cb72bec0aa0e75ee160f2dc31f
+  bin/save16.img 1,6M 9345a4e9b2b324a54ba2095ea0d108aa34da4794519be39a65ffc35ca9417415
+  SYSACC.NAC  44K 085cc27e652d6ecf8f5b7c038f42ee40ffac78621b02d7e2deadfab626a253b6
+  wt/target/aarch64-unknown-none-softfloat/release/kernel8.img 1,6M 63989b27e0d96941c9034a2222adcb7be6973b8372b1530453d82146dbc6f0bd
+  run/card-after32.img  64M c55591b477955849a4b9ff7d684944a952e0fecc09811c9a65cfd0516ae10eef
+  run/card.img  64M b0608b66d1aa337d27d2f0940ec5d5aee9a7f23908dc9e560bb02972894942f1
+  (run/card-after32.img = card after save32; run/card.img = card after save16, i.e. post-run state)
