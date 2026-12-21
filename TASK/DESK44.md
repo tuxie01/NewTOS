@@ -1,6 +1,6 @@
 # DESK44 — `.NTP` runs as GEM, but should be a console program with parameters
 
-Status: IMPLEMENTED (2026-12-21) | Priority: P3 | Commit: 4d16ace00 | Missing: none
+Status: DONE (2026-12-21) | Priority: P3 | Commit: 846ba999b | Receipt: DESK44-STATUS-DONE-2.MD
 
 Migrated (owner batch 15, 2026-11-11, to PARKED), evidence: was IMPLEMENTED with a placeholder commit, NOT VERIFIED: no cited file of the ticket/receipt is touched by 4d16ace00 (feat(desk): U4 - the kernel lets go of desk, drift), named by body
 
