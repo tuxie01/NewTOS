@@ -1,6 +1,6 @@
 # DESK01 — Desk → About (Desktop info): version dialog
 
-Status: IMPLEMENTED (2026-12-21) | Priority: P2 | Commit: 0ffb333ae | Missing: none
+Status: DONE (2026-12-21) | Priority: P2 | Commit: 846ba999b | Receipt: DESK01-STATUS-DONE-2.MD
 
 Migrated (owner batch 14, 2026-11-11, to PARKED), evidence: was IMPLEMENTED with a placeholder commit, NOT VERIFIED: no cited file of the ticket/receipt is touched by 0ffb333ae (feat(desk): drive map through GEMDOS, Desktop info), named by body
 
