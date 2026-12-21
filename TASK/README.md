@@ -60,7 +60,7 @@ Die neu abgelegten Statusdateien haben Vorrang vor der alten Startempfehlung: M0
 | [A06](A06.md) | appl_init: ap_id | Global-Feldprüfung | P2 | OBSOLETE | — |
 | [A07](A07.md) | appl_init: ap_private | Global-Feldprüfung | P2 | DONE | — |
 | [A08](A08.md) | appl_init: ap_planes | Global-Feldprüfung | P2 | DONE | — |
-| [A09](A09.md) | appl_init: ap_3resv | Global-Feldprüfung | P2 | IMPLEMENTED | — |
+| [A09](A09.md) | appl_init: ap_3resv | Global-Feldprüfung | P2 | DONE | — |
 | [A10](A10.md) | wind_create: Kapazitätsgrenze | Nachmessung auswerten | P1 | IMPLEMENTED | M01 |
 | [A11](A11.md) | wind_get WF_CXYWH: erzeugtes ungeöffnetes Fenster | Nachmessung auswerten | P1 | IMPLEMENTED | M01 |
 | [A12](A12.md) | wind_get WF_PXYWH: Zustand nach wind_open | Nachmessung auswerten | P1 | IMPLEMENTED | M01 |
