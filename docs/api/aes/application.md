@@ -376,6 +376,17 @@ Byte offsets are the m68k layout (`WORD` = 2 bytes; `LONG`/pointer = 4 bytes,
 > Byte-for-byte coverage of what `appl_init` writes and leaves alone:
 > `tos-api/tests/aes_global_layout.rs`.
 
+> **Word order of the `LONG` fields (TOOL79, 2026-12-22).** `ap_private`,
+> `ap_ptree`, `ap_rscmem`, `ap_3resv` and `ap_4resv` are C `LONG`/pointer
+> members (`aes/gemrslib.h:19-26`), read and written as
+> `ULONG_AT(&global[n])` (`include/aesdefs.h:151-157`,
+> `include/portab.h:216`): one 32-bit access in the machine's byte order. The
+> high word is in `global[n]` on the m68k, the low word on NewTOS; the `LONG`
+> is the same. `ap_planes` is the machine's plane count, a device parameter
+> (`aes/gemsuper.c:97`, `aes/gemgraf.c:395`, `aes/gemgsxif.c:497-500`).
+> Comparison rule: [`docs/COMPATIBILITY.md`](../../COMPATIBILITY.md), "A `LONG`
+> inside `AESGLOBAL`, and `ap_planes`".
+
 The application's identity is its **AES process id** (`AESPD.p_pid`,
 `aes/struct.h:129`). The AES keeps a per-application process descriptor
 (`AESPD`, `aes/struct.h:119-155`) holding the 8-char name (`p_name`,
@@ -1194,3 +1205,5 @@ returns are pid / 0 / 1 / -1 only.
 
 - `ap_planes` at 32 planes: no EmuTOS path exists above 16; the value is ADR-038's (inferred from the cited derivation chain, not measured).
 - The file-side `num_planes` of resources is the file's depth and is not changed (ADR-038 point 10).
+- The `tosdiff` descriptor does not yet apply the `AESGLOBAL` comparison rule (TASK/TOOL79.md, developer step).
+

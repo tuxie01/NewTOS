@@ -209,6 +209,47 @@ Every field descriptor (`td_*_fields`, `tosdump/core/record.c`) carries a class.
   not a value difference, and `tosdiff` exits 1 on it. A format 2 dump is
   reported as `kept check, <dump>: not checkable`, like the address check.
 
+#### The AESGLOBAL cells: `LONG` values and the device class (TOOL79)
+
+**Decided 2026-12-22, not built**: the descriptor (`tosdump/core/record.c:556@td_aes_fields`)
+still compares `global[0..10]` and `global[13..14]` WORD by WORD. The rules
+behind it, with their EmuTOS cites, are in `docs/COMPATIBILITY.md`, "A `LONG`
+inside `AESGLOBAL`, and `ap_planes`". This is a property of the field, the same
+for every case, never a per-case exception. The record bytes and the format
+version do not change, and the references are not re-recorded.
+
+| `global[]` | Field | Comparison |
+|---|---|---|
+| `[0]`, `[1]`, `[2]`, `[9]` | `ap_version`, `ap_count`, `ap_id`, `ap_rsclen` | value, one WORD each (as today) |
+| `[3..4]` | `ap_private` | value, **one `LONG`** |
+| `[5..6]`, `[7..8]` | `ap_ptree`, `ap_rscmem` | value, one `LONG` each |
+| `[10]` | `ap_planes` | **device** |
+| `[11..12]` | `ap_3resv` | address (as today) |
+| `[13..14]` | `ap_4resv` | value, one `LONG` |
+
+- **`LONG` value cell.** Each dump's two WORDs are put together by that dump's
+  own header word order, as `td_addr_cell_value` does for an address cell
+  (`tosdump/core/record.c:677@td_addr_cell_value`): order 1, `global[n]` is the
+  high half; order 2, `global[n]` is the low half. The two 32-bit results are
+  compared; a difference is an ordinary value difference, printed as one cell
+  `global[n..n+1]` with both `LONG`s. A format 2 dump states no word order:
+  its pairs are compared WORD by WORD as before.
+- **`ap_ptree`, `ap_rscmem`** are zero in every current AES table (none issues
+  `rsrc_load`, opcode 110). `rsrc_load` makes them addresses: a table that adds
+  it needs them in the address class first.
+- **Device cell** (`ap_planes`). **Never compared between the two dumps**; a
+  table whose only differences are device cells reports EQUAL. Each side is
+  checked alone, in any format: the WORD is one of 1, 2, 4, 8, 16, 32, and is
+  the same in every record of the dump. A violation is its own verdict like an
+  address violation (printed under the case as `global[10]  DEVICE <dump> =
+  ...`, exit 1, not counted in "N of M cases differ"). One summary line per
+  dump names the value, so the difference stays visible:
+  `device cell global[10] (ap_planes), <dump>: 4`. This check does **not**
+  prove that the value is the screen's plane count; that is the contract
+  statement in `docs/COMPATIBILITY.md` and is proven by NewTOS' own tests, not
+  by `tosdiff`. The value set and the constancy rule are this document's
+  choice, not an EmuTOS rule.
+
 ### VDI record — 1592 bytes
 
 | Offset | Size | Field |
@@ -1723,3 +1764,9 @@ is yours there. Nothing needs to be modified on the TT to get this list.
 
 That log is the input to tosdump/cases/vdi.tsv. Expand from there once the first
 comparison is clean.
+
+## Open points
+
+- Not built: the `LONG` value cells and the device class of "The AESGLOBAL cells" (TASK/TOOL79.md, developer step).
+- Design choice, not from EmuTOS: the plane-count set {1, 2, 4, 8, 16, 32} and the one-value-per-dump check of the device cell.
+

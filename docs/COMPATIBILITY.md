@@ -420,7 +420,8 @@ time of writing — see `TASK/A81.md` for the current status.
 
 
 **A `LONG` in `int_in`/`int_out`/`ptsin`/`ptsout` is 32 bits over two
-WORDs, low word first — natively in place on a little-endian machine; a
+WORDs, low word first — natively in place on a little-endian machine (not
+`AESGLOBAL`, whose rule is under "A `LONG` inside `AESGLOBAL`"); a
 pointer packed into one of those WORD arrays occupies the caller's own
 pointer width (T04, 2026-09-21).** Not a deviation, a contract point with
 no prior entry: one rule, not two, for every value wider than a WORD that
@@ -430,15 +431,17 @@ contract-2026-09-21.md`; pinned by `tos-api/tests/aes_t04_intin_long_contract.rs
 
 *The rule.* A value whose EmuTOS type at the access site is `LONG`/`ULONG`
 (32 bits, `references/emutos/include/portab.h:119,123`) occupies **two** WORDs,
-`int_x[n]` = bits 0..15, `int_x[n+1]` = bits 16..31, at every caller width.
-EmuTOS spells that in two ways that coincide on its big-endian 68k and
-coincide again, for the *other* reason, on little-endian AArch64: the
+`int_x[n]` = bits 0..15, `int_x[n+1]` = bits 16..31, at every NewTOS caller
+width. EmuTOS spells such a value in two ways. They give the same WORDs on
+little-endian AArch64 but **not** on its big-endian 68k (correction
+2026-12-22, TOOL79: this paragraph said they coincided there): the
 explicit form `MAKE_ULONG(int_in[1], int_in[0])` — `int_in[0]` is the
 **low** word (`evnt_timer`, `aes/gemsuper.c:143`, `T_LOCOUNT`/`T_HICOUNT`
 in `include/aesdefs.h:190-191`, `MAKE_ULONG(hi, lo)` itself `include/portab.h:139`;
 `evnt_multi`, `:150`, `:220-221`) — and
 the native form `*(LONG *)poutwds` at `&int_out[1]` and `&int_out[3]`
-(`wind_get(WF_SCREEN)`, `aes/gemwmlib.c:1564`, `gemgsxif.c:125-129`). On a
+(`wind_get(WF_SCREEN)`, `aes/gemwmlib.c:1564`, `gemgsxif.c:125-129`), which on
+the 68k leaves the **high** word at `int_out[1]`. On a
 little-endian machine a native 32-bit store at `&int_x[n]` leaves exactly
 `[low, high]`, so the two forms are one contract: NewTOS reads
 `evnt_timer`/`evnt_multi` as `int_in[n] | int_in[n+1] << 16`
@@ -2340,6 +2343,39 @@ A 4-byte pointer suffices because every user address is below 2 GiB (VA = PA,
 the caller's width. Test `tos-api/tests/aes_global_layout.rs` checks every byte
 after `appl_init`; run `measurements/measurement-2026-09-13-aesglobal/`.
 
+### A `LONG` inside `AESGLOBAL`, and `ap_planes` (TOOL79)
+
+**A `LONG` or pointer field of `AESGLOBAL` is one 32-bit access in the
+machine's own byte order**, not a pair of WORDs in a fixed order. EmuTOS
+declares the fields as C `LONG`/pointer members
+(`references/emutos/aes/gemrslib.h:19-26`), writes them by plain assignment
+(`references/emutos/aes/gemsuper.c:96-98`) and names the WORD view of each as
+`ULONG_AT(&global[n])` (`references/emutos/include/aesdefs.h:151-157`,
+`references/emutos/include/portab.h:216`). So on the big-endian m68k
+`global[n]` holds bits 16..31 and `global[n+1]` bits 0..15; on little-endian
+AArch64 `global[n]` holds bits 0..15. The contract is the value read back as a
+`LONG` at byte 2n. NewTOS conforms (`tos-api/src/aes/appl.rs:170@ap_private`;
+gemlib's LP64 reader is a 32-bit access,
+`sdk/gemlib/overlay/gem.h:92@_AESappglobal_p`). A program that reads
+`global[3]` or `global[4]` alone as half of the `LONG` sees the other half than
+on the m68k (inferred: follows from the byte order; no such program is named).
+
+*Comparison:* the two WORDs are put back together by the word order in the
+dump header and compared as one `LONG`. Example `ap_private`: oracle
+`0x0000, 0x1143` and NewTOS `0x1143, 0x0000` are both `0x00001143`
+(`docs/audits/2026-12-21-legacy02-part-b.md`, LEGACY02B-001): EQUAL.
+
+**`ap_planes` (`global[10]`) is a device parameter, not a value to match.**
+EmuTOS copies the plane count its own VDI reports for the screen:
+`ap_planes = gl_nplanes` (`references/emutos/aes/gemsuper.c:97`),
+`gl_nplanes = gsx_nplanes()` (`references/emutos/aes/gemgraf.c:395`), which is
+`intout[4]` of `vq_extnd(1)` (`references/emutos/aes/gemgsxif.c:497-500`). What
+must match is that rule (`ap_planes` = `vq_extnd(1)` `INTOUT[4]` of the same
+machine), not the number: 4 on the oracle's TT profile, 16 or 32 on NewTOS
+(ADR-038). A comparison therefore does not diff the two numbers. The
+tosdump form of both rules: `docs/TOS-REFERENCE-DUMPER.md`, "The AESGLOBAL
+cells".
+
 ## The audit rubric — how to cross-check a spec or plan
 
 For every `docs/api/*.md` entry, phase plan, or piece of code, check:
@@ -2402,3 +2438,9 @@ behaviour for a conforming TOS program.
 - _(to be filled in — the user's optimisation ideas go here, each tagged
   with which free-implementation area it touches and confirmed not to alter
   the contract.)_
+
+## Open points
+
+- Inferred: a program that reads one WORD of an `AESGLOBAL` `LONG` sees the other half than on the m68k (no such program named).
+- Out of scope: whether other statements of this file assume the m68k and NewTOS WORD order of a native `LONG` store coincide was not swept.
+
