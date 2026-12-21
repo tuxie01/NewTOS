@@ -1,0 +1,17 @@
+LEGACY02 part B2 acceptance (22 AES tickets) at main f99dd5573 - tester run
+Scope: accept A36 A38 A48 A62 A64 A67 A71 A72 A73 A76 A79 A82 A91 A93 A95 A97 A98 A100 A103 A105 A107 A109 against docs/audits/2026-12-21-legacy02-part-b.md.
+Machine: Ingo’s Mac mini, macOS 27.3, Claude Code 2.1.353 (Claude Code)
+host clang: Apple clang version 21.0.0 (clang-2100.5.3.3)
+Clone: target-agents/agent-a4f85067f6a89adca/wt (detached f99dd5573), size 5,5G
+Commands (host only; no QEMU/Pi run by order):
+ 1. symbol check: every path.rs:line@symbol cite of the audit's verdict table checked within +-6 lines at main: 0 missing.
+ 2. cargo xtask test (full) in the worktree: 2658 passed / 0 failed / 7 ignored (STATUS baseline 2656/0/7; +2 since). Log: method/xtask-test.log. This includes every host test the rows name (aes_rsrc_substruct_arrays, aes_rsrc_short_blob, aes_rsrc_tedinfo_txtlen, aes_shel_write_reschng, aes_a106_restart, aes_pd_by_slot, aes_object_3d_box_border, aes_screen_buffer_save_under, aes_a73_event_neighbours, aes_window_color_words, aes_window_slid_rect, aes_window_frame_reference, aes_window_open_oldtop, aes_window_slider_subtree, aes_a100_a102_desk_menu_geometry, aes_a89_a92_menu_event_neighbours, aes_a105_frame_remnants, aes_a96_zombie_windows; the in-crate test modules ran as part of the same call).
+ 3. documentation rows read: A72 (_raster.md:865, object-form.md:1030, _discrepancies.md:3703), A82 (window-graphics.md "Redraw scope", rows at 834-835), A91 (DEVIATIONS.md:215 row), all present.
+ 4. cited earlier run directories exist (a62, fsel, a67, a79, pitest02-pi, legacy02-b with runs/AES-*).
+ 5. all 22 tickets line 3 = IMPLEMENTED (2026-12-21) with Missing: none.
+LEGACY02B-001 (ap_private/ap_planes differ in every AES cell by the comparison rule): judged as the audit did; none of the 22 tickets asks about those cells (they are host-test or read tickets). Not a FAIL reason.
+LEGACY02B-002 (stale gl_changerez comment, A48) and LEGACY02B-003 (outdated docs, A76) are LEGACY03, not FAIL reasons.
+Drove: host tests, symbol/doc reads. Could not verify (not run, by order): QEMU/pixel behaviour of A64/A67/A95/A100/A109/A79 - rest on host tests, earlier runs and the owner's Pi 2026-12-21 word.
+Real-Pi4-only: 0 newly claimed (owner's Pi steps Q5/Q6/Q7/Q13/Q14 cited by the audit are the owner's word, not claimed here).
+Out-of-scope observations: none. No image booted, so no manifest. Gitignored outputs cited: none (log copied in method/).
+Result: PASS for all 22.

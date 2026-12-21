@@ -1,0 +1,1 @@
+cargo xtask test (worktree detached at f99dd5573, target-agents/agent-a4f85067f6a89adca/wt): 2658 passed / 0 failed / 7 ignored, EXIT 0
