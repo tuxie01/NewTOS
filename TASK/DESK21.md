@@ -1,6 +1,6 @@
 # DESK21 — `Set background` sits in the wrong menu
 
-Status: IMPLEMENTED (2026-12-21) | Priority: P4 | Commit: 561b99326 | Missing: none
+Status: DONE (2026-12-21) | Priority: P4 | Commit: 846ba999b | Receipt: DESK21-STATUS-DONE-2.MD
 
 Migrated (owner batch 19, 2026-11-11, to PARKED), evidence: was IMPLEMENTED with a placeholder commit, NOT VERIFIED: no cited file of the ticket/receipt is touched by 561b99326 (feat(desk): the removable-media icon, the ntrash r), named by body
 
