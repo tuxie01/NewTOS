@@ -1,64 +1,73 @@
-# DESK42 — Der `Show info`-Kasten sieht EmuTOS' nicht aehnlich
+# DESK42 — The `Show info` box does not resemble EmuTOS's
 
-Status: PARKED (2026-11-11) | Priority: P3 | Reason: legacy, evidence unverified; receipt DESK42-STATUS-DONE.MD exists | Reopen: a per-ticket reading identifies the commit that carries the work and the owner confirms it
+Status: IMPLEMENTED (2026-12-21) | Priority: P3 | Commit: f7c61f863 | Missing: none
 
 Migrated (owner batch 16, 2026-11-11, to PARKED), evidence: was IMPLEMENTED with a placeholder commit, NOT VERIFIED: no cited file of the ticket/receipt is touched by f7c61f863 (feat(desk): rebuild the Show-info dialogs as EmuTO), named by body
 
 Line 3 before the migration:
 Status: **IMPLEMENTIERT — HW-Abnahme offen** (2026-09-25) · Prioritaet: **P3** · Typ: Konformitaet — Pi-Runde 2026-09-25
 
-Abhaengigkeiten: [DESK38](DESK38.md) (erledigt)
+Dependencies: [DESK38](DESK38.md) (done)
 
-## Sachverhalt
+## Facts
 
-DESK38 hat `Show info` gebaut — es **funktioniert** (auf der Pi geprueft:
-Laufwerk, Papierkorb, Drucker, Verknuepfung). Der Anwender: *„funktioniert,
-aber das Fenster hat mit dem von EmuTOS rein gar nichts gemeinsam."*
+DESK38 built `Show info` — it **works** (checked on the Pi:
+drive, trash, printer, shortcut). The user: *"works,
+but the window has nothing at all in common with EmuTOS's."*
 
-Es geht also nicht um das Verhalten, sondern um den **Baum**: EmuTOS' Kaesten
-sind Ressourcenbaeume mit fester Anordnung — `ADDISKIN` (Laufwerk),
-`ADFILEIN` (Datei/Ordner) und die uebrigen in `references/emutos/desk/desk_rsc.c`.
-DESK38 hat sie funktional nachgebaut, nicht in ihrer Form.
+So this is not about behaviour but about the **tree**: EmuTOS's boxes
+are resource trees with a fixed layout — `ADDISKIN` (drive),
+`ADFILEIN` (file/folder) and the others in `references/emutos/desk/desk_rsc.c`.
+DESK38 rebuilt them functionally, not in their form.
 
-## Arbeit
+## Work
 
-Die betroffenen Baeume aus `desk_rsc.c` auslesen und Objekt fuer Objekt
-nachbauen — dieselbe Reihenfolge, dieselben Objektnummern, dieselben
-Beschriftungen, wie es DESK03 fuer `ADINSDSK` und DESK05 fuer `ADDESKCF`
-gemacht haben. Die 3D-Rollen nach der Tafel in `inf.rs` (DESK01b); ein
-3D-Objekt waechst vor dem Zeichnen um 2 px je Seite, also EmuTOS' eigene
-Masse nehmen statt zu draengen.
+Read the affected trees from `desk_rsc.c` and rebuild them object by object
+— the same order, the same object numbers, the same
+labels, as DESK03 did for `ADINSDSK` and DESK05 for `ADDESKCF`.
+The 3D roles after the table in `inf.rs` (DESK01b); a
+3D object grows by 2 px per side before drawing, so take EmuTOS's own
+dimensions instead of squeezing.
 
-Abnahme: Screendump je Kasten gegen den entsprechenden Baum. Wo eine
-Abweichung bleibt (etwa weil eine Zeile bei uns keinen Inhalt hat), wird sie
-benannt statt stillschweigend gelassen.
+Acceptance: screendump per box against the corresponding tree. Where a
+deviation remains (for instance because a line has no content for us), it is
+named instead of left silently.
 
-## Arbeitsregel
+## Working rule
 
-[Gemeinsame Regeln](README.md) gelten.
+[Common rules](README.md) apply.
 
-## Abschluss (2026-09-25)
+## Completion (2026-09-25)
 
-`ADDISKIN` (`desk_rsc.c:709-768`, 10 Objekte, 304x200) und `ADFFINFO`
-(`:622-703`, 14 Objekte, 320x256) sind Objekt fuer Objekt nachgebaut —
-gleiche Reihenfolge, Objektnummern, Beschriftungen, Masse. `inf_file_folder`
-traegt wieder EmuTOS' Signatur (`ppath, pf -> 0/1/-1`), `InfFF` entfaellt.
+`ADDISKIN` (`desk_rsc.c:709-768`, 10 objects, 304x200) and `ADFFINFO`
+(`:622-703`, 14 objects, 320x256) are rebuilt object by object —
+same order, object numbers, labels, dimensions. `inf_file_folder`
+carries EmuTOS's signature again (`ppath, pf -> 0/1/-1`), `InfFF` is gone.
 
-**Umfang minimal ueber „nur der Baum" hinaus, und begruendet:** der Baum
-*enthaelt* `FFSKIP` und das Attribut-Radiopaar. Sie inert zu lassen waeren
-Stubs (Regel 2), also sind sie verdrahtet. Damit schliessen sich DESK38s
-zwei benannte Abweichungen: die Attributrueckschreibung (`dos_chmod`,
-`deskinf.c:585-605`) und die `STRENAME`-Retry-Schleife (`:551-635`, jetzt
-**in** `inf_file_folder` wie in der Quelle).
+**Scope minimally beyond "only the tree", with a reason:** the tree
+*contains* `FFSKIP` and the attribute radio pair. Leaving them inert would be
+stubs (rule 2), so they are wired. That closes DESK38's
+two named deviations: the attribute write-back (`dos_chmod`,
+`deskinf.c:585-605`) and the `STRENAME` retry loop (`:551-635`, now
+**inside** `inf_file_folder` as in the source).
 
-Neun QEMU-Laeufe, 0 `[EXC]`/`[PANIC]`, `fsck_msdos -n` sauber auf allen zehn
-Abbildern; beide Baeume zur Laufzeit Objekt fuer Objekt ausgegeben
-(`serial/dlg-dumps.txt`) und gegen `desk_rsc.c` gehalten. Basislinien
-unveraendert: 944/0/1, 64/94 beide Boards, 80/125 beide Feature-Saetze.
+Nine QEMU runs, 0 `[EXC]`/`[PANIC]`, `fsck_msdos -n` clean on all ten
+images; both trees printed object by object at run time
+(`measurements/measurement-2026-09-25-desk42/serial/dlg-dumps.txt`) and held against `desk_rsc.c`. Baselines
+unchanged: 944/0/1, 64/94 both boards, 80/125 both feature sets.
 
-**Was nur die echte Pi zeigt:** Mausklick auf einen Radioknopf, echte
-Ruecktaste im Namensfeld, `count_ffs` ueber die vier echten Partitionen
-(Checklistenpunkt 69) — dort ist die **Dauer** des Laufs der eigentliche Punkt.
+**What only the real Pi shows:** a mouse click on a radio button, a real
+Backspace in the name field, `count_ffs` over the four real partitions
+(checklist point 69) — there the **duration** of the run is the actual point.
 
-**Herausgefallen als eigenes Ticket:** [FS06](FS06.md) — `Frename` auf einen
-leeren Namen liefert `E_OK` und legt einen leeren 8.3-Eintrag an.
+**Split off as a ticket of its own:** [FS06](FS06.md) — `Frename` to an
+empty name returns `E_OK` and creates an empty 8.3 entry.
+
+## Recorded 2026-12-21 (LEGACY02)
+
+Line 3 set to `IMPLEMENTED` on `f7c61f863` by the owner decision of 2026-12-21 in [LEGACY02](LEGACY02.md);
+bookkeeping only, no code change. Audit row DESK42 of `docs/audits/2026-12-21-legacy02-part-a.md`: DONE AT MAIN
+(read). Evidence: `programs/desktop/src/inf.rs:3193@inf_file_folder` (`ADFFINFO`),
+`programs/desktop/src/inf.rs:3050@inf_disk` (`ADDISKIN`); re-driven at main `24af712a2`:
+`measurements/measurement-2026-12-17-desk39/RUNINFO.TXT` (file and folder box, rename retry, attribute write-back,
+folder counts: PASS).

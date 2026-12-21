@@ -1,65 +1,73 @@
-# DESK01 — Desk → About (Desktop-Info): Versionsdialog
+# DESK01 — Desk → About (Desktop info): version dialog
 
-Status: PARKED (2026-11-11) | Priority: P2 | Reason: legacy, evidence unverified; receipt DESK01-STATUS-DONE.MD exists | Reopen: a per-ticket reading identifies the commit that carries the work and the owner confirms it
+Status: IMPLEMENTED (2026-12-21) | Priority: P2 | Commit: 0ffb333ae | Missing: none
 
 Migrated (owner batch 14, 2026-11-11, to PARKED), evidence: was IMPLEMENTED with a placeholder commit, NOT VERIFIED: no cited file of the ticket/receipt is touched by 0ffb333ae (feat(desk): drive map through GEMDOS, Desktop info), named by body
 
 Line 3 before the migration:
 Status: **ERLEDIGT (2026-09-24) — Pi-Sichtabnahme offen** · Prioritaet: **P2** · Typ: Funktionsluecke desk/
 
-Abhaengigkeiten: [DESK08](DESK08.md) (`form_center`/`form_dial`) — Dialog zentriert sich sonst nicht
+Dependencies: [DESK08](DESK08.md) (`form_center`/`form_dial`) — otherwise the dialog does not centre itself
 
-## Sachverhalt
+## Facts
 
-`kernel/src/desk/main.rs` `hndl_menu`: `Item::About` hat keinen Handler
-(`_ => {}`). EmuTOS zeigt den Desktop-Info-Dialog ueber `do_aboutdesk`
-(`references/emutos/desk/deskmain.c`, Baum `ADDINFO` in `desk/desk_rsc.c`)
-mit Version, Datum und GPL-Hinweis.
+`desk::main::hndl_menu` (the kernel's former `desk` module, today `programs/desktop/src/main.rs`):
+`Item::About` has no handler (`_ => {}`). EmuTOS shows the Desktop info dialog through `do_aboutdesk`
+(`references/emutos/desk/deskmain.c`, tree `ADDINFO` in `desk/desk_rsc.c`)
+with version, date and GPL notice.
 
-## Arbeit
+## Work
 
-Quelle lesen (`do_aboutdesk`, `ADDINFO`-Baum, Textzeilen), Dialog ueber
-unsere `form_do`-Kette zeigen (Muster: die vorhandenen desk/-Dialoge in
-`dlg.rs`/`inf.rs`), Texte auf NewTOS anpassen (Name, Version, Datum aus dem
-Build). Hosttest auf den Baumaufbau, Screendump gegen den EmuTOS-Dialog
-(Hatari-Falcon: Desktop-Info ist per Tastatur nicht erreichbar → Injektor
-oder Vergleich gegen `rscview`).
+Read the source (`do_aboutdesk`, the `ADDINFO` tree, the text lines), show the dialog through
+our `form_do` chain (pattern: the existing desk/ dialogs in
+`dlg.rs`/`inf.rs`), adapt the texts to NewTOS (name, version, date from the
+build). Host test on the tree layout, screendump against the EmuTOS dialog
+(Hatari Falcon: Desktop info cannot be reached by keyboard → injector
+or comparison against `rscview`).
 
-## Arbeitsregel
+## Working rule
 
-[Gemeinsame Regeln](README.md) gelten.
+[Common rules](README.md) apply.
 
-## Abschluss
+## Completion
 
-**ERLEDIGT (2026-09-24) — Pi-Sichtabnahme offen.** Quittung:
+**DONE (2026-09-24) — Pi visual acceptance open.** Receipt:
 [DESK01-STATUS-DONE.MD](DESK01-STATUS-DONE.MD).
 
-`kernel/src/desk/inf.rs::do_aboutdesk` baut den Baum und laesst ihn ueber
-`inf_show` laufen; `main::do_deskmenu` ruft ihn fuer `Item::About`. Der
-`form_alert` ist weg — ein Alert ist kein Dialog (eigener AES-Baum, eigenes
-`bb_save`, kein reserviertes Rechteck, kein `WM_REDRAW` an die verdeckten
-Fenster). Baumform wie `ADDINFO` (`desk_rsc.c:772-873`): zentrierter Kasten,
-Titelzeile, ein `label`/`value`-Block, freie Textzeilen, ein
-`DEFAULT|EXIT`-Knopf. Inhalt eigen und aus **einer** Quelle mit dem
-Startschirm — `initinfo::VERSION_STRING`, `INDEPENDENCE_NOTICE`,
+`kernel/src/desk/inf.rs::do_aboutdesk` builds the tree and runs it through
+`inf_show`; `main::do_deskmenu` calls it for `Item::About`. The
+`form_alert` is gone — an alert is not a dialog (its own AES tree, its own
+`bb_save`, no reserved rectangle, no `WM_REDRAW` to the covered
+windows). Tree shaped like `ADDINFO` (`desk_rsc.c:772-873`): centred box,
+title line, one `label`/`value` block, free text lines, one
+`DEFAULT|EXIT` button. Content is our own and comes from **one** source shared with the
+boot screen — `initinfo::VERSION_STRING`, `INDEPENDENCE_NOTICE`,
 `AUTHORSHIP_LINE`, `machine_name()`. Spec:
-`docs/api/desktop/deskmain.md`, Abschnitt "NewTOS implementation notes —
+`docs/api/desktop/deskmain.md`, section "NewTOS implementation notes —
 `do_deskmenu`'s About box (DESK01)".
 
-**Ausgefuehrte Pruefung.** Bau/Clippy/Hosttests siehe
-[DESK01-STATUS-DONE.MD](DESK01-STATUS-DONE.MD). QEMU raspi4b mit dem
-Scratch-Injektor: der Kasten misst am Bild **(128, 111, 384, 276)** — genau
-`form_center`s Wert (`(640-384)/2 = 128`, `19 + (480-19-276)/2 = 111`) —, und
-nach `OK` ist der Schirm **bytegleich** zu dem vor dem Oeffnen (md5
-`710d7f24cc078d43e9351725a205a16e` auf beiden Seiten, pixdiff 0). Null
-`[EXC]`/`[PANIC]`. Belege: `measurements/measurement-2026-09-24-desk01-desk02/`.
+**Check performed.** Build/clippy/host tests see
+[DESK01-STATUS-DONE.MD](DESK01-STATUS-DONE.MD). QEMU raspi4b with the
+scratch injector: the box measures **(128, 111, 384, 276)** on the image — exactly
+`form_center`'s value (`(640-384)/2 = 128`, `19 + (480-19-276)/2 = 111`) —, and
+after `OK` the screen is **byte-identical** to the one before opening (md5
+`710d7f24cc078d43e9351725a205a16e` on both sides, pixdiff 0). Zero
+`[EXC]`/`[PANIC]`. Evidence: `measurements/measurement-2026-09-24-desk01-desk02/`.
 
-**Kein Baudatum, und das ist ein Befund.** `ADDINFO` traegt `DECOPYRT` aus
-`COPYRIGHT_YEAR`; NewTOS hat **keine** Baudatums- oder Baujahrskonstante — der
-`os_date` im OSHEADER ist ein ausdruecklicher 1980-01-01-Platzhalter mit
-schon festgehaltener Luecke (`tos-api/src/bdos/process/loader.rs:806-809`),
-und die `Boot time`-Zeile des Startschirms ist die GEMDOS-Uhr, nicht der Bau.
-Die Zeile fehlt, statt etwas Unwahres ueber den Bau zu behaupten.
+**No build date, and that is a finding.** `ADDINFO` carries `DECOPYRT` from
+`COPYRIGHT_YEAR`; NewTOS has **no** build-date or build-year constant — the
+`os_date` in the OSHEADER is an explicit 1980-01-01 placeholder with a gap
+already recorded (lines 806-809 of `tos-api/src/bdos/process/loader.rs` at `0ffb333ae`),
+and the `Boot time` line of the boot screen is the GEMDOS clock, not the build.
+The line is missing rather than claiming something untrue about the build.
 
-**Offene Hardwareabnahme.** Pi 4, HW-Checkliste Punkt **37**, Schritt 2 (die
-1920x1080-Optik des Kastens).
+**Open hardware acceptance.** Pi 4, HW checklist point **37**, step 2 (the
+1920x1080 look of the box).
+
+## Recorded 2026-12-21 (LEGACY02)
+
+Line 3 set to `IMPLEMENTED` on `0ffb333ae` by the owner decision of 2026-12-21 in [LEGACY02](LEGACY02.md);
+bookkeeping only, no code change. Audit row DESK01 of `docs/audits/2026-12-21-legacy02-part-a.md`: DONE AT MAIN
+(read). Evidence: `programs/desktop/src/main.rs:1577@do_deskmenu` calls
+`programs/desktop/src/inf.rs:2449@do_aboutdesk`; QEMU run `measurements/measurement-2026-09-24-desk01-desk02/`; the
+owner's Pi session of 2026-12-21, step Q6 (`measurements/measurement-2026-12-21-pitest02-pi/RUNINFO.TXT`).

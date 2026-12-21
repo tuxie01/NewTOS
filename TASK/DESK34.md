@@ -1,21 +1,21 @@
-# DESK34 — Ein Unterverzeichnis oeffnet ein neues Fenster statt im selben zu navigieren
+# DESK34 — A subdirectory opens a new window instead of navigating in the same one
 
-Status: PARKED (2026-11-11) | Priority: P1 | Reason: legacy, evidence unverified; receipt DESK34-STATUS-DONE.MD exists | Reopen: a per-ticket reading identifies the commit that carries the work and the owner confirms it
+Status: IMPLEMENTED (2026-12-21) | Priority: P1 | Commit: c0906fe4f | Missing: none
 
 Migrated (owner batch 16, 2026-11-11, to PARKED), evidence: was IMPLEMENTED with a placeholder commit, NOT VERIFIED: no cited file of the ticket/receipt is touched by c0906fe4f (fix(desk): a folder navigates its window, a GEM ap), named by body
 
 Line 3 before the migration:
 Status: **IMPLEMENTIERT — HW OFFEN** · Prioritaet: **P1** · Typ: Belegter Defekt — Pi-Runde 2026-09-24
 
-Abhaengigkeiten: —
+Dependencies: —
 
-## Sachverhalt
+## Facts
 
-Auf der echten Pi 4 (Karte C:–F:, Stand `25396fa`) oeffnet ein Doppelklick auf
-einen **Ordner in einem Fenster** jedes Mal ein **neues** Fenster. Erwartet ist
-Navigation im selben Fenster.
+On the real Pi 4 (card C:–F:, state `f2f55e2e1`, old hash `25396fa`) a double-click on
+a **folder in a window** opens a **new** window every time. Expected is
+navigation in the same window.
 
-EmuTOS entscheidet das in `do_aopen` (`references/emutos/desk/desksupp.c`):
+EmuTOS decides this in `do_aopen` (`references/emutos/desk/desksupp.c`):
 
 ```c
 if (allow_new_win)
@@ -32,65 +32,74 @@ if (new_win)
 }
 else
 {
-    pn_close(&pw->w_pnode);         /* :1151-1154  <- derselbe Knoten wird neu belegt */
+    pn_close(&pw->w_pnode);         /* :1151-1154  <- the same node is reused */
 }
 do_diropen(pw, new_win, curr, app_path, &t, TRUE);
 ```
 
-Ein **neues** Fenster gibt es also nur in drei Faellen: beim Oeffnen von der
-Schreibtischflaeche (Laufwerkssymbol — eigener Aufrufer, `:1067`, uebergibt
-`TRUE`), bei einer Desktop-Verknuepfung (`WN_DESKTOP`, `:1112-1127`,
-`CONF_WITH_DESKTOP_SHORTCUTS`) und wenn beim Oeffnen **allein Alt** gehalten
-wird. Sonst `pn_close` + Wiederverwendung.
+So there is a **new** window in three cases only: when opening from the
+desktop surface (drive icon — a caller of its own, `:1067`, passes
+`TRUE`), for a desktop shortcut (`WN_DESKTOP`, `:1112-1127`,
+`CONF_WITH_DESKTOP_SHORTCUTS`) and when **Alt alone** is held while
+opening. Otherwise `pn_close` + reuse.
 
-## Arbeit
+## Work
 
-`do_aopen`s Fallunterscheidung in `kernel/src/desk/main.rs` nachziehen —
-`allow_new_win`, die `graf_mkstate`-Abfrage der Umschalttasten und den
-`pn_close`-Zweig. Vorher am Quelltext feststellen, welcher unserer Aufrufer
-heute welchen Wert setzt; der Laufwerkspfad muss weiterhin ein neues Fenster
-bekommen.
+Rebuild `do_aopen`'s case distinction in `desk::main` (the kernel's former `desk` module) —
+`allow_new_win`, the `graf_mkstate` query of the shift keys and the
+`pn_close` branch. First establish from the source which of our callers
+sets which value today; the drive path must still get a new
+window.
 
-Abnahme: Ordner in einem Fenster oeffnen → derselbe Fensterrahmen, neuer
-Pfad im Titel; Laufwerkssymbol oeffnen → neues Fenster; Alt+Doppelklick auf
-einen Ordner → neues Fenster. Die Alt-Probe braucht eine echte Tastatur.
+Acceptance: open a folder in a window → the same window frame, new
+path in the title; open a drive icon → new window; Alt+double-click on
+a folder → new window. The Alt check needs a real keyboard.
 
-## Arbeitsregel
+## Working rule
 
-[Gemeinsame Regeln](README.md) gelten.
+[Common rules](README.md) apply.
 
-## Abschluss
+## Completion
 
-**Implementiert, QEMU-belegt, Pi-Abnahme offen.** Quittung:
+**Implemented, shown in QEMU, Pi acceptance open.** Receipt:
 [DESK34-STATUS-DONE.MD](DESK34-STATUS-DONE.MD).
 
-`do_fopen`s Fallunterscheidung steht jetzt in `kernel/src/desk/main.rs` als
-eigene Funktion `do_fopen(handle, spec, title, allow_new_win)`
-(`desksupp.c:1089-1160`): `graf_mkstate` liest den Umschalttastenzustand im
-Moment des Oeffnens, `(keystate & MODE_SCA) == MODE_ALT` ist der einzige
-`new_win`-Erzeuger, den dieser Aufrufer hat, und der `else`-Zweig ist
-`pn_close` + `do_diropen(pw, FALSE, …)` = `navigate_window` — dieselbe
-Funktion, die *Close folder* schon benutzt, weil EmuTOS dort denselben Koerper
-aufruft (`w_setpath`, `deskfun.c:817-824`).
+`do_fopen`'s case distinction now stands in `desk::main` as
+a function of its own `do_fopen(handle, spec, title, allow_new_win)`
+(`desksupp.c:1089-1160`): `graf_mkstate` reads the shift-key state at the
+moment of opening, `(keystate & MODE_SCA) == MODE_ALT` is the only
+`new_win` producer this caller has, and the `else` branch is
+`pn_close` + `do_diropen(pw, FALSE, …)` = `navigate_window` — the same
+function *Close folder* already uses, because EmuTOS calls the same body
+there (`w_setpath`, `deskfun.c:817-824`).
 
-Welcher Aufrufer heute welchen Wert setzt, am Quelltext festgestellt: beide
-NewTOS-Aufrufer von `open_item` (Doppelklick und *File → Open*) sind EmuTOS'
-`do_open`, und `do_open` uebergibt `TRUE` (`desksupp.c:1259`; der Doppelklick
-laeuft ueber `do_filemenu(OPENITEM)`, `deskmain.c:988`). Der Laufwerkspfad
-geht gar nicht durch diese Funktion — `do_dopen` (`:1041-1069`) ist ein
-eigener Aufrufer und ruft `win_alloc` unbedingt; `open_root_window` blieb
-unveraendert. Der dritte EmuTOS-Fall (`WN_DESKTOP`,
-`CONF_WITH_DESKTOP_SHORTCUTS`, `:1112-1127`) ist bei uns nicht erreichbar,
-weil es keinen `AT_ISFOLD`-Desktop-`ANODE` gibt (DESK30).
+Which caller sets which value today, established from the source: both
+NewTOS callers of `open_item` (double-click and *File → Open*) are EmuTOS's
+`do_open`, and `do_open` passes `TRUE` (`desksupp.c:1259`; the double-click
+runs through `do_filemenu(OPENITEM)`, `deskmain.c:988`). The drive path
+does not go through this function at all — `do_dopen` (`:1041-1069`) is a
+caller of its own and calls `win_alloc` unconditionally; `open_root_window` stayed
+unchanged. The third EmuTOS case (`WN_DESKTOP`,
+`CONF_WITH_DESKTOP_SHORTCUTS`, `:1112-1127`) is not reachable for us,
+because there is no `AT_ISFOLD` desktop `ANODE` (DESK30).
 
-**Abnahme (QEMU raspi4b, `measurements/measurement-2026-09-24-desk34-desk35/`, §2):**
-Ordner `SUB` im `C:\`-Fenster geoeffnet -> Fensterslot 0 / AES-Handle 1
-bleiben, `p_spec` wechselt von `C:\*.*` auf `C:\SUB\*.*`, Titel `C:\SUB\`
-(`d34-after-C-folder.png`); dieselbe Geste auf dem HEAD-Stand oeffnete ein
-zweites Fenster (`d34-before-C-folder.png`). Laufwerkssymbol danach ->
-neues Fenster, Slot 1 / Handle 2 (`d34-after-D-drive.png`). **Alt+Doppelklick
-braucht eine echte Tastatur** und steht als Pruefpunkt 59 in
+**Acceptance (QEMU raspi4b, `measurements/measurement-2026-09-24-desk34-desk35/`, §2):**
+folder `SUB` opened in the `C:\` window -> window slot 0 / AES handle 1
+stay, `p_spec` changes from `C:\*.*` to `C:\SUB\*.*`, title `C:\SUB\`
+(`d34-after-C-folder.png`); the same gesture on the HEAD state opened a
+second window (`d34-before-C-folder.png`). Drive icon afterwards ->
+new window, slot 1 / handle 2 (`d34-after-D-drive.png`). **Alt+double-click
+needs a real keyboard** and stands as check point 59 in
 `docs/api/desktop/_hw-test-2026-09-17.md`.
 
-Benannte Abweichungen: `docs/api/desktop/deskmain.md`, Abschnitt
-„opening a folder navigates the window (DESK34)".
+Named deviations: `docs/api/desktop/deskmain.md`, section
+"opening a folder navigates the window (DESK34)".
+
+## Recorded 2026-12-21 (LEGACY02)
+
+Line 3 set to `IMPLEMENTED` on `c0906fe4f` (reshaped into `do_diropen` by `c438fbd51`, DESK50) by the owner decision
+of 2026-12-21 in [LEGACY02](LEGACY02.md); bookkeeping only, no code change. Audit row DESK34 of
+`docs/audits/2026-12-21-legacy02-part-a.md`: DONE AT MAIN (read). Evidence:
+`programs/desktop/src/main.rs:3487@do_fopen`: a new window only for the desktop arm or Alt alone, else `pn_close` +
+the same window; QEMU run `measurements/measurement-2026-09-24-desk34-desk35/` section 2. Alt+double-click stays on
+the real-Pi list (point 59).

@@ -1,4 +1,4 @@
-# DESK56 — Zwei Wurfpfade in `dir.rs` verwerfen die Rueckgabe von `do_aopen_drop`
+# DESK56 — Two drop paths in `dir.rs` discard the return value of `do_aopen_drop`
 
 Status: PARKED (2026-11-11) | Priority: P3 | Reason: legacy, evidence unverified; receipt DESK56-STATUS-DONE.MD exists | Reopen: a per-ticket reading identifies the commit that carries the work and the owner confirms it
 
@@ -7,20 +7,20 @@ Migrated (owner batch 20, 2026-11-11, to PARKED), evidence: was IMPLEMENTED with
 Line 3 before the migration:
 Status: **ERLEDIGT** 2026-10-17 ([Quittung](DESK56-STATUS-DONE.MD)) · Prioritaet: **P3** · Typ: Abweichung von EmuTOS — Nebenfund aus [DESK50](DESK50.md)
 
-Abhaengigkeiten: [DESK50](DESK50.md) (`do_wopen`/`do_diropen`, `w_obid`)
+Dependencies: [DESK50](DESK50.md) (`do_wopen`/`do_diropen`, `w_obid`)
 
-## Sachverhalt
+## Facts
 
-In EmuTOS setzt der Rueckgabewert von `do_aopen` beim Ablegen auf ein Programmsymbol `exit_desktop` (`references/emutos/desk/deskfun.c:1034`, `:1249`). Zwei Pfade in `kernel/src/desk/dir.rs` verwerfen ihn. Wirkung pruefen: verlaesst der Desktop nach einem Drop-Start korrekt seine Schleife?
+In EmuTOS the return value of `do_aopen`, on a drop onto a program icon, sets `exit_desktop` (`references/emutos/desk/deskfun.c:1034`, `:1249`). Two paths in `desk::dir` (the kernel's former `desk` module) discard it. Check the effect: does the desktop correctly leave its loop after a drop start?
 
-Der Befund stammt aus der DESK50-Arbeit ([Statusdatei](DESK50-STATUS-DONE.MD),
-Abschnitt *Offen*) und ist **nicht nachgeprueft**. Erster Schritt: die
-EmuTOS-Stelle lesen und unseren Code dagegenhalten, bevor etwas geaendert wird.
+The finding comes from the DESK50 work ([status file](DESK50-STATUS-DONE.MD),
+section *Offen*, "open") and is **not verified**. First step: read the
+EmuTOS place and hold our code against it before anything is changed.
 
-## Arbeit
+## Work
 
-1. EmuTOS-Stelle lesen, Spec in `docs/api/desktop/` pruefen bzw. ergaenzen.
-2. Abweichung belegen (Quelle + QEMU-Lauf) oder als konform schliessen.
-3. 1:1 angleichen (ADR-022), ohne Umgehung.
+1. Read the EmuTOS place, check or extend the spec in `docs/api/desktop/`.
+2. Show the deviation (source + QEMU run) or close as conformant.
+3. Align 1:1 (ADR-022), without a workaround.
 
-Abnahme: Verhalten wie EmuTOS, Beleg unter `measurements/`, Basislinien gehalten.
+Acceptance: behaviour as EmuTOS, evidence under `measurements/`, baselines kept.

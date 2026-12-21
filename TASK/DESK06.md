@@ -1,126 +1,135 @@
-# DESK06 — File → Execute EmuCON: Konsole aus dem Desktop starten
+# DESK06 — File → Execute EmuCON: start the console from the desktop
 
-Status: PARKED (2026-11-11) | Priority: P3 | Reason: legacy, evidence unverified; receipt DESK06-STATUS-DONE.MD exists | Reopen: a per-ticket reading identifies the commit that carries the work and the owner confirms it
+Status: IMPLEMENTED (2026-12-21) | Priority: P3 | Commit: 398c45cc2 | Missing: none
 
 Migrated (owner batch 15, 2026-11-11, to PARKED), evidence: was IMPLEMENTED with a placeholder commit, NOT VERIFIED: no cited file of the ticket/receipt is touched by 7dd743e1f (feat(desk): Read .INF file asks, checks and report), named by body
 
 Line 3 before the migration:
 Status: **ERLEDIGT (2026-09-23) — Pi-Sichtabnahme offen** · Prioritaet: **P3** · Typ: Funktionsluecke desk/
 
-Abhaengigkeiten: —
+Dependencies: —
 
-## Sachverhalt
+## Facts
 
-`Item::ExecEmuCon` ohne Handler. EmuTOS startet seine eingebaute Konsole
-(`deskmain.c`, `CLIITEM` → `run_cli`/`pgm_exec`). NewTOS hat eine eigene
-Konsole (`kernel/src/shell.rs`, EmuCON-artig, heute nur auf qemu-virt und
-ueber die Serielle erreichbar).
+`Item::ExecEmuCon` has no handler. EmuTOS starts its built-in console
+(`deskmain.c`, `CLIITEM` → `run_cli`/`pgm_exec`). NewTOS has its own
+console (`kernel/src/shell.rs`, EmuCON-like, today reachable only on qemu-virt and
+over the serial line).
 
-## Arbeit
+## Work
 
-Quelle lesen (wie EmuTOS die Konsole startet und zurueckkehrt), unsere
-Konsole aus dem Desktop heraus starten — im Grafikmodus ueber ein
-Textfenster oder durch Umschalten nach `sh_toalpha` und zurueck
-(`gemshlib.c`); Rueckkehr zum Desktop wie nach einem Programmlauf.
+Read the source (how EmuTOS starts the console and returns), start our
+console from the desktop — in graphics mode through a
+text window or by switching to `sh_toalpha` and back
+(`gemshlib.c`); return to the desktop as after a program run.
 
-## Arbeitsregel
+## Working rule
 
-[Gemeinsame Regeln](README.md) gelten.
+[Common rules](README.md) apply.
 
-## Abschluss
+## Completion
 
-**Status:** ERLEDIGT (2026-09-23) — Pi-Sichtabnahme offen.
-**Artefakt:** uncommitted im Baum auf `desk-rebuild`, Basis HEAD `84587a5`;
-Quittung [DESK06-STATUS-DONE.MD](DESK06-STATUS-DONE.MD), Belege in
+**Status:** DONE (2026-09-23) — Pi visual acceptance open.
+**Artefact:** uncommitted in the tree on `desk-rebuild`, base HEAD `3844cecf3` (old hash `84587a5`);
+receipt [DESK06-STATUS-DONE.MD](DESK06-STATUS-DONE.MD), evidence in
 `measurements/measurement-2026-09-23-desk06/`.
 
-### Der Weg: `sh_toalpha`, nicht ein Textfenster
+### The way: `sh_toalpha`, not a text window
 
-Die Frage des Tickets („Textfenster oder Modusumschaltung") beantwortet die
-Quelle und nicht der Geschmack: **EmuTOS kennt kein Textfenster im
-Grafikschirm.** `pro_run(FALSE, DEF_CONSOLE, …)` (`deskmain.c:753`) traegt
-`isgraf = FALSE` in `shel_write` ein, `sh_write` macht daraus `sh_isgem = 0`
-(`gemshlib.c:173`), und `sh_chgrf` (`:513-523`) schaltet daraufhin mit
-`sh_toalpha` (`:246-260`) den Schirm ab — Pfeilzeiger, `ratexit`,
-Workstation zu — und mit `sh_tographic` (`:223-239`) wieder an. Die
-Gedaechtnisregel „eine gestartete TOS-Anwendung besitzt den ganzen Schirm"
-gilt fuer die Konsole **staerker** als fuer eine Anwendung: EmuCON zeichnet
-nicht ueber den Desktop, der Desktop-*Prozess* endet und EmuCON hat die
-Maschine.
+The ticket's question ("text window or mode switch") is answered by the
+source, not by taste: **EmuTOS has no text window in the
+graphics screen.** `pro_run(FALSE, DEF_CONSOLE, …)` (`deskmain.c:753`) enters
+`isgraf = FALSE` into `shel_write`, `sh_write` turns that into `sh_isgem = 0`
+(`gemshlib.c:173`), and `sh_chgrf` (`:513-523`) then switches the screen off with
+`sh_toalpha` (`:246-260`) — arrow pointer, `ratexit`,
+workstation closed — and on again with `sh_tographic` (`:223-239`). The
+memory rule "a launched TOS application owns the whole screen"
+holds for the console **more strongly** than for an application: EmuCON does not draw
+over the desktop; the desktop *process* ends and EmuCON has the
+machine.
 
-### Was gebaut wurde
+### What was built
 
-* Neu [`kernel/src/desk/pro.rs`](../kernel/src/desk/pro.rs) = EmuTOS
-  `desk/deskpro.c`: `pro_run` (Kommandoschwanzbild: Laengenbyte, NUL,
-  `0x0D` — „just like Atari TOS", `deskpro.c:57`), `pro_exec`
-  (Sanduhr + `shel_write`, Sanduhr nur bei **Misserfolg** wieder weg) und
+* New `desk::pro` (then in the kernel; today [`programs/desktop/src/pro.rs`](../programs/desktop/src/pro.rs)) = EmuTOS
+  `desk/deskpro.c`: `pro_run` (command-tail image: length byte, NUL,
+  `0x0D` — "just like Atari TOS", `deskpro.c:57`), `pro_exec`
+  (hourglass + `shel_write`; the hourglass goes away again only on **failure**) and
   `desk_busy_on`/`desk_busy_off` (`desksupp.c:1840-1852`).
-* Zwei neue aesbind-Wrapper in `desk/mod.rs`: `shel_write` (121,
-  `AES_CTRL_CODE(SHEL_WRITE, 3, 1, 2)`) und `shel_wdef` (127,
-  `(SHEL_WDEF, 0, 1, 2)`) — `desk/gembind.c:907-968`. Beide gehen ueber
-  `svc #2`; im AES-Protokoll des Laufs stehen sie in EmuTOS' Reihenfolge.
-* `main::do_execcli` = `deskmain.c:750-770` Zeile fuer Zeile, einschliesslich
-  des `CONF_WITH_PCGEM`-Schrittes (Verzeichnis des obersten Fensters an
-  `shel_wdef`, damit `sh_chdef`s `CONSOLE_APP`-Zweig EmuCON dort startet).
-* `menu::item_enabled`: `Item::ExecEmuCon => true`. Der `_ => false`-Zweig,
-  der ihn grau hielt, und sein Kommentar sind weg.
-* `shell_loop::sh_run_pending_console` — siehe die Abweichung unten.
+* Two new aesbind wrappers in the module root `desk` (then `mod.rs` of the kernel's `desk` module): `shel_write` (121,
+  `AES_CTRL_CODE(SHEL_WRITE, 3, 1, 2)`) and `shel_wdef` (127,
+  `(SHEL_WDEF, 0, 1, 2)`) — `desk/gembind.c:907-968`. Both go through
+  `svc #2`; in the run's AES log they appear in EmuTOS's order.
+* `main::do_execcli` = `deskmain.c:750-770` line by line, including
+  the `CONF_WITH_PCGEM` step (directory of the topmost window to
+  `shel_wdef`, so that `sh_chdef`'s `CONSOLE_APP` branch starts EmuCON there).
+* `menu::item_enabled`: `Item::ExecEmuCon => true`. The `_ => false` arm
+  that kept it grey, and its comment, are gone.
+* `shell_loop::sh_run_pending_console` — see the deviation below.
 
-### Die eine benannte Abweichung
+### The one named deviation
 
-`do_execcli` liefert `done = TRUE` und die Ereignisschleife endet, wie in
-EmuTOS. **Danach** weicht NewTOS ab: dort endet der Desktop-Prozess und
-`sh_main` (`gemshlib.c:708-731`) startet das wartende Programm und danach den
-Desktop von vorn. NewTOS' Desktop ist ein Kernelaufruf, der sich nicht neu
-starten laesst — `desk::global::init` ist einmalig, es gibt kein `win_start()`
-beim Wiedereintritt, und das zwischenzeitliche `wm_init()` haette die
-Fensterliste schon geloescht, auf die der neu eingetretene Desktop sich
-berufen wuerde. Das ist derselbe Neustartpfad, den [DESK14](DESK14.md) §4
-ausdruecklich als **Lead-Entscheidung** zurueckhaelt.
+`do_execcli` returns `done = TRUE` and the event loop ends, as in
+EmuTOS. **After that** NewTOS deviates: there the desktop process ends and
+`sh_main` (`gemshlib.c:708-731`) starts the waiting program and then the
+desktop afresh. NewTOS's desktop is a kernel call that cannot be
+restarted — `desk::global::init` runs once, there is no `win_start()`
+on re-entry, and the intermediate `wm_init()` would already have cleared the
+window list on which the re-entered desktop would rely.
+That is the same restart path that [DESK14](DESK14.md) §4
+explicitly holds back as a **lead decision**.
 
-Also faehrt `desk::run` jetzt eine Schleife: `event_loop()` → wartenden Lauf
-**verschachtelt** durch den Schleifencode selbst
-(`shell_loop::sh_run_pending_console`) → neu zeichnen → `event_loop()`. Die
-Funktion ist ein Durchgang von `sh_main`s Rumpf fuer den `CONSOLE_APP`-Fall
-(`sh_chdef`, `sh_chgrf`, `sh_ldapp`s Konsolenzweig, dann `sh_chdef`/
-`sh_chgrf` des naechsten Durchgangs) — **ohne** `wm_init()` und
-`sh_draw(…, TRUE)` (`:717-719`), weil beide den Schirm und die
-AES-Fenstertabelle fuer einen Desktop vorbereiten, der gleich neu gebaut
-wird, und genau den Zustand zerstoeren wuerden, den der noch stehende
-Desktop gleich zeichnet (Luecke G2, auf dem GEM-Startpfad schon so benannt).
+So `desk::run` now runs a loop: `event_loop()` → the waiting run
+**nested** through the loop code itself
+(`shell_loop::sh_run_pending_console`) → redraw → `event_loop()`. The
+function is one pass of `sh_main`'s body for the `CONSOLE_APP` case
+(`sh_chdef`, `sh_chgrf`, `sh_ldapp`'s console branch, then `sh_chdef`/
+`sh_chgrf` of the next pass) — **without** `wm_init()` and
+`sh_draw(…, TRUE)` (`:717-719`), because both prepare the screen and the
+AES window table for a desktop that is about to be rebuilt,
+and would destroy exactly the state that the still-standing
+desktop is about to draw (gap G2, already named so on the GEM start path).
 
-### Tatsaechlich ausgefuehrte Pruefung
+### Check actually performed
 
-`cargo run -p xtask -- test` **932 / 0 / 1** (Basis 932/0/1 — kein Hosttest
-hinzugekommen; der ganze Pfad liegt in der `no_std`-aarch64-Kiste `kernel`,
-die die Hostsuite nicht faehrt). Beide Boards frisch gebaut
+`cargo run -p xtask -- test` **932 / 0 / 1** (base 932/0/1 — no host test
+added; the whole path lives in the `no_std` aarch64 crate `kernel`,
+which the host suite does not run). Both boards built fresh
 (`cargo clean -p kernel -p tos-api --target aarch64-unknown-none-softfloat`
-vor **jedem**): **tos-api 64 / kernel 94** auf rpi4 **und** qemu-virt.
-Clippy **80 / 125** auf beiden, Delta 0, **null Treffer** in
-`kernel/src/desk/`. Protokolle in `measurements/measurement-2026-09-23-desk06/build/`.
+before **each**): **tos-api 64 / kernel 94** on rpi4 **and** qemu-virt.
+Clippy **80 / 125** on both, delta 0, **zero hits** in
+the kernel's `desk` module. Logs in `measurements/measurement-2026-09-23-desk06/build/`.
 
-QEMU raspi4b, 640x480, `-display none`, QMP-Screendumps, Injektor in der
-Kratzkopie (`measurements/measurement-2026-09-23-desk06/method/`), vier Laeufe, alle ohne
-`[EXC]`/`[PANIC]`, `fsck_msdos -n` auf allen drei Kartenabbildern sauber:
+QEMU raspi4b, 640x480, `-display none`, QMP screendumps, injector in the
+scratch copy (`measurements/measurement-2026-09-23-desk06/method/`), four runs, all without
+`[EXC]`/`[PANIC]`, `fsck_msdos -n` clean on all three card images:
 
-1. **probe** — der Eintrag ist schwarz, alle anderen grau (Objektzustaende
-   im seriellen Auszug: `state=0x8` ueberall, `0x0` auf Eintrag 13).
-2. **cli** — Konsole im Vollbild ohne Mauszeiger; `ver` und `dir`
-   hineingetippt und beantwortet (26 Eintraege in `C:\`); `exit` bringt den
-   Desktop **pixelgleich** zurueck (0 Pixel Unterschied gegen das Bild
-   davor).
-3. **wdef** — mit offenem Fenster: `op 121` dann `op 127` im AES-Protokoll,
-   `pwd` in der Konsole antwortet mit dem Verzeichnis. Der Schirm danach
-   unterscheidet sich in genau **zwei** Punkten: (593,43) und (48,444), die
-   beiden Eckpunkte des Fensterrahmens, vorher gruen, nachher weiss.
-4. **redraw (Kontrolllauf, ohne Konsole)** — derselbe Rahmen, aber ueber den
-   **vorhandenen** `.NCP`-Startpfad (`main::launch_native` → dieselbe
-   `redraw::redraw_desktop`): **dieselben zwei Punkte** kippen. Der
-   Unterschied gehoert der Ganzschirm-Neuzeichnung gegenueber `wind_open`s
-   Rahmenzeichnung und ist nicht von diesem Ticket. Er braucht ein eigenes
-   Ticket.
+1. **probe** — the item is enabled, all others grey (object states
+   in the serial excerpt: `state=0x8` everywhere, `0x0` on item 13).
+2. **cli** — console full screen without mouse pointer; `ver` and `dir`
+   typed in and answered (26 entries in `C:\`); `exit` brings the
+   desktop back **pixel-identical** (0 pixels difference against the image
+   before).
+3. **wdef** — with an open window: `op 121` then `op 127` in the AES log,
+   `pwd` in the console answers with the directory. The screen afterwards
+   differs in exactly **two** points: (593,43) and (48,444), the
+   two corner points of the window frame, green before, white after.
+4. **redraw (control run, without console)** — the same frame, but over the
+   **existing** `.NCP` start path (`main::launch_native` → the same
+   `redraw::redraw_desktop`): **the same two points** flip. The
+   difference belongs to the full-screen redraw versus `wind_open`'s
+   frame drawing and is not this ticket's. It needs its own
+   ticket.
 
-**Offene Hardwareabnahme:** Pi 4, HW-Checkliste Punkt **40**
-(`docs/api/desktop/_hw-test-2026-09-17.md`) — der `shel_wdef`-Schritt mit
-einem echten Unterordner, zwei Laeufe hintereinander, `Ctrl-Z`, und die
-1920x1080-Optik des Textschirms.
+**Open hardware acceptance:** Pi 4, HW checklist point **40**
+(`docs/api/desktop/_hw-test-2026-09-17.md`) — the `shel_wdef` step with
+a real subfolder, two runs in a row, `Ctrl-Z`, and the
+1920x1080 look of the text screen.
+
+## Recorded 2026-12-21 (LEGACY02)
+
+Line 3 set to `IMPLEMENTED` on `398c45cc2` (its nested-console deviation above was removed by DESK43 U3
+`7308e1c1f`: the desktop now ends and `sh_main` runs the console, as in EmuTOS) by the owner decision of 2026-12-21
+in [LEGACY02](LEGACY02.md); bookkeeping only, no code change. Audit row DESK06 of
+`docs/audits/2026-12-21-legacy02-part-a.md`: DONE AT MAIN (read). Evidence:
+`programs/desktop/src/main.rs:1647@do_execcli`; EmuCON via Ctrl-Z (`CLIITEM`'s shortcut) 12/12 byte-identical in
+`measurements/measurement-2026-10-16-desk43-u10-test/RUNINFO.TXT` (item 6).

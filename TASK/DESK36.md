@@ -1,32 +1,32 @@
-# DESK36 — Beim Ziehen wird das Ziel unter dem Zeiger nicht hervorgehoben
+# DESK36 — While dragging, the target under the pointer is not highlighted
 
-Status: PARKED (2026-11-11) | Priority: P2 | Reason: legacy, evidence unverified; receipt DESK36-STATUS-DONE.MD exists | Reopen: a per-ticket reading identifies the commit that carries the work and the owner confirms it
+Status: IMPLEMENTED (2026-12-21) | Priority: P2 | Commit: 081ef4be5 | Missing: none
 
 Migrated (owner batch 19, 2026-11-11, to PARKED), evidence: was IMPLEMENTED with a placeholder commit, NOT VERIFIED: no cited file of the ticket/receipt is touched by 081ef4be5 (feat(desk): desktop background behind an app, drag), named by body
 
 Line 3 before the migration:
 Status: **ERLEDIGT** · Prioritaet: **P2** · Typ: Belegter Defekt — Pi-Runde 2026-09-24
 
-Abhaengigkeiten: —
+Dependencies: —
 
-## Sachverhalt
+## Facts
 
-Zieht man eine Datei ueber ein anderes Symbol (Programm, Ordner, Papierkorb,
-Laufwerk), wird das Ziel **nicht** invertiert. Die Logik dahinter stimmt — das
-Ablegen landet am richtigen Ziel (auf der Pi mit `CMDLINE.NCP` geprueft) —,
-aber der Benutzer sieht beim Ziehen nicht, worauf er trifft.
+If a file is dragged over another icon (program, folder, trash,
+drive), the target is **not** inverted. The logic behind it is right — the
+drop lands on the right target (checked on the Pi with `CMDLINE.NCP`) —,
+but the user does not see while dragging what he is hitting.
 
-EmuTOS macht das in der Ziehschleife selbst, `gr_drgplns`
-(`references/emutos/desk/deskact.c:251-360`). Sie fuehrt ueber die ganze
-Bewegung einen Zustand `curr_wh`/`curr_root`/`curr_sel` mit:
+EmuTOS does this in the drag loop itself, `gr_drgplns`
+(`references/emutos/desk/deskact.c:251-360`). Over the whole
+movement it carries a state `curr_wh`/`curr_root`/`curr_sel`:
 
 ```c
-*pdobj = gr_obfind(tree, root, l_mx, l_my);      /* :309  was liegt unter dem Zeiger */
+*pdobj = gr_obfind(tree, root, l_mx, l_my);      /* :309  what lies under the pointer */
 
-if ((*pdobj == root) || (*pdobj == NIL)) {        /* :313  nichts mehr drunter */
+if ((*pdobj == root) || (*pdobj == NIL)) {        /* :313  nothing under it any more */
     if (curr_sel) { act_chg(curr_wh, curr_root, curr_sel, pc, FALSE, TRUE); ... }
 }
-if (*pdobj != curr_sel) {                         /* :325  Ziel gewechselt */
+if (*pdobj != curr_sel) {                         /* :325  target changed */
     if (curr_sel) { act_chg(..., FALSE, TRUE); ... }
 }
 obj = tree + *pdobj;
@@ -40,109 +40,120 @@ if (!(obj->ob_state & SELECTED)) {                /* :335 */
     }
 }
 ...
-if (curr_sel)                                     /* :353  beim Loslassen zuruecknehmen */
+if (curr_sel)                                     /* :353  take it back on release */
     act_chg(curr_wh, curr_root, curr_sel, pc, FALSE, TRUE);
 ```
 
-Drei Regeln stecken darin, die ein naiver Nachbau verfehlt:
+Three rules sit in it that a naive rebuild misses:
 
-1. **Eine gewoehnliche Datei wird nicht hervorgehoben** — nur Ordner,
-   Laufwerke, Papierkorb, Drucker und *installierte Anwendungen* (`isapp`).
-2. Beim Wechsel des Ziels wird das alte **erst zurueckgenommen**, dann das
-   neue gesetzt; ein bereits `SELECTED`-Objekt wird gar nicht angefasst.
-3. Beim Loslassen wird die Hervorhebung **immer** zurueckgenommen, auch wenn
-   das Ablegen scheitert.
+1. **A plain file is not highlighted** — only folders,
+   drives, trash, printer and *installed applications* (`isapp`).
+2. When the target changes, the old one is **first taken back**, then the
+   new one set; an object that is already `SELECTED` is not touched at all.
+3. On release the highlight is **always** taken back, even if
+   the drop fails.
 
-`kernel/src/desk/act.rs` hat `act_chg`, aber kein Gegenstueck zu
-`gr_drgplns`' Zustandsfuehrung: der Zeiger zieht ueber die Symbole, ohne dass
-eines seinen Zustand aendert.
+`desk::act` (the kernel's former `desk` module) has `act_chg`, but no counterpart to
+`gr_drgplns`' state keeping: the pointer moves over the icons without
+any of them changing its state.
 
-## Arbeit
+## Work
 
-`gr_drgplns`' Schleife nachziehen. Vorher am Quelltext feststellen, wo unsere
-Ziehschleife liegt und ob sie ueberhaupt pro Bewegung laeuft oder nur beim
-Loslassen auswertet — davon haengt ab, ob das eine Ergaenzung oder ein Umbau
-ist. `i_find` gibt es seit DESK19 als `dir::i_find_win`.
+Rebuild `gr_drgplns`' loop. First establish from the source where our
+drag loop lies and whether it runs per movement at all or only evaluates
+on release — that decides whether this is an addition or a rebuild.
+`i_find` exists since DESK19 as `dir::i_find_win`.
 
-Abnahme: eine Datei ueber Programm, Ordner, Papierkorb und eine gewoehnliche
-Datei ziehen. Die ersten drei muessen invertieren, die vierte nicht; beim
-Verlassen geht die Hervorhebung zurueck, beim Loslassen ebenfalls.
+Acceptance: drag a file over a program, a folder, the trash and a plain
+file. The first three must invert, the fourth not; on
+leaving the highlight goes back, on release as well.
 
-## Arbeitsregel
+## Working rule
 
-[Gemeinsame Regeln](README.md) gelten.
+[Common rules](README.md) apply.
 
-## Abschluss
+## Completion
 
-Behoben, und es war ein **Umbau**, kein Zusatz.
+Fixed, and it was a **rebuild**, not an addition.
 
-**Wo unsere Ziehschleife lag.** Nicht im Desktop: `act_bdown` rief die **AES**
-`graf_dragbox` (71), und die fuehrt die Schleife selbst
-([tos-api/src/aes/graf.rs](../tos-api/src/aes/graf.rs) `:221-260`), zeichnet
-einen einzelnen Kasten und gibt nur die Endposition zurueck. Damit kann kein
-`act_chg` je gerufen werden: die Schleife lief in der AES, und die AES kennt
-keine `ANODE`s. (Auf EmuTOS' eigener Rechnung war `graf_dragbox` hier ohnehin
-falsch — [gembind.md:85](../docs/api/desktop/gembind.md) haelt fest, dass die
-Desktop-Bindung sie gar nicht enthaelt, `aesbind.h:103-105`.)
+**Where our drag loop lay.** Not in the desktop: `act_bdown` called the **AES**
+`graf_dragbox` (71), and that runs the loop itself
+([tos-api/src/aes/graf.rs](../tos-api/src/aes/graf.rs) `:221-260`), draws
+a single box and returns only the end position. So no
+`act_chg` can ever be called: the loop ran in the AES, and the AES knows
+no `ANODE`s. (By EmuTOS's own account `graf_dragbox` was wrong here anyway
+— [gembind.md:85](../docs/api/desktop/gembind.md) records that the
+desktop binding does not even contain it, `aesbind.h:103-105`.)
 
-**Jetzt nachgezogen**, in [kernel/src/desk/main.rs](../kernel/src/desk/main.rs)
-neben `gr_obfind`/`act_bdown`: `gr_drgplns`, `gr_bwait`, `gr_isdown`,
-`gr_plns`, `gr_extent`, `gr_obalign`, `rc_constrain`, `act_chg_draw`. Die
-reinen Haelften in [act.rs](../kernel/src/desk/act.rs): `gr_accobs` und
-`DeskState::obj_extent`. Die Umrisslisten `G.g_xyicon`/`G.g_xytext` baut
-`app_start` ([app.rs](../kernel/src/desk/app.rs), `deskapp.c:988-1011`).
-`i_find`s Desktop-Arm kam als `dir::i_find_atype` dazu (`desksupp.c:1746-1767`),
-`graf_dragbox` ist aus der aesbind verschwunden, weil sie keinen Rufer mehr hat.
+**Now rebuilt**, in `desk::main` (the kernel's former `desk` module; today
+[programs/desktop/src/main.rs](../programs/desktop/src/main.rs))
+beside `gr_obfind`/`act_bdown`: `gr_drgplns`, `gr_bwait`, `gr_isdown`,
+`gr_plns`, `gr_extent`, `gr_obalign`, `rc_constrain`, `act_chg_draw`. The
+pure halves in `desk::act` (today [act.rs](../programs/desktop/src/act.rs)): `gr_accobs` and
+`DeskState::obj_extent`. The outline lists `G.g_xyicon`/`G.g_xytext` are built by
+`app_start` (`desk::app`, today [app.rs](../programs/desktop/src/app.rs), `deskapp.c:988-1011`).
+`i_find`'s desktop arm came in as `dir::i_find_atype` (`desksupp.c:1746-1767`);
+`graf_dragbox` has disappeared from the aesbind, because it has no caller any more.
 
-**Die drei Regeln, einzeln gemessen** — `method/d36.actions`, eine Geste:
+**The three rules, measured one by one** —
+`measurements/measurement-2026-09-24-desk37-desk36-desk30/method/d36.actions`, one gesture:
 
-| Bild | Ziel | Hervorhebung |
+| Image | Target | Highlight |
 |---|---|---|
-| `d36-after-C-prog.png` | `QED.NAP`, installierte Anwendung | **ja** |
-| `d36-after-D-folder.png` | Ordner `SUB` | **ja** |
-| `d36-after-E-file.png` | `README.TXT`, gewoehnliche Datei | **nein** |
-| `d36-after-F-trash.png` | Papierkorb | **ja** |
-| `d36-after-G-back.png` | das gezogene Symbol selbst (schon `SELECTED`) | unberuehrt |
-| `d36-after-H-released.png` | nach dem Loslassen | ueberall zurueck |
+| `d36-after-C-prog.png` | `QED.NAP`, installed application | **yes** |
+| `d36-after-D-folder.png` | folder `SUB` | **yes** |
+| `d36-after-E-file.png` | `README.TXT`, plain file | **no** |
+| `d36-after-F-trash.png` | trash | **yes** |
+| `d36-after-G-back.png` | the dragged icon itself (already `SELECTED`) | untouched |
+| `d36-after-H-released.png` | after release | taken back everywhere |
 
-Die `d36-before-*`-Gegenstuecke zeigen den Kasten und keine Hervorhebung.
-Das XOR-Loeschen ist exakt: `d36-after-H-released.png` unterscheidet sich von
-`d36-after-B-win1.png` (vor dem Ziehen) nur in der Infozeile und in der Zelle
-des Quellsymbols — Rechteck `(58,70)-(383,211)`; auf dem Hintergrundraster und
-auf jedem anderen Symbol steht Pixel fuer Pixel dasselbe.
+The `d36-before-*` counterparts show the box and no highlight.
+The XOR erase is exact: `d36-after-H-released.png` differs from
+`d36-after-B-win1.png` (before dragging) only in the info line and in the cell
+of the source icon — rectangle `(58,70)-(383,211)`; on the background pattern and
+on every other icon it is the same pixel for pixel.
 
-## Benannte Abweichung
+## Named deviation
 
-**Der Desktop hat eine eigene VDI-Arbeitsstation bekommen** —
-[kernel/src/desk/vdibind.rs](../kernel/src/desk/vdibind.rs).
-`gr_plns` zeichnet den Umriss mit `gsx_pline` → `gsx_xline`, also
-`vsl_udsty` + `v_pline` je Segment in `MD_XOR`
-(`references/emutos/aes/gemgraf.c:140-182`), und zwar auf der Arbeitsstation,
-die EmuTOS' Desktop mit der AES **teilt** — er darf das, weil der ROM-Desktop
-in die AES gelinkt ist. Unser Desktop erreicht das System nur ueber Traps, und
-unsere AES hat keine VDI-Arbeitsstation zum Teilen: sie malt direkt ueber das
-Raster-Backend, `v_opnwk` wird nie gerufen, Handle 1 ist nicht offen. Also
-oeffnet der Desktop seine **eigene** virtuelle, wie jede NewTOS-GEM-Anwendung:
-`graf_handle` (AES 77) → `v_opnvwk`, dazu `vsl_type(7)` + `vsl_udsty(0xffff)`,
-was in EmuTOS zur Einrichtung der AES-Arbeitsstation gehoert
-(`gsx_start`, `aes/gemgraf.c:420-422`). `gr_bwait` setzt Clip und
-Schreibmodus in **jedem** Durchlauf neu — genau das verlangt EmuTOS' eigener
-Kommentar an `references/emutos/desk/deskact.c:211-214`.
+**The desktop got its own VDI workstation** —
+`desk::vdibind` (the kernel's former `desk` module; its successor is
+[programs/desktop/src/gsx.rs](../programs/desktop/src/gsx.rs)).
+`gr_plns` draws the outline with `gsx_pline` → `gsx_xline`, that is
+`vsl_udsty` + `v_pline` per segment in `MD_XOR`
+(`references/emutos/aes/gemgraf.c:140-182`), and does so on the workstation
+that EmuTOS's desktop **shares** with the AES — it may, because the ROM desktop
+is linked into the AES. Our desktop reaches the system only through traps, and
+our AES has no VDI workstation to share: it paints directly through the
+raster backend, `v_opnwk` is never called, handle 1 is not open. So
+the desktop opens its **own** virtual one, like every NewTOS GEM application:
+`graf_handle` (AES 77) → `v_opnvwk`, plus `vsl_type(7)` + `vsl_udsty(0xffff)`,
+which in EmuTOS belongs to the setup of the AES workstation
+(`gsx_start`, `aes/gemgraf.c:420-422`). `gr_bwait` sets clip and
+write mode anew in **every** pass — exactly what EmuTOS's own
+comment at `references/emutos/desk/deskact.c:211-214` asks for.
 
-Zwei weitere, kleinere: `gsx_attr`s `gl_mode`/`gl_lcolor`-Cache
-(`aes/gemgraf.c:205-240`) ist nicht nachgebaut (spart VDI-Aufrufe, laesst die
-Arbeitsstation im selben Zustand), und `ins_shortcut`s doppelte Icon-Suche —
-siehe [DESK30](DESK30.md) — betrifft diese Schleife nicht.
+Two more, smaller ones: `gsx_attr`'s `gl_mode`/`gl_lcolor` cache
+(`aes/gemgraf.c:205-240`) is not rebuilt (it saves VDI calls and leaves the
+workstation in the same state), and `ins_shortcut`'s double icon search —
+see [DESK30](DESK30.md) — does not concern this loop.
 
-**Nicht nachgebaut, weil unser `gr_obfind` es nicht erzeugen kann:** EmuTOS
-liest bei `*pdobj == NIL` und `curr_sel == 0` `tree[-1]`
-(`deskact.c:334-335`); unser `gr_obfind` liefert an dieser Stelle `root`, der
-Fall ist von der ersten Abfrage mit abgedeckt.
+**Not rebuilt, because our `gr_obfind` cannot produce it:** EmuTOS
+reads `tree[-1]` for `*pdobj == NIL` and `curr_sel == 0`
+(`deskact.c:334-335`); our `gr_obfind` returns `root` at this point, the
+case is covered by the first query.
 
-**Gegenprobe auf Hardware:** Punkt 62 in
+**Cross-check on hardware:** point 62 in
 [docs/api/desktop/_hw-test-2026-09-17.md](../docs/api/desktop/_hw-test-2026-09-17.md)
-— vor allem Punkt 4 (keine Spur beim langsamen Ziehen) und Punkt 5 (mehrere
-Dateien gleichzeitig), beides mit einer echten Maus aussagekraeftiger als mit
-dem Injektor. Spec:
-[docs/api/desktop/deskact.md](../docs/api/desktop/deskact.md), Abschnitt
-„`gr_drgplns` — the drag loop, and the target highlight".
+— above all step 4 (no trail when dragging slowly) and step 5 (several
+files at once), both more telling with a real mouse than with
+the injector. Spec:
+[docs/api/desktop/deskact.md](../docs/api/desktop/deskact.md), section
+"`gr_drgplns` — the drag loop, and the target highlight".
+
+## Recorded 2026-12-21 (LEGACY02)
+
+Line 3 set to `IMPLEMENTED` on `081ef4be5` by the owner decision of 2026-12-21 in [LEGACY02](LEGACY02.md);
+bookkeeping only, no code change. Audit row DESK36 of `docs/audits/2026-12-21-legacy02-part-a.md`: DONE AT MAIN
+(read). Evidence: `programs/desktop/src/main.rs:402@gr_drgplns` with `i_find_atype`; QEMU run
+`measurements/measurement-2026-09-24-desk37-desk36-desk30/` (the three rules, one image each). The highlight with a
+real mouse stays on the real-Pi list.
