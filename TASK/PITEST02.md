@@ -152,3 +152,10 @@ Lead's reading of Fbench (to be confirmed in the tester's run): at 16 planes 109
 `C:\Apps\FBENCH\P16.FBP` (2026-11-19, kernel `afc2bb1c0`, before V41); `VDI.TEXTEFF` (text with effects) falls from
 19319 to 8572 (-56 %), and the 32-plane run gives the same 8572. That is the condition of TASK/V41.md for a follow-up
 ticket that optimises effect text for the Pi.
+
+### Q19 on the Pi, 2026-12-21 (owner)
+
+The lead put `C:\KERNDESK.IMG` (sha256 `a95e6766...`, `measurements/measurement-2026-12-21-pitest-queue-card/card.manifest`)
+in place as `kernel8.img` on the owner's word. Owner: "test bestanden, wie erwartet kommt die gewuenschte Meldung und
+NewTOS landet in EmuCON" (the `No desktop: NEWDESK could not be loaded (GEMDOS error -66).` line, then the console).
+Afterwards the lead copied `kern1221.img` back to `kernel8.img` (sha256 `4991649e...`). A106 is PARKED (`feedf2394`).
