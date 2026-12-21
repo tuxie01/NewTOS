@@ -1,0 +1,4 @@
+AES.BIN: area AES, 5 records of 120 bytes, build c1e3, case CRC 215A9E48
+AES.BIN: format 3, pointer 8 bytes, least significant word first
+AES.BIN: matches aes-m05-addrin.tsv (5 cases)
+AES.BIN: accepted

@@ -1,0 +1,93 @@
+RUNINFO LEGACY02 part B - verdicts for the 44 legacy-parked AES tickets, auditor run of 2026-12-21
+
+Scope: TASK/LEGACY02.md part B (A05 A06 A07 A08 A09 A10 A11 A12 A13 A14 A15 A16 A22 A23 A24 A26 A27 A28 A29 A32 A33
+A34 A36 A38 A48 A62 A64 A67 A71 A72 A73 A76 A79 A82 A91 A93 A95 A97 A98 A100 A103 A105 A107 A109). Report:
+docs/audits/2026-12-21-legacy02-part-b.md. This run adds the measurements that were cheap: all seven AES case tables that
+have a reference on the pinned oracle, run on NewTOS at the audited commit and compared with tosdiff; the r1 table once more
+on the 32-plane device (A08); and the host tests the tickets and their receipts name.
+
+Audited commit: c1e3c6e8bffd40bb62e1b8cb99a61430abfd3700 (main). Frozen tree: target-agents/agent-a57751823abc517c6/frozen
+(detached at c1e3c6e8b); audit worktree target-agents/agent-a57751823abc517c6/wt (branch audit-legacy02-b).
+EmuTOS: references/emutos at 1a7484aba1bfba23e2c0899e243b6d8177fe41df (read only). ROM tools/oracle/etos512de-1a7484ab.img
+sha256 323c87bbff65096e54a8dc00b474f6924a950ebf25cc9513bd53d495a2d2750c. Hatari 2.6.1 (ORACLE_HATARI of tools/oracle/oracle.env).
+Machine: Ingo's Mac mini; macOS 27.3; Claude Code 2.1.353; host clang: Apple clang version 21.0.0 (clang-2100.5.3.3)
+(host_clang line of runs/AES-r1/card.img.manifest).
+Auditor: agent-a57751823abc517c6.
+
+== Commands (board; outcome) ==
+1 Oracle canary, docs/analysis/ORACLE.md section 6, from the audit worktree:
+    sh measurements/measurement-2026-10-28-oracle-canary/method/canary.sh <agent>/scratch/canary-20261221-175558
+  -> "canary tt: OK", "canary falcontc: OK", rc=0 (serial/canary.out). The disk profile was not used (no disk table).
+2 NewTOS AES tables (QEMU raspi4b; method/aes-runs.sh, one cargo xtask tosdump call per table, from the main tree):
+    cargo xtask tosdump aes tosdump/cases/<table> --tree <frozen> --out runs/<name>
+      --reference tosdump/reference/<EMUTOS-1a7484ab-AES*>.BIN --scratch <agent>/scratch/runs/<name>
+  table                  run              reference                       tosdiff (exit 1 each)
+  aes-r1.tsv             runs/AES-r1         EMUTOS-1a7484ab-AES          95 of 95 differ
+  aes-r2-wind.tsv        runs/AES-r2wind     EMUTOS-1a7484ab-AES-r2wind   78 of 78 differ
+  aes-r2b-rlist.tsv      runs/AES-r2brlist   EMUTOS-1a7484ab-AES-r2brlist 15 of 15 differ
+  aes-r3-wind-state.tsv  runs/AES-r3         EMUTOS-1a7484ab-AES-r3       39 of 39 differ
+  aes-m05-addrin.tsv     runs/AES-m05        EMUTOS-1a7484ab-AES-m05       5 of 5 differ
+  aes-m06-sysvar.tsv     runs/AES-m06        EMUTOS-1a7484ab-AES-m06      19 of 19 differ
+  aes-m07-parameter.tsv  runs/AES-m07        EMUTOS-1a7484ab-AES-m07      20 of 20 differ
+  Every run: tosdiff --validate exit 0 (build c1e3, the table's CRC), "all N cases ran", desktop up after DUMPAES.NAP, rc=0,
+  address check 0 violations on both sides.
+  What the differences are (read from each runs/<name>/tosdiff-EMUTOS-*.txt):
+  - every case of every table: global[3] / global[4] (ap_private, EmuTOS 0,0x1143, NewTOS 0x1143,0: the same LONG 0x00001143,
+    low word first on NewTOS) and global[10] (ap_planes, EmuTOS 4 on the TT profile, NewTOS 16 on QEMU's 16-plane device);
+  - aes-r2b-rlist cases 127 133 144 204 and aes-r3 cases 261 280 400 481 494 574 588: int_out[1..2] at the end of a
+    rectangle list (EmuTOS 31/63, 31/242, 31/280, 0/19 = its uninitialised dispatcher stack, NewTOS 0);
+  - aes-m06 case 119 (objc_sysvar set ACTBUTCOL colour 20): int_out[0] EmuTOS 0, NewTOS 1;
+  - nothing else: no contrl, int_in or addr_in cell differs in any table.
+  Input check: the AES has no argument trace (gemdos-trace and bios-arg-trace cover GEMDOS/BIOS/XBIOS only); each record
+  carries contrl/int_in/addr_in as the call sent them and tosdiff compared them equal on both sides; the table identity is
+  checked by tosdiff --validate (CRC).
+3 A08: aes-r1 again with --bootargs vdiplanes=32 (runs/AES-r1-vdiplanes32; method/aes-runs.sh, last call)
+  -> AES.LOG "ap_planes 32", global[10] = 32 in all 95 records (16 at the default boot). tosdiff marks the comparison
+     informational (the 32-plane setting has no oracle, ADR-038).
+4 Host tests (frozen tree, CARGO_TARGET_DIR <agent>/hosttarget; host/command.txt):
+    cargo test -p tos-api --test <32 binaries>   -> 378 passed / 0 failed / 0 ignored (host/host-integration.txt)
+    cargo test -p tos-api --lib -- mfree_tests fsel::tests newdesk_owner_tests init::tests pd::tests
+                                                 -> 31 passed / 0 failed (host/host-lib.txt)
+  A first attempt passed the --test list as one shell word (zsh), which cargo took as a name filter: every binary ran with
+  everything filtered out. It was rerun through bash with the list split; only the rerun's output is kept.
+
+Failures of the harness: none.
+
+== Image manifests (runs 2 and 3) ==
+Each runs/<name>/card.img.manifest is the tools/mkcard.sh manifest of that run's card (cargo xtask tosdump).
+  optional_missing (every manifest): none
+  image_sha256 / card after the run:
+  AES-r1             57e46a053e971d3c072aaf28aa0ee10c92790dba20ec912e712f6fa46c1f78b1 / 782506ebc7065411945061c02b86827295a5354dd100c69e5fe8180c684d4b35
+  AES-r2wind         1738c78a6ba79ffeb880d0ee7248b6282328cfbecff1bf745e6d07e769a9810b / 51cb90687cd3af5f8136ecf1f9764eadb6eedfca0be48a5bdd2bc93793e8792b
+  AES-r2brlist       565bd8b339a11556555f8007c194294caf7d0b0c5b0c26bbfc525283d4b84114 / 6a6bce2019954de2039754760b44194dc9292a898593076fdd914c3527f5e177
+  AES-r3             9cfc2a0b5b58ceab24b53ab82815c7f3c176064f5458677d3ce1a98e83274ffd / 3acc3f73cd19052558fc96629ba061d6268d4b5ea55f80477f45e406098057c6
+  AES-m05            43e413fe3c7bf925555f15a8cc303a6d6bd3c82d83b960e86b19492a373b2488 / 0d58c00b4a3ea123c5b3572a685aff63c5cfeec9ba7b6448427c7892c813830e
+  AES-m06            d4c797ca365838bdea2ce0c62cbac305534caa3ada7b2a13aa8aac5924d0bac7 / 3de1ff7fa6af9c90ef2335b0d9ad7736dbeb5c921de41f5282925da9e4f040c1
+  AES-m07            29c5a1a29361a50261d14e52c00856d34283bc9ca79eae61778df253b7bd0a12 / 111e5f01a9e5f85dfa2d4cfce67eec27e146ccae1f1638a7330f15b4efc44cfd
+  AES-r1-vdiplanes32 57e46a053e971d3c072aaf28aa0ee10c92790dba20ec912e712f6fa46c1f78b1 / a635d8a5688fda815fc59b23b39b98721fc138086530ce0ac6f34da35757703b
+  (each card booted as an APFS clone in the scratch; the clones are gone with the scratch)
+
+== Gitignored outputs cited (sha256) ==
+Kernel of every run (frozen tree, release, no feature): kernel8.img 134bacaf4c0460903dea87fafb1496d929f2e237b58469ce84460bccdae08a7c
+  (ELF 3408e52098973441f22d8894430d1cb574d0ab7adbec035b6ddc3c2fc9bf3ebf)
+DUMPAES.NAP (build id c1e3, committed in each run dir): 3d0491e150fbb7156eec1a85ab31aa5de41de714b3a0929de831961225c6fe77
+AES.BIN = cmp/NEWTOS.BIN of each run:
+  AES-r1             1fa9bc54fc609729d7f9a9e53d546ef9431fc5dd2a4985b700edd7ebc3df6f79 (11432 B)
+  AES-r2wind         4ecd19e783bc5810d7d8ede44520a6e90240a7c3fc979b52e3c1503404fc9441 (9392 B)
+  AES-r2brlist       a317936bade531de9ceb9b4f8765703e4ca634edd8ee4be1d6e51f938550a376 (1832 B)
+  AES-r3             7bc2991cda967621c89fb27582683446820c1e48ad70fe60fefe78e17051430c (4712 B)
+  AES-m05            3173eb738edb8bde1a42c9ef83a1b42a16733298b210be6215e2a01082c87d83 (632 B)
+  AES-m06            530442b682d53e1ddae3ef6d692d6041f10e9e237f656884e53cf2eacc7433e6 (2312 B)
+  AES-m07            673f2cc7f11c722e2f0536df5bd16e5e97f0ddd3531a607bf0c37f464feb2bb0 (2432 B)
+  AES-r1-vdiplanes32 a3eb4677d7b3af4f04156de1772b502c1111621cc3f5d9d589ceaeea28cdbd9e (11432 B)
+cmp/EMUTOS-1a7484ab-AES*.BIN are copies of tosdump/reference/EMUTOS-1a7484ab-AES*.BIN (committed there).
+Clone path and size: /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a57751823abc517c6 (frozen tree, audit worktree,
+  cargo target dirs, tosdump scratch), 7.0 GB at the end of the measurements.
+
+== Drove vs. could not verify ==
+Drove: the oracle canary (tt, falcontc), the seven AES tables on NewTOS against the pinned oracle, r1 at 32 planes, the host
+tests above.
+Not driven: every interactive behaviour (menus, gadgets, file selector look, program start and return): those verdicts rest
+on reading the code at c1e3c6e8b against the EmuTOS source, on the host tests above and on the committed runs the report
+names. No probe was built; nothing was written into the frozen tree.
+Real-Pi-only items: listed in the report, section 7.

@@ -1,0 +1,1335 @@
+warning: value assigned to `tree` is never read
+   --> tos-api/src/aes/form.rs:321:9
+    |
+321 |         tree[idx].ob_state |= SELECTED;
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = help: maybe it is overwritten before being read?
+    = note: `#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default
+
+warning: value assigned to `top` is never read
+    --> tos-api/src/aes/window.rs:2898:9
+     |
+2898 |         top += gl_hbox();
+     |         ^^^^^^^^^^^^^^^^
+     |
+     = help: maybe it is overwritten before being read?
+
+warning: type `Aespb` is more private than the item `form_alert`
+   --> tos-api/src/aes/form.rs:120:1
+    |
+120 | pub fn form_alert(pb: &Aespb) {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `form_alert` is reachable at visibility `pub`
+    |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+   --> tos-api/src/aes/mod.rs:215:1
+    |
+215 | pub(crate) struct Aespb {
+    | ^^^^^^^^^^^^^^^^^^^^^^^
+    = note: `#[warn(private_interfaces)]` on by default
+
+warning: type `Aespb` is more private than the item `form_do`
+   --> tos-api/src/aes/form.rs:527:1
+    |
+527 | pub fn form_do(pb: &Aespb) {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^ function `form_do` is reachable at visibility `pub`
+    |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+   --> tos-api/src/aes/mod.rs:215:1
+    |
+215 | pub(crate) struct Aespb {
+    | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Aespb` is more private than the item `form_error`
+   --> tos-api/src/aes/form.rs:827:1
+    |
+827 | pub fn form_error(pb: &Aespb) {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `form_error` is reachable at visibility `pub`
+    |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+   --> tos-api/src/aes/mod.rs:215:1
+    |
+215 | pub(crate) struct Aespb {
+    | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Aespb` is more private than the item `form_center`
+   --> tos-api/src/aes/form.rs:965:1
+    |
+965 | pub fn form_center(pb: &Aespb) {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `form_center` is reachable at visibility `pub`
+    |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+   --> tos-api/src/aes/mod.rs:215:1
+    |
+215 | pub(crate) struct Aespb {
+    | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Aespb` is more private than the item `form_dial`
+    --> tos-api/src/aes/form.rs:1020:1
+     |
+1020 | pub fn form_dial(pb: &Aespb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `form_dial` is reachable at visibility `pub`
+     |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Aespb` is more private than the item `form_button`
+    --> tos-api/src/aes/form.rs:1086:1
+     |
+1086 | pub fn form_button(pb: &Aespb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `form_button` is reachable at visibility `pub`
+     |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Aespb` is more private than the item `form_keybd`
+    --> tos-api/src/aes/form.rs:1109:1
+     |
+1109 | pub fn form_keybd(pb: &Aespb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `form_keybd` is reachable at visibility `pub`
+     |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Aespb` is more private than the item `fsel_input`
+   --> tos-api/src/aes/fsel.rs:596:1
+    |
+596 | pub fn fsel_input(pb: &Aespb) {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `fsel_input` is reachable at visibility `pub`
+    |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+   --> tos-api/src/aes/mod.rs:215:1
+    |
+215 | pub(crate) struct Aespb {
+    | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Aespb` is more private than the item `fsel_exinput`
+   --> tos-api/src/aes/fsel.rs:603:1
+    |
+603 | pub fn fsel_exinput(pb: &Aespb) {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `fsel_exinput` is reachable at visibility `pub`
+    |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+   --> tos-api/src/aes/mod.rs:215:1
+    |
+215 | pub(crate) struct Aespb {
+    | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Aespb` is more private than the item `menu_bar`
+   --> tos-api/src/aes/menu.rs:345:1
+    |
+345 | pub fn menu_bar(pb: &Aespb) {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `menu_bar` is reachable at visibility `pub`
+    |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+   --> tos-api/src/aes/mod.rs:215:1
+    |
+215 | pub(crate) struct Aespb {
+    | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Aespb` is more private than the item `menu_icheck`
+    --> tos-api/src/aes/menu.rs:1162:1
+     |
+1162 | pub fn menu_icheck(pb: &Aespb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `menu_icheck` is reachable at visibility `pub`
+     |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Aespb` is more private than the item `menu_ienable`
+    --> tos-api/src/aes/menu.rs:1171:1
+     |
+1171 | pub fn menu_ienable(pb: &Aespb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `menu_ienable` is reachable at visibility `pub`
+     |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Aespb` is more private than the item `menu_tnormal`
+    --> tos-api/src/aes/menu.rs:1183:1
+     |
+1183 | pub fn menu_tnormal(pb: &Aespb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `menu_tnormal` is reachable at visibility `pub`
+     |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Aespb` is more private than the item `menu_text`
+    --> tos-api/src/aes/menu.rs:1193:1
+     |
+1193 | pub fn menu_text(pb: &Aespb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `menu_text` is reachable at visibility `pub`
+     |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Aespb` is more private than the item `menu_register`
+    --> tos-api/src/aes/menu.rs:1751:1
+     |
+1751 | pub fn menu_register(pb: &Aespb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `menu_register` is reachable at visibility `pub`
+     |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Aespb` is more private than the item `menu_popup`
+    --> tos-api/src/aes/menu.rs:1928:1
+     |
+1928 | pub fn menu_popup(pb: &Aespb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `menu_popup` is reachable at visibility `pub`
+     |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Aespb` is more private than the item `menu_settings`
+    --> tos-api/src/aes/menu.rs:2259:1
+     |
+2259 | pub fn menu_settings(pb: &Aespb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `menu_settings` is reachable at visibility `pub`
+     |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Aespb` is more private than the item `menu_attach`
+    --> tos-api/src/aes/menu.rs:2540:1
+     |
+2540 | pub fn menu_attach(pb: &Aespb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `menu_attach` is reachable at visibility `pub`
+     |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Aespb` is more private than the item `menu_istart`
+    --> tos-api/src/aes/menu.rs:2589:1
+     |
+2589 | pub fn menu_istart(pb: &Aespb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `menu_istart` is reachable at visibility `pub`
+     |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Aespb` is more private than the item `objc_draw`
+    --> tos-api/src/aes/object.rs:1123:1
+     |
+1123 | pub fn objc_draw(pb: &Aespb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `objc_draw` is reachable at visibility `pub`
+     |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Aespb` is more private than the item `objc_offset`
+    --> tos-api/src/aes/object.rs:1325:1
+     |
+1325 | pub fn objc_offset(pb: &Aespb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `objc_offset` is reachable at visibility `pub`
+     |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Aespb` is more private than the item `objc_add`
+    --> tos-api/src/aes/object.rs:1349:1
+     |
+1349 | pub fn objc_add(pb: &Aespb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `objc_add` is reachable at visibility `pub`
+     |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Aespb` is more private than the item `objc_delete`
+    --> tos-api/src/aes/object.rs:1361:1
+     |
+1361 | pub fn objc_delete(pb: &Aespb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `objc_delete` is reachable at visibility `pub`
+     |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Aespb` is more private than the item `objc_order`
+    --> tos-api/src/aes/object.rs:1375:1
+     |
+1375 | pub fn objc_order(pb: &Aespb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `objc_order` is reachable at visibility `pub`
+     |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Aespb` is more private than the item `objc_change`
+    --> tos-api/src/aes/object.rs:1520:1
+     |
+1520 | pub fn objc_change(pb: &Aespb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `objc_change` is reachable at visibility `pub`
+     |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Aespb` is more private than the item `objc_sysvar`
+    --> tos-api/src/aes/object.rs:1592:1
+     |
+1592 | pub fn objc_sysvar(pb: &Aespb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `objc_sysvar` is reachable at visibility `pub`
+     |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Aespb` is more private than the item `objc_edit`
+    --> tos-api/src/aes/object.rs:1790:1
+     |
+1790 | pub fn objc_edit(pb: &Aespb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `objc_edit` is reachable at visibility `pub`
+     |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Aespb` is more private than the item `objc_find`
+    --> tos-api/src/aes/object.rs:2322:1
+     |
+2322 | pub fn objc_find(pb: &Aespb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `objc_find` is reachable at visibility `pub`
+     |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Aespb` is more private than the item `rsrc_load`
+    --> tos-api/src/aes/resource.rs:2192:1
+     |
+2192 | pub fn rsrc_load(pb: &Aespb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `rsrc_load` is reachable at visibility `pub`
+     |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Aespb` is more private than the item `rsrc_free`
+    --> tos-api/src/aes/resource.rs:2522:1
+     |
+2522 | pub fn rsrc_free(pb: &Aespb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `rsrc_free` is reachable at visibility `pub`
+     |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Aespb` is more private than the item `rsrc_gaddr`
+    --> tos-api/src/aes/resource.rs:2844:1
+     |
+2844 | pub fn rsrc_gaddr(pb: &Aespb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `rsrc_gaddr` is reachable at visibility `pub`
+     |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Aespb` is more private than the item `rsrc_saddr`
+    --> tos-api/src/aes/resource.rs:2875:1
+     |
+2875 | pub fn rsrc_saddr(pb: &Aespb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `rsrc_saddr` is reachable at visibility `pub`
+     |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Aespb` is more private than the item `rsrc_obfix`
+    --> tos-api/src/aes/resource.rs:2918:1
+     |
+2918 | pub fn rsrc_obfix(pb: &Aespb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `rsrc_obfix` is reachable at visibility `pub`
+     |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Aespb` is more private than the item `scrp_read`
+   --> tos-api/src/aes/shell.rs:230:1
+    |
+230 | pub fn scrp_read(pb: &Aespb) {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `scrp_read` is reachable at visibility `pub`
+    |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+   --> tos-api/src/aes/mod.rs:215:1
+    |
+215 | pub(crate) struct Aespb {
+    | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Aespb` is more private than the item `scrp_write`
+   --> tos-api/src/aes/shell.rs:241:1
+    |
+241 | pub fn scrp_write(pb: &Aespb) {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `scrp_write` is reachable at visibility `pub`
+    |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+   --> tos-api/src/aes/mod.rs:215:1
+    |
+215 | pub(crate) struct Aespb {
+    | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Aespb` is more private than the item `scrp_clear`
+   --> tos-api/src/aes/shell.rs:274:1
+    |
+274 | pub fn scrp_clear(pb: &Aespb) {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `scrp_clear` is reachable at visibility `pub`
+    |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+   --> tos-api/src/aes/mod.rs:215:1
+    |
+215 | pub(crate) struct Aespb {
+    | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Aespb` is more private than the item `shel_read`
+   --> tos-api/src/aes/shell.rs:370:1
+    |
+370 | pub fn shel_read(pb: &Aespb) {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `shel_read` is reachable at visibility `pub`
+    |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+   --> tos-api/src/aes/mod.rs:215:1
+    |
+215 | pub(crate) struct Aespb {
+    | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Aespb` is more private than the item `shel_write`
+   --> tos-api/src/aes/shell.rs:495:1
+    |
+495 | pub fn shel_write(pb: &Aespb) {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `shel_write` is reachable at visibility `pub`
+    |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+   --> tos-api/src/aes/mod.rs:215:1
+    |
+215 | pub(crate) struct Aespb {
+    | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Aespb` is more private than the item `shel_get`
+   --> tos-api/src/aes/shell.rs:987:1
+    |
+987 | pub fn shel_get(pb: &Aespb) {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `shel_get` is reachable at visibility `pub`
+    |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+   --> tos-api/src/aes/mod.rs:215:1
+    |
+215 | pub(crate) struct Aespb {
+    | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Aespb` is more private than the item `shel_put`
+    --> tos-api/src/aes/shell.rs:1004:1
+     |
+1004 | pub fn shel_put(pb: &Aespb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `shel_put` is reachable at visibility `pub`
+     |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Aespb` is more private than the item `shel_find`
+    --> tos-api/src/aes/shell.rs:1052:1
+     |
+1052 | pub fn shel_find(pb: &Aespb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `shel_find` is reachable at visibility `pub`
+     |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Aespb` is more private than the item `shel_envrn`
+    --> tos-api/src/aes/shell.rs:1164:1
+     |
+1164 | pub fn shel_envrn(pb: &Aespb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `shel_envrn` is reachable at visibility `pub`
+     |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Aespb` is more private than the item `shel_rdef`
+    --> tos-api/src/aes/shell.rs:1235:1
+     |
+1235 | pub fn shel_rdef(pb: &Aespb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `shel_rdef` is reachable at visibility `pub`
+     |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Aespb` is more private than the item `shel_wdef`
+    --> tos-api/src/aes/shell.rs:1254:1
+     |
+1254 | pub fn shel_wdef(pb: &Aespb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `shel_wdef` is reachable at visibility `pub`
+     |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Aespb` is more private than the item `wind_create`
+    --> tos-api/src/aes/window.rs:3383:1
+     |
+3383 | pub fn wind_create(pb: &Aespb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `wind_create` is reachable at visibility `pub`
+     |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Aespb` is more private than the item `wind_open`
+    --> tos-api/src/aes/window.rs:3451:1
+     |
+3451 | pub fn wind_open(pb: &Aespb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `wind_open` is reachable at visibility `pub`
+     |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Aespb` is more private than the item `wind_close`
+    --> tos-api/src/aes/window.rs:3580:1
+     |
+3580 | pub fn wind_close(pb: &Aespb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `wind_close` is reachable at visibility `pub`
+     |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Aespb` is more private than the item `wind_delete`
+    --> tos-api/src/aes/window.rs:3756:1
+     |
+3756 | pub fn wind_delete(pb: &Aespb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `wind_delete` is reachable at visibility `pub`
+     |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Aespb` is more private than the item `wind_get`
+    --> tos-api/src/aes/window.rs:3769:1
+     |
+3769 | pub fn wind_get(pb: &Aespb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `wind_get` is reachable at visibility `pub`
+     |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Aespb` is more private than the item `wind_set`
+    --> tos-api/src/aes/window.rs:4003:1
+     |
+4003 | pub fn wind_set(pb: &Aespb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `wind_set` is reachable at visibility `pub`
+     |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Aespb` is more private than the item `wind_find`
+    --> tos-api/src/aes/window.rs:4233:1
+     |
+4233 | pub fn wind_find(pb: &Aespb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `wind_find` is reachable at visibility `pub`
+     |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Aespb` is more private than the item `wind_update`
+    --> tos-api/src/aes/window.rs:4304:1
+     |
+4304 | pub fn wind_update(pb: &Aespb) -> Option<crate::bdos::process::sched::Switch> {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `wind_update` is reachable at visibility `pub`
+     |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Aespb` is more private than the item `wind_calc`
+    --> tos-api/src/aes/window.rs:4736:1
+     |
+4736 | pub fn wind_calc(pb: &Aespb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `wind_calc` is reachable at visibility `pub`
+     |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Aespb` is more private than the item `wind_new`
+    --> tos-api/src/aes/window.rs:4753:1
+     |
+4753 | pub fn wind_new(pb: &Aespb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `wind_new` is reachable at visibility `pub`
+     |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Vdipb` is more private than the item `vsc_form`
+   --> tos-api/src/vdi/mouse.rs:976:1
+    |
+976 | pub fn vsc_form(pb: &Vdipb, backend: &dyn RasterBackend) {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `vsc_form` is reachable at visibility `pub`
+    |
+note: but type `Vdipb` is only usable at visibility `pub(crate)`
+   --> tos-api/src/vdi/mod.rs:107:1
+    |
+107 | pub(crate) struct Vdipb {
+    | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Vdipb` is more private than the item `v_show_c`
+    --> tos-api/src/vdi/mouse.rs:1017:1
+     |
+1017 | pub fn v_show_c(pb: &Vdipb, backend: &dyn RasterBackend) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `v_show_c` is reachable at visibility `pub`
+     |
+note: but type `Vdipb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/vdi/mod.rs:107:1
+     |
+ 107 | pub(crate) struct Vdipb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Vdipb` is more private than the item `vq_mouse`
+    --> tos-api/src/vdi/mouse.rs:1108:1
+     |
+1108 | pub fn vq_mouse(pb: &Vdipb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `vq_mouse` is reachable at visibility `pub`
+     |
+note: but type `Vdipb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/vdi/mod.rs:107:1
+     |
+ 107 | pub(crate) struct Vdipb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Vdipb` is more private than the item `vex_butv`
+    --> tos-api/src/vdi/mouse.rs:1176:1
+     |
+1176 | pub fn vex_butv(pb: &Vdipb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `vex_butv` is reachable at visibility `pub`
+     |
+note: but type `Vdipb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/vdi/mod.rs:107:1
+     |
+ 107 | pub(crate) struct Vdipb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Vdipb` is more private than the item `vex_motv`
+    --> tos-api/src/vdi/mouse.rs:1181:1
+     |
+1181 | pub fn vex_motv(pb: &Vdipb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `vex_motv` is reachable at visibility `pub`
+     |
+note: but type `Vdipb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/vdi/mod.rs:107:1
+     |
+ 107 | pub(crate) struct Vdipb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Vdipb` is more private than the item `vex_curv`
+    --> tos-api/src/vdi/mouse.rs:1186:1
+     |
+1186 | pub fn vex_curv(pb: &Vdipb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `vex_curv` is reachable at visibility `pub`
+     |
+note: but type `Vdipb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/vdi/mod.rs:107:1
+     |
+ 107 | pub(crate) struct Vdipb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Vdipb` is more private than the item `vex_wheelv`
+    --> tos-api/src/vdi/mouse.rs:1209:1
+     |
+1209 | pub fn vex_wheelv(pb: &Vdipb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `vex_wheelv` is reachable at visibility `pub`
+     |
+note: but type `Vdipb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/vdi/mod.rs:107:1
+     |
+ 107 | pub(crate) struct Vdipb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Vdipb` is more private than the item `vex_timv`
+    --> tos-api/src/vdi/mouse.rs:1234:1
+     |
+1234 | pub fn vex_timv(pb: &Vdipb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `vex_timv` is reachable at visibility `pub`
+     |
+note: but type `Vdipb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/vdi/mod.rs:107:1
+     |
+ 107 | pub(crate) struct Vdipb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: `tos-api` (lib) generated 64 warnings
+    Finished `test` profile [optimized + debuginfo] target(s) in 0.02s
+     Running tests/aes_a100_a102_desk_menu_geometry.rs (/Volumes/Daten/Development/PiRusTOS/target-agents/agent-a57751823abc517c6/hosttarget/debug/deps/aes_a100_a102_desk_menu_geometry-9212f87feca9aaff)
+
+running 10 tests
+test a109_dropdown_entries_are_one_character_cell_tall_as_the_rsc_has_them ... ok
+test a108_titles_and_boxes_measure_as_adjust_menu_computes ... ok
+test a100_an_inside_border_box_gets_its_frame_inverted_by_the_item_xor_as_in_emutos ... ok
+test a100_hovering_an_entry_leaves_the_outside_border_and_the_other_rows_untouched ... ok
+test a102_the_last_column_of_options_starts_the_track_and_the_next_does_not ... ok
+test a102_menu_popup_no_pick_writes_only_mn_keystate ... ok
+test a108_bar_row_glyphs_sit_where_the_falcon_reference_has_them ... ok
+test a109_hovering_row_n_hilites_exactly_row_n ... ok
+test a102_the_bar_row_right_of_options_stays_with_the_application ... ok
+test a102_a_title_inside_theactive_still_starts_the_track ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+
+     Running tests/aes_a105_frame_remnants.rs (/Volumes/Daten/Development/PiRusTOS/target-agents/agent-a57751823abc517c6/hosttarget/debug/deps/aes_a105_frame_remnants-21c16c297ebdad74)
+
+running 10 tests
+test a105_2_overlong_name_is_left_aligned_and_cut_to_whole_glyphs ... ok
+test a105_4_pressed_closer_keeps_its_colours_without_actcolchange ... ok
+test a105_1_info_text_starts_one_column_inside_the_border_on_the_third_row ... ok
+test a105_2_odd_width_name_is_centred_with_gr_justs_rounding ... ok
+test a105_4_pressed_closer_takes_the_complement_colours_with_actcolchange ... ok
+test a109_a_held_scroll_arrow_is_drawn_selected_and_restored_on_release ... ok
+test a109_a_page_click_in_the_track_draws_no_feedback ... ok
+test a130_the_elevator_hit_rect_is_the_grown_one ... ok
+test a130_elevator_drag_is_gr_slidebox ... ok
+test a130_full_size_elevator_drag_reports_1000 ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+     Running tests/aes_a73_event_neighbours.rs (/Volumes/Daten/Development/PiRusTOS/target-agents/agent-a57751823abc517c6/hosttarget/debug/deps/aes_a73_event_neighbours-0820f57b77448f5a)
+
+running 5 tests
+test m1_armed_before_press_track_is_not_delivered_with_mn_selected ... ok
+test leaving_the_box_keeps_it_open_and_reentry_press_selects ... ok
+test m1_armed_before_release_track_is_delivered_with_mn_selected ... ok
+test menu_popup_waits_for_the_selecting_press_to_be_released ... ok
+test press_outside_the_open_box_is_consumed_as_cancel ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests/aes_a89_a92_menu_event_neighbours.rs (/Volumes/Daten/Development/PiRusTOS/target-agents/agent-a57751823abc517c6/hosttarget/debug/deps/aes_a89_a92_menu_event_neighbours-e85105f56e2ba484)
+
+running 10 tests
+test a_press_queued_before_the_call_counts_for_the_arm_time_level ... ok
+test leaving_the_submenu_into_no_mans_land_keeps_the_parent_and_a_press_selects_it ... ok
+test press_on_the_parent_item_with_its_submenu_showing_selects_the_parent ... ok
+test a_move_queued_before_the_call_counts_for_the_arm_time_position ... ok
+test a103_a_disabled_item_with_a_submenu_attached_opens_nothing ... ok
+test a103_press_on_the_submenu_boxs_own_area_picks_smroot ... ok
+test evnt_mouse_rectangle_crossed_while_the_selecting_press_is_held_is_delivered_at_the_release ... ok
+test hovering_a_disabled_title_drops_no_box_and_hilites_nothing ... ok
+test leaving_the_submenu_and_returning_to_the_parent_item_a_press_selects_the_parent ... ok
+test evnt_mouse_satisfied_at_arm_time_returns_at_once_regardless_of_ownership ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+     Running tests/aes_a96_zombie_windows.rs (/Volumes/Daten/Development/PiRusTOS/target-agents/agent-a57751823abc517c6/hosttarget/debug/deps/aes_a96_zombie_windows-1e2fc703c245facf)
+
+running 6 tests
+test a107_a_window_the_pexec_child_left_open_is_gone_at_the_parents_next_aes_call ... ok
+test a110_a_living_clients_screen_lock_survives_a_childs_death ... ok
+test a107_the_pexec_childs_background_tree_goes_with_it_and_the_parents_stays ... ok
+test a110_a_dead_clients_screen_lock_is_released ... ok
+test a110_a_dead_clients_mouse_control_hold_is_released_and_unparks_the_menu ... ok
+test a107_the_pexec_childs_menu_bar_goes_with_it_and_the_parents_stays ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/aes_app_return_descriptor.rs (/Volumes/Daten/Development/PiRusTOS/target-agents/agent-a57751823abc517c6/hosttarget/debug/deps/aes_app_return_descriptor-fe7988d23d1e49ab)
+
+running 1 test
+test the_desktop_still_receives_messages_after_a_program_returns ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/aes_appl_init.rs (/Volumes/Daten/Development/PiRusTOS/target-agents/agent-a57751823abc517c6/hosttarget/debug/deps/aes_appl_init-aa8b820162c594d7)
+
+running 1 test
+test appl_init_preserves_caller_memory_and_pending_messages_on_both_profiles ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/aes_desk_background.rs (/Volumes/Daten/Development/PiRusTOS/target-agents/agent-a57751823abc517c6/hosttarget/debug/deps/aes_desk_background-7008c757cac1d66b)
+
+running 12 tests
+test an_invalid_handle_does_not_disturb_the_rectangle_list ... ok
+test form_dial_finish_does_not_paint_the_windows_under_the_dialog ... ok
+test the_breaking_rectangle_of_a_covering_window_includes_its_drop_shadow ... ok
+test the_end_of_the_rectangle_list_writes_the_last_piece_it_examined ... ok
+test the_owner_rectangle_list_is_broken_in_top_left_right_bottom_order ... ok
+test closing_a_window_does_not_paint_the_window_below ... ok
+test a_programmatic_move_does_not_paint_the_window_below ... ok
+test the_background_repaint_stops_at_the_menu_row ... ok
+test opening_a_window_does_not_paint_its_work_area ... ok
+test the_mover_drag_repaints_only_desktop_it_uncovered ... ok
+test the_rectangle_list_and_its_cursor_belong_to_one_window ... ok
+test the_redraw_message_spans_the_raw_owner_rectangle_not_the_work_clipped_one ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.12s
+
+     Running tests/aes_intout_underwrite.rs (/Volumes/Daten/Development/PiRusTOS/target-agents/agent-a57751823abc517c6/hosttarget/debug/deps/aes_intout_underwrite-3212a1c4737290f2)
+
+running 4 tests
+test wind_get_wf_hslide_at_out_len_5_delivers_zero_not_the_previous_rectangle ... ok
+test wind_get_wf_color_delivers_zero_in_the_three_words_it_never_writes ... ok
+test objc_sysvar_set_mode_at_out_len_3_delivers_zero_in_the_two_output_words ... ok
+test graf_handle_at_out_len_7_delivers_zero_in_the_two_words_past_its_metrics ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/aes_launch_boundary_reset.rs (/Volumes/Daten/Development/PiRusTOS/target-agents/agent-a57751823abc517c6/hosttarget/debug/deps/aes_launch_boundary_reset-e1faa3e4a289cec3)
+
+running 1 test
+test the_launch_boundary_hands_the_child_a_reset_descriptor ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/aes_object_3d_box_border.rs (/Volumes/Daten/Development/PiRusTOS/target-agents/agent-a57751823abc517c6/hosttarget/debug/deps/aes_object_3d_box_border-4dbf9e30be9bb546)
+
+running 4 tests
+test fl3dind_boxchar_with_inside_border_draws_the_bevel_inside_the_border ... ok
+test fl3dind_boxchar_with_outside_border_matches_the_reference_drive_box ... ok
+test fl3dind_boxtext_with_outside_border_keeps_it_under_the_bevel ... ok
+test selected_fl3dind_boxchar_keeps_the_border_and_inverts_the_bevel ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/aes_pd_by_slot.rs (/Volumes/Daten/Development/PiRusTOS/target-agents/agent-a57751823abc517c6/hosttarget/debug/deps/aes_pd_by_slot-9ffd74f08e2f79af)
+
+running 4 tests
+test every_nested_process_gets_a_descriptor_and_appl_init_never_returns_minus_one ... ok
+test releasing_a_slot_resets_its_descriptor_and_queue ... ok
+test reported_values_follow_emutos ... ok
+test nine_programs_in_one_slot_rename_one_descriptor ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/aes_reference.rs (/Volumes/Daten/Development/PiRusTOS/target-agents/agent-a57751823abc517c6/hosttarget/debug/deps/aes_reference-c80a3c43ef0bbcb1)
+
+running 224 tests
+test cases_m05_addrin::case_0102_op104_wind_get_wf_name_into_buffer_0 ... ok
+test cases_m05_addrin::case_0088_op077_graf_handle_an_ordinary_case_in_the_new_form ... ok
+test aes_dispatch_leaves_the_string_device_in_sample_mode ... ok
+test cases_m05_addrin::case_0094_op013_appl_find_hijklmno_likewise ... ok
+test cases_m05_addrin::case_0093_op013_appl_find_abcdefgh_no_process_has_that_name ... ok
+test cases_m05_addrin::case_0109_op104_wind_get_wf_name_with_no_title_set ... ok
+test a_planted_addr_in_slot_records_the_buffer_token ... ok
+test cases_m06_sysvar::case_0090_op048_get_lk3dind_indtxtmove_indcolchange_defaults_0_1 ... ok
+test cases_m06_sysvar::case_0091_op048_get_lk3dact_acttxtmove_actcolchange_defaults_1_0 ... ok
+test cases_m06_sysvar::case_0092_op048_get_indbutcol_lwhite_8_where_the_palette_has_more_than_8_colo ... ok
+test cases_m06_sysvar::case_0093_op048_get_actbutcol_same_default_separate_variable ... ok
+test cases_m06_sysvar::case_0107_op048_set_lk3dind_to_1_0_both_away_from_the_default ... ok
+test cases_m06_sysvar::case_0095_op048_get_ad3dvalue_adj3dstd_twice_a_constant_get_only ... ok
+test cases_m06_sysvar::case_0111_op048_get_lk3dact_acttxtmove_still_1_actcolchange_now_1 ... ok
+test cases_m06_sysvar::case_0097_op048_get_which_7_one_above_ad3dvalue_the_same_arm ... ok
+test cases_m06_sysvar::case_0098_op048_get_which_99_far_outside_the_same_arm_again ... ok
+test cases_m06_sysvar::case_0094_op048_get_backgrcol_same_default_fm_alert_reads_this_one_too ... ok
+test cases_m06_sysvar::case_0109_op048_get_lk3dind_after_the_set_1_0_and_not_0_1 ... ok
+test cases_m06_sysvar::case_0096_op048_get_which_0_one_below_lk3dind_the_get_default_arm_0 ... ok
+test cases_m06_sysvar::case_0112_op048_set_indbutcol_to_colour_1_inside_every_palette ... ok
+test cases_m06_sysvar::case_0114_op048_get_indbutcol_after_the_set_1 ... ok
+test cases_m06_sysvar::case_0115_op048_set_backgrcol_to_32767_past_ws_ncolors_on_any_machine_0 ... ok
+test cases_m07_parameter::case_0065_op025_mu_button_mu_timer_clicks_mask_state_all_0 ... ok
+test cases_m06_sysvar::case_0117_op048_set_ad3dvalue_get_only_so_the_set_default_arm_0 ... ok
+test cases_m07_parameter::case_0067_op025_mu_m2_mu_timer_moblk_2_all_zero ... ok
+test cases_m06_sysvar::case_0119_op048_set_actbutcol_to_colour_20_inside_256_outside_16_the_decla ... ok
+test cases_m07_parameter::case_0063_op025_mu_timer_alone_tmcount_0_the_quick_check_timer_nothing_else ... ok
+test cases_m07_parameter::case_0064_op025_mu_keybd_mu_timer_the_keyboard_quick_check_runs_first_and_find ... ok
+test cases_m07_parameter::case_0072_op025_out_len_1_only_ret_code_is_delivered_ev_rets_four_stay_behin ... ok
+test cases_m07_parameter::case_0073_op025_out_len_0_xif_skips_the_copy_back_entirely_so_not_even_the_fi ... ok
+test cases_m06_sysvar::case_0118_op048_set_which_99_the_set_default_arm_0 ... ok
+test cases_m07_parameter::case_0068_op025_mu_m1_with_m_out_0_over_the_whole_screen_the_mouse_is_already ... ok
+test cases_m07_parameter::case_0069_op025_mu_mesag_mu_timer_with_a_planted_mme_pbuff_ev_mesag_would_writ ... ok
+test cases_m07_parameter::case_0070_op025_every_mu_tosvalid_bit_at_once_buffer_planted_for_the_mu_mesag ... ok
+test cases_m07_parameter::case_0071_op025_flags_0x8020_mu_timer_plus_a_bit_outside_mu_tosvalid_which_ge ... ok
+test cases_m06_sysvar::case_0116_op048_get_backgrcol_the_refused_set_changed_nothing ... ok
+test cases_m07_parameter::case_0066_op025_mu_m1_mu_timer_moblk_1_all_zero_in_mrect_on_a_degenerate_rect ... ok
+test cases_m07_parameter::case_0074_op025_ain_len_3_with_nothing_planted_three_poisoned_slots_handed_ove ... ok
+test cases_m07_parameter::case_0080_op053_n_64_the_first_value_past_the_arm ... ok
+test cases_m07_parameter::case_0081_op053_n_65 ... ok
+test cases_m07_parameter::case_0082_op053_n_100_well_past_it ... ok
+test cases_m07_parameter::case_0083_op053_n_1000 ... ok
+test cases_m07_parameter::case_0084_op053_n_32767_the_largest_word ... ok
+test cases_m07_parameter::case_0085_op053_in_len_2_with_one_value_stated_the_second_word_stays_poisoned ... ok
+test cases_m07_parameter::case_0086_op053_out_len_0_the_false_is_computed_and_never_delivered ... ok
+test cases_m07_parameter::case_0087_op053_ain_len_1_nothing_planted_form_error_takes_no_address_so_the ... ok
+test cases_r1::case_0074_op108_wind_calc_wc_work_uparrow ... ok
+test cases_r1::case_0068_op108_wind_calc_wc_work_name_title_band ... ok
+test cases_r1::case_0069_op108_wind_calc_wc_work_closer ... ok
+test cases_r1::case_0070_op108_wind_calc_wc_work_fuller ... ok
+test cases_r1::case_0071_op108_wind_calc_wc_work_mover_alone_d_097_tgadgets_vs_non_3d ... ok
+test cases_r1::case_0072_op108_wind_calc_wc_work_info_the_second_title_band ... ok
+test cases_r1::case_0073_op108_wind_calc_wc_work_sizer_alone_stripped_vertical_forced_back ... ok
+test cases_r1::case_0067_op108_wind_calc_wc_work_kind_0_no_gadgets_1px_all_round ... ok
+test cases_r1::case_0075_op108_wind_calc_wc_work_dnarrow ... ok
+test cases_r1::case_0076_op108_wind_calc_wc_work_vslide ... ok
+test cases_r1::case_0077_op108_wind_calc_wc_work_lfarrow ... ok
+test cases_r1::case_0078_op108_wind_calc_wc_work_rtarrow ... ok
+test cases_r1::case_0079_op108_wind_calc_wc_work_hslide ... ok
+test cases_r1::case_0080_op108_wind_calc_wc_work_hotclose_pc_gem_bit_no_border_test_reads_it ... ok
+test cases_r1::case_0082_op108_wind_calc_wc_border_kind_0 ... ok
+test cases_r1::case_0083_op108_wind_calc_wc_border_name ... ok
+test cases_r1::case_0084_op108_wind_calc_wc_border_closer ... ok
+test cases_r1::case_0085_op108_wind_calc_wc_border_fuller ... ok
+test cases_r1::case_0086_op108_wind_calc_wc_border_mover_alone_d_097_the_other_way ... ok
+test cases_r1::case_0087_op108_wind_calc_wc_border_info ... ok
+test cases_r1::case_0088_op108_wind_calc_wc_border_sizer_alone ... ok
+test cases_r1::case_0089_op108_wind_calc_wc_border_uparrow ... ok
+test cases_r1::case_0090_op108_wind_calc_wc_border_dnarrow ... ok
+test cases_r1::case_0099_op108_wind_calc_name_info_both_title_bands_stack ... ok
+test cases_r1::case_0100_op108_wind_calc_vgadgets_uparrow_dnarrow_vslide ... ok
+test cases_r1::case_0093_op108_wind_calc_wc_border_rtarrow ... ok
+test cases_r1::case_0094_op108_wind_calc_wc_border_hslide ... ok
+test cases_r1::case_0095_op108_wind_calc_wc_border_hotclose ... ok
+test cases_r1::case_0097_op108_wind_calc_name_closer_fuller_one_title_band_not_three ... ok
+test cases_r1::case_0098_op108_wind_calc_tgadgets_name_closer_fuller_mover ... ok
+test cases_r1::case_0091_op108_wind_calc_wc_border_vslide ... ok
+test cases_r1::case_0092_op108_wind_calc_wc_border_lfarrow ... ok
+test cases_r1::case_0101_op108_wind_calc_hgadgets_lfarrow_rtarrow_hslide ... ok
+test cases_r1::case_0102_op108_wind_calc_vgadgets_sizer_sizer_stripped_from_both_bars ... ok
+test cases_r1::case_0103_op108_wind_calc_hgadgets_sizer_mirror_of_the_above ... ok
+test cases_r1::case_0104_op108_wind_calc_vgadgets_hgadgets_sizer_both_bars_on_merit ... ok
+test cases_r1::case_0105_op108_wind_calc_0x0fef_the_classic_full_window_without_info ... ok
+test cases_r1::case_0106_op108_wind_calc_every_defined_gadget_bit_including_info ... ok
+test cases_r1::case_0107_op108_wind_calc_all_sixteen_bits_do_the_undefined_ones_do_anything ... ok
+test cases_r1::case_0108_op108_wind_calc_wc_border_0x0fef_the_round_trip_partner ... ok
+test cases_r1::case_0109_op108_wind_calc_wc_border_name_info ... ok
+test cases_r1::case_0110_op108_wind_calc_wc_border_vgadgets_hgadgets_sizer ... ok
+test cases_r1::case_0112_op108_wind_calc_wc_work_degenerate_rect_work_area_of_nothing ... ok
+test cases_r1::case_0113_op108_wind_calc_wc_border_degenerate_rect ... ok
+test cases_r1::case_0114_op108_wind_calc_wc_work_a_full_st_high_screen ... ok
+test cases_r1::case_0115_op108_wind_calc_wc_border_a_full_st_high_screen ... ok
+test cases_r1::case_0116_op108_wind_calc_wc_work_1x1_the_work_area_goes_negative ... ok
+test cases_r1::case_0117_op108_wind_calc_wc_work_negative_origin ... ok
+test cases_r1::case_0118_op108_wind_calc_wc_border_a_rect_that_grows_but_stays_inside_a_word ... ok
+test cases_r1::case_0120_op108_wind_calc_type_2_only_wc_border_negates_so_this_is_wc_work ... ok
+test cases_r1::case_0121_op108_wind_calc_type_1_same_question_from_the_other_side ... ok
+test cases_r1::case_0129_op108_out_len_0_nothing_copied_back_not_even_the_return_code ... ok
+test cases_r1::case_0130_op108_out_len_1_the_return_code_only_a_void_handler_s_ret_true ... ok
+test cases_r1::case_0131_op108_out_len_3_x_and_y_arrive_w_and_h_stay_poisoned ... ok
+test cases_r1::case_0132_op108_in_len_8_with_six_values_two_surplus_poison_words_copied_in ... ok
+test cases_r1::case_0133_op108_in_len_at_i_size_with_six_values ... ok
+test cases_r1::case_0134_op108_in_len_past_i_size_min_in_len_i_size_has_to_clamp_it ... ok
+test cases_r1::case_0135_op108_ain_len_3_no_pointer_wm_calc_never_reads_addr_in ... ok
+test cases_r1::case_0160_op104_wind_get_0_wf_vslide_one_word ... ok
+test cases_r1::case_0161_op104_wind_get_0_wf_hslsiz_the_1_use_default_size_marker ... ok
+test cases_r1::case_0162_op104_wind_get_0_wf_vslsiz_one_word ... ok
+test cases_r1::case_0156_op104_wind_get_0_wf_cxywh_whole_screen_menu_bar_included ... ok
+test cases_r1::case_0157_op104_wind_get_0_wf_pxywh_previous_rect ... ok
+test cases_r1::case_0158_op104_wind_get_0_wf_fxywh_full_rect ... ok
+test cases_r1::case_0159_op104_wind_get_0_wf_hslide_one_word_w_setup_left_it_at_0 ... ok
+test cases_r1::case_0136_op108_control_4_set_there_is_no_aout_len_macro_in_this_build ... ok
+test cases_r1::case_0137_op108_in_len_6_four_values_w_and_h_reach_wm_calc_as_0xdead ... ok
+test cases_r1::case_0155_op104_wind_get_0_wf_wxywh_the_desktop_work_area_apps_start_from ... ok
+test cases_r1::case_0163_op104_wind_get_0_wf_top_no_valid_handle_needed ... ok
+test cases_r1::case_0164_op104_wind_get_0_wf_kind_return_code_only_is_it_answered_at_all ... ok
+test cases_r1::case_0165_op104_wind_get_0_wf_newdesk_return_code_only ... ok
+test cases_r1::case_0166_op104_wind_get_0_wf_screen_return_code_only_the_address_cannot_be_c ... ok
+test cases_r1::case_0167_op104_wind_get_0_wf_owner_aes_3_30_and_later_only ... ok
+test cases_r1::case_0168_op104_wind_get_0_field_0_no_handler_false ... ok
+test cases_r1::case_0169_op104_wind_get_0_field_13_a_gap_in_the_wf_numbering ... ok
+test cases_r1::case_0170_op104_wind_get_0_field_21_past_the_last_defined_field ... ok
+test cases_r1::case_0172_op104_wind_get_0_wf_wxywh_out_len_1_the_rect_is_thrown_away ... ok
+test cases_r1::case_0173_op104_wind_get_0_wf_wxywh_out_len_3_w_and_h_stay_poisoned ... ok
+test cases_r1::case_0175_op104_wind_get_handle_1_wf_wxywh_a_window_that_was_never_created ... ok
+test cases_r1::case_0176_op104_wind_get_handle_1_wf_wxywh_negative_handle ... ok
+test cases_r1::case_0177_op104_wind_get_handle_99_wf_wxywh_past_num_win ... ok
+test cases_r1::case_0178_op104_wind_get_handle_32767_wf_wxywh_the_largest_word ... ok
+test cases_r1::case_0193_op106_wind_find_at_the_top_left_corner_the_desktop_whatever_is_open ... ok
+test cases_r1::case_0194_op106_wind_find_off_the_top_left_nobody ... ok
+test cases_r1::case_0195_op106_wind_find_one_row_above_the_screen ... ok
+test cases_r1::case_0196_op106_wind_find_one_column_left_of_the_screen ... ok
+test cases_r1::case_0197_op106_wind_find_far_off_the_bottom_right_nobody ... ok
+test cases_r1::case_0216_op077_graf_handle_the_handle_and_the_four_box_metrics_wm_calc_uses ... ok
+test cases_r1::case_0217_op077_graf_handle_out_len_1_the_metrics_stay_poisoned ... ok
+test cases_r1::case_0218_op079_graf_mkstate_return_code_only_a_void_handler_has_to_leave_true ... ok
+test cases_r1::case_0228_op024_evnt_timer_0_ms_adelay_makes_that_one_tick ... ok
+test cases_r2_wind::case_0137_op100_wind_create_out_len_0_the_handle_is_computed_never_delivered ... ok
+test cases_r1::case_0240_op000_opcode_0_the_unsupported_sentinel_1_and_no_alert_box ... ok
+test cases_r1::case_0241_op000_opcode_0_with_out_len_0_the_1_is_computed_and_never_delivered ... ok
+test cases_r1::case_0242_op000_opcode_0_with_inputs_they_are_marshalled_in_and_ignored ... ok
+test cases_r2_wind::case_0140_op100_wind_create_in_len_1_wm_create_only_stores_the_rect_it_draws ... ok
+test cases_r2_wind::case_0133_op100_wind_create_twice_the_second_handle ... ok
+test cases_r2_wind::case_0136_op100_wind_create_three_times_the_third_handle ... ok
+test cases_r1::case_0229_op024_evnt_timer_1_ms_still_under_one_tick ... ok
+test cases_r2_wind::case_0138_op100_wind_create_kind_none_no_gadget_at_all ... ok
+test cases_r2_wind::case_0139_op100_wind_create_kind_0xffff_every_bit_defined_or_not ... ok
+test cases_r2_wind::case_0131_op100_wind_create_the_first_free_handle_after_the_reset ... ok
+test cases_r2_wind::case_0154_op100_wind_create_the_ninth_num_win_edge ... ok
+test cases_r2_wind::case_0170_op100_wind_create_the_sixteenth_num_win_edge ... ok
+test cases_r2_wind::case_0182_op101_wind_open_a_handle_that_was_never_created ... ok
+test cases_r2_wind::case_0184_op101_wind_open_a_created_window ... ok
+test cases_r2_wind::case_0187_op101_wind_open_a_window_that_is_already_open ... ok
+test cases_r2_wind::case_0188_op102_wind_close_a_handle_that_was_never_created ... ok
+test cases_r2_wind::case_0190_op102_wind_close_a_created_window_that_was_never_opened ... ok
+test cases_r2_wind::case_0193_op102_wind_close_an_open_window ... ok
+test cases_r2_wind::case_0194_op102_wind_close_0_the_desktop_window_is_inuse_but_never_isopen ... ok
+test cases_r2_wind::case_0195_op103_wind_delete_a_handle_that_was_never_created ... ok
+test cases_r2_wind::case_0197_op103_wind_delete_a_created_window ... ok
+test cases_r2_wind::case_0200_op103_wind_delete_an_open_window_wm_close_runs_first ... ok
+test cases_r2_wind::case_0201_op103_wind_delete_99_past_num_win_on_either_machine ... ok
+test cases_r2_wind::case_0202_op103_wind_delete_1_a_negative_handle ... ok
+test cases_r2_wind::case_0206_op101_wind_open_again_after_a_close_the_handle_is_still_inuse ... ok
+test cases_r2_wind::case_0209_op101_wind_open_after_a_delete_the_handle_is_gone ... ok
+test cases_r2_wind::case_0212_op100_wind_create_after_a_delete_the_freed_handle_comes_back ... ok
+test cases_r2_wind::case_0228_op104_wf_fxywh_of_a_created_window_the_rect_wind_create_was_given ... ok
+test cases_r2_wind::case_0230_op104_wf_cxywh_of_a_created_unopened_window_wm_create_set_it_to_gl ... ok
+test cases_r2_wind::case_0232_op104_wf_pxywh_of_a_created_unopened_window ... ok
+test cases_r2_wind::case_0234_op104_wf_hslide_of_a_fresh_window_w_setup_leaves_the_slider_at_the_l ... ok
+test cases_r2_wind::case_0236_op104_wf_vslide_of_a_fresh_window ... ok
+test cases_r2_wind::case_0238_op104_wf_hslsiz_of_a_fresh_window_the_1_use_default_marker ... ok
+test cases_r2_wind::case_0240_op104_wf_vslsiz_of_a_fresh_window ... ok
+test cases_r2_wind::case_0242_op104_wf_kind_on_a_real_window_wm_get_has_no_arm_for_it ... ok
+test cases_r2_wind::case_0244_op104_wf_owner_of_a_created_window_pid_is_open_gl_wtop_bottom_mos ... ok
+test cases_r2_wind::case_0247_op104_wf_owner_of_an_open_window_the_is_open_word_changes ... ok
+test cases_r2_wind::case_0250_op104_wf_cxywh_after_wind_open_the_rect_the_open_was_given_verbatim ... ok
+test cases_r2_wind::case_0253_op104_wf_pxywh_after_wind_open_wm_open_sets_prev_to_the_same_rect ... ok
+test cases_r2_wind::case_0256_op104_wf_wxywh_after_wind_open_wm_calc_wc_work_on_the_box_metrics ... ok
+test cases_r2_wind::case_0259_op104_wf_fxywh_after_wind_open_unchanged_by_the_open ... ok
+test cases_r2_wind::case_0262_op104_wf_wxywh_of_a_none_window_work_area_is_the_border_area_less_on ... ok
+test cases_r2_wind::case_0263_op104_wf_top_with_nothing_open_the_reset_proves_itself ... ok
+test cases_r2_wind::case_0266_op104_wf_top_with_one_window_open ... ok
+test cases_r2_wind::case_0281_op104_wf_hslide_read_back_after_a_set_of_500 ... ok
+test cases_r2_wind::case_0284_op104_wf_hslide_after_a_set_of_0_clamped_up_to_1 ... ok
+test cases_r2_wind::case_0287_op104_wf_hslide_after_a_set_of_2000_clamped_down_to_1000 ... ok
+test cases_r2_wind::case_0290_op104_wf_vslide_after_a_set_of_1000_exactly_on_the_ceiling ... ok
+test cases_r2_wind::case_0293_op104_wf_hslsiz_after_a_set_of_1_the_use_default_escape_is_let_thro ... ok
+test cases_r2_wind::case_0296_op104_wf_hslsiz_after_a_set_of_0_clamped_up_to_1 ... ok
+test cases_r2_wind::case_0299_op104_wf_vslsiz_after_a_set_of_1001_clamped_down_to_1000 ... ok
+test cases_r2_wind::case_0301_op105_wind_set_wf_hslide_the_setter_s_own_return_code ... ok
+test cases_r2_wind::case_0302_op105_wind_set_on_a_handle_that_was_never_created ... ok
+test cases_r2_wind::case_0304_op105_wind_set_field_21_past_the_last_defined_field ... ok
+test cases_r2_wind::case_0306_op105_wind_set_wf_kind_readable_in_some_aeses_settable_in_none ... ok
+test cases_r2_wind::case_0308_op105_wind_set_on_a_negative_handle ... ok
+test cases_r2_wind::case_0310_op105_wind_set_past_num_win_on_either_machine ... ok
+test cases_r2_wind::case_0313_op105_wind_set_wf_cxywh_the_setter_s_return_code ... ok
+test cases_r2_wind::case_0317_op104_wf_cxywh_after_a_wf_cxywh_set_the_new_rect ... ok
+test cases_r2_wind::case_0321_op104_wf_pxywh_after_a_wf_cxywh_set_draw_change_kept_the_rect_before ... ok
+test cases_r2_wind::case_0324_op105_wind_set_wf_top_on_the_only_open_window_already_topped ... ok
+test cases_r2_wind::case_0329_op104_wf_top_with_two_windows_open_the_later_open_is_on_top ... ok
+test cases_r2_wind::case_0335_op104_wf_top_after_a_wf_cxywh_free_re_top_of_the_lower_window ... ok
+test cases_r2_wind::case_0348_op107_wind_update_beg_update_the_reset_drains_the_lock_afterwards ... ok
+test cases_r2_wind::case_0349_op107_wind_update_end_update_with_no_lock_held_unsync_returns_early ... ok
+test cases_r2_wind::case_0351_op107_wind_update_end_update_after_a_beg_the_balanced_pair ... ok
+test cases_r2_wind::case_0354_op107_wind_update_end_update_after_two_begs_the_count_not_the_flag ... ok
+test cases_r2_wind::case_0355_op107_wind_update_beg_mctrl_the_reset_drains_ml_ocnt_afterwards ... ok
+test cases_r2_wind::case_0357_op107_wind_update_end_mctrl_after_a_beg_mctrl_the_balanced_pair ... ok
+test cases_r2_wind::case_0358_op107_wind_update_beg_update_out_len_0_the_ret_is_computed_never_d ... ok
+test cases_r2_wind::case_0369_op106_wind_find_with_nothing_open_the_desktop ... ok
+test cases_r2_wind::case_0372_op106_wind_find_on_a_point_inside_the_open_window ... ok
+test cases_r2_wind::case_0375_op106_wind_find_on_a_point_outside_it_but_on_the_desktop ... ok
+test cases_r2_wind::case_0378_op106_wind_find_exactly_on_the_window_s_top_left_corner ... ok
+test cases_r2_wind::case_0381_op106_wind_find_one_past_the_bottom_right_corner ... ok
+test cases_r2_wind::case_0390_op109_wind_new_a_void_handler_leaves_ret_true ... ok
+test cases_r2_wind::case_0391_op109_wind_new_out_len_0_as_gemlib_issues_it_nothing_delivered ... ok
+test cases_r2_wind::case_0395_op104_after_wind_new_the_handle_is_no_longer_in_use ... ok
+test cases_r2_wind::case_0399_op104_after_wind_new_nothing_is_topped ... ok
+test cases_r2_wind::case_0403_op100_wind_create_after_wind_new_handle_allocation_starts_at_1_again ... ok
+test cases_r2_wind::case_0406_op104_wind_new_after_a_beg_mctrl_the_run_carries_on ... ok
+test the_four_pointer_buffers_hold_the_dumper_s_own_bytes ... ok
+test wf_owner_answers_what_the_pinned_emutos_source_mandates ... ok
+test wind_create_hands_out_fifteen_application_handles ... ok
+test window_rectangles_after_a_close_are_the_ones_draw_change_leaves ... ok
+test window_rectangles_after_create_and_open_match_the_tt ... ok
+
+test result: ok. 224 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.63s
+
+     Running tests/aes_rsrc_global_fields.rs (/Volumes/Daten/Development/PiRusTOS/target-agents/agent-a57751823abc517c6/hosttarget/debug/deps/aes_rsrc_global_fields-1da4a5f370681a52)
+
+running 4 tests
+test rsrc_load_publishes_the_relocated_tree_index ... ok
+test a_load_that_publishes_nothing_still_works ... ok
+test ap_rsclen_lands_together_with_the_two_address_fields ... ok
+test the_two_address_fields_are_never_a_truncated_address ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/aes_rsrc_short_blob.rs (/Volumes/Daten/Development/PiRusTOS/target-agents/agent-a57751823abc517c6/hosttarget/debug/deps/aes_rsrc_short_blob-f553d830b7161f05)
+
+running 6 tests
+test a_file_shorter_than_its_declared_size_is_refused ... ok
+test a_header_whose_arrays_run_past_the_blob_is_refused ... ok
+test a_resource_larger_than_the_loader_buffer_is_refused ... ok
+test a_truncated_blob_is_refused_without_writing_anywhere ... ok
+test the_complete_resource_still_loads ... ok
+test the_whole_blob_relocates_inside_itself ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/aes_rsrc_substruct_arrays.rs (/Volumes/Daten/Development/PiRusTOS/target-agents/agent-a57751823abc517c6/hosttarget/debug/deps/aes_rsrc_substruct_arrays-6402072ebfd39bf3)
+
+running 6 tests
+test an_unreferenced_tedinfo_gets_its_lengths_recomputed ... ok
+test every_tedinfo_pointer_is_relocated ... ok
+test every_bitblk_pdata_is_relocated ... ok
+test a_free_image_yields_a_dereferenceable_raster ... ok
+test a_shared_tedinfo_is_relocated_exactly_once ... ok
+test unreferenced_substructures_are_relocated_too ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/aes_rsrc_tedinfo_txtlen.rs (/Volumes/Daten/Development/PiRusTOS/target-agents/agent-a57751823abc517c6/hosttarget/debug/deps/aes_rsrc_tedinfo_txtlen-dc8b23130e1c9b41)
+
+running 3 tests
+test no_tedinfo_claims_more_bytes_than_the_blob_reserves ... ok
+test tedinfo_lengths_are_recomputed_from_the_strings ... ok
+test typing_into_a_loaded_field_touches_nothing_outside_its_text_buffer ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/aes_screen_buffer_save_under.rs (/Volumes/Daten/Development/PiRusTOS/target-agents/agent-a57751823abc517c6/hosttarget/debug/deps/aes_screen_buffer_save_under-120419b02883933a)
+
+running 3 tests
+test drop_down_over_a_truecolor_pattern_restores_it_byte_for_byte_through_the_screen_buffer ... ok
+test bb_save_clips_the_height_to_the_buffer_and_writes_nothing_past_it ... ok
+test form_alert_over_a_truecolor_pattern_restores_it_byte_for_byte_through_the_screen_buffer ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+     Running tests/aes_shel_write_reschng.rs (/Volumes/Daten/Development/PiRusTOS/target-agents/agent-a57751823abc517c6/hosttarget/debug/deps/aes_shel_write_reschng-d598c8ba6cb0aca2)
+
+running 3 tests
+test shel_write_reschng_records_the_st_tt_family_request ... ok
+test shel_write_shutdown_records_nothing_and_leaves_the_rez_request_alone ... ok
+test shel_write_reschng_records_the_falcon_family_request_unvalidated ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/aes_window_color_words.rs (/Volumes/Daten/Development/PiRusTOS/target-agents/agent-a57751823abc517c6/hosttarget/debug/deps/aes_window_color_words-f0b93e11ae5bdd4b)
+
+running 9 tests
+test default_untopped_window_renders_the_untopped_words ... ok
+test drop_shadow_of_a_new_window_follows_wf_dcolor ... ok
+test drop_shadow_is_pen_1_by_default ... ok
+test dcolor_reaches_new_windows_only ... ok
+test vslide_track_turns_black ... ok
+test default_frames_are_pixel_identical_to_the_pinned_hash ... ok
+test drop_shadow_follows_the_w_box_border_colour ... ok
+test default_topped_window_matches_the_gadget_table ... ok
+test t7_name_band_turns_red ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+
+     Running tests/aes_window_create_work.rs (/Volumes/Daten/Development/PiRusTOS/target-agents/agent-a57751823abc517c6/hosttarget/debug/deps/aes_window_create_work-549b9512edb4ba5a)
+
+running 6 tests
+test an_opened_window_still_answers_wind_calc_of_the_rectangle_it_was_opened_at ... ok
+test a_created_but_unopened_window_owns_no_rectangle_whatever_its_work_rect_holds ... ok
+test the_work_rect_of_a_created_window_does_not_depend_on_kind_or_maximum_extent ... ok
+test created_after_a_sweep_answers_gl_rfull_like_the_dump ... ok
+test closing_a_never_opened_window_leaves_its_work_rect_where_the_create_found_it ... ok
+test a_created_window_does_not_answer_wind_calc_of_its_maximum_extent ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+     Running tests/aes_window_delete_slot.rs (/Volumes/Daten/Development/PiRusTOS/target-agents/agent-a57751823abc517c6/hosttarget/debug/deps/aes_window_delete_slot-4cf25ad295111b16)
+
+running 5 tests
+test the_freed_slots_screen_rectangles_do_not_survive_the_next_create ... ok
+test a_sweep_does_not_disturb_a_slot_that_is_already_free ... ok
+test a_freed_handle_answers_no_rectangle_at_all ... ok
+test a_window_created_in_a_deleted_handle_inherits_gl_rfull_as_its_work_rect ... ok
+test deleting_a_never_opened_window_arms_the_slot_just_the_same ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+     Running tests/aes_window_frame_reference.rs (/Volumes/Daten/Development/PiRusTOS/target-agents/agent-a57751823abc517c6/hosttarget/debug/deps/aes_window_frame_reference-5bb7704c510d4561)
+
+running 6 tests
+test horizontal_arrow_slots_sit_on_the_band_edges ... ok
+test untopped_name_is_drawn_disabled ... ok
+test down_arrow_slot_ends_on_the_row_above_the_seam ... ok
+test topped_name_box_carries_the_fl3dact_bevel ... ok
+test bevel_is_one_pixel_on_every_fl3dact_gadget ... ok
+test gadget_glyphs_are_centred_in_the_grown_cell ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+     Running tests/aes_window_gadget_rect.rs (/Volumes/Daten/Development/PiRusTOS/target-agents/agent-a57751823abc517c6/hosttarget/debug/deps/aes_window_gadget_rect-90c60049bea865d7)
+
+running 3 tests
+test fuller_wm_fulled_carries_ws_curr ... ok
+test plain_closer_wm_closed_carries_ws_curr ... ok
+test hotclose_wm_closed_carries_ws_curr ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests/aes_window_name_pointer.rs (/Volumes/Daten/Development/PiRusTOS/target-agents/agent-a57751823abc517c6/hosttarget/debug/deps/aes_window_name_pointer-a609023b4a657063)
+
+running 3 tests
+test a_title_longer_than_79_characters_is_not_truncated ... ok
+test a_null_pointer_is_an_empty_title ... ok
+test t10_title_rewritten_in_place_shows_on_the_next_frame_repaint ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.15s
+
+     Running tests/aes_window_open_oldtop.rs (/Volumes/Daten/Development/PiRusTOS/target-agents/agent-a57751823abc517c6/hosttarget/debug/deps/aes_window_open_oldtop-ed277d8bd4c72bd2)
+
+running 7 tests
+test a104_a_preset_the_window_never_showed_at_repaints_to_the_same_pixels ... ok
+test a104_open_at_a_same_size_move_of_the_preset_paints_the_window_not_a_blit ... ok
+test a104_open_at_a_superset_of_the_preset_rect_leaves_the_old_top_alone ... ok
+test a104_open_at_the_preset_rect_repaints_the_old_top_untopped ... ok
+test fully_covered_old_top_paints_nothing_outside ... ok
+test non_overlapping_second_open_still_repaints_the_old_top_untopped ... ok
+test second_open_repaints_the_old_top_untopped_outside_the_new_window ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+
+     Running tests/aes_window_rectlist_capacity.rs (/Volumes/Daten/Development/PiRusTOS/target-agents/agent-a57751823abc517c6/hosttarget/debug/deps/aes_window_rectlist_capacity-0f74040e0d14f9d1)
+
+running 2 tests
+test the_pool_limit_stops_the_open_that_crosses_it ... ok
+test thirty_pieces_all_reach_the_caller ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.61s
+
+     Running tests/aes_window_rectlist_zorder.rs (/Volumes/Daten/Development/PiRusTOS/target-agents/agent-a57751823abc517c6/hosttarget/debug/deps/aes_window_rectlist_zorder-1f84bb6878fb5964)
+
+running 5 tests
+test both_orders_cover_the_same_area_with_disjoint_pieces ... ok
+test group_i_middle_window_is_broken_while_breaking_another ... ok
+test group_i_opened_1_2_3_gives_the_four_measured_pieces ... ok
+test group_ii_opened_1_3_2_gives_the_five_measured_pieces ... ok
+test topping_a_window_moves_it_in_the_subtraction_order_like_a_later_open ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+
+     Running tests/aes_window_slid_rect.rs (/Volumes/Daten/Development/PiRusTOS/target-agents/agent-a57751823abc517c6/hosttarget/debug/deps/aes_window_slid_rect-4ebc53ed6e77ddbf)
+
+running 2 tests
+test horizontal_elevator_drag_wm_hslid_carries_ws_curr_ywh ... ok
+test vertical_elevator_drag_wm_vslid_carries_ws_curr_ywh ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests/aes_window_slider_guard.rs (/Volumes/Daten/Development/PiRusTOS/target-agents/agent-a57751823abc517c6/hosttarget/debug/deps/aes_window_slider_guard-79567aa586ac24a1)
+
+running 8 tests
+test t8_vslide_set_twice_draws_only_once ... ok
+test hslide_set_twice_draws_only_once ... ok
+test default_size_on_a_fresh_window_is_not_a_change ... ok
+test vslsiz_set_twice_draws_only_once ... ok
+test a_later_change_still_draws_and_stores ... ok
+test an_unopened_window_stores_without_drawing ... ok
+test the_guard_compares_after_clamping ... ok
+test hslsiz_set_twice_draws_only_once ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+
+     Running tests/aes_window_slider_subtree.rs (/Volumes/Daten/Development/PiRusTOS/target-agents/agent-a57751823abc517c6/hosttarget/debug/deps/aes_window_slider_subtree-8fc9db852f0fde5f)
+
+running 4 tests
+test hslsiz_redraw_is_the_hslide_subtree ... ok
+test vslide_redraw_is_the_vslide_subtree ... ok
+test hslide_redraw_is_the_hslide_subtree ... ok
+test vslsiz_redraw_is_the_vslide_subtree ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+
+     Running tests/aes_window_virgin_slot.rs (/Volumes/Daten/Development/PiRusTOS/target-agents/agent-a57751823abc517c6/hosttarget/debug/deps/aes_window_virgin_slot-734f18e1c1264f25)
+
+running 1 test
+test a_handle_answers_zero_before_its_first_life_and_gl_rfull_after_it ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+rc=0

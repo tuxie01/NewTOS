@@ -1,0 +1,36 @@
+    Finished `dev` profile [optimized + debuginfo] target(s) in 0.01s
+     Running `target/debug/xtask tosdump aes tosdump/cases/aes-r2b-rlist.tsv --tree /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a57751823abc517c6/frozen --out /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a57751823abc517c6/wt/measurements/measurement-2026-12-21-legacy02-b/runs/AES-r2brlist --reference tosdump/reference/EMUTOS-1a7484ab-AES-r2brlist.BIN --scratch /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a57751823abc517c6/scratch/runs/AES-r2brlist`
+tosdump: command   cargo xtask tosdump aes tosdump/cases/aes-r2b-rlist.tsv --tree /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a57751823abc517c6/frozen --out /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a57751823abc517c6/wt/measurements/measurement-2026-12-21-legacy02-b/runs/AES-r2brlist --reference tosdump/reference/EMUTOS-1a7484ab-AES-r2brlist.BIN --scratch /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a57751823abc517c6/scratch/runs/AES-r2brlist
+tosdump: cwd       /Volumes/Daten/Development/PiRusTOS
+tosdump: tree      /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a57751823abc517c6/frozen (measured: kernel, dumper)
+tosdump: harness   /Volumes/Daten/Development/PiRusTOS (instruments: mkcard, mktestdisk, tosdiff, biostrace-check)
+tosdump: commit    c1e3c6e8bffd40bb62e1b8cb99a61430abfd3700
+tosdump: dirty     0 path(s) in git status --porcelain
+tosdump: harness commit c1e3c6e8bffd40bb62e1b8cb99a61430abfd3700
+tosdump: features  (none)
+tosdump: bootargs  serial=on (the default; no --bootargs)
+tosdump: table     /Volumes/Daten/Development/PiRusTOS/tosdump/cases/aes-r2b-rlist.tsv sha256 a81a7a6cd5fc4b95cd88b969e573e24ac726ed24e747e409b83c8f57d5a2ea2a
+tosdump: table     names the unit token u:0: no; a program path x:<path>: no
+tosdump: profile   none (no disk round): no DISKUNIT.TXT, no PROGEXT.TXT (the table needs neither)
+tosdump: target/   own (5 artifact dep-info files checked before the build)
+tosdump: building  kernel (cargo xtask build --board rpi4 --release) in the measured tree …
+tosdump: target/   own (5 artifact dep-info files checked after the build)
+tosdump: kernel8.img /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a57751823abc517c6/frozen/target/aarch64-unknown-none-softfloat/release/kernel8.img
+tosdump: kernel8.img sha256 134bacaf4c0460903dea87fafb1496d929f2e237b58469ce84460bccdae08a7c
+tosdump: kernel ELF  sha256 3408e52098973441f22d8894430d1cb574d0ab7adbec035b6ddc3c2fc9bf3ebf (/Volumes/Daten/Development/PiRusTOS/target-agents/agent-a57751823abc517c6/frozen/target/aarch64-unknown-none-softfloat/release/kernel)
+tosdump: building  DUMPAES.NAP (tosdump/build-dumpaes-newtos.sh) in the measured tree …
+tosdump: dumper build id c1e3
+tosdump: DUMPAES.NAP sha256 3d0491e150fbb7156eec1a85ab31aa5de41de714b3a0929de831961225c6fe77
+tosdump: card.img.manifest: image_sha256 565bd8b339a11556555f8007c194294caf7d0b0c5b0c26bbfc525283d4b84114
+tosdump: card.img.manifest: optional_missing none
+tosdump: card      /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a57751823abc517c6/scratch/runs/AES-r2brlist/tosdump-33433/card.img sha256 565bd8b339a11556555f8007c194294caf7d0b0c5b0c26bbfc525283d4b84114 (booted as an APFS clone)
+tosdump: qemu      raspi4b, -append serial=on, time limit 480 s
+tosdump: run       ended normally after 19 s: desktop up after DUMPAES.NAP, rc=0
+tosdump: card after the run sha256 6a6bce2019954de2039754760b44194dc9292a898593076fdd914c3527f5e177
+tosdump: AES.BIN 1832 bytes, sha256 a317936bade531de9ceb9b4f8765703e4ca634edd8ee4be1d6e51f938550a376
+tosdump: AES.LOG 298 bytes, sha256 b405a7e90003ba06529778d88ccf019135f0cc3e394bd5515a59397e1b6eeee2
+tosdump: tosdiff   /Volumes/Daten/Development/PiRusTOS/tosdump/host/build/tosdiff sha256 644a4ca7052fbfe06c9263e2f2a7a3298b504a20e61ec1fa49dd8c3a938ef46e
+tosdump: tosdiff --validate: exit 0 AES.BIN: area AES, 15 records of 120 bytes, build c1e3, case CRC B4CC4A5A
+tosdump: tosdiff EMUTOS-1a7484ab-AES-r2brlist.BIN vs NEWTOS.BIN: exit 1, 15 of 15 cases differ
+tosdump: total     30 s
+tosdump: result    run complete (differences above are findings, not failures)

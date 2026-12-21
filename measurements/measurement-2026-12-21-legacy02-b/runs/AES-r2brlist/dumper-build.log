@@ -1,0 +1,20 @@
+clang : Apple clang version 21.0.0 (clang-2100.5.3.3)
+lld   : /Users/ingouhlemann/.rustup/toolchains/nightly-2026-04-15-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/rust-lld
+build : c1e3
+
+  CC  core/record.c
+  CC  core/cases.c
+  CC  core/gem.c
+  CC  core/runner_aes.c
+  CC  core/dump.c
+  CC  core/log.c
+  CC  core/dumpaes.c
+  CC  abi/newtos_svc.c
+
+LINK OK -> /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a57751823abc517c6/scratch/runs/AES-r2brlist/tosdump-33433/DUMPAES.NAP (255576 bytes)
+    Class: 64-bit (0x2)
+    DataEncoding: LittleEndian (0x1)
+  Type: SharedObject (0x3)
+  Machine: EM_AARCH64 (0xB7)
+  Entry: 0x1000
+undefined symbols in the final image (goal 0): 0

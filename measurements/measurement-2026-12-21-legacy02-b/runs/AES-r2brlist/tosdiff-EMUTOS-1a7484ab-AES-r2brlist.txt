@@ -1,0 +1,87 @@
+EMUTOS-1a7484ab-AES-r2brlist.BIN vs NEWTOS.BIN -- area AES, 15 cases from aes-r2b-rlist.tsv
+
+case 122  opcode 104  WF_FIRSTXYWH of an open, unobstructed window: its work area
+    global[3]              EMUTOS-1a7484ab-AES-r2brlist.BIN = 0x0000 (0)   NEWTOS.BIN                       = 0x1143 (4419)
+    global[4]              EMUTOS-1a7484ab-AES-r2brlist.BIN = 0x1143 (4419)   NEWTOS.BIN                       = 0x0000 (0)
+    global[10]              EMUTOS-1a7484ab-AES-r2brlist.BIN = 0x0004 (4)   NEWTOS.BIN                       = 0x0010 (16)
+
+case 127  opcode 104  WF_NEXTXYWH at the end: g_w/g_h are 0, g_x/g_y are NOT written
+    global[3]              EMUTOS-1a7484ab-AES-r2brlist.BIN = 0x0000 (0)   NEWTOS.BIN                       = 0x1143 (4419)
+    global[4]              EMUTOS-1a7484ab-AES-r2brlist.BIN = 0x1143 (4419)   NEWTOS.BIN                       = 0x0000 (0)
+    global[10]              EMUTOS-1a7484ab-AES-r2brlist.BIN = 0x0004 (4)   NEWTOS.BIN                       = 0x0010 (16)
+    int_out[1]             EMUTOS-1a7484ab-AES-r2brlist.BIN = 0x001F (31)   NEWTOS.BIN                       = 0x0000 (0)
+    int_out[2]             EMUTOS-1a7484ab-AES-r2brlist.BIN = 0x003F (63)   NEWTOS.BIN                       = 0x0000 (0)
+
+case 133  opcode 104  WF_NEXTXYWH past the end: po is NULL, the loop is not entered a
+    global[3]              EMUTOS-1a7484ab-AES-r2brlist.BIN = 0x0000 (0)   NEWTOS.BIN                       = 0x1143 (4419)
+    global[4]              EMUTOS-1a7484ab-AES-r2brlist.BIN = 0x1143 (4419)   NEWTOS.BIN                       = 0x0000 (0)
+    global[10]              EMUTOS-1a7484ab-AES-r2brlist.BIN = 0x0004 (4)   NEWTOS.BIN                       = 0x0010 (16)
+    int_out[1]             EMUTOS-1a7484ab-AES-r2brlist.BIN = 0x001F (31)   NEWTOS.BIN                       = 0x0000 (0)
+    int_out[2]             EMUTOS-1a7484ab-AES-r2brlist.BIN = 0x003F (63)   NEWTOS.BIN                       = 0x0000 (0)
+
+case 144  opcode 104  WF_FIRSTXYWH of a created, unopened window: empty list
+    global[3]              EMUTOS-1a7484ab-AES-r2brlist.BIN = 0x0000 (0)   NEWTOS.BIN                       = 0x1143 (4419)
+    global[4]              EMUTOS-1a7484ab-AES-r2brlist.BIN = 0x1143 (4419)   NEWTOS.BIN                       = 0x0000 (0)
+    global[10]              EMUTOS-1a7484ab-AES-r2brlist.BIN = 0x0004 (4)   NEWTOS.BIN                       = 0x0010 (16)
+    int_out[1]             EMUTOS-1a7484ab-AES-r2brlist.BIN = 0x001F (31)   NEWTOS.BIN                       = 0x0000 (0)
+    int_out[2]             EMUTOS-1a7484ab-AES-r2brlist.BIN = 0x003F (63)   NEWTOS.BIN                       = 0x0000 (0)
+
+case 159  opcode 104  WF_FIRSTXYWH of the covered window: the first visible piece
+    global[3]              EMUTOS-1a7484ab-AES-r2brlist.BIN = 0x0000 (0)   NEWTOS.BIN                       = 0x1143 (4419)
+    global[4]              EMUTOS-1a7484ab-AES-r2brlist.BIN = 0x1143 (4419)   NEWTOS.BIN                       = 0x0000 (0)
+    global[10]              EMUTOS-1a7484ab-AES-r2brlist.BIN = 0x0004 (4)   NEWTOS.BIN                       = 0x0010 (16)
+
+case 166  opcode 104  WF_NEXTXYWH: the second visible piece -- how brkrct cut it
+    global[3]              EMUTOS-1a7484ab-AES-r2brlist.BIN = 0x0000 (0)   NEWTOS.BIN                       = 0x1143 (4419)
+    global[4]              EMUTOS-1a7484ab-AES-r2brlist.BIN = 0x1143 (4419)   NEWTOS.BIN                       = 0x0000 (0)
+    global[10]              EMUTOS-1a7484ab-AES-r2brlist.BIN = 0x0004 (4)   NEWTOS.BIN                       = 0x0010 (16)
+
+case 174  opcode 104  the third piece, if the decomposition has one
+    global[3]              EMUTOS-1a7484ab-AES-r2brlist.BIN = 0x0000 (0)   NEWTOS.BIN                       = 0x1143 (4419)
+    global[4]              EMUTOS-1a7484ab-AES-r2brlist.BIN = 0x1143 (4419)   NEWTOS.BIN                       = 0x0000 (0)
+    global[10]              EMUTOS-1a7484ab-AES-r2brlist.BIN = 0x0004 (4)   NEWTOS.BIN                       = 0x0010 (16)
+
+case 183  opcode 104  the fourth: how many pieces there are is the measurement
+    global[3]              EMUTOS-1a7484ab-AES-r2brlist.BIN = 0x0000 (0)   NEWTOS.BIN                       = 0x1143 (4419)
+    global[4]              EMUTOS-1a7484ab-AES-r2brlist.BIN = 0x1143 (4419)   NEWTOS.BIN                       = 0x0000 (0)
+    global[10]              EMUTOS-1a7484ab-AES-r2brlist.BIN = 0x0004 (4)   NEWTOS.BIN                       = 0x0010 (16)
+
+case 189  opcode 104  WF_FIRSTXYWH of the TOP window: nothing covers it, one piece
+    global[3]              EMUTOS-1a7484ab-AES-r2brlist.BIN = 0x0000 (0)   NEWTOS.BIN                       = 0x1143 (4419)
+    global[4]              EMUTOS-1a7484ab-AES-r2brlist.BIN = 0x1143 (4419)   NEWTOS.BIN                       = 0x0000 (0)
+    global[10]              EMUTOS-1a7484ab-AES-r2brlist.BIN = 0x0004 (4)   NEWTOS.BIN                       = 0x0010 (16)
+
+case 201  opcode 104  WF_FIRSTXYWH of the desktop, nothing open: the whole desktop
+    global[3]              EMUTOS-1a7484ab-AES-r2brlist.BIN = 0x0000 (0)   NEWTOS.BIN                       = 0x1143 (4419)
+    global[4]              EMUTOS-1a7484ab-AES-r2brlist.BIN = 0x1143 (4419)   NEWTOS.BIN                       = 0x0000 (0)
+    global[10]              EMUTOS-1a7484ab-AES-r2brlist.BIN = 0x0004 (4)   NEWTOS.BIN                       = 0x0010 (16)
+
+case 204  opcode 104  WF_NEXTXYWH on the desktop at the end
+    global[3]              EMUTOS-1a7484ab-AES-r2brlist.BIN = 0x0000 (0)   NEWTOS.BIN                       = 0x1143 (4419)
+    global[4]              EMUTOS-1a7484ab-AES-r2brlist.BIN = 0x1143 (4419)   NEWTOS.BIN                       = 0x0000 (0)
+    global[10]              EMUTOS-1a7484ab-AES-r2brlist.BIN = 0x0004 (4)   NEWTOS.BIN                       = 0x0010 (16)
+    int_out[2]             EMUTOS-1a7484ab-AES-r2brlist.BIN = 0x0013 (19)   NEWTOS.BIN                       = 0x0000 (0)
+
+case 208  opcode 104  WF_FIRSTXYWH of the desktop with one window open: the remainder
+    global[3]              EMUTOS-1a7484ab-AES-r2brlist.BIN = 0x0000 (0)   NEWTOS.BIN                       = 0x1143 (4419)
+    global[4]              EMUTOS-1a7484ab-AES-r2brlist.BIN = 0x1143 (4419)   NEWTOS.BIN                       = 0x0000 (0)
+    global[10]              EMUTOS-1a7484ab-AES-r2brlist.BIN = 0x0004 (4)   NEWTOS.BIN                       = 0x0010 (16)
+
+case 213  opcode 104  WF_NEXTXYWH: the next piece of the desktop remainder
+    global[3]              EMUTOS-1a7484ab-AES-r2brlist.BIN = 0x0000 (0)   NEWTOS.BIN                       = 0x1143 (4419)
+    global[4]              EMUTOS-1a7484ab-AES-r2brlist.BIN = 0x1143 (4419)   NEWTOS.BIN                       = 0x0000 (0)
+    global[10]              EMUTOS-1a7484ab-AES-r2brlist.BIN = 0x0004 (4)   NEWTOS.BIN                       = 0x0010 (16)
+
+case 226  opcode 104  WF_FIRSTXYWH, OUT_LEN 1: the return code only, the rect stays p
+    global[3]              EMUTOS-1a7484ab-AES-r2brlist.BIN = 0x0000 (0)   NEWTOS.BIN                       = 0x1143 (4419)
+    global[4]              EMUTOS-1a7484ab-AES-r2brlist.BIN = 0x1143 (4419)   NEWTOS.BIN                       = 0x0000 (0)
+    global[10]              EMUTOS-1a7484ab-AES-r2brlist.BIN = 0x0004 (4)   NEWTOS.BIN                       = 0x0010 (16)
+
+case 230  opcode 104  WF_FIRSTXYWH, OUT_LEN 3: x and y arrive, w and h stay poisoned
+    global[3]              EMUTOS-1a7484ab-AES-r2brlist.BIN = 0x0000 (0)   NEWTOS.BIN                       = 0x1143 (4419)
+    global[4]              EMUTOS-1a7484ab-AES-r2brlist.BIN = 0x1143 (4419)   NEWTOS.BIN                       = 0x0000 (0)
+    global[10]              EMUTOS-1a7484ab-AES-r2brlist.BIN = 0x0004 (4)   NEWTOS.BIN                       = 0x0010 (16)
+
+15 of 15 cases differ
+address check, EMUTOS-1a7484ab-AES-r2brlist.BIN: format 3, pointer 4 bytes, most significant word first; 15 address cells checked, 0 not < 0x80000000
+address check, NEWTOS.BIN: format 3, pointer 8 bytes, least significant word first; 15 address cells checked, 0 not < 0x80000000
