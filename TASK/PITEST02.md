@@ -118,3 +118,37 @@ Owner 2026-12-21: the card is at the Pi and the session runs; the owner restarts
 - To return: photos, the result files named in the sheets (`SCRNINFO.TXT`, `P32.FBP`, `P16B.FBP`, `LATEST.TXT`,
   `PRESENT.LOG`, `BIOS.BIN`, `BIOS.LOG`, the Teil 4 files), PASS / FAIL / not run per step. A tester evaluates them into
   a run directory; the lead routes each result to its ticket.
+
+## Real-Pi session of 2026-12-21: results (owner and lead)
+
+The Pi has no clock: every boot starts at 2026-12-21 00:00, so the Pi's files are the ones stamped 00:00 to 02:00 on
+that day. The lead read them from the card (read only, no write) and handed copies to the tester.
+
+Files from the Pi (kernel `kern1221.img` of `b78fa68db`; `DUMPVDI` build `45c8`):
+
+| File on the card | Planes | Step |
+|---|---|---|
+| `C:\PITEST\SCRNIN32.TXT` | 32 | 1.2 |
+| `C:\PITEST\SCRNINFO.TXT` | 16 | 2.1 |
+| `C:\Apps\FBENCH\211226` (profile, saved under this name instead of `P32`), `FBENCH.TXT`, `RESULTS.PDF` | 32 | N2 |
+| `C:\Apps\FBENCH\FBEN16.TXT` (report only, no profile) | 16 | N3 |
+| `C:\PITEST\BIOS\BIOS.BIN`, `BIOS.LOG` | 32 (owner) | 2.3 |
+| `C:\PITEST\Q\PSPROBE.LOG` | 16 | Q4 |
+| `C:\PITEST\Q\VDI\VDI.BIN`, `VDI.LOG` | 16 | Q16a |
+
+Owner's word, 2026-12-21:
+
+- Works as wanted: 1.1, N1, 1.4 (DOOM runs), N4 (all text looked right), 2.5 (Cancel closes the dialog), 2.7, the
+  sound steps (bell and key click heard, Q1 to Q4), A3 (the `sndtone.ncp` sine read 440 Hz exactly on a pitch app).
+- All of Teil 4 works as wanted. Q11 and Q17 to Q19 were not run in this session ("schon mehrfach gemacht", "das schon
+  lange"): `C:\NEWDESK.INF` is unchanged (sha256 `133b8618...`), the card has no `C:\ACC`.
+- The key click sounds somewhat too high to the owner. First the pitch is measured, on the Pi and on the oracle; no
+  ticket before that.
+- Struck by the owner: PRESENT (1.3, 2.6); the steps that need a USB serial adapter (boot lines, `bios-r1` with the
+  adapter); A106 (2.4, Q15a: "TeraDesk ist nicht das Mass der Dinge, daran wird keine Zeit verbrannt").
+- Not run: Q16b `DUMPRAST` at 16 planes (R05 stays open); 2.3 at 16 planes (the run is at 32).
+
+Lead's reading of Fbench (to be confirmed in the tester's run): at 16 planes 109 of 110 rows are within 10 % of
+`C:\Apps\FBENCH\P16.FBP` (2026-11-19, kernel `afc2bb1c0`, before V41); `VDI.TEXTEFF` (text with effects) falls from
+19319 to 8572 (-56 %), and the 32-plane run gives the same 8572. That is the condition of TASK/V41.md for a follow-up
+ticket that optimises effect text for the Pi.
