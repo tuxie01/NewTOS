@@ -97,3 +97,24 @@ floats and delivers noise as received characters. No ticket. Not measured; it is
 TOOL78 landed `2303ab4d3`: VDIBench 3.2 as a native program (`docs/sdk/18-vdibench.md`). Next Pi sheet: the owner
 runs `VDIBENCH.NAP` at 16 and at 32 planes and brings the two `.VBR` files back; they are the Pi baseline for later
 per-call comparisons (QEMU baseline: `measurements/measurement-2026-12-21-tool78-tester/RUNINFO.TXT`).
+
+## Real-Pi session of 2026-12-21 (running, lead)
+
+Owner 2026-12-21: the card is at the Pi and the session runs; the owner restarts the Mac meanwhile. State to resume from:
+
+- Card: kernel `kern1221.img` of `b78fa68db` as `kernel8.img` (`kern1119.img` kept for rollback), `CMDLINE.TXT` =
+  `vdiplanes=32`; written by `tools/sync-card.sh --write` (`measurements/measurement-2026-12-21-pitest-card/card.manifest`,
+  then `measurements/measurement-2026-12-21-pitest-queue-card/card.manifest`, which is the card's `C:\CARDMAN.TXT`).
+- Sheets: `measurements/measurement-2026-12-21-pitest-prep/TESTBLATT.md` (Teil 0-3: ZVIEW06 pictures, Fbench at 32 and
+  16 planes for V41/V39, text effects, A106 via TeraDesk's Video options, the open items of 2026-11-19) and
+  `measurements/measurement-2026-12-21-pitest-queue/TESTBLATT.md` (Teil 4, Q1-Q19 by scene, SND06 first: bell, click,
+  both during a DMA tone, chip calls silent; coverage table ticket -> step). `C:\KERNDESK.IMG` is only for the DESK43
+  step and is swapped back to `kern1221.img` afterwards.
+- Already known, skip: SCRNINFO at 32 planes (2026-11-19, 1920x1080, 32 planes, 8/8/8). Open from it: SCRNINFO at the
+  default start (16 planes), unless the owner reports it from memory.
+- `C:\AC\` holds deactivated accessories on purpose (owner); not a finding.
+- Not on the card yet: VDIBench (TASK/TOOL78.md, section "Added 2026-12-21: VDIBench" above); on the owner's word a
+  tester builds `VDIBENCH.NAP` and the lead adds it.
+- To return: photos, the result files named in the sheets (`SCRNINFO.TXT`, `P32.FBP`, `P16B.FBP`, `LATEST.TXT`,
+  `PRESENT.LOG`, `BIOS.BIN`, `BIOS.LOG`, the Teil 4 files), PASS / FAIL / not run per step. A tester evaluates them into
+  a run directory; the lead routes each result to its ticket.
