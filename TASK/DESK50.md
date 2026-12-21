@@ -1,6 +1,6 @@
 # DESK50 — `do_wopen`/`do_diropen` are missing; the window tail is spread out in our desktop
 
-Status: IMPLEMENTED (2026-12-21) | Priority: P2 | Commit: c438fbd51 | Missing: none
+Status: DONE (2026-12-21) | Priority: P2 | Commit: 846ba999b | Receipt: DESK50-STATUS-DONE-2.MD
 
 Migrated (owner batch 19, 2026-11-11, to PARKED), evidence: was IMPLEMENTED with a placeholder commit, NOT VERIFIED: hand-check rejected the automatic match: 4b3d73828 (feat(desk): opn_appl asks a .NTP for its parameters, and the) names the id by body, its message names the ticket-title identifier do_wopen,
 
