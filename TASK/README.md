@@ -65,7 +65,7 @@ Die neu abgelegten Statusdateien haben Vorrang vor der alten Startempfehlung: M0
 | [A11](A11.md) | wind_get WF_CXYWH: erzeugtes ungeöffnetes Fenster | Nachmessung auswerten | P1 | DONE | M01 |
 | [A12](A12.md) | wind_get WF_PXYWH: Zustand nach wind_open | Nachmessung auswerten | P1 | DONE | M01 |
 | [A13](A13.md) | wind_get WF_FIRSTXYWH: erstes sichtbares Rechteck | Messlücke / bedingte Reparatur | P1 | DONE | M02, M03 |
-| [A14](A14.md) | wind_get WF_NEXTXYWH: Iteratorfortschritt | Messlücke / bedingte Reparatur | P1 | IMPLEMENTED | M02, M03 |
+| [A14](A14.md) | wind_get WF_NEXTXYWH: Iteratorfortschritt | Messlücke / bedingte Reparatur | P1 | DONE | M02, M03 |
 | [A15](A15.md) | wind_get: geschriebene Felder am Listenende | Messlücke / bedingte Reparatur | P1 | IMPLEMENTED | M02, M03 |
 | [A16](A16.md) | wind_close: WS_CURR/WS_PREV/WS_WORK bleiben unaktualisiert | Belegter Defekt / bedingte Reparatur | P1 | IMPLEMENTED | — |
 | [A17](A17.md) | wind_open: PREV-Rechteck im Soll nachtragen, Zeilenbelege richtigstellen | Spec-/Belegkorrektur | P2 | DONE | — |
