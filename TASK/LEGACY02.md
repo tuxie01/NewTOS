@@ -36,3 +36,17 @@ tests, a QEMU screendump); otherwise it is marked "read". Order: part A first, p
 - Two audit reports in docs/audits/ (part A, part B, dated by their run): one row per ticket, the
   counts per verdict.
 - The owner decides per verdict; the lead then sets the states (`DONE` only through a tester's `accept`).
+
+## Owner decision 2026-12-21
+
+Both parts audited: docs/audits/2026-12-21-legacy02-part-a.md (landed c1e3c6e8b) and
+docs/audits/2026-12-21-legacy02-part-b.md (landed 0d588e815). 65 DONE AT MAIN, 7 OVERTAKEN, none still open.
+
+- The 65 DONE AT MAIN are closed as A127 was: a developer records line 3 `IMPLEMENTED` with the commit that carries
+  the work (the audit's commit column), a tester accepts against the audit's evidence. The developer translates
+  each ticket to English in the same commit (CLAUDE.md, translate on touch).
+- The 7 OVERTAKEN go to `OBSOLETE` with their target: DESK22, DESK35, DESK37 and A28 → DESK43; DESK28 → PROC04;
+  DESK56 → DESK62; A06 → A56. The developer translates them first; the lead sets the state afterwards.
+- The findings become [TOOL79](TOOL79.md) (LEGACY02B-001, P2) and [LEGACY03](LEGACY03.md) (LEGACY02A-001,
+  LEGACY02B-002, LEGACY02B-003, P4).
+- Batches: part A (28 tickets); part B in two halves (A05 to A29, A32 to A109).
