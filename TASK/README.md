@@ -94,7 +94,7 @@ Die neu abgelegten Statusdateien haben Vorrang vor der alten Startempfehlung: M0
 | [V08](V08.md) | vsm_color: Bereichsgrenze aus numcolors | Geräteunterschied / Test | P2 | OBSOLETE | — |
 | [V09](V09.md) | vq_color: Bereichsgrenze aus numcolors | Geräteunterschied / Test | P2 | OBSOLETE | — |
 | [V10](V10.md) | v_get_pixel: Rückgabeformat Palette gegen Truecolor | Geräteunterschied / Test | P1 | OBSOLETE | — |
-| [V11](V11.md) | v_get_pixel: Weiß und OVERLAY_BIT isolieren | Diagnose eines bekannten Defekts | P1 | IMPLEMENTED | — |
+| [V11](V11.md) | v_get_pixel: Weiß und OVERLAY_BIT isolieren | Diagnose eines bekannten Defekts | P1 | DONE | — |
 | [V12](V12.md) | Weiß-/Overlayfehler lokal korrigieren | Bedingte Implementierung | P1 | PARKED | V11 |
 | [V13](V13.md) | vq_chcells: Textzellen aus Bildschirm und Font | Geräteunterschied / Test | P2 | OBSOLETE | — |
 | [V14](V14.md) | v_opnvwk: ausgegebene Gerätemetriken | Geräteunterschied / Test | P2 | OBSOLETE | V01, V02, V03 |
