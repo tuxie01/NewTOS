@@ -175,3 +175,6 @@ Owner's answers, 2026-12-21:
 - SYSINFO02 Q18(a): `Esc` does **not** close the choice list in System Info (the open point of the receipt).
 - DESK09: accept on the owner's word; *Save desktop* and the cold start "work, done several times".
 - Key click: too short to read on a pitch app; the owner accepts the click as it is, no ticket.
+- Owner on the `Esc` point, 2026-12-21: no time for it while this one dialog is the only effect ("das benutzt keiner").
+  SYSINFO02 is judged without it; TASK/KEYOWNER.md stays PARKED. No ticket for the one-space title `" System Info"` of
+  `sdk/examples/sysacc.c` either.
