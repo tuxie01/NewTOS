@@ -1,0 +1,14 @@
+# NewTOS SD image manifest v1 -- written by tools/mkcard.sh
+image ../run/card-a116.img
+image_sha256 c60101262b2b0a27119e684a93d6089d09e4e457060927790d598036d42d5139
+size_mib 64
+created 2026-12-21T09:33:32Z
+host_clang Apple clang version 21.0.0 (clang-2100.5.3.3)
+host_cflow /opt/homebrew/bin/cflow (GNU cflow) 1.8
+switch n/a
+optional_missing none
+# file <sha256> <bytes> <path on the card> / metadata <path> (macOS, not hashed)
+file ff3ba58b5dff99462901977902186a9b409cd507b985918303fb7d66938b27e3 9400 C:\A116W.NAP
+file 428d3d9376f3d3c24bb9a4edeb615a7b32a2e87a0fba0bc9db8757975475b9fc 8360 C:\ACC\A116ACC.NAC
+file f916f84f3a36e7dcea07c5fab8d5a4458428697f5216045e2c31f31d02d24eb7 8352 C:\ACC\A117ACC.NAC
+file 1e27fa6d6663eccef8bfe0ca2b261eea4eecda2f2a7ec94de6c22a0354e93027 896 C:\NEWDESK.INF

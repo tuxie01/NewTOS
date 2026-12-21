@@ -1,0 +1,13 @@
+diff --git a/kernel/embed.rs b/kernel/embed.rs
+index 48f25d05d..a98b3aa22 100644
+--- a/kernel/embed.rs
++++ b/kernel/embed.rs
+@@ -46,7 +46,7 @@ pub struct Embedded {
+ /// The programs embedded in every kernel image: the desktop program (DESK43
+ /// U9, decision D3; see the module documentation). The registry name is
+ /// `tos_api::aes::shell`'s `DEF_DESKTOP`.
+-pub const EMBEDDED: &[Embedded] = &[Embedded { name: "NEWDESK", file: "NEWDESK.NAP" }];
++pub const EMBEDDED: &[Embedded] = &[Embedded { name: "NEWDESK", file: "NEWDESK-BAD.NAP" }]; // PITEST02 temporary: header zeroed
+ 
+ /// The directory `cargo xtask build-programs --board <board>` writes the
+ /// programs of one board into: `<workspace>/target/programs/<board>/`.

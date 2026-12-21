@@ -1,0 +1,98 @@
+measurement-2026-12-21-pitest-queue -- the Pi queue as one session sheet (TASK/PITEST02, umbrella)
+=====================================================================================================
+Tester (agent a6afe867effdafa7a), 2026-12-21. Preparation only: nothing was written to any card (no --write, no unmount, no hdiutil/diskutil
+call by me beyond the read-only `diskutil info` inside the sync-card dry run, no password prompt), no hardware run. No PASS/FAIL claim for any
+Pi check. Verdict of this run: PARTIAL (sheet, files and QEMU smokes are done; the Pi steps are not driven, and seven tickets have no card program).
+
+SCOPE (one sentence): extend the 2026-12-21 Pi session sheet to every IMPLEMENTED ticket whose Missing field asks for a real-Pi / hardware /
+visual / ear check (38 tickets, current list from `grep -l "^Status: IMPLEMENTED" TASK/*.md`), grouped by scene, with the sound steps (SND06)
+first-class, build the card files the scenes need, and list them for a sync with a dry run only.
+
+ENVIRONMENT
+  machine      Ingo's Mac mini (scutil --get ComputerName)
+  macOS        27.3
+  Claude Code  2.1.353 (Claude Code)
+  host_clang   Apple clang version 21.0.0 (clang-2100.5.3.3)
+  tree         main 45c82f52f (detached worktrees target-agents/agent-a6afe867effdafa7a/wt and wt-bad, `cargo xtask worktree-setup` run in both);
+               agent dir /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a6afe867effdafa7a = 3.8G (du -sh): wt, wt-bad, out, run. Removed by accept / scratch-clean.
+  card         /Volumes/BOOT (volume C BOOT MS-DOS_FAT16 disk10s1, as in the card manifest of the lead's write 2026-12-21, kernel kern1221.img of b78fa68db,
+               CMDLINE vdiplanes=32). Read only: `ls`, the dry run, `cp` of nothing. Newest mtime on the card 2026-12-21 09:00 (the lead's write), unchanged by me.
+
+COMMANDS (board, outcome)
+ 1 git worktree add --detach <agent>/wt 45c82f52f; cargo xtask worktree-setup                                  ok
+ 2 sdk/build.sh <src> <out> for sndbell.c (new, method/sndbell.c), a96zombie.c, wfscreen.c, a116w.c, a116acc.c, measurements/measurement-2026-10-25-a117/method/a117acc.c
+                                                                                                             all exit 0 (method/build-queue.log; one warning: unused function `play` in sndbell.c, left as is)
+ 3 tosdump/build-psprobe-newtos.sh, tosdump/build-dumpvdi-newtos.sh                                            exit 0, 0 undefined symbols (method/build-psprobe.log, build-dumpvdi.log)
+ 4 git worktree add <agent>/wt-bad 45c82f52f; edit kernel/embed.rs EMBEDDED -> NEWDESK-BAD.NAP (method/kerndesk-embed.diff); cargo xtask build-programs --board rpi4;
+   zero the first 64 bytes of NEWDESK.NAP; cargo xtask build --board rpi4 --release      rpi4 OK -> out/kerndesk.img (own tree only, never on a branch; recipe of the DESK43 U10 test, measurements/measurement-2026-10-16-desk43-u10-test/method/build-virt-bad.sh)
+ 5 QEMU raspi4b smokes (no host window, `-append serial=on [vdiplanes=32]`, killed by me after 30-100 s), kernel = measurements/measurement-2026-12-21-pitest-prep/kernels/kern1221.img
+   (the card's kernel; the tree 45c82f52f differs from b78fa68db by the two measurement commits only) unless stated; cards from tools/mkcard.sh (method/card-*.manifest):
+     a) SNDBELL.NCP as C:\AUTO program (card-snd)  -> serial/qemu-sndbell.log: phases A and B ran (A1-A3 BEL, B done), "C skipped: Locksnd() = 0x80, no sound backend",
+        "SNDBELL: done (A and B only)"; "[sound] no PWM clock ... no sound backend, _SND absent"; 0 EXC/PANIC. Phase C (DMA tone + bell) NOT run: QEMU has no PWM clock.
+     b) WFSCREEN.NAP via #Z (card-z): vdiplanes=32 -> serial/qemu-wfscreen-32planes.log "len=1228800 ... FAIL: len != stride16(W)*H*2 = 614400" (the probe's 16-bit expectation,
+        not a kernel fault: 640x480x4 B); 16 planes -> serial/qemu-wfscreen-16planes.log "len=614400, write ok, PASS", rc=0.
+     c) A116W.NAP via #Z + C:\ACC\A116ACC.NAC + A117ACC.NAC (card-a116) -> serial/qemu-a116.log: accessories loaded from C:\ACC\ ("[acc] loaded C:\ACC\A116ACC.NAC into slot 0",
+        "A117ACC.NAC into slot 1", "all accessories have issued their message wait"), A116ACC id 2, A117ACC apid 3, A116W "#2 appl_find A116ACC -> 2",
+        all P1/P2 writes, "write acc msg 9 returned -> 1", self-write msg 9 released by the accessory's appl_read(0); 0 EXC/PANIC.
+        (A first try with the accessories in C:\AC\ -- the folder the Pi card has -- loaded none: "A116W: #2 appl_find A116ACC 0 -> -1"; kernel/src/accs.rs:103@SEARCH names C:\ACC\ and C:\ only.)
+     d) PSPROBE.NAP via #Z (card-ps) -> serial/qemu-psprobe.log: rc=0, desktop up, 0 EXC/PANIC. The log file PSPROBE.LOG written to the QEMU card was not read back.
+     e) DUMPVDI.NAP + VDI.TSV (= tosdump/cases/vdi-all.tsv) via #Z (card-v) -> serial/qemu-dumpvdi.log: "VDI.TSV: 182 cases, CRC D135ADAF", "all 182 cases ran", rc=0, 0 EXC/PANIC.
+        VDI.BIN not compared with a reference here (that is the lead's Mac-side evaluation of the Pi run).
+     f) kerndesk.img (card-snd) -> serial/qemu-kerndesk.log: "[launch] load failed: LoadFailed(Parse(BadMagic))" once, "desktop NEWDESK could not be loaded (rc=-66) -- not retried;
+        falling back to the console (EmuCON)", "No desktop: NEWDESK could not be loaded (GEMDOS error -66)."; 0 EXC/PANIC.
+ 6 tools/sync-card.sh sync --list method/pitest-queue-card.list --boot /Volumes/BOOT BOOT --drive C /Volumes/BOOT BOOT   (dry run, no --write)
+        exit 0: "summary: 15 new, 0 changed, 0 same, 147 extra, 0 optional missing, 0 error(s)", "dry run: nothing written" (method/dryrun-queue-command.txt, dryrun-queue-output.txt).
+ No test failed. The baseline for the scope lock was the standing boot (every QEMU log above boots the main kernel to the desktop or the console with 0 EXC/PANIC);
+ `cargo xtask test` and clippy were not run (no product code touched: tos-api, tos-types and tools/xtask unchanged).
+
+WHAT IS IN THE RUN DIRECTORY
+  TESTBLATT.md                the sheet (German): prep sheet Teil 0-3 unchanged (only the SND03 bullet replaced), new Teil 4 (Q1-Q19, by scene), coverage table ticket -> step.
+  method/pitest-queue-card.list, dryrun-queue-*.txt   the sync-card list for the new card files (15 files) and its dry run.
+  method/sndbell.c            the only new program (tester probe, not product code), built with sdk/build.sh like sdk/examples/sndtone.c, whose DMA setup it reuses.
+  method/kerndesk-embed.diff  the one-line change behind KERNDESK.IMG.
+  method/build-*.log, card-*.manifest, sha256-payload.txt
+  payload/pitest-q/           the built card files (small, committed as in the prep run), tables and the three .INF files.
+  serial/                     the QEMU logs above.
+
+QUESTIONS THE LEAD ASKED, ANSWERED
+  SND03 and kerns03.img: NOT needed any more. TASK/SND03.md "Owner decision 2026-11-19: the hearing test counts as done" (the tone heard on 2026-11-18, SNDTONE, TASK/SND05.md "Real-Pi run")
+  and TASK/SND03-STATUS-DONE.MD (DONE 2026-11-27). The current kernel kern1221.img drives the same PWM path (SNDTONE in Teil 3 and Q1-Q4 for SND06). kerns03.img stays on the card, unused.
+  Sound steps: Q1 bell alone, Q2 key click alone, Q3 bell and click during an 8 s 440 Hz DMA tone, Q4 PSPROBE (chip calls give no tone); SNDTONE pitch stays A3 (SND05).
+  SND06's own first Pi run is Q3: the tone/mix code is reachable in QEMU only through host tests (measurement-2026-11-27-snd06-test, "COULD NOT VERIFY").
+
+COVERAGE (details: TESTBLATT.md, table "Abdeckung der Warteschlange")
+  direct step: A102 A106 A108 A111 A113 A116 A117 A128 A57 A66 A78 A85 A87 A94 A96 A99 DESK08 DESK09 DESK13 DESK14 DESK43 R05 SND06 SYSINFO02 T04 V11 X04 (27)
+  indirect only (effect visible, the ticket's datum is not): A35 A37 A56; partial: A115 (reverse order needs two registered titles; wake order has no probe)
+  no card program, OPEN: A49 (HOTCLOSE window), A75 (delayed second writer), A89 (menu_attach/DISABLED title), A92 (evnt_multi MU_M1); not stated in ticket/receipt: A90, A118 ("HypView-Serie" undefined), T08 (ticket: no hardware acceptance needed)
+  skipped by the order: PORT12 (owner ADR decision), PROC06 (commit check), SDK01 (acceptance only), SPEC04 (generator, host), TOOL18 (cookies with owner), V18 (fix tickets per finding)
+  T04 is a direct step, but the ticket does not name the 13 entries: the sheet asks "none missing", it does not decide more.
+
+DROVE: both QEMU smokes above; sheet and list; dry run.
+COULD NOT VERIFY: every Pi step; the audible side of SND06 (phase C in particular: QEMU has no PWM clock); the accessory scene on silicon; the kerndesk fallback on silicon;
+  A96ZOMB.NAP was built but not run (its QEMU evidence is TASK/A96's own run); KEINE.INF / KEINZ.INF / PROBE.INF were not fed to the desktop in QEMU.
+REAL-PI-ONLY (not claimed): all Teil 4 observations; QUIRK-001 (TTBR0 wedge), cache coherence, HDMI/EDID, USB-HID, the ear.
+
+FINDINGS FOR THE LEAD (for a decision, nothing fixed or edited)
+  1. The Pi card's accessory folder is C:\AC\ (card.manifest: C:\AC\SYSACC.NAC, XSHOT.NAC, HYPVIEW.NA) but the kernel scans C:\ACC\ and C:\ (kernel/src/accs.rs:103@SEARCH); in QEMU a
+     probe accessory in C:\AC\ is not loaded. Read plus one QEMU run; not seen on the Pi. If it holds there, SYSACC/XSHOT are not loaded on the Pi card at all.
+  2. WFSCREEN.NAP (sdk/examples/wfscreen.c) has a stale 16-bit expectation: at vdiplanes=32 it prints FAIL for a correct pointer (len = W*H*4). Not a kernel fault; the sheet runs it at 16 planes.
+  3. The sheet's step for DESK43 needs a hand-built kernel (KERNDESK.IMG, tester's own tree); a ticket for a cargo feature that builds such a kernel would remove the hand build.
+
+OUT-OF-SCOPE OBSERVATIONS
+  - sdk/examples/a116acc.c registers no menu title (no menu_register), so A115's desk-menu order needs SYSACC.NAC or another titled accessory as the second one.
+  - `docs/analysis/pi-queue-triage-2026-11-12.md` counts 44 tickets; line 3 of TASK/*.md today lists 44 IMPLEMENTED ones too, of which 38 are in this sheet's scope (6 skipped above).
+
+IMAGE MANIFESTS (method/card-*.manifest, QEMU cards from tools/mkcard.sh; none is the Pi card)
+  card-snd.manifest   image sha256 da66e75e6d7fad47d7694aa8802bfc65cf34a31a3ce641f36c95dd98b21ce4c5   host_clang Apple clang version 21.0.0 (clang-2100.5.3.3)   optional_missing none
+  card-z.manifest     (image sha256 of the file after the runs 7d26064d5a335922948987cd7ed385547e7fde13e7e358fe2812929224fd25c5; the card was booted at 32 and at 16 planes)   optional_missing none
+  card-a116.manifest  (c60101262b2b0a27119e684a93d6089d09e4e457060927790d598036d42d5139)   optional_missing none
+  card-ps.manifest    (b5299036dfbc719fbeb596c21578ceba037d9014bc9d3927fd655bba3c82332c)   optional_missing none
+  card-v.manifest     (3bba3291ae459a9da0e77f9d81fd7b9a1f99ef21e3770d482b537cc84369ccbc)   optional_missing none
+  (the manifests' own `image_sha256` is the sha before the run; the sha256 after the run is the one above where it differs; the images are gitignored and removed with the agent dir.)
+  The card manifest of the Pi card itself: measurements/measurement-2026-12-21-pitest-card/card.manifest (not mine).
+
+GITIGNORED OUTPUTS CITED (path, size, sha256)
+  /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a6afe867effdafa7a/out/kerndesk.img   1677608 B (1,6M)   a95e6766dc3e8dedf7011531d1a4ca88e095bf4a01c5c0cfe4edd664ad5c9a83   (rpi4 release, 45c82f52f + method/kerndesk-embed.diff)
+  measurements/measurement-2026-12-21-pitest-prep/kernels/kern1221.img   1677608 B   4991649e8ac8892252a58b84468443cfbded45f1dd32274b29feda6169f5053b   (the card's kernel8.img; QEMU smokes)
+  the card files under payload/pitest-q/ are committed (sha256 in method/sha256-payload.txt); the sync list reads them from there, except KERNDESK.IMG.
+  Clone paths: .../target-agents/agent-a6afe867effdafa7a/wt, .../wt-bad (3.8G with out/ and run/).

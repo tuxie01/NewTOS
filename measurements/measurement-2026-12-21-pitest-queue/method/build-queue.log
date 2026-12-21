@@ -1,0 +1,14 @@
+== sdk/build.sh /Volumes/Daten/Development/PiRusTOS/measurements/measurement-2026-12-21-pitest-queue/method/sndbell.c SNDBELL.NCP
+/Volumes/Daten/Development/PiRusTOS/measurements/measurement-2026-12-21-pitest-queue/method/sndbell.c:159:12: warning: unused function 'play' [-Wunused-function]
+1 warning generated.
+exit 0
+== sdk/build.sh sdk/examples/a96zombie.c A96ZOMB.NAP
+exit 0
+== sdk/build.sh sdk/examples/wfscreen.c WFSCREEN.NAP
+exit 0
+== sdk/build.sh sdk/examples/a116w.c A116W.NAP
+exit 0
+== sdk/build.sh sdk/examples/a116acc.c A116ACC.NAC
+exit 0
+== sdk/build.sh /Volumes/Daten/Development/PiRusTOS/measurements/measurement-2026-10-25-a117/method/a117acc.c A117ACC.NAC
+exit 0
