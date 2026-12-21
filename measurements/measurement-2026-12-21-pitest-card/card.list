@@ -1,0 +1,33 @@
+# pitest-1221-card.list -- what tools/sync-card.sh puts onto the owner's Pi card for the real-Pi session of 2026-12-21 (PITEST02).
+# Format: tools/sync-card.sh header. The kernel is not in this list: `--kernels measurements/measurement-2026-12-21-pitest-prep/kernels --active kern1221.img` adds it
+# (BOOT:kern1221.img + BOOT:kernel8.img; the old kernel8.img, cmdline.txt, config.txt are saved to card-before/ first).
+# cmdline.txt is NOT touched. Sources lie in this run directory (payload/) except the ZVIEW06 pictures, which are third-party and
+# not committed: they lie in the tester's agent directory pics/ (sha256 and the way to recreate them: RUNINFO.TXT).
+# Built at main b78fa68db in the detached worktree target-agents/agent-a191f38e3f0df32c5/wt (method/build-*.log).
+# --- probes (C:\PITEST): all rebuilt at main; SNDTONE.NCP is byte-equal to the card's (expect "same") ----------------------------
+C:\PITEST\SNDTONE.NCP             | measurements/measurement-2026-12-21-pitest-prep/payload/pitest/SNDTONE.NCP          | sdk/build.sh sdk/examples/sndtone.c SNDTONE.NCP
+C:\PITEST\SNPROBE.NAP             | measurements/measurement-2026-12-21-pitest-prep/payload/pitest/SNPROBE.NAP          | tosdump/build-snprobe-newtos.sh
+C:\PITEST\SCRNINFO.NAP            | measurements/measurement-2026-12-21-pitest-prep/payload/pitest/SCRNINFO.NAP         | tosdump/build-scrninfo-newtos.sh
+C:\PITEST\VDIDRAW.NAP             | measurements/measurement-2026-12-21-pitest-prep/payload/pitest/VDIDRAW.NAP          | tosdump/build-vdidraw-newtos.sh
+C:\PITEST\BIOS\DUMPBIOS.NAP       | measurements/measurement-2026-12-21-pitest-prep/payload/pitest/bios/DUMPBIOS.NAP    | tosdump/build-dumpbios-newtos.sh
+C:\PITEST\BIOS\BIOS.TSV           | measurements/measurement-2026-12-21-pitest-prep/payload/pitest/bios/BIOS.TSV        | tosdump/cases/bios-r1.tsv (copy)
+C:\PITEST\RAST32\DUMPRAST.NAP     | measurements/measurement-2026-12-21-pitest-prep/payload/pitest/rast32/DUMPRAST.NAP  | tosdump/build-dumprast-newtos.sh
+C:\PITEST\RAST32\RASTER.TSV       | measurements/measurement-2026-12-21-pitest-prep/payload/pitest/rast32/RASTER.TSV    | tosdump/cases/vdi-raster32.tsv (copy)
+# --- apps that changed or were rebuilt ----------------------------------------------------------------------------------------
+C:\Apps\TERADESK\DESKTOP.NAP      | measurements/measurement-2026-12-21-pitest-prep/payload/teradesk/DESKTOP.NAP        | sdk/apps/build-teradesk.sh
+C:\Apps\TERADESK\desktop.rsc      | measurements/measurement-2026-12-21-pitest-prep/payload/teradesk/desktop.rsc        | sdk/apps/build-teradesk.sh
+C:\Apps\TERADESK\icons.rsc        | measurements/measurement-2026-12-21-pitest-prep/payload/teradesk/icons.rsc          | sdk/apps/build-teradesk.sh
+C:\Apps\TERADESK\cicons.rsc       | measurements/measurement-2026-12-21-pitest-prep/payload/teradesk/cicons.rsc         | sdk/apps/build-teradesk.sh
+C:\Apps\PRESENT\PRESENT.NAP       | measurements/measurement-2026-12-21-pitest-prep/payload/present/PRESENT.NAP         | sdk/apps/present/build-present.sh
+C:\Apps\PRESENT\SLIDES.TXT        | measurements/measurement-2026-12-21-pitest-prep/payload/present/SLIDES.TXT          | sdk/apps/present/sample/SLIDES.TXT (copy)
+C:\Apps\PRESENT\TEST.PNG          | measurements/measurement-2026-12-21-pitest-prep/payload/present/TEST.PNG            | sdk/apps/present/build-present.sh (gen-sample.py)
+# --- zView with the ZVIEW06 fix (ZVIEW.NAP + the GIF codec; the other nine codecs and ZVIEW.RSC stay) -----------------------------
+C:\Apps\ZVIEW\ZVIEW.NAP           | measurements/measurement-2026-12-21-pitest-prep/payload/zview/ZVIEW.NAP             | sdk/zview/build-zview.sh
+C:\Apps\ZVIEW\CODECS\GIF.NLD      | measurements/measurement-2026-12-21-pitest-prep/payload/zview/CODECS/GIF.NLD        | sdk/zview/build-zview.sh
+# --- ZVIEW06 test pictures (third-party, not committed) -----------------------------------------------------------------------------
+C:\Bilder\ZVIEW06\FROG.GIF        | /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a191f38e3f0df32c5/pics/dl/FROG.GIF               | GitHub tuxie01/NewTOS#18 asset 405f7b0f-7469-4060-afee-42c264397f1f (curl -L)
+C:\Bilder\ZVIEW06\ENLWFIS.GIF     | /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a191f38e3f0df32c5/pics/dl/ENLWFIS.GIF            | GitHub #18 asset 78a116b4-ddbe-44ac-877c-864a6a3baea9
+C:\Bilder\ZVIEW06\ENLWOFIS.GIF    | /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a191f38e3f0df32c5/pics/dl/ENLWOFIS.GIF           | GitHub #18 asset be2cb91d-e49b-401b-83f6-1aa193f9406c
+C:\Bilder\ZVIEW06\FROGH199.GIF    | /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a191f38e3f0df32c5/pics/dl/FROGH199.GIF           | measurements/measurement-2026-12-20-zview06/method/mk-control.py FROG.GIF
+C:\Bilder\ZVIEW06\TI.GIF          | /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a191f38e3f0df32c5/pics/synth/TI.GIF              | measurements/measurement-2026-12-21-zview06-tester/method/mk-interlaced.py
+C:\Bilder\ZVIEW06\TICUT.GIF       | /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a191f38e3f0df32c5/pics/synth/TICUT.GIF           | measurements/measurement-2026-12-21-zview06-tester/method/mk-interlaced.py
