@@ -1,6 +1,6 @@
 # DESK45 — The four self-tests in the kernel's `desk` module hang in no boot path
 
-Status: IMPLEMENTED (2026-12-21) | Priority: P3 | Commit: 09eaca142 | Missing: none
+Status: DONE (2026-12-21) | Priority: P3 | Commit: 846ba999b | Receipt: DESK45-STATUS-DONE.MD
 
 Migrated (owner batch 15, 2026-11-11, to PARKED), evidence: was IMPLEMENTED with a placeholder commit, NOT VERIFIED: no cited file of the ticket/receipt is touched by 87436d523 (test(desk43): U10 tester run on 22e01597 - baselin), named by status-line-named
 
