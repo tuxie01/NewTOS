@@ -1,6 +1,6 @@
 # TOOL78 — VDIBench 3.2 as a native NewTOS program: per-call VDI timings on QEMU and the Pi
 
-Status: IMPLEMENTED (2026-12-21) | Priority: P2 | Commit: self | Missing: tester acceptance of the QEMU run and the rebuild; the real-Pi run of the owner (TASK/PITEST02.md)
+Status: DONE (2026-12-21) | Priority: P2 | Commit: 2303ab4d3 | Receipt: TOOL78-STATUS-DONE.MD
 
 Type: developer (port through the SDK), then tester. Spec: n/a, test program. Owner request 2026-12-21.
 
