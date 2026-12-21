@@ -1,0 +1,4 @@
+   text	   data	    bss	    dec	    hex	filename
+ 174820	   1588	 684116	 860524	  d216c	/private/tmp/claude-501/s/711090271310/scratchpad/canary-20261221-174558/dumpers/19b7/DUMPVDI.PRG
+canary tt: OK (BIN+LOG bit-identical to EMUTOS-1a7484ab-VDI-all)
+canary falcontc: OK (BIN+LOG bit-identical to EMUTOS-1a7484ab-VDI-all-falcontc)

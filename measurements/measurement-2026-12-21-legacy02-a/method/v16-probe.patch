@@ -1,0 +1,15 @@
+diff --git a/kernel/src/lib.rs b/kernel/src/lib.rs
+index be76e5b61..5f780f462 100644
+--- a/kernel/src/lib.rs
++++ b/kernel/src/lib.rs
+@@ -514,6 +514,10 @@ extern "C" fn kernel_main_rust(dtb_phys: usize, entry_el: u64) -> ! {
+     // text cursor hidden, no line wrap (`docs/api/bios/_vt52.md` §1).
+     // EmuTOS shows its AUTO programs on the console before the GUI.
+     fbcon::init();
++    // AUDIT PROBE (legacy02-a, never committed): V16 GEM trap selector contract.
++    kprintln!("AUDIT:legacy02-a:BEGIN");
++    let _f = selftest_gemtrap::run();
++    kprintln!("AUDIT:legacy02-a:END fails={}", _f);
+     // Debug build only (`--features snd-probe`, TASK/SND03): the sound
+     // hardware probe, on the console just cleared; it holds each page until a
+     // key, then the boot continues.

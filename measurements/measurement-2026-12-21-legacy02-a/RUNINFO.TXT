@@ -1,0 +1,69 @@
+RUNINFO LEGACY02 part A - verdicts for the 28 legacy-parked desktop and VDI tickets, auditor run of 2026-12-21
+
+Scope: TASK/LEGACY02.md part A (DESK01 DESK02 DESK03 DESK04 DESK05 DESK06 DESK10 DESK11 DESK12 DESK21 DESK22 DESK28 DESK30
+DESK32 DESK34 DESK35 DESK36 DESK37 DESK38 DESK41 DESK42 DESK44 DESK45 DESK50 DESK56 V03 V12 V16). Report:
+docs/audits/2026-12-21-legacy02-part-a.md. Most verdicts rest on reading plus existing runs; this run adds the measurements
+that were cheap: the VDI table against the pinned oracle (V03, V12), a probe of the GEM trap selector contract (V16), the
+host tests that the tickets name, and a byte compare of the Pi card's TERADESK.INF against the generator (DESK41).
+
+Audited commit: 00cb53cfacdd42e42b789bda7a7fcfda381cf701 (main). Frozen tree: target-agents/agent-a1bc5fa56d4ee4fdb/frozen
+(detached at 00cb53cfa); audit worktree target-agents/agent-a1bc5fa56d4ee4fdb/wt (branch audit-legacy02-a).
+EmuTOS: references/emutos at 1a7484aba1bfba23e2c0899e243b6d8177fe41df (read only). ROM tools/oracle/etos512de-1a7484ab.img
+sha256 323c87bbff65096e54a8dc00b474f6924a950ebf25cc9513bd53d495a2d2750c. Hatari 2.6.1 (ORACLE_HATARI of tools/oracle/oracle.env).
+Machine: Ingo's Mac mini; macOS 27.3; Claude Code 2.1.353; host clang: Apple clang version 21.0.0 (clang-2100.5.3.3)
+(host_clang line of runs/vdi-all/card.img.manifest).
+Auditor: agent-a1bc5fa56d4ee4fdb.
+
+== Commands (board; outcome) ==
+1 Oracle canary, docs/analysis/ORACLE.md section 6, from the audit worktree:
+    sh measurements/measurement-2026-10-28-oracle-canary/method/canary.sh <scratchpad>/canary-20261221-174558
+  -> "canary tt: OK", "canary falcontc: OK" (serial/canary.out). Scratch dir in the session scratchpad, not kept.
+2 NewTOS VDI table (QEMU raspi4b; method/newtos-vdi.sh, the one cargo xtask tosdump call, from the main tree):
+    cargo xtask tosdump vdi tosdump/cases/vdi-all.tsv --tree <frozen> --out runs/vdi-all
+      --reference tosdump/reference/EMUTOS-1a7484ab-VDI-all-falcontc.BIN --scratch <agent>/scratch
+  -> tosdiff --validate exit 0 (182 records, build 00cb, case CRC D135ADAF); "0 of 182 cases differ" against the falcontc
+     oracle (runs/vdi-all/tosdiff-EMUTOS-1a7484ab-VDI-all-falcontc.txt, runs/vdi-all/tosdump-run.txt). Run ended normally after 19 s.
+  Input check: the VDI has no argument trace (gemdos-trace and bios-arg-trace cover GEMDOS/BIOS/XBIOS only); the table identity
+  is checked by tosdiff --validate (CRC D135ADAF = the canary's table).
+3 V16 probe (QEMU raspi4b, no card): the existing kernel/src/selftest_gemtrap.rs (not wired into any boot path) called once
+  after fbcon::init() in the FROZEN tree only (method/v16-probe.patch, markers AUDIT:legacy02-a:BEGIN/END), built with
+  cargo xtask build --board rpi4 --release in the frozen tree, booted with
+    qemu-system-aarch64 -M raspi4b -no-reboot -display none -serial file:<serial> -append serial=on -kernel <kernel8.img>
+  and killed after the END marker. -> 5 of 5 OK, "all checks passed", fails=0 (serial/v16-gemtrap-probe-serial.txt).
+  The patch was removed afterwards (git -C <frozen> checkout -- kernel/src/lib.rs; git status of the frozen tree empty).
+4 Host tests in the audit worktree (method/host-tests.sh; serial/host-tests.log):
+    tos-api --lib build:: + vdi::workstation::tests::dev_tab_39: 3 passed / 0 failed
+    tos-api --test aes_a100_a102_desk_menu_geometry 10/0, aes_desk_prefs_radio 3/0, aes_graf_growbox_desk 2/0,
+      vdi_reference 354/0 (5 ignored), vdi_reference_overlay_bit 4/0
+    xtask programs_tests::desktop_depends_only_on_newtos_gem_and_tos_types 1/0
+5 DESK41: the TERADESK.INF heredoc of tools/make-sd-image.sh at 00cb53cfa extracted (awk between the TERAINF markers):
+  3058 bytes, sha256 f659c896166de17c45111839a556b151c7839f0383a63117905d459520bd30e5 = both C:\TERADESK.INF and
+  C:\Apps\TERADESK\TERADESK.INF of the real Pi card (measurements/measurement-2026-12-21-pitest-queue-card/card.manifest,
+  lines 85 and 170).
+
+Failures of the harness: none.
+
+== Image manifest (run 2) ==
+runs/vdi-all/card.img.manifest (tools/mkcard.sh via cargo xtask tosdump):
+  image_sha256 fa46385b54b362a8e5300709035782f2ca33f56f4ac6b2317ea93d010ce11916
+  optional_missing none
+  card after the run sha256 c54b0432e707491362d2d1fb202058ab313200f374edc322c16ff9c7d07834ff (booted as an APFS clone)
+
+== Gitignored outputs cited (sha256) ==
+runs/vdi-all/VDI.BIN = runs/vdi-all/cmp/NEWTOS.BIN  271f27c7f9333c6f503aaf66c2e6a4c6c49191f6b6e0c69fb56467b67c998dfd (289776 B)
+runs/vdi-all/cmp/EMUTOS-1a7484ab-VDI-all-falcontc.BIN 81b3bdba2004e7f812739d7f389bfca726d4f46b92d26ae610c04f73e9821dab
+  (= tosdump/reference/EMUTOS-1a7484ab-VDI-all-falcontc.BIN, = ORACLE.md section 6)
+runs/vdi-all/DUMPVDI.NAP 7384c8b3f678e987ff2421169d6eb9d6bc9256e55a835714c1fb0309f300d2f0 (build id 00cb)
+Kernel of run 2 (frozen tree, release, no feature): kernel8.img 56b70a5a4daa7ca680b5c346ee8cab5a1db2fa4c4ab0c1ff99f12ac91049aa8d
+  (ELF 5d9a3a65a6579cf6353d4ab95b03fd43ab62c5d8a849700bd3354dbc069e5e22); overwritten afterwards by the probe build.
+Probe kernel of run 3 (frozen tree + method/v16-probe.patch): kernel8.img 7df130ecc24ae1b0ebc26009b42ca9205085f26c449b8cdf7f5fdece07238029
+Clone path and size: /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a1bc5fa56d4ee4fdb (frozen tree, audit worktree,
+  cargo target dirs, tosdump scratch), 4.1 GB at the end of the measurements.
+
+== Drove vs. could not verify ==
+Drove: the oracle canary (both profiles), the VDI table on NewTOS against the pinned falcontc oracle, the V16 probe on NewTOS,
+the host tests above, the TERADESK.INF byte compare.
+Not driven: every desktop dialog and gesture (DESK01-DESK56): their verdicts rest on reading the code at 00cb53cfa against the
+EmuTOS source and on the committed runs the report names; no injector kernel was built. The EmuTOS side of V16 (GEM trap
+with d0 = -2 / 999 / -1) has no dumper case: unmeasured, the case rows are proposed in the report.
+Real-Pi-only items: listed in the report, section 7.

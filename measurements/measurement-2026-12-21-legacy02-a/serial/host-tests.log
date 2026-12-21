@@ -1,0 +1,2737 @@
++ cargo test -p tos-api --lib -- build:: vdi::workstation::tests::dev_tab_39
+   Compiling tos-api v0.7.2 (/Volumes/Daten/Development/PiRusTOS/target-agents/agent-a1bc5fa56d4ee4fdb/wt/tos-api)
+   Compiling tos-types v0.7.2 (/Volumes/Daten/Development/PiRusTOS/target-agents/agent-a1bc5fa56d4ee4fdb/wt/tos-types)
+warning: value assigned to `tree` is never read
+   --> tos-api/src/aes/form.rs:321:9
+    |
+321 |         tree[idx].ob_state |= SELECTED;
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = help: maybe it is overwritten before being read?
+    = note: `#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default
+
+warning: value assigned to `top` is never read
+    --> tos-api/src/aes/window.rs:2898:9
+     |
+2898 |         top += gl_hbox();
+     |         ^^^^^^^^^^^^^^^^
+     |
+     = help: maybe it is overwritten before being read?
+
+warning: type `Aespb` is more private than the item `form_alert`
+   --> tos-api/src/aes/form.rs:120:1
+    |
+120 | pub fn form_alert(pb: &Aespb) {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `form_alert` is reachable at visibility `pub`
+    |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+   --> tos-api/src/aes/mod.rs:215:1
+    |
+215 | pub(crate) struct Aespb {
+    | ^^^^^^^^^^^^^^^^^^^^^^^
+    = note: `#[warn(private_interfaces)]` on by default
+
+warning: type `Aespb` is more private than the item `form_do`
+   --> tos-api/src/aes/form.rs:527:1
+    |
+527 | pub fn form_do(pb: &Aespb) {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^ function `form_do` is reachable at visibility `pub`
+    |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+   --> tos-api/src/aes/mod.rs:215:1
+    |
+215 | pub(crate) struct Aespb {
+    | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Aespb` is more private than the item `form_error`
+   --> tos-api/src/aes/form.rs:827:1
+    |
+827 | pub fn form_error(pb: &Aespb) {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `form_error` is reachable at visibility `pub`
+    |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+   --> tos-api/src/aes/mod.rs:215:1
+    |
+215 | pub(crate) struct Aespb {
+    | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Aespb` is more private than the item `form_center`
+   --> tos-api/src/aes/form.rs:965:1
+    |
+965 | pub fn form_center(pb: &Aespb) {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `form_center` is reachable at visibility `pub`
+    |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+   --> tos-api/src/aes/mod.rs:215:1
+    |
+215 | pub(crate) struct Aespb {
+    | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Aespb` is more private than the item `form_dial`
+    --> tos-api/src/aes/form.rs:1020:1
+     |
+1020 | pub fn form_dial(pb: &Aespb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `form_dial` is reachable at visibility `pub`
+     |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Aespb` is more private than the item `form_button`
+    --> tos-api/src/aes/form.rs:1086:1
+     |
+1086 | pub fn form_button(pb: &Aespb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `form_button` is reachable at visibility `pub`
+     |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Aespb` is more private than the item `form_keybd`
+    --> tos-api/src/aes/form.rs:1109:1
+     |
+1109 | pub fn form_keybd(pb: &Aespb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `form_keybd` is reachable at visibility `pub`
+     |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Aespb` is more private than the item `fsel_input`
+   --> tos-api/src/aes/fsel.rs:596:1
+    |
+596 | pub fn fsel_input(pb: &Aespb) {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `fsel_input` is reachable at visibility `pub`
+    |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+   --> tos-api/src/aes/mod.rs:215:1
+    |
+215 | pub(crate) struct Aespb {
+    | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Aespb` is more private than the item `fsel_exinput`
+   --> tos-api/src/aes/fsel.rs:603:1
+    |
+603 | pub fn fsel_exinput(pb: &Aespb) {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `fsel_exinput` is reachable at visibility `pub`
+    |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+   --> tos-api/src/aes/mod.rs:215:1
+    |
+215 | pub(crate) struct Aespb {
+    | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Aespb` is more private than the item `menu_bar`
+   --> tos-api/src/aes/menu.rs:345:1
+    |
+345 | pub fn menu_bar(pb: &Aespb) {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `menu_bar` is reachable at visibility `pub`
+    |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+   --> tos-api/src/aes/mod.rs:215:1
+    |
+215 | pub(crate) struct Aespb {
+    | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Aespb` is more private than the item `menu_icheck`
+    --> tos-api/src/aes/menu.rs:1162:1
+     |
+1162 | pub fn menu_icheck(pb: &Aespb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `menu_icheck` is reachable at visibility `pub`
+     |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Aespb` is more private than the item `menu_ienable`
+    --> tos-api/src/aes/menu.rs:1171:1
+     |
+1171 | pub fn menu_ienable(pb: &Aespb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `menu_ienable` is reachable at visibility `pub`
+     |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Aespb` is more private than the item `menu_tnormal`
+    --> tos-api/src/aes/menu.rs:1183:1
+     |
+1183 | pub fn menu_tnormal(pb: &Aespb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `menu_tnormal` is reachable at visibility `pub`
+     |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Aespb` is more private than the item `menu_text`
+    --> tos-api/src/aes/menu.rs:1193:1
+     |
+1193 | pub fn menu_text(pb: &Aespb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `menu_text` is reachable at visibility `pub`
+     |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Aespb` is more private than the item `menu_register`
+    --> tos-api/src/aes/menu.rs:1751:1
+     |
+1751 | pub fn menu_register(pb: &Aespb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `menu_register` is reachable at visibility `pub`
+     |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Aespb` is more private than the item `menu_popup`
+    --> tos-api/src/aes/menu.rs:1928:1
+     |
+1928 | pub fn menu_popup(pb: &Aespb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `menu_popup` is reachable at visibility `pub`
+     |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Aespb` is more private than the item `menu_settings`
+    --> tos-api/src/aes/menu.rs:2259:1
+     |
+2259 | pub fn menu_settings(pb: &Aespb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `menu_settings` is reachable at visibility `pub`
+     |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Aespb` is more private than the item `menu_attach`
+    --> tos-api/src/aes/menu.rs:2540:1
+     |
+2540 | pub fn menu_attach(pb: &Aespb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `menu_attach` is reachable at visibility `pub`
+     |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Aespb` is more private than the item `menu_istart`
+    --> tos-api/src/aes/menu.rs:2589:1
+     |
+2589 | pub fn menu_istart(pb: &Aespb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `menu_istart` is reachable at visibility `pub`
+     |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Aespb` is more private than the item `objc_draw`
+    --> tos-api/src/aes/object.rs:1123:1
+     |
+1123 | pub fn objc_draw(pb: &Aespb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `objc_draw` is reachable at visibility `pub`
+     |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Aespb` is more private than the item `objc_offset`
+    --> tos-api/src/aes/object.rs:1325:1
+     |
+1325 | pub fn objc_offset(pb: &Aespb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `objc_offset` is reachable at visibility `pub`
+     |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Aespb` is more private than the item `objc_add`
+    --> tos-api/src/aes/object.rs:1349:1
+     |
+1349 | pub fn objc_add(pb: &Aespb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `objc_add` is reachable at visibility `pub`
+     |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Aespb` is more private than the item `objc_delete`
+    --> tos-api/src/aes/object.rs:1361:1
+     |
+1361 | pub fn objc_delete(pb: &Aespb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `objc_delete` is reachable at visibility `pub`
+     |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Aespb` is more private than the item `objc_order`
+    --> tos-api/src/aes/object.rs:1375:1
+     |
+1375 | pub fn objc_order(pb: &Aespb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `objc_order` is reachable at visibility `pub`
+     |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Aespb` is more private than the item `objc_change`
+    --> tos-api/src/aes/object.rs:1520:1
+     |
+1520 | pub fn objc_change(pb: &Aespb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `objc_change` is reachable at visibility `pub`
+     |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Aespb` is more private than the item `objc_sysvar`
+    --> tos-api/src/aes/object.rs:1592:1
+     |
+1592 | pub fn objc_sysvar(pb: &Aespb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `objc_sysvar` is reachable at visibility `pub`
+     |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Aespb` is more private than the item `objc_edit`
+    --> tos-api/src/aes/object.rs:1790:1
+     |
+1790 | pub fn objc_edit(pb: &Aespb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `objc_edit` is reachable at visibility `pub`
+     |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Aespb` is more private than the item `objc_find`
+    --> tos-api/src/aes/object.rs:2322:1
+     |
+2322 | pub fn objc_find(pb: &Aespb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `objc_find` is reachable at visibility `pub`
+     |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Aespb` is more private than the item `rsrc_load`
+    --> tos-api/src/aes/resource.rs:2192:1
+     |
+2192 | pub fn rsrc_load(pb: &Aespb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `rsrc_load` is reachable at visibility `pub`
+     |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Aespb` is more private than the item `rsrc_free`
+    --> tos-api/src/aes/resource.rs:2522:1
+     |
+2522 | pub fn rsrc_free(pb: &Aespb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `rsrc_free` is reachable at visibility `pub`
+     |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Aespb` is more private than the item `rsrc_gaddr`
+    --> tos-api/src/aes/resource.rs:2844:1
+     |
+2844 | pub fn rsrc_gaddr(pb: &Aespb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `rsrc_gaddr` is reachable at visibility `pub`
+     |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Aespb` is more private than the item `rsrc_saddr`
+    --> tos-api/src/aes/resource.rs:2875:1
+     |
+2875 | pub fn rsrc_saddr(pb: &Aespb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `rsrc_saddr` is reachable at visibility `pub`
+     |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Aespb` is more private than the item `rsrc_obfix`
+    --> tos-api/src/aes/resource.rs:2918:1
+     |
+2918 | pub fn rsrc_obfix(pb: &Aespb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `rsrc_obfix` is reachable at visibility `pub`
+     |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Aespb` is more private than the item `scrp_read`
+   --> tos-api/src/aes/shell.rs:230:1
+    |
+230 | pub fn scrp_read(pb: &Aespb) {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `scrp_read` is reachable at visibility `pub`
+    |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+   --> tos-api/src/aes/mod.rs:215:1
+    |
+215 | pub(crate) struct Aespb {
+    | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Aespb` is more private than the item `scrp_write`
+   --> tos-api/src/aes/shell.rs:241:1
+    |
+241 | pub fn scrp_write(pb: &Aespb) {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `scrp_write` is reachable at visibility `pub`
+    |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+   --> tos-api/src/aes/mod.rs:215:1
+    |
+215 | pub(crate) struct Aespb {
+    | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Aespb` is more private than the item `scrp_clear`
+   --> tos-api/src/aes/shell.rs:274:1
+    |
+274 | pub fn scrp_clear(pb: &Aespb) {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `scrp_clear` is reachable at visibility `pub`
+    |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+   --> tos-api/src/aes/mod.rs:215:1
+    |
+215 | pub(crate) struct Aespb {
+    | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Aespb` is more private than the item `shel_read`
+   --> tos-api/src/aes/shell.rs:370:1
+    |
+370 | pub fn shel_read(pb: &Aespb) {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `shel_read` is reachable at visibility `pub`
+    |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+   --> tos-api/src/aes/mod.rs:215:1
+    |
+215 | pub(crate) struct Aespb {
+    | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Aespb` is more private than the item `shel_write`
+   --> tos-api/src/aes/shell.rs:495:1
+    |
+495 | pub fn shel_write(pb: &Aespb) {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `shel_write` is reachable at visibility `pub`
+    |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+   --> tos-api/src/aes/mod.rs:215:1
+    |
+215 | pub(crate) struct Aespb {
+    | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Aespb` is more private than the item `shel_get`
+   --> tos-api/src/aes/shell.rs:987:1
+    |
+987 | pub fn shel_get(pb: &Aespb) {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `shel_get` is reachable at visibility `pub`
+    |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+   --> tos-api/src/aes/mod.rs:215:1
+    |
+215 | pub(crate) struct Aespb {
+    | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Aespb` is more private than the item `shel_put`
+    --> tos-api/src/aes/shell.rs:1004:1
+     |
+1004 | pub fn shel_put(pb: &Aespb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `shel_put` is reachable at visibility `pub`
+     |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Aespb` is more private than the item `shel_find`
+    --> tos-api/src/aes/shell.rs:1052:1
+     |
+1052 | pub fn shel_find(pb: &Aespb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `shel_find` is reachable at visibility `pub`
+     |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Aespb` is more private than the item `shel_envrn`
+    --> tos-api/src/aes/shell.rs:1164:1
+     |
+1164 | pub fn shel_envrn(pb: &Aespb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `shel_envrn` is reachable at visibility `pub`
+     |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Aespb` is more private than the item `shel_rdef`
+    --> tos-api/src/aes/shell.rs:1235:1
+     |
+1235 | pub fn shel_rdef(pb: &Aespb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `shel_rdef` is reachable at visibility `pub`
+     |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Aespb` is more private than the item `shel_wdef`
+    --> tos-api/src/aes/shell.rs:1254:1
+     |
+1254 | pub fn shel_wdef(pb: &Aespb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `shel_wdef` is reachable at visibility `pub`
+     |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Aespb` is more private than the item `wind_create`
+    --> tos-api/src/aes/window.rs:3383:1
+     |
+3383 | pub fn wind_create(pb: &Aespb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `wind_create` is reachable at visibility `pub`
+     |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Aespb` is more private than the item `wind_open`
+    --> tos-api/src/aes/window.rs:3451:1
+     |
+3451 | pub fn wind_open(pb: &Aespb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `wind_open` is reachable at visibility `pub`
+     |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Aespb` is more private than the item `wind_close`
+    --> tos-api/src/aes/window.rs:3580:1
+     |
+3580 | pub fn wind_close(pb: &Aespb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `wind_close` is reachable at visibility `pub`
+     |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Aespb` is more private than the item `wind_delete`
+    --> tos-api/src/aes/window.rs:3756:1
+     |
+3756 | pub fn wind_delete(pb: &Aespb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `wind_delete` is reachable at visibility `pub`
+     |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Aespb` is more private than the item `wind_get`
+    --> tos-api/src/aes/window.rs:3769:1
+     |
+3769 | pub fn wind_get(pb: &Aespb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `wind_get` is reachable at visibility `pub`
+     |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Aespb` is more private than the item `wind_set`
+    --> tos-api/src/aes/window.rs:4003:1
+     |
+4003 | pub fn wind_set(pb: &Aespb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `wind_set` is reachable at visibility `pub`
+     |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Aespb` is more private than the item `wind_find`
+    --> tos-api/src/aes/window.rs:4233:1
+     |
+4233 | pub fn wind_find(pb: &Aespb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `wind_find` is reachable at visibility `pub`
+     |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Aespb` is more private than the item `wind_update`
+    --> tos-api/src/aes/window.rs:4304:1
+     |
+4304 | pub fn wind_update(pb: &Aespb) -> Option<crate::bdos::process::sched::Switch> {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `wind_update` is reachable at visibility `pub`
+     |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Aespb` is more private than the item `wind_calc`
+    --> tos-api/src/aes/window.rs:4736:1
+     |
+4736 | pub fn wind_calc(pb: &Aespb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `wind_calc` is reachable at visibility `pub`
+     |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Aespb` is more private than the item `wind_new`
+    --> tos-api/src/aes/window.rs:4753:1
+     |
+4753 | pub fn wind_new(pb: &Aespb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `wind_new` is reachable at visibility `pub`
+     |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Vdipb` is more private than the item `vsc_form`
+   --> tos-api/src/vdi/mouse.rs:976:1
+    |
+976 | pub fn vsc_form(pb: &Vdipb, backend: &dyn RasterBackend) {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `vsc_form` is reachable at visibility `pub`
+    |
+note: but type `Vdipb` is only usable at visibility `pub(crate)`
+   --> tos-api/src/vdi/mod.rs:107:1
+    |
+107 | pub(crate) struct Vdipb {
+    | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Vdipb` is more private than the item `v_show_c`
+    --> tos-api/src/vdi/mouse.rs:1017:1
+     |
+1017 | pub fn v_show_c(pb: &Vdipb, backend: &dyn RasterBackend) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `v_show_c` is reachable at visibility `pub`
+     |
+note: but type `Vdipb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/vdi/mod.rs:107:1
+     |
+ 107 | pub(crate) struct Vdipb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Vdipb` is more private than the item `vq_mouse`
+    --> tos-api/src/vdi/mouse.rs:1108:1
+     |
+1108 | pub fn vq_mouse(pb: &Vdipb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `vq_mouse` is reachable at visibility `pub`
+     |
+note: but type `Vdipb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/vdi/mod.rs:107:1
+     |
+ 107 | pub(crate) struct Vdipb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Vdipb` is more private than the item `vex_butv`
+    --> tos-api/src/vdi/mouse.rs:1176:1
+     |
+1176 | pub fn vex_butv(pb: &Vdipb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `vex_butv` is reachable at visibility `pub`
+     |
+note: but type `Vdipb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/vdi/mod.rs:107:1
+     |
+ 107 | pub(crate) struct Vdipb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Vdipb` is more private than the item `vex_motv`
+    --> tos-api/src/vdi/mouse.rs:1181:1
+     |
+1181 | pub fn vex_motv(pb: &Vdipb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `vex_motv` is reachable at visibility `pub`
+     |
+note: but type `Vdipb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/vdi/mod.rs:107:1
+     |
+ 107 | pub(crate) struct Vdipb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Vdipb` is more private than the item `vex_curv`
+    --> tos-api/src/vdi/mouse.rs:1186:1
+     |
+1186 | pub fn vex_curv(pb: &Vdipb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `vex_curv` is reachable at visibility `pub`
+     |
+note: but type `Vdipb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/vdi/mod.rs:107:1
+     |
+ 107 | pub(crate) struct Vdipb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Vdipb` is more private than the item `vex_wheelv`
+    --> tos-api/src/vdi/mouse.rs:1209:1
+     |
+1209 | pub fn vex_wheelv(pb: &Vdipb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `vex_wheelv` is reachable at visibility `pub`
+     |
+note: but type `Vdipb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/vdi/mod.rs:107:1
+     |
+ 107 | pub(crate) struct Vdipb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Vdipb` is more private than the item `vex_timv`
+    --> tos-api/src/vdi/mouse.rs:1234:1
+     |
+1234 | pub fn vex_timv(pb: &Vdipb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `vex_timv` is reachable at visibility `pub`
+     |
+note: but type `Vdipb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/vdi/mod.rs:107:1
+     |
+ 107 | pub(crate) struct Vdipb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: `tos-api` (lib) generated 64 warnings
+warning: type `aes::Aespb` is more private than the item `form_alert`
+   --> tos-api/src/aes/form.rs:120:1
+    |
+120 | pub fn form_alert(pb: &Aespb) {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `form_alert` is reachable at visibility `pub`
+    |
+note: but type `aes::Aespb` is only usable at visibility `pub(crate)`
+   --> tos-api/src/aes/mod.rs:215:1
+    |
+215 | pub(crate) struct Aespb {
+    | ^^^^^^^^^^^^^^^^^^^^^^^
+    = note: `#[warn(private_interfaces)]` on by default
+
+warning: type `aes::Aespb` is more private than the item `form_do`
+   --> tos-api/src/aes/form.rs:527:1
+    |
+527 | pub fn form_do(pb: &Aespb) {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^ function `form_do` is reachable at visibility `pub`
+    |
+note: but type `aes::Aespb` is only usable at visibility `pub(crate)`
+   --> tos-api/src/aes/mod.rs:215:1
+    |
+215 | pub(crate) struct Aespb {
+    | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `aes::Aespb` is more private than the item `form_error`
+   --> tos-api/src/aes/form.rs:827:1
+    |
+827 | pub fn form_error(pb: &Aespb) {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `form_error` is reachable at visibility `pub`
+    |
+note: but type `aes::Aespb` is only usable at visibility `pub(crate)`
+   --> tos-api/src/aes/mod.rs:215:1
+    |
+215 | pub(crate) struct Aespb {
+    | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `aes::Aespb` is more private than the item `form_center`
+   --> tos-api/src/aes/form.rs:965:1
+    |
+965 | pub fn form_center(pb: &Aespb) {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `form_center` is reachable at visibility `pub`
+    |
+note: but type `aes::Aespb` is only usable at visibility `pub(crate)`
+   --> tos-api/src/aes/mod.rs:215:1
+    |
+215 | pub(crate) struct Aespb {
+    | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `aes::Aespb` is more private than the item `form_dial`
+    --> tos-api/src/aes/form.rs:1020:1
+     |
+1020 | pub fn form_dial(pb: &Aespb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `form_dial` is reachable at visibility `pub`
+     |
+note: but type `aes::Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `aes::Aespb` is more private than the item `form_button`
+    --> tos-api/src/aes/form.rs:1086:1
+     |
+1086 | pub fn form_button(pb: &Aespb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `form_button` is reachable at visibility `pub`
+     |
+note: but type `aes::Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `aes::Aespb` is more private than the item `form_keybd`
+    --> tos-api/src/aes/form.rs:1109:1
+     |
+1109 | pub fn form_keybd(pb: &Aespb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `form_keybd` is reachable at visibility `pub`
+     |
+note: but type `aes::Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `aes::Aespb` is more private than the item `fsel_input`
+   --> tos-api/src/aes/fsel.rs:596:1
+    |
+596 | pub fn fsel_input(pb: &Aespb) {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `fsel_input` is reachable at visibility `pub`
+    |
+note: but type `aes::Aespb` is only usable at visibility `pub(crate)`
+   --> tos-api/src/aes/mod.rs:215:1
+    |
+215 | pub(crate) struct Aespb {
+    | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `aes::Aespb` is more private than the item `fsel_exinput`
+   --> tos-api/src/aes/fsel.rs:603:1
+    |
+603 | pub fn fsel_exinput(pb: &Aespb) {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `fsel_exinput` is reachable at visibility `pub`
+    |
+note: but type `aes::Aespb` is only usable at visibility `pub(crate)`
+   --> tos-api/src/aes/mod.rs:215:1
+    |
+215 | pub(crate) struct Aespb {
+    | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `aes::Aespb` is more private than the item `menu_bar`
+   --> tos-api/src/aes/menu.rs:345:1
+    |
+345 | pub fn menu_bar(pb: &Aespb) {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `menu_bar` is reachable at visibility `pub`
+    |
+note: but type `aes::Aespb` is only usable at visibility `pub(crate)`
+   --> tos-api/src/aes/mod.rs:215:1
+    |
+215 | pub(crate) struct Aespb {
+    | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `aes::Aespb` is more private than the item `menu_icheck`
+    --> tos-api/src/aes/menu.rs:1162:1
+     |
+1162 | pub fn menu_icheck(pb: &Aespb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `menu_icheck` is reachable at visibility `pub`
+     |
+note: but type `aes::Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `aes::Aespb` is more private than the item `menu_ienable`
+    --> tos-api/src/aes/menu.rs:1171:1
+     |
+1171 | pub fn menu_ienable(pb: &Aespb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `menu_ienable` is reachable at visibility `pub`
+     |
+note: but type `aes::Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `aes::Aespb` is more private than the item `menu_tnormal`
+    --> tos-api/src/aes/menu.rs:1183:1
+     |
+1183 | pub fn menu_tnormal(pb: &Aespb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `menu_tnormal` is reachable at visibility `pub`
+     |
+note: but type `aes::Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `aes::Aespb` is more private than the item `menu_text`
+    --> tos-api/src/aes/menu.rs:1193:1
+     |
+1193 | pub fn menu_text(pb: &Aespb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `menu_text` is reachable at visibility `pub`
+     |
+note: but type `aes::Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `aes::Aespb` is more private than the item `menu_register`
+    --> tos-api/src/aes/menu.rs:1751:1
+     |
+1751 | pub fn menu_register(pb: &Aespb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `menu_register` is reachable at visibility `pub`
+     |
+note: but type `aes::Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `aes::Aespb` is more private than the item `menu_popup`
+    --> tos-api/src/aes/menu.rs:1928:1
+     |
+1928 | pub fn menu_popup(pb: &Aespb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `menu_popup` is reachable at visibility `pub`
+     |
+note: but type `aes::Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `aes::Aespb` is more private than the item `menu_settings`
+    --> tos-api/src/aes/menu.rs:2259:1
+     |
+2259 | pub fn menu_settings(pb: &Aespb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `menu_settings` is reachable at visibility `pub`
+     |
+note: but type `aes::Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `aes::Aespb` is more private than the item `menu_attach`
+    --> tos-api/src/aes/menu.rs:2540:1
+     |
+2540 | pub fn menu_attach(pb: &Aespb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `menu_attach` is reachable at visibility `pub`
+     |
+note: but type `aes::Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `aes::Aespb` is more private than the item `menu_istart`
+    --> tos-api/src/aes/menu.rs:2589:1
+     |
+2589 | pub fn menu_istart(pb: &Aespb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `menu_istart` is reachable at visibility `pub`
+     |
+note: but type `aes::Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `aes::Aespb` is more private than the item `objc_draw`
+    --> tos-api/src/aes/object.rs:1123:1
+     |
+1123 | pub fn objc_draw(pb: &Aespb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `objc_draw` is reachable at visibility `pub`
+     |
+note: but type `aes::Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `aes::Aespb` is more private than the item `objc_offset`
+    --> tos-api/src/aes/object.rs:1325:1
+     |
+1325 | pub fn objc_offset(pb: &Aespb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `objc_offset` is reachable at visibility `pub`
+     |
+note: but type `aes::Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `aes::Aespb` is more private than the item `objc_add`
+    --> tos-api/src/aes/object.rs:1349:1
+     |
+1349 | pub fn objc_add(pb: &Aespb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `objc_add` is reachable at visibility `pub`
+     |
+note: but type `aes::Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `aes::Aespb` is more private than the item `objc_delete`
+    --> tos-api/src/aes/object.rs:1361:1
+     |
+1361 | pub fn objc_delete(pb: &Aespb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `objc_delete` is reachable at visibility `pub`
+     |
+note: but type `aes::Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `aes::Aespb` is more private than the item `objc_order`
+    --> tos-api/src/aes/object.rs:1375:1
+     |
+1375 | pub fn objc_order(pb: &Aespb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `objc_order` is reachable at visibility `pub`
+     |
+note: but type `aes::Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `aes::Aespb` is more private than the item `objc_change`
+    --> tos-api/src/aes/object.rs:1520:1
+     |
+1520 | pub fn objc_change(pb: &Aespb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `objc_change` is reachable at visibility `pub`
+     |
+note: but type `aes::Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `aes::Aespb` is more private than the item `objc_sysvar`
+    --> tos-api/src/aes/object.rs:1592:1
+     |
+1592 | pub fn objc_sysvar(pb: &Aespb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `objc_sysvar` is reachable at visibility `pub`
+     |
+note: but type `aes::Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `aes::Aespb` is more private than the item `objc_edit`
+    --> tos-api/src/aes/object.rs:1790:1
+     |
+1790 | pub fn objc_edit(pb: &Aespb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `objc_edit` is reachable at visibility `pub`
+     |
+note: but type `aes::Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `aes::Aespb` is more private than the item `objc_find`
+    --> tos-api/src/aes/object.rs:2322:1
+     |
+2322 | pub fn objc_find(pb: &Aespb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `objc_find` is reachable at visibility `pub`
+     |
+note: but type `aes::Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `aes::Aespb` is more private than the item `rsrc_load`
+    --> tos-api/src/aes/resource.rs:2192:1
+     |
+2192 | pub fn rsrc_load(pb: &Aespb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `rsrc_load` is reachable at visibility `pub`
+     |
+note: but type `aes::Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `aes::Aespb` is more private than the item `aes::resource::rsrc_free`
+    --> tos-api/src/aes/resource.rs:2522:1
+     |
+2522 | pub fn rsrc_free(pb: &Aespb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `aes::resource::rsrc_free` is reachable at visibility `pub`
+     |
+note: but type `aes::Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `aes::Aespb` is more private than the item `rsrc_gaddr`
+    --> tos-api/src/aes/resource.rs:2844:1
+     |
+2844 | pub fn rsrc_gaddr(pb: &Aespb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `rsrc_gaddr` is reachable at visibility `pub`
+     |
+note: but type `aes::Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `aes::Aespb` is more private than the item `rsrc_saddr`
+    --> tos-api/src/aes/resource.rs:2875:1
+     |
+2875 | pub fn rsrc_saddr(pb: &Aespb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `rsrc_saddr` is reachable at visibility `pub`
+     |
+note: but type `aes::Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `aes::Aespb` is more private than the item `rsrc_obfix`
+    --> tos-api/src/aes/resource.rs:2918:1
+     |
+2918 | pub fn rsrc_obfix(pb: &Aespb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `rsrc_obfix` is reachable at visibility `pub`
+     |
+note: but type `aes::Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `aes::Aespb` is more private than the item `scrp_read`
+   --> tos-api/src/aes/shell.rs:230:1
+    |
+230 | pub fn scrp_read(pb: &Aespb) {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `scrp_read` is reachable at visibility `pub`
+    |
+note: but type `aes::Aespb` is only usable at visibility `pub(crate)`
+   --> tos-api/src/aes/mod.rs:215:1
+    |
+215 | pub(crate) struct Aespb {
+    | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `aes::Aespb` is more private than the item `scrp_write`
+   --> tos-api/src/aes/shell.rs:241:1
+    |
+241 | pub fn scrp_write(pb: &Aespb) {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `scrp_write` is reachable at visibility `pub`
+    |
+note: but type `aes::Aespb` is only usable at visibility `pub(crate)`
+   --> tos-api/src/aes/mod.rs:215:1
+    |
+215 | pub(crate) struct Aespb {
+    | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `aes::Aespb` is more private than the item `scrp_clear`
+   --> tos-api/src/aes/shell.rs:274:1
+    |
+274 | pub fn scrp_clear(pb: &Aespb) {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `scrp_clear` is reachable at visibility `pub`
+    |
+note: but type `aes::Aespb` is only usable at visibility `pub(crate)`
+   --> tos-api/src/aes/mod.rs:215:1
+    |
+215 | pub(crate) struct Aespb {
+    | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `aes::Aespb` is more private than the item `shel_read`
+   --> tos-api/src/aes/shell.rs:370:1
+    |
+370 | pub fn shel_read(pb: &Aespb) {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `shel_read` is reachable at visibility `pub`
+    |
+note: but type `aes::Aespb` is only usable at visibility `pub(crate)`
+   --> tos-api/src/aes/mod.rs:215:1
+    |
+215 | pub(crate) struct Aespb {
+    | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `aes::Aespb` is more private than the item `shel_write`
+   --> tos-api/src/aes/shell.rs:495:1
+    |
+495 | pub fn shel_write(pb: &Aespb) {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `shel_write` is reachable at visibility `pub`
+    |
+note: but type `aes::Aespb` is only usable at visibility `pub(crate)`
+   --> tos-api/src/aes/mod.rs:215:1
+    |
+215 | pub(crate) struct Aespb {
+    | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `aes::Aespb` is more private than the item `shel_get`
+   --> tos-api/src/aes/shell.rs:987:1
+    |
+987 | pub fn shel_get(pb: &Aespb) {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `shel_get` is reachable at visibility `pub`
+    |
+note: but type `aes::Aespb` is only usable at visibility `pub(crate)`
+   --> tos-api/src/aes/mod.rs:215:1
+    |
+215 | pub(crate) struct Aespb {
+    | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `aes::Aespb` is more private than the item `shel_put`
+    --> tos-api/src/aes/shell.rs:1004:1
+     |
+1004 | pub fn shel_put(pb: &Aespb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `shel_put` is reachable at visibility `pub`
+     |
+note: but type `aes::Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `aes::Aespb` is more private than the item `shel_find`
+    --> tos-api/src/aes/shell.rs:1052:1
+     |
+1052 | pub fn shel_find(pb: &Aespb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `shel_find` is reachable at visibility `pub`
+     |
+note: but type `aes::Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `aes::Aespb` is more private than the item `shel_envrn`
+    --> tos-api/src/aes/shell.rs:1164:1
+     |
+1164 | pub fn shel_envrn(pb: &Aespb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `shel_envrn` is reachable at visibility `pub`
+     |
+note: but type `aes::Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `aes::Aespb` is more private than the item `shel_rdef`
+    --> tos-api/src/aes/shell.rs:1235:1
+     |
+1235 | pub fn shel_rdef(pb: &Aespb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `shel_rdef` is reachable at visibility `pub`
+     |
+note: but type `aes::Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `aes::Aespb` is more private than the item `shel_wdef`
+    --> tos-api/src/aes/shell.rs:1254:1
+     |
+1254 | pub fn shel_wdef(pb: &Aespb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `shel_wdef` is reachable at visibility `pub`
+     |
+note: but type `aes::Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `aes::Aespb` is more private than the item `wind_create`
+    --> tos-api/src/aes/window.rs:3383:1
+     |
+3383 | pub fn wind_create(pb: &Aespb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `wind_create` is reachable at visibility `pub`
+     |
+note: but type `aes::Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `aes::Aespb` is more private than the item `wind_open`
+    --> tos-api/src/aes/window.rs:3451:1
+     |
+3451 | pub fn wind_open(pb: &Aespb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `wind_open` is reachable at visibility `pub`
+     |
+note: but type `aes::Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `aes::Aespb` is more private than the item `wind_close`
+    --> tos-api/src/aes/window.rs:3580:1
+     |
+3580 | pub fn wind_close(pb: &Aespb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `wind_close` is reachable at visibility `pub`
+     |
+note: but type `aes::Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `aes::Aespb` is more private than the item `wind_delete`
+    --> tos-api/src/aes/window.rs:3756:1
+     |
+3756 | pub fn wind_delete(pb: &Aespb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `wind_delete` is reachable at visibility `pub`
+     |
+note: but type `aes::Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `aes::Aespb` is more private than the item `wind_get`
+    --> tos-api/src/aes/window.rs:3769:1
+     |
+3769 | pub fn wind_get(pb: &Aespb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `wind_get` is reachable at visibility `pub`
+     |
+note: but type `aes::Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `aes::Aespb` is more private than the item `wind_set`
+    --> tos-api/src/aes/window.rs:4003:1
+     |
+4003 | pub fn wind_set(pb: &Aespb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `wind_set` is reachable at visibility `pub`
+     |
+note: but type `aes::Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `aes::Aespb` is more private than the item `wind_find`
+    --> tos-api/src/aes/window.rs:4233:1
+     |
+4233 | pub fn wind_find(pb: &Aespb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `wind_find` is reachable at visibility `pub`
+     |
+note: but type `aes::Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `aes::Aespb` is more private than the item `wind_update`
+    --> tos-api/src/aes/window.rs:4304:1
+     |
+4304 | pub fn wind_update(pb: &Aespb) -> Option<crate::bdos::process::sched::Switch> {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `wind_update` is reachable at visibility `pub`
+     |
+note: but type `aes::Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `aes::Aespb` is more private than the item `wind_calc`
+    --> tos-api/src/aes/window.rs:4736:1
+     |
+4736 | pub fn wind_calc(pb: &Aespb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `wind_calc` is reachable at visibility `pub`
+     |
+note: but type `aes::Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `aes::Aespb` is more private than the item `wind_new`
+    --> tos-api/src/aes/window.rs:4753:1
+     |
+4753 | pub fn wind_new(pb: &Aespb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `wind_new` is reachable at visibility `pub`
+     |
+note: but type `aes::Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `vdi::Vdipb` is more private than the item `vsc_form`
+   --> tos-api/src/vdi/mouse.rs:976:1
+    |
+976 | pub fn vsc_form(pb: &Vdipb, backend: &dyn RasterBackend) {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `vsc_form` is reachable at visibility `pub`
+    |
+note: but type `vdi::Vdipb` is only usable at visibility `pub(crate)`
+   --> tos-api/src/vdi/mod.rs:107:1
+    |
+107 | pub(crate) struct Vdipb {
+    | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `vdi::Vdipb` is more private than the item `v_show_c`
+    --> tos-api/src/vdi/mouse.rs:1017:1
+     |
+1017 | pub fn v_show_c(pb: &Vdipb, backend: &dyn RasterBackend) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `v_show_c` is reachable at visibility `pub`
+     |
+note: but type `vdi::Vdipb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/vdi/mod.rs:107:1
+     |
+ 107 | pub(crate) struct Vdipb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `vdi::Vdipb` is more private than the item `vq_mouse`
+    --> tos-api/src/vdi/mouse.rs:1108:1
+     |
+1108 | pub fn vq_mouse(pb: &Vdipb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `vq_mouse` is reachable at visibility `pub`
+     |
+note: but type `vdi::Vdipb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/vdi/mod.rs:107:1
+     |
+ 107 | pub(crate) struct Vdipb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `vdi::Vdipb` is more private than the item `vex_butv`
+    --> tos-api/src/vdi/mouse.rs:1176:1
+     |
+1176 | pub fn vex_butv(pb: &Vdipb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `vex_butv` is reachable at visibility `pub`
+     |
+note: but type `vdi::Vdipb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/vdi/mod.rs:107:1
+     |
+ 107 | pub(crate) struct Vdipb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `vdi::Vdipb` is more private than the item `vex_motv`
+    --> tos-api/src/vdi/mouse.rs:1181:1
+     |
+1181 | pub fn vex_motv(pb: &Vdipb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `vex_motv` is reachable at visibility `pub`
+     |
+note: but type `vdi::Vdipb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/vdi/mod.rs:107:1
+     |
+ 107 | pub(crate) struct Vdipb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `vdi::Vdipb` is more private than the item `vex_curv`
+    --> tos-api/src/vdi/mouse.rs:1186:1
+     |
+1186 | pub fn vex_curv(pb: &Vdipb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `vex_curv` is reachable at visibility `pub`
+     |
+note: but type `vdi::Vdipb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/vdi/mod.rs:107:1
+     |
+ 107 | pub(crate) struct Vdipb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `vdi::Vdipb` is more private than the item `vex_wheelv`
+    --> tos-api/src/vdi/mouse.rs:1209:1
+     |
+1209 | pub fn vex_wheelv(pb: &Vdipb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `vex_wheelv` is reachable at visibility `pub`
+     |
+note: but type `vdi::Vdipb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/vdi/mod.rs:107:1
+     |
+ 107 | pub(crate) struct Vdipb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `vdi::Vdipb` is more private than the item `vex_timv`
+    --> tos-api/src/vdi/mouse.rs:1234:1
+     |
+1234 | pub fn vex_timv(pb: &Vdipb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `vex_timv` is reachable at visibility `pub`
+     |
+note: but type `vdi::Vdipb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/vdi/mod.rs:107:1
+     |
+ 107 | pub(crate) struct Vdipb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: `tos-api` (lib test) generated 64 warnings (2 duplicates)
+    Finished `test` profile [optimized + debuginfo] target(s) in 9.42s
+     Running unittests src/lib.rs (target/debug/deps/tos_api-3634be6024ac22c5)
+
+running 3 tests
+test build::tests::packs_like_mkheader ... ok
+test build::tests::this_build_is_stamped ... ok
+test vdi::workstation::tests::dev_tab_39_is_4096_for_four_planes_and_0_for_every_other_videl_depth ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 291 filtered out; finished in 0.00s
+
++ cargo test -p tos-api --test vdi_reference --test vdi_reference_overlay_bit --test aes_desk_prefs_radio --test aes_graf_growbox_desk --test aes_a100_a102_desk_menu_geometry
+warning: value assigned to `tree` is never read
+   --> tos-api/src/aes/form.rs:321:9
+    |
+321 |         tree[idx].ob_state |= SELECTED;
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = help: maybe it is overwritten before being read?
+    = note: `#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default
+
+warning: value assigned to `top` is never read
+    --> tos-api/src/aes/window.rs:2898:9
+     |
+2898 |         top += gl_hbox();
+     |         ^^^^^^^^^^^^^^^^
+     |
+     = help: maybe it is overwritten before being read?
+
+warning: type `Aespb` is more private than the item `form_alert`
+   --> tos-api/src/aes/form.rs:120:1
+    |
+120 | pub fn form_alert(pb: &Aespb) {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `form_alert` is reachable at visibility `pub`
+    |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+   --> tos-api/src/aes/mod.rs:215:1
+    |
+215 | pub(crate) struct Aespb {
+    | ^^^^^^^^^^^^^^^^^^^^^^^
+    = note: `#[warn(private_interfaces)]` on by default
+
+warning: type `Aespb` is more private than the item `form_do`
+   --> tos-api/src/aes/form.rs:527:1
+    |
+527 | pub fn form_do(pb: &Aespb) {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^ function `form_do` is reachable at visibility `pub`
+    |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+   --> tos-api/src/aes/mod.rs:215:1
+    |
+215 | pub(crate) struct Aespb {
+    | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Aespb` is more private than the item `form_error`
+   --> tos-api/src/aes/form.rs:827:1
+    |
+827 | pub fn form_error(pb: &Aespb) {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `form_error` is reachable at visibility `pub`
+    |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+   --> tos-api/src/aes/mod.rs:215:1
+    |
+215 | pub(crate) struct Aespb {
+    | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Aespb` is more private than the item `form_center`
+   --> tos-api/src/aes/form.rs:965:1
+    |
+965 | pub fn form_center(pb: &Aespb) {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `form_center` is reachable at visibility `pub`
+    |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+   --> tos-api/src/aes/mod.rs:215:1
+    |
+215 | pub(crate) struct Aespb {
+    | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Aespb` is more private than the item `form_dial`
+    --> tos-api/src/aes/form.rs:1020:1
+     |
+1020 | pub fn form_dial(pb: &Aespb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `form_dial` is reachable at visibility `pub`
+     |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Aespb` is more private than the item `form_button`
+    --> tos-api/src/aes/form.rs:1086:1
+     |
+1086 | pub fn form_button(pb: &Aespb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `form_button` is reachable at visibility `pub`
+     |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Aespb` is more private than the item `form_keybd`
+    --> tos-api/src/aes/form.rs:1109:1
+     |
+1109 | pub fn form_keybd(pb: &Aespb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `form_keybd` is reachable at visibility `pub`
+     |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Aespb` is more private than the item `fsel_input`
+   --> tos-api/src/aes/fsel.rs:596:1
+    |
+596 | pub fn fsel_input(pb: &Aespb) {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `fsel_input` is reachable at visibility `pub`
+    |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+   --> tos-api/src/aes/mod.rs:215:1
+    |
+215 | pub(crate) struct Aespb {
+    | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Aespb` is more private than the item `fsel_exinput`
+   --> tos-api/src/aes/fsel.rs:603:1
+    |
+603 | pub fn fsel_exinput(pb: &Aespb) {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `fsel_exinput` is reachable at visibility `pub`
+    |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+   --> tos-api/src/aes/mod.rs:215:1
+    |
+215 | pub(crate) struct Aespb {
+    | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Aespb` is more private than the item `menu_bar`
+   --> tos-api/src/aes/menu.rs:345:1
+    |
+345 | pub fn menu_bar(pb: &Aespb) {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `menu_bar` is reachable at visibility `pub`
+    |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+   --> tos-api/src/aes/mod.rs:215:1
+    |
+215 | pub(crate) struct Aespb {
+    | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Aespb` is more private than the item `menu_icheck`
+    --> tos-api/src/aes/menu.rs:1162:1
+     |
+1162 | pub fn menu_icheck(pb: &Aespb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `menu_icheck` is reachable at visibility `pub`
+     |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Aespb` is more private than the item `menu_ienable`
+    --> tos-api/src/aes/menu.rs:1171:1
+     |
+1171 | pub fn menu_ienable(pb: &Aespb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `menu_ienable` is reachable at visibility `pub`
+     |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Aespb` is more private than the item `menu_tnormal`
+    --> tos-api/src/aes/menu.rs:1183:1
+     |
+1183 | pub fn menu_tnormal(pb: &Aespb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `menu_tnormal` is reachable at visibility `pub`
+     |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Aespb` is more private than the item `menu_text`
+    --> tos-api/src/aes/menu.rs:1193:1
+     |
+1193 | pub fn menu_text(pb: &Aespb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `menu_text` is reachable at visibility `pub`
+     |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Aespb` is more private than the item `menu_register`
+    --> tos-api/src/aes/menu.rs:1751:1
+     |
+1751 | pub fn menu_register(pb: &Aespb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `menu_register` is reachable at visibility `pub`
+     |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Aespb` is more private than the item `menu_popup`
+    --> tos-api/src/aes/menu.rs:1928:1
+     |
+1928 | pub fn menu_popup(pb: &Aespb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `menu_popup` is reachable at visibility `pub`
+     |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Aespb` is more private than the item `menu_settings`
+    --> tos-api/src/aes/menu.rs:2259:1
+     |
+2259 | pub fn menu_settings(pb: &Aespb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `menu_settings` is reachable at visibility `pub`
+     |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Aespb` is more private than the item `menu_attach`
+    --> tos-api/src/aes/menu.rs:2540:1
+     |
+2540 | pub fn menu_attach(pb: &Aespb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `menu_attach` is reachable at visibility `pub`
+     |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Aespb` is more private than the item `menu_istart`
+    --> tos-api/src/aes/menu.rs:2589:1
+     |
+2589 | pub fn menu_istart(pb: &Aespb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `menu_istart` is reachable at visibility `pub`
+     |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Aespb` is more private than the item `objc_draw`
+    --> tos-api/src/aes/object.rs:1123:1
+     |
+1123 | pub fn objc_draw(pb: &Aespb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `objc_draw` is reachable at visibility `pub`
+     |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Aespb` is more private than the item `objc_offset`
+    --> tos-api/src/aes/object.rs:1325:1
+     |
+1325 | pub fn objc_offset(pb: &Aespb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `objc_offset` is reachable at visibility `pub`
+     |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Aespb` is more private than the item `objc_add`
+    --> tos-api/src/aes/object.rs:1349:1
+     |
+1349 | pub fn objc_add(pb: &Aespb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `objc_add` is reachable at visibility `pub`
+     |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Aespb` is more private than the item `objc_delete`
+    --> tos-api/src/aes/object.rs:1361:1
+     |
+1361 | pub fn objc_delete(pb: &Aespb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `objc_delete` is reachable at visibility `pub`
+     |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Aespb` is more private than the item `objc_order`
+    --> tos-api/src/aes/object.rs:1375:1
+     |
+1375 | pub fn objc_order(pb: &Aespb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `objc_order` is reachable at visibility `pub`
+     |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Aespb` is more private than the item `objc_change`
+    --> tos-api/src/aes/object.rs:1520:1
+     |
+1520 | pub fn objc_change(pb: &Aespb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `objc_change` is reachable at visibility `pub`
+     |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Aespb` is more private than the item `objc_sysvar`
+    --> tos-api/src/aes/object.rs:1592:1
+     |
+1592 | pub fn objc_sysvar(pb: &Aespb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `objc_sysvar` is reachable at visibility `pub`
+     |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Aespb` is more private than the item `objc_edit`
+    --> tos-api/src/aes/object.rs:1790:1
+     |
+1790 | pub fn objc_edit(pb: &Aespb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `objc_edit` is reachable at visibility `pub`
+     |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Aespb` is more private than the item `objc_find`
+    --> tos-api/src/aes/object.rs:2322:1
+     |
+2322 | pub fn objc_find(pb: &Aespb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `objc_find` is reachable at visibility `pub`
+     |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Aespb` is more private than the item `rsrc_load`
+    --> tos-api/src/aes/resource.rs:2192:1
+     |
+2192 | pub fn rsrc_load(pb: &Aespb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `rsrc_load` is reachable at visibility `pub`
+     |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Aespb` is more private than the item `rsrc_free`
+    --> tos-api/src/aes/resource.rs:2522:1
+     |
+2522 | pub fn rsrc_free(pb: &Aespb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `rsrc_free` is reachable at visibility `pub`
+     |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Aespb` is more private than the item `rsrc_gaddr`
+    --> tos-api/src/aes/resource.rs:2844:1
+     |
+2844 | pub fn rsrc_gaddr(pb: &Aespb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `rsrc_gaddr` is reachable at visibility `pub`
+     |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Aespb` is more private than the item `rsrc_saddr`
+    --> tos-api/src/aes/resource.rs:2875:1
+     |
+2875 | pub fn rsrc_saddr(pb: &Aespb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `rsrc_saddr` is reachable at visibility `pub`
+     |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Aespb` is more private than the item `rsrc_obfix`
+    --> tos-api/src/aes/resource.rs:2918:1
+     |
+2918 | pub fn rsrc_obfix(pb: &Aespb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `rsrc_obfix` is reachable at visibility `pub`
+     |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Aespb` is more private than the item `scrp_read`
+   --> tos-api/src/aes/shell.rs:230:1
+    |
+230 | pub fn scrp_read(pb: &Aespb) {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `scrp_read` is reachable at visibility `pub`
+    |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+   --> tos-api/src/aes/mod.rs:215:1
+    |
+215 | pub(crate) struct Aespb {
+    | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Aespb` is more private than the item `scrp_write`
+   --> tos-api/src/aes/shell.rs:241:1
+    |
+241 | pub fn scrp_write(pb: &Aespb) {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `scrp_write` is reachable at visibility `pub`
+    |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+   --> tos-api/src/aes/mod.rs:215:1
+    |
+215 | pub(crate) struct Aespb {
+    | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Aespb` is more private than the item `scrp_clear`
+   --> tos-api/src/aes/shell.rs:274:1
+    |
+274 | pub fn scrp_clear(pb: &Aespb) {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `scrp_clear` is reachable at visibility `pub`
+    |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+   --> tos-api/src/aes/mod.rs:215:1
+    |
+215 | pub(crate) struct Aespb {
+    | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Aespb` is more private than the item `shel_read`
+   --> tos-api/src/aes/shell.rs:370:1
+    |
+370 | pub fn shel_read(pb: &Aespb) {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `shel_read` is reachable at visibility `pub`
+    |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+   --> tos-api/src/aes/mod.rs:215:1
+    |
+215 | pub(crate) struct Aespb {
+    | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Aespb` is more private than the item `shel_write`
+   --> tos-api/src/aes/shell.rs:495:1
+    |
+495 | pub fn shel_write(pb: &Aespb) {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `shel_write` is reachable at visibility `pub`
+    |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+   --> tos-api/src/aes/mod.rs:215:1
+    |
+215 | pub(crate) struct Aespb {
+    | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Aespb` is more private than the item `shel_get`
+   --> tos-api/src/aes/shell.rs:987:1
+    |
+987 | pub fn shel_get(pb: &Aespb) {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `shel_get` is reachable at visibility `pub`
+    |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+   --> tos-api/src/aes/mod.rs:215:1
+    |
+215 | pub(crate) struct Aespb {
+    | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Aespb` is more private than the item `shel_put`
+    --> tos-api/src/aes/shell.rs:1004:1
+     |
+1004 | pub fn shel_put(pb: &Aespb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `shel_put` is reachable at visibility `pub`
+     |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Aespb` is more private than the item `shel_find`
+    --> tos-api/src/aes/shell.rs:1052:1
+     |
+1052 | pub fn shel_find(pb: &Aespb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `shel_find` is reachable at visibility `pub`
+     |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Aespb` is more private than the item `shel_envrn`
+    --> tos-api/src/aes/shell.rs:1164:1
+     |
+1164 | pub fn shel_envrn(pb: &Aespb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `shel_envrn` is reachable at visibility `pub`
+     |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Aespb` is more private than the item `shel_rdef`
+    --> tos-api/src/aes/shell.rs:1235:1
+     |
+1235 | pub fn shel_rdef(pb: &Aespb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `shel_rdef` is reachable at visibility `pub`
+     |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Aespb` is more private than the item `shel_wdef`
+    --> tos-api/src/aes/shell.rs:1254:1
+     |
+1254 | pub fn shel_wdef(pb: &Aespb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `shel_wdef` is reachable at visibility `pub`
+     |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Aespb` is more private than the item `wind_create`
+    --> tos-api/src/aes/window.rs:3383:1
+     |
+3383 | pub fn wind_create(pb: &Aespb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `wind_create` is reachable at visibility `pub`
+     |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Aespb` is more private than the item `wind_open`
+    --> tos-api/src/aes/window.rs:3451:1
+     |
+3451 | pub fn wind_open(pb: &Aespb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `wind_open` is reachable at visibility `pub`
+     |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Aespb` is more private than the item `wind_close`
+    --> tos-api/src/aes/window.rs:3580:1
+     |
+3580 | pub fn wind_close(pb: &Aespb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `wind_close` is reachable at visibility `pub`
+     |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Aespb` is more private than the item `wind_delete`
+    --> tos-api/src/aes/window.rs:3756:1
+     |
+3756 | pub fn wind_delete(pb: &Aespb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `wind_delete` is reachable at visibility `pub`
+     |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Aespb` is more private than the item `wind_get`
+    --> tos-api/src/aes/window.rs:3769:1
+     |
+3769 | pub fn wind_get(pb: &Aespb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `wind_get` is reachable at visibility `pub`
+     |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Aespb` is more private than the item `wind_set`
+    --> tos-api/src/aes/window.rs:4003:1
+     |
+4003 | pub fn wind_set(pb: &Aespb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `wind_set` is reachable at visibility `pub`
+     |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Aespb` is more private than the item `wind_find`
+    --> tos-api/src/aes/window.rs:4233:1
+     |
+4233 | pub fn wind_find(pb: &Aespb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `wind_find` is reachable at visibility `pub`
+     |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Aespb` is more private than the item `wind_update`
+    --> tos-api/src/aes/window.rs:4304:1
+     |
+4304 | pub fn wind_update(pb: &Aespb) -> Option<crate::bdos::process::sched::Switch> {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `wind_update` is reachable at visibility `pub`
+     |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Aespb` is more private than the item `wind_calc`
+    --> tos-api/src/aes/window.rs:4736:1
+     |
+4736 | pub fn wind_calc(pb: &Aespb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `wind_calc` is reachable at visibility `pub`
+     |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Aespb` is more private than the item `wind_new`
+    --> tos-api/src/aes/window.rs:4753:1
+     |
+4753 | pub fn wind_new(pb: &Aespb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `wind_new` is reachable at visibility `pub`
+     |
+note: but type `Aespb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/aes/mod.rs:215:1
+     |
+ 215 | pub(crate) struct Aespb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Vdipb` is more private than the item `vsc_form`
+   --> tos-api/src/vdi/mouse.rs:976:1
+    |
+976 | pub fn vsc_form(pb: &Vdipb, backend: &dyn RasterBackend) {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `vsc_form` is reachable at visibility `pub`
+    |
+note: but type `Vdipb` is only usable at visibility `pub(crate)`
+   --> tos-api/src/vdi/mod.rs:107:1
+    |
+107 | pub(crate) struct Vdipb {
+    | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Vdipb` is more private than the item `v_show_c`
+    --> tos-api/src/vdi/mouse.rs:1017:1
+     |
+1017 | pub fn v_show_c(pb: &Vdipb, backend: &dyn RasterBackend) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `v_show_c` is reachable at visibility `pub`
+     |
+note: but type `Vdipb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/vdi/mod.rs:107:1
+     |
+ 107 | pub(crate) struct Vdipb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Vdipb` is more private than the item `vq_mouse`
+    --> tos-api/src/vdi/mouse.rs:1108:1
+     |
+1108 | pub fn vq_mouse(pb: &Vdipb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `vq_mouse` is reachable at visibility `pub`
+     |
+note: but type `Vdipb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/vdi/mod.rs:107:1
+     |
+ 107 | pub(crate) struct Vdipb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Vdipb` is more private than the item `vex_butv`
+    --> tos-api/src/vdi/mouse.rs:1176:1
+     |
+1176 | pub fn vex_butv(pb: &Vdipb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `vex_butv` is reachable at visibility `pub`
+     |
+note: but type `Vdipb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/vdi/mod.rs:107:1
+     |
+ 107 | pub(crate) struct Vdipb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Vdipb` is more private than the item `vex_motv`
+    --> tos-api/src/vdi/mouse.rs:1181:1
+     |
+1181 | pub fn vex_motv(pb: &Vdipb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `vex_motv` is reachable at visibility `pub`
+     |
+note: but type `Vdipb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/vdi/mod.rs:107:1
+     |
+ 107 | pub(crate) struct Vdipb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Vdipb` is more private than the item `vex_curv`
+    --> tos-api/src/vdi/mouse.rs:1186:1
+     |
+1186 | pub fn vex_curv(pb: &Vdipb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `vex_curv` is reachable at visibility `pub`
+     |
+note: but type `Vdipb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/vdi/mod.rs:107:1
+     |
+ 107 | pub(crate) struct Vdipb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Vdipb` is more private than the item `vex_wheelv`
+    --> tos-api/src/vdi/mouse.rs:1209:1
+     |
+1209 | pub fn vex_wheelv(pb: &Vdipb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `vex_wheelv` is reachable at visibility `pub`
+     |
+note: but type `Vdipb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/vdi/mod.rs:107:1
+     |
+ 107 | pub(crate) struct Vdipb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type `Vdipb` is more private than the item `vex_timv`
+    --> tos-api/src/vdi/mouse.rs:1234:1
+     |
+1234 | pub fn vex_timv(pb: &Vdipb) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `vex_timv` is reachable at visibility `pub`
+     |
+note: but type `Vdipb` is only usable at visibility `pub(crate)`
+    --> tos-api/src/vdi/mod.rs:107:1
+     |
+ 107 | pub(crate) struct Vdipb {
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: `tos-api` (lib) generated 64 warnings
+   Compiling tos-api v0.7.2 (/Volumes/Daten/Development/PiRusTOS/target-agents/agent-a1bc5fa56d4ee4fdb/wt/tos-api)
+warning: unused import: `Call`
+  --> tos-api/tests/vdi_reference/cases_r2.rs:17:29
+   |
+17 | use crate::harness::{check, Call, Case};
+   |                             ^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `tos-api` (test "vdi_reference") generated 1 warning (run `cargo fix --test "vdi_reference" -p tos-api` to apply 1 suggestion)
+    Finished `test` profile [optimized + debuginfo] target(s) in 1.65s
+     Running tests/aes_a100_a102_desk_menu_geometry.rs (target/debug/deps/aes_a100_a102_desk_menu_geometry-9212f87feca9aaff)
+
+running 10 tests
+test a108_titles_and_boxes_measure_as_adjust_menu_computes ... ok
+test a109_dropdown_entries_are_one_character_cell_tall_as_the_rsc_has_them ... ok
+test a100_an_inside_border_box_gets_its_frame_inverted_by_the_item_xor_as_in_emutos ... ok
+test a100_hovering_an_entry_leaves_the_outside_border_and_the_other_rows_untouched ... ok
+test a102_the_last_column_of_options_starts_the_track_and_the_next_does_not ... ok
+test a102_a_title_inside_theactive_still_starts_the_track ... ok
+test a102_menu_popup_no_pick_writes_only_mn_keystate ... ok
+test a109_hovering_row_n_hilites_exactly_row_n ... ok
+test a102_the_bar_row_right_of_options_stays_with_the_application ... ok
+test a108_bar_row_glyphs_sit_where_the_falcon_reference_has_them ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+     Running tests/aes_desk_prefs_radio.rs (target/debug/deps/aes_desk_prefs_radio-d90cc76831aac7fe)
+
+running 3 tests
+test a_radio_click_selects_one_button_of_its_own_group ... ok
+test each_group_keeps_its_own_selection_across_clicks ... ok
+test without_its_ibox_a_group_takes_the_whole_parent_with_it ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/aes_graf_growbox_desk.rs (target/debug/deps/aes_graf_growbox_desk-cc751ca7aca0d77a)
+
+running 2 tests
+test desk_binding_zooms_from_the_icon_out_to_the_window ... ok
+test desk_binding_zooms_to_the_full_desktop_from_an_empty_source ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/vdi_reference.rs (target/debug/deps/vdi_reference-54a2756e34ce6cbc)
+
+running 359 tests
+test cases_r2::case_0033_op003_v_clrwk_clear_the_workstation ... ok
+test cases_r2::case_0035_op010_v_cellarray_nop ... ok
+test cases_r2::case_0034_op004_v_updwk_nop_in_emutos ... ok
+test cases_r2::case_0038_op034_opcode_34_does_not_exist ... ok
+test cases_r2::case_0039_op132_vqt_justified_nop_conf_with_extended_mouse_gated ... ok
+test cases_r2::case_0036_op027_vq_cellarray_nop ... ok
+test cases_r2::case_0040_op133_vs_grayoverride_nop_gated ... ok
+test cases_r2::case_0043_op026_vq_color_pen_1_requested ... ok
+test cases_r2::case_0037_op029_v_valuator_nop_no_analogue_device_on_the_st ... ok
+test cases_r2::case_0044_op026_vq_color_pen_1_realised ... ok
+test cases_r2::case_0045_op026_vq_color_pen_0_requested ... ok
+test cases_r2::case_0046_op026_vq_color_pen_255_requested ... ok
+test cases_r2::case_0047_op026_vq_color_out_of_range ... ok
+test cases_r2::case_0048_op030_v_choice_d_vdi_10_dummy_returns_1_at_once ... ok
+test cases_r2::case_0049_op115_vqin_mode_valuator ... ok
+test cases_r2::case_0050_op115_vqin_mode_choice ... ok
+test cases_r2::case_0051_op115_vqin_mode_string ... ok
+test cases_r2::case_0052_op117_vqt_width_character_a ... ok
+test cases_r2::case_0053_op117_vqt_width_space ... ok
+test cases_r2::case_0054_op130_vqt_name_font_index_0 ... ok
+test cases_r2::case_0055_op130_vqt_name_font_index_1 ... ok
+test cases_r2::case_0056_op130_vqt_name_font_index_2 ... ok
+test cases_r2::case_0057_op130_vqt_name_font_index_3_tos_3_06_has_a_fourth_font ... ok
+test cases_r2::case_0058_op131_vqt_fontinfo_current_font ... ok
+test cases_r2::case_0059_op116_vqt_extent_extent_of_abc ... ok
+test cases_r2::case_0060_op116_vqt_extent_empty_string ... ok
+test cases_r2::case_0063_op015_vsl_type_solid ... ok
+test cases_r2::case_0064_op015_vsl_type_user_defined ... ok
+test cases_r2::case_0065_op015_vsl_type_below_range ... ok
+test cases_r2::case_0066_op016_vsl_width_1 ... ok
+test cases_r2::case_0067_op016_vsl_width_3_odd ... ok
+test cases_r2::case_0068_op016_vsl_width_4_even_rounded_down ... ok
+test cases_r2::case_0069_op016_vsl_width_at_siz_tab_max ... ok
+test cases_r2::case_0070_op016_vsl_width_above_max ... ok
+test cases_r2::case_0071_op017_vsl_color_pen_0 ... ok
+test cases_r2::case_0072_op017_vsl_color_pen_15 ... ok
+test cases_r2::case_0073_op108_vsl_ends_squared_squared ... ok
+test cases_r2::case_0074_op108_vsl_ends_arrow_rounded ... ok
+test cases_r2::case_0075_op108_vsl_ends_rounded_arrow ... ok
+test cases_r2::case_0076_op108_vsl_ends_out_of_range ... ok
+test cases_r2::case_0077_op113_vsl_udsty_all_ones ... ok
+test cases_r2::case_0078_op113_vsl_udsty_alternating ... ok
+test cases_r2::case_0081_op018_vsm_type_dot ... ok
+test cases_r2::case_0082_op018_vsm_type_asterisk_the_emutos_default ... ok
+test cases_r2::case_0083_op018_vsm_type_at_range_top ... ok
+test cases_r2::case_0084_op018_vsm_type_out_of_range ... ok
+test cases_r2::case_0085_op019_vsm_height_at_siz_tab_minimum ... ok
+test cases_r2::case_0086_op019_vsm_height_at_siz_tab_maximum ... ok
+test cases_r2::case_0087_op019_vsm_height_above_maximum ... ok
+test cases_r2::case_0088_op020_vsm_color_pen_1 ... ok
+test cases_r2::case_0089_op020_vsm_color_out_of_range ... ok
+test cases_r2::case_0092_op023_vsf_interior_hollow ... ok
+test cases_r2::case_0093_op023_vsf_interior_solid ... ok
+test cases_r2::case_0094_op023_vsf_interior_hatch ... ok
+test cases_r2::case_0095_op023_vsf_interior_user_defined ... ok
+test cases_r2::case_0096_op024_vsf_style_index_1_d_vdi_8_setter_is_0_based ... ok
+test cases_r2::case_0097_op024_vsf_style_at_pattern_maximum ... ok
+test cases_r2::case_0098_op024_vsf_style_above_pattern_maximum ... ok
+test cases_r2::case_0099_op025_vsf_color_pen_0 ... ok
+test cases_r2::case_0100_op025_vsf_color_pen_15 ... ok
+test cases_r2::case_0101_op104_vsf_perimeter_off ... ok
+test cases_r2::case_0102_op104_vsf_perimeter_on ... ok
+test cases_r2::case_0105_op012_vst_height_8_pixels ... ok
+test cases_r2::case_0106_op012_vst_height_16_pixels ... ok
+test cases_r2::case_0107_op012_vst_height_26_the_tos_3_06_maximum ... ok
+test cases_r2::case_0108_op013_vst_rotation_0 ... ok
+test cases_r2::case_0109_op013_vst_rotation_180_degrees ... ok
+test cases_r2::case_0110_op013_vst_rotation_270_degrees ... ok
+test cases_r2::case_0111_op021_vst_font_1 ... ok
+test cases_r2::case_0112_op021_vst_font_2 ... ok
+test cases_r2::case_0113_op021_vst_font_out_of_range ... ok
+test cases_r2::case_0114_op022_vst_color_pen_0 ... ok
+test cases_r2::case_0115_op022_vst_color_pen_15 ... ok
+test cases_r2::case_0116_op106_vst_effects_none ... ok
+test cases_r2::case_0117_op106_vst_effects_thickened ... ok
+test cases_r2::case_0118_op107_vst_point_10_point ... ok
+test cases_r2::case_0119_op107_vst_point_6_point ... ok
+test cases_r2::case_0120_op039_vst_alignment_left_baseline ... ok
+test cases_r2::case_0121_op039_vst_alignment_right_bottom ... ok
+test cases_r2::case_0122_op039_vst_alignment_out_of_range ... ok
+test cases_r2::case_0125_op032_vswr_mode_replace ... ok
+test cases_r2::case_0126_op032_vswr_mode_xor ... ok
+test cases_r2::case_0127_op032_vswr_mode_reverse_transparent ... ok
+test cases_r2::case_0128_op129_vs_clip_on_a_rectangle ... ok
+test cases_r2::case_0129_op129_vs_clip_off ... ok
+test cases_r2::case_0130_op033_vsin_mode_locator_request ... ok
+test cases_r2::case_0131_op033_vsin_mode_locator_sample ... ok
+test cases_r2::case_0134_op006_v_pline_the_full_diagonal ... ok
+test cases_r2::case_0135_op007_v_pmarker_two_markers_d_vdi_9_forces_clip_on ... ok
+test cases_r2::case_0136_op008_v_gtext_abc ... ok
+test cases_r2::case_0137_op009_v_fillarea_a_rectangle_four_points ... ok
+test cases_r2::case_0138_op114_vr_recfl_a_filled_rectangle ... ok
+test cases_r2::case_0139_op103_v_contourfill_seed_fill_after_v_clrwk ... ok
+test cases_r2::case_0140_op105_v_get_pixel_top_left_corner ... ok
+test cases_r2::case_0141_op105_v_get_pixel_bottom_right_corner ... ok
+test cases_r2::case_0144_op011_sub1_v_bar ... ok
+test cases_r2::case_0145_op011_sub2_v_arc_quarter_turn ... ok
+test cases_r2::case_0146_op011_sub3_v_pieslice_half_turn ... ok
+test cases_r2::case_0147_op011_sub4_v_circle_radius_from_ptsin_4 ... ok
+test cases_r2::case_0148_op011_sub5_v_ellipse ... ok
+test cases_r2::case_0149_op011_sub6_v_ellarc ... ok
+test cases_r2::case_0150_op011_sub7_v_ellpie ... ok
+test cases_r2::case_0151_op011_sub8_v_rbox_rounded_box ... ok
+test cases_r2::case_0152_op011_sub9_v_rfbox_rounded_filled_box ... ok
+test cases_r2::case_0155_op005_sub1_vq_chcells_rows_and_columns ... ok
+test cases_r2::case_0156_op005_sub4_v_curup ... ok
+test cases_r2::case_0157_op005_sub5_v_curdown ... ok
+test cases_r2::case_0158_op005_sub6_v_curright ... ok
+test cases_r2::case_0159_op005_sub7_v_curleft ... ok
+test cases_r2::case_0160_op005_sub8_v_curhome ... ok
+test cases_r2::case_0161_op005_sub9_v_eeos_erase_to_end_of_screen ... ok
+test cases_r2::case_0162_op005_sub10_v_eeol_erase_to_end_of_line ... ok
+test cases_r2::case_0163_op005_sub11_vs_curaddress_row_5_column_10 ... ok
+test cases_r2::case_0164_op005_sub12_v_curtext_abc ... ok
+test cases_r2::case_0165_op005_sub13_v_rvon ... ok
+test cases_r2::case_0166_op005_sub14_v_rvoff ... ok
+test cases_r2::case_0167_op005_sub15_vq_curaddress ... ok
+test cases_r2::case_0168_op005_sub16_vq_tabstatus_d_vdi_2_returns_1 ... ok
+test cases_r2::case_0169_op005_sub18_v_dspcur_show_the_graphics_cursor ... ok
+test cases_r2::case_0170_op005_sub19_v_rmcur_remove_the_graphics_cursor ... ok
+test cases_r3::case_0057_op035_vql_attributes_after_vsl_type_dashed_dotted ... ok
+test cases_r3::case_0059_op035_vql_attributes_after_vsl_type_user_defined ... ok
+test cases_r3::case_0061_op035_vql_attributes_after_vsl_color_3 ... ok
+test cases_r3::case_0063_op035_vql_attributes_after_vsl_width_5 ... ok
+test cases_r3::case_0065_op035_vql_attributes_after_vswr_mode_xor ... ok
+test cases_r3::case_0069_op036_vqm_attributes_after_vsm_type_5 ... ok
+test cases_r3::case_0071_op036_vqm_attributes_after_vsm_color_3 ... ok
+test cases_r3::case_0073_op036_vqm_attributes_after_vsm_height_40 ... ok
+test cases_r3::case_0077_op037_vqf_attributes_after_vsf_interior_2 ... ok
+test cases_r3::case_0079_op037_vqf_attributes_after_vsf_style_7 ... ok
+test cases_r3::case_0081_op037_vqf_attributes_after_vsf_color_3 ... ok
+test cases_r3::case_0083_op037_vqf_attributes_after_vsf_perimeter_off ... ok
+test cases_r3::case_0087_op038_vqt_attributes_after_vst_font_2_the_gap_round_2_missed ... ok
+test cases_r3::case_0089_op038_vqt_attributes_after_vst_color_3 ... ok
+test cases_r3::case_0091_op038_vqt_attributes_after_vst_rotation_900 ... ok
+test cases_r3::case_0093_op038_vqt_attributes_after_vst_alignment_1_2 ... ok
+test cases_r3::case_0095_op038_vqt_attributes_after_vst_effects_5 ... ok
+test cases_r3::case_0097_op038_vqt_attributes_after_vst_height_8 ... ok
+test cases_r3::case_0099_op038_vqt_attributes_after_vst_point_6 ... ok
+test cases_r3::case_0103_op131_vqt_fontinfo_after_vst_height_4 ... ok
+test cases_r3::case_0105_op131_vqt_fontinfo_after_vst_height_16 ... ok
+test cases_r3::case_0107_op117_vqt_width_a_in_the_smallest_face ... ok
+test cases_r3::case_0109_op116_vqt_extent_abc_in_the_smallest_face ... ok
+test cases_r3::case_0111_op117_vqt_width_a_after_vst_font_2 ... ok
+test cases_r3::case_0113_op131_vqt_fontinfo_after_vst_point_6 ... ok
+test cases_r3::case_0117_op102_vq_extnd_1_after_vs_clip_on ... ok
+test cases_r3::case_0119_op102_vq_extnd_1_after_vs_clip_off ... ok
+test cases_r3::case_0123_op115_vqin_mode_locator_after_sample ... ok
+test cases_r3::case_0125_op115_vqin_mode_string_after_request ... ok
+test cases_r3::case_0128_op122_v_show_c_unconditional ... ok
+test cases_r3::case_0129_op123_v_hide_c ... ok
+test cases_r3::case_0131_op122_v_show_c_conditional_after_a_hide ... ok
+test cases_r3::case_0132_op111_vsc_form_user_cursor_37_words ... ok
+test cases_r3::case_0133_op011_sub10_v_justified_gdp_sub_op_10 ... ok
+test cases_r3::case_0138_op103_v_contourfill_seeded_inside_the_drawn_box ... ok
+test cases_r3::case_0140_op105_v_get_pixel_inside_the_drawn_box ... ok
+test cases_r3::case_0142_op105_v_get_pixel_on_the_drawn_line ... ok
+test cases_r3::case_0145_op100_v_opnvwk_opens_an_additional_workstation ... ok
+test cases_v20::v20_case_0029_xor_polyline_vertical_segment_is_not_shortened ... ok
+test cases_v20::v20_case_0035_xor_vertical_segment_control ... ok
+test cases_v20::v20_case_0043_clipped_segment_pixel_32_32 ... ok
+test cases_v20::v20_case_0047_clip_off_control_on_the_screen_part ... ok
+test cases_v21::v21_case_0154_contourfill_fills_pocket_322_230 ... ok
+test cases_v20::v20_case_0032_xor_upward_vertical_segment_stays_inside ... ok
+test cases_v20::v20_case_0040_clipped_segment_pixel_32_31 ... ok
+test cases_v20::v20_case_0045_clip_off_runs_into_the_next_row ... ok
+test cases_v21::v21_case_0109_contourfill_fills_pocket_22_200 ... ok
+test cases_v21::v21_case_0199_contourfill_fills_pocket_618_203 ... ok
+test cases_v22::v22_case_0051_fillarea_one_point_draws_the_point ... ok
+test cases_v22::v22_case_0053_fillarea_two_points_draws_the_stroke ... ok
+test cases_v22::v22_fillarea_over_max_vertices_closes_the_first_1024_cleanly ... ok
+test cases_v22::v22_probe_k4d_two_points_vertical_perimeter_off ... ok
+test cases_v22::v22_fillarea_zero_points_draws_nothing ... ok
+test cases_v22::v22_probe_k4e_two_points_xor_perimeter_on ... ok
+test cases_v22::v22_probe_k4a_one_point_perimeter_on ... ok
+test cases_v22::v22_probe_k4f_one_point_perimeter_off_draws_nothing ... ok
+test cases_v22::v22_probe_k4b_two_points_perimeter_on ... ok
+test cases_v22::v22_probe_k4g_two_points_horizontal_perimeter_on ... ok
+test cases_v22::v22_probe_k4c_two_points_perimeter_off_fills_a_dotted_stroke ... ok
+test cases_v22::v22_probe_k4h_three_points_control ... ok
+test cases_v23::v23_negative_count_draws_nothing_and_is_kept ... ok
+test cases_v23::v23_pmarker_exactly_1024_draws_all ... ok
+test cases_v23::v23_probe_k5a_pmarker_1030_draws_only_the_first_1024 ... ok
+test cases_v23::v23_probe_k5b_pmarker_1025_drops_the_last ... ok
+test cases_v23::v23_probe_k5c_pline_1030_draws_the_first_1024 ... ok
+test cases_v24::v24_case_0015_x_640_reads_the_next_row ... ok
+test cases_v24::v24_case_0021_x_700_reads_column_60_of_the_next_row ... ok
+test cases_v24::v24_contourfill_at_the_screen_edge_does_not_see_the_wrapped_neighbour ... ok
+test cases_v24::v24_reads_outside_the_logical_screen_return_zero ... ok
+test cases_v25::v25_clip_edge_at_xc_plus_xrad_is_not_excluded ... ok
+test cases_v25::v25_clip_off_draws_the_arc ... ok
+test cases_v25::v25_probe_k11a_wide_arc_outside_the_clip_draws_nothing ... ok
+test cases_v24::v24_case_0018_x_minus_1_reads_the_previous_row ... ok
+test cases_v24::v24_case_0024_on_screen_control ... ok
+test cases_v25::v25_probe_k11d_arrowed_arc_outside_the_clip_draws_nothing ... ok
+test cases_v25::v25_case_0059_wide_arc_outside_the_clip_is_not_drawn ... ok
+test cases_v29::v29_case_0102_justified_1800_is_drawn_to_the_left ... ok
+test cases_v29::v29_case_0108_justified_900_control ... ok
+test cases_v29::v29_probe_t1600_justified_0_interchar ... ok
+test cases_v25::v25_probe_k11c_wide_arc_cut_by_the_clip_is_drawn ... ok
+test cases_v29::v29_probe_t1601_justified_0_interword ... ok
+test cases_v29::v29_probe_t1602_justified_0_both ... ok
+test cases_v29::v29_case_0099_justified_900_is_drawn_upwards ... ok
+test cases_v29::v29_case_0105_justified_2700_is_drawn_downwards ... ok
+test cases_v25::v25_probe_k11b_wide_ellarc_outside_the_clip_draws_nothing ... ok
+test cases_v29::v29_probe_t1611_justified_900_interword ... ok
+test cases_v29::v29_probe_t1612_justified_900_both ... ok
+test cases_v29::v29_probe_t161g_gtext_900_control ... ok
+test cases_v29::v29_probe_t1620_justified_1800_interchar ... ok
+test cases_v29::v29_probe_t1621_justified_1800_interword ... ok
+test cases_v29::v29_probe_t160g_gtext_0_control ... ok
+test cases_v29::v29_probe_t1622_justified_1800_both ... ok
+test cases_v29::v29_probe_t1610_justified_900_interchar ... ok
+test cases_v29::v29_probe_t162g_gtext_1800_control ... ok
+test cases_v29::v29_probe_t1630_justified_2700_interchar ... ok
+test cases_v29::v29_probe_t1631_justified_2700_interword ... ok
+test cases_v29::v29_probe_t1632_justified_2700_both ... ok
+test cases_v29::v29_probe_t163g_gtext_2700_control ... ok
+test cases_v30::v30_case_0061_underline_ends_on_destx ... ok
+test cases_v30::v30_case_0067_underline_end_from_x_minus_30 ... ok
+test cases_v30::v30_case_0074_underline_clip_on_control ... ok
+test cases_v30::v30_case_0079_glyph_clip_on_control ... ok
+test cases_v30::v30_probe_t14c_unscaled_4100_chars ... ok
+test cases_v30::v30_probe_t14g_doubled_from_x_minus_60 ... ok
+test cases_v30::v30_case_0064_underline_last_cell_pixel_control ... ok
+test cases_v30::v30_case_0070_underline_runs_on_into_the_next_row ... ok
+test cases_v30::v30_case_0076_glyph_runs_on_into_the_next_row ... ok
+test cases_v30::v30_probe_t14b_doubled_4100_chars ... ok
+test cases_v30::v30_probe_tub_underline_starts_left_of_x_0 ... ok
+test cases_v30::v30_probe_tuc_doubled_underline_runs_on ... ok
+test cases_v30::v30_probe_tud_clip_on_control ... ok
+test cases_v30::v30_probe_t14h_justified_4096_chars ... ok
+test cases_v30::v30_probe_tue_light_underline_runs_on ... ok
+test cases_v30::v30_probe_t14l_doubled_4095_chars ... ok
+test cases_v30::v30_probe_tuf_underline_inside ... ok
+test cases_v30::v30_probe_tua_underline_runs_past_x_639 ... ok
+test cases_v30::v30_probe_tva_rot900_inside ... ok
+test cases_v30::v30_probe_tvb_rot900_runs_on_past_x_639 ... ok
+test cases_v30::v30_probe_tvc_rot1800_runs_on_left_of_x_0 ... ok
+test cases_v30::v30_probe_tvd_rot2700_runs_on_left_of_x_0 ... ok
+test cases_v30::v30_probe_tve_rot900_clip_on_control ... ok
+test cases_v30::v30_probe_tvf_rot900_light_underline_mask ... ok
+test cases_v30::v30_probe_tvg_rot2700_light_underline_mask ... ok
+test cases_v30::v30_probe_tvh_rot1800_light_underline_mask ... ok
+test cases_v30::v30_probe_tvi_light_underline_mask ... ok
+test cases_v30::v30_probe_tvj_xor_underline ... ok
+test cases_v30::v30_probe_tvl_outline_underline ... ok
+test cases_v30::v30_probe_tvm_justified_underline ... ok
+test cases_v30::v30_probe_tvn_justified_outline_underline ... ok
+test cases_v30::v30_probe_tvq_justified_squeezed_underline ... ok
+test cases_v30::v30_probe_tvr_transparent_runs_on ... ok
+test cases_v30::v30_probe_tvs_xor_runs_on ... ok
+test cases_v30::v30_probe_tvt_rev_transparent_runs_on ... ok
+test cases_v30::v30_probe_tvv_scaled_runs_on ... ok
+test cases_v30::v30_probe_tvw_right_aligned_runs_on ... ok
+test cases_v30::v30_probe_tvx_8x16_inside ... ok
+test cases_v30::v30_probe_tvy_8x16_runs_on ... ok
+test cases_v30::v30_probe_twa_rot900_light_underline_even_length ... ok
+test cases_v31::v31_case_0086_clipped_glyphs_leave_xdda ... ok
+test cases_v31::v31_case_0094_clipped_glyphs_control ... ok
+test cases_v31::v31_probe_t14d_clip_off_from_x_minus_60 ... ok
+test cases_v31::v31_probe_t14e_clipped_glyphs_leave_xdda ... ok
+test cases_v31::v31_probe_t14f_nothing_clipped ... ok
+test cases_v31::v31_probe_t14i_justified_clip_off ... ok
+test cases_v31::v31_probe_t14j_scale_down_clip_off ... ok
+test cases_v31::v31_probe_t14k_doubled_4096th_char_drifts ... ok
+test cases_v31::v31_case_0090_clipped_glyphs_leave_xdda ... ok
+test cases_v31::v31_probe_t14a_doubled_short_run ... ok
+test cases_v33::v33_fonthead_layout_is_the_native_one ... ok
+test cases_v31::v31_probe_t31a_justified_clipped_glyphs_leave_xdda ... ok
+test cases_v31::v31_probe_t31b_rot1800_clipped_glyphs_leave_xdda ... ok
+test cases_v31::v31_probe_t31c_rot900_clipped_glyphs_leave_xdda ... ok
+test cases_v31::v31_probe_t31d_rot2700_clipped_glyphs_leave_xdda ... ok
+test cases_v31::v31_probe_t31e_scale_down_clipped_glyphs_leave_xdda ... ok
+test cases_v33::v33_absurd_metrics_do_not_panic ... ok
+test cases_v33::v33_d2_null_chain_answers_zero_and_changes_nothing ... ok
+test cases_v31::v31_probe_t14m_doubled_clip_on_control ... ok
+test cases_v33::v33_face_gone_from_the_ring_falls_back_to_the_system_face ... ok
+test cases_v33::v33_probe_t13a_load_select_draw_unload ... ok
+test cases_v33::v33_probe_txa_faces_of_a_chain ... ok
+test cases_v33::v33_probe_txb_sizes_of_a_face ... ok
+test cases_v33::v33_probe_txc2_alignment_and_clip ... ok
+test cases_v33::v33_probe_txc_loaded_font_with_id_1 ... ok
+test cases_v33::v33_probe_txd_no_stdform_swaps_in_the_callers_memory ... ok
+test cases_v33::v33_probe_txe_shared_table_swaps_back ... ok
+test cases_v33::v33_probe_txf_swap_count_is_a_16_bit_product ... ok
+test cases_v33::v33_probe_txg_unload_keeps_cur_font ... ok
+test cases_v33::v33_probe_txh2_horizontal_offsets ... ok
+test cases_v33::v33_probe_txh_two_workstations ... ok
+test cases_v33::v33_probe_txi_proportional ... ok
+test cases_v33::v33_probe_txib_proportional_bold ... ok
+test cases_v33::v33_probe_txio_proportional_outline ... ok
+test cases_v33::v33_probe_txiu_proportional_underline ... ok
+test cases_v33::v33_probe_txj_proportional_justified ... ok
+test cases_v33::v33_probe_txk_big_cell ... ok
+test cases_v33::v33_probe_txl_direct_blit_shape ... ok
+test cases_v33::v33_probe_txm_writing_modes ... ok
+test cases_v33::v33_probe_txn_redrive_on_system_faces ... ok
+test cases_v33::v33_probe_txo_out_of_range_codes ... ok
+test cases_v33::v33_probe_txp_name_bytes ... ok
+test cases_v33::v33_probe_txq2_system_skew_transparent ... ok
+test cases_v33::v33_probe_txq3_proportional_skew_transparent ... ok
+test cases_v33::v33_probe_txr_proportional_rotated ... ok
+test cases_v33::v33_probe_txs_proportional_scaled ... ok
+test cases_v35::v35_case_0050_vsl_width_reads_the_copy ... ok
+test cases_v35::v35_case_0052_vst_height_reads_the_copy ... ok
+test cases_v35::v35_case_0054_vsm_height_reads_the_copy ... ok
+test cases_v35::v35_probe_tph_handler_writes_land_in_the_copy ... ignored, TASK/V35 open point: handlers that write PTSIN in EmuTOS (arb_corner, arc/rbox points, arrows) do not write NewTOS' copy; not in the decided scope (copy only), lead/user decision pending
+test cases_v35::v35_case_0055_vsl_width_control ... ok
+test cases_v35::v35_negative_count_fills_the_copy ... ok
+test cases_v35::v35_probe_tpa_vs_clip_without_points_clips_to_the_copy ... ok
+test cases_v35::v35_probe_tpb_vs_clip_one_point_keeps_the_second_corner ... ok
+test cases_v35::v35_probe_tpc_vsl_width_reads_the_copy ... ok
+test cases_v35::v35_probe_tpd_vst_height_reads_the_copy ... ok
+test cases_v35::v35_probe_tpe_vs_clip_with_points_control ... ok
+test cases_v35::v35_probe_tpf_unknown_handle_still_fills_the_copy ... ok
+test cases_v35::v35_probe_tpg_the_copy_is_shared_by_workstations ... ok
+test cases_v37::v37_probe_t3700_t3705_left ... ok
+test cases_v37::v37_probe_t3727_zero_max_x ... ok
+test cases_v37::v37_probe_zg002_skew_replace_interword ... ignored, skew in replace mode: the cell background of TASK/V41 (R1 and others), not V37's d1
+test cases_v37::v37_probe_zg003_skew_replace_interchar ... ignored, skew in replace mode: the cell background of TASK/V41 (R1 and others), not V37's d1
+test cases_v37::v37_probe_zg008_all_effects_replace_interword ... ignored, bold+skew+outline in replace mode: TASK/V41 (R1, R2, R7), not V37's d1
+test cases_v37::v37_probe_zg009_all_effects_replace_interchar ... ignored, bold+skew+outline in replace mode: TASK/V41 (R1, R2, R7), not V37's d1
+test cases_v37::v37_probe_t3728_t3736_8x16_skew_d1 ... ok
+test cases_v40::v40_aes_draw_line_sets_lstlin ... ok
+test cases_v37::v37_probe_t3737_t3741_8x16_skew_additive_per_v_align ... ok
+test cases_v37::v37_probe_t3723_t3725_interchar ... ok
+test cases_v40::v40_probe_l40a_l40b_short_pline_clears ... ok
+test cases_v37::v37_probe_tvo_centre_underline ... ok
+test cases_v37::v37_probe_t3706_t3711_centre_against_max_x ... ok
+test cases_v40::v40_probe_l40g_l40j_fillarea ... ok
+test cases_v37::v37_probe_t3712_t3717_right_against_max_x ... ok
+test cases_v40::v40_probe_l40c_l40e_wideline ... ok
+test cases_v40::v40_probe_l40u_other_workstation ... ok
+test cases_v37::v37_probe_t3718_t3722_skew_additive_per_v_align ... ok
+test cases_v40::v40_probe_l40x_l40zb_readers ... ok
+test cases_v40::v40_probe_l40f_marker ... ok
+test cases_v37::v37_probe_t3726_negative_max_x_uses_calc_width ... ok
+test cases_v37::v37_probe_tvp_right_underline ... ok
+test cases_v40::v40_probe_l40t_recfl ... ok
+test cases_v_series::v01_v02_v03_case_0033_vq_extnd_0_dev_tab_on_the_falcon_truecolor_reference ... ok
+test cases_v40::v40_probe_l40k_clipped_pline_sets ... ok
+test cases_v40::v40_probe_l40l_l40s_gdp ... ok
+test cases_v_series::v08_case_0113_vsm_color_99_is_a_valid_pen_on_256_colours ... ok
+test cases_v_series::v09_case_0072_vq_color_255_is_a_valid_pen_on_256_colours ... ok
+test cases_v40::v40_probe_l41a_l41d_xor_lines_and_markers ... ok
+test cases_v_series::v04_v05_v06_case_0252_vq_extnd_1_after_vs_clip_off ... ok
+test cases_v_series::v07_case_0042_vsl_color_99_is_a_valid_pen_on_256_colours ... ok
+test cases_v_series::v07_v08_v09_pen_boundaries_follow_numcolors ... ok
+test cases_v_series::v10_case_0270_v_get_pixel_inside_a_pen_1_box_is_zero_and_the_black_word ... ok
+test cases_v_series::v10_case_0272_v_get_pixel_on_a_pen_1_line_is_zero_and_the_black_word ... ok
+test cases_v_series::v11_case_0054_v_get_pixel_background_after_v_clrwk_is_the_raw_word ... ok
+test cases_v40::v40_probe_tvj_tvk_after_two_and_one_point_pline ... ok
+test cases_v_series::v04_v05_v06_case_0250_vq_extnd_1_after_vs_clip_on ... ok
+test cases_v_series::v11_case_0160_v_get_pixel_top_left_corner_is_the_raw_word ... ok
+test cases_v_series::v11_case_0161_v_get_pixel_bottom_right_corner_is_the_raw_word ... ok
+test cases_v_series::v13_case_0173_vq_chcells_rows_and_columns_at_640x480 ... ok
+test cases_v_series::v14_v15_case_0274_v_opnvwk_second_workstation_tables_and_handle_identity ... ok
+test cases_v_series::v04_v05_v06_case_0034_vq_extnd_1_inq_tab_and_full_screen_clip ... ok
+
+test result: ok. 354 passed; 0 failed; 5 ignored; 0 measured; 0 filtered out; finished in 1.05s
+
+     Running tests/vdi_reference_overlay_bit.rs (target/debug/deps/vdi_reference_overlay_bit-1ca5d2453b27ab6f)
+
+running 4 tests
+test overlay_bit::a_cleared_pixel_and_a_pen_0_pixel_differ_by_overlay_bit_alone ... ok
+test overlay_bit::pen_0_fill_then_v_get_pixel_reports_the_pseudo_palette_white_0xffdf ... ok
+test overlay_bit::the_device_pixel_round_trips_the_cleared_word_0xffff ... ok
+test overlay_bit::v_clrwk_then_v_get_pixel_reports_the_falcon_word_0xffff ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
++ cargo test -p xtask -- programs_tests::desktop_depends_only_on_newtos_gem_and_tos_types
+   Compiling xtask v0.1.0 (/Volumes/Daten/Development/PiRusTOS/target-agents/agent-a1bc5fa56d4ee4fdb/wt/tools/xtask)
+warning: constant `PROPTAG_GET_MAX_CLOCK_RATE` is never used
+  --> tools/xtask/src/../../../kernel/src/drivers/bcm2711/clock_tags.rs:26:11
+   |
+26 | pub const PROPTAG_GET_MAX_CLOCK_RATE: u32 = 0x0003_0004;
+   |           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: constant `PROPTAG_GET_CLOCK_RATE_MEASURED` is never used
+  --> tools/xtask/src/../../../kernel/src/drivers/bcm2711/clock_tags.rs:30:11
+   |
+30 | pub const PROPTAG_GET_CLOCK_RATE_MEASURED: u32 = 0x0003_0047;
+   |           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: `xtask` (bin "xtask" test) generated 2 warnings
+    Finished `test` profile [optimized + debuginfo] target(s) in 9.46s
+     Running unittests src/main.rs (target/debug/deps/xtask-2896962bfa6f77a9)
+
+running 1 test
+test programs_tests::desktop_depends_only_on_newtos_gem_and_tos_types ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 332 filtered out; finished in 0.00s
+
+     Running tests/repo_guard.rs (target/debug/deps/repo_guard-539432139eb54244)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s
+
+rc=0
