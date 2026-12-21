@@ -1,6 +1,6 @@
 # DESK37 — Behind a running GEM application there is white instead of the desktop background
 
-Status: PARKED (2026-11-11) | Priority: P2 | Reason: legacy, evidence unverified; receipt DESK37-STATUS-DONE.MD exists | Reopen: a per-ticket reading identifies the commit that carries the work and the owner confirms it
+Status: OBSOLETE (2026-12-21) | Priority: P2 | Reason: owner 2026-12-21 (LEGACY02): overtaken, docs/audits/2026-12-21-legacy02-part-a.md | Target: DESK43
 
 Migrated (owner batch 19, 2026-11-11, to PARKED), evidence: was IMPLEMENTED with a placeholder commit, NOT VERIFIED: no cited file of the ticket/receipt is touched by 081ef4be5 (feat(desk): desktop background behind an app, drag), named by body
 
@@ -114,3 +114,7 @@ Spec: [docs/api/aes/shell-loop.md](../docs/api/aes/shell-loop.md) §9,
 section "`sh_show(fname)`, the screen behind a launched GEM program".
 Hardware cross-check: point 61 in
 [docs/api/desktop/_hw-test-2026-09-17.md](../docs/api/desktop/_hw-test-2026-09-17.md).
+
+## Status history
+
+- 2026-12-21: set to OBSOLETE by `cargo xtask set-status` (was "Status: PARKED (2026-11-11) | Priority: P2 | Reason: legacy, evidence unverified; receipt DESK37-STATUS-DONE.MD exists | Reopen: a per-ticket reading identifies the commit that carries the work and the owner confirms it")

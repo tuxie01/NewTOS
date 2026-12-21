@@ -1,6 +1,6 @@
 # DESK35 — When a GEM application starts, the desktop windows stay on screen and freeze
 
-Status: PARKED (2026-11-11) | Priority: P1 | Reason: legacy, evidence unverified; receipt DESK35-STATUS-DONE.MD exists | Reopen: a per-ticket reading identifies the commit that carries the work and the owner confirms it
+Status: OBSOLETE (2026-12-21) | Priority: P1 | Reason: owner 2026-12-21 (LEGACY02): overtaken, docs/audits/2026-12-21-legacy02-part-a.md | Target: DESK43
 
 Migrated (owner batch 16, 2026-11-11, to PARKED), evidence: was IMPLEMENTED with a placeholder commit, NOT VERIFIED: no cited file of the ticket/receipt is touched by c0906fe4f (fix(desk): a folder navigates its window, a GEM ap), named by body
 
@@ -118,3 +118,7 @@ with QED as check point 60 in `docs/api/desktop/_hw-test-2026-09-17.md`.
 Named deviations: `docs/api/aes/shell-loop.md`, section
 "the `gl_shgem` block for a GEM program launched by the built-in desktop
 (DESK35)".
+
+## Status history
+
+- 2026-12-21: set to OBSOLETE by `cargo xtask set-status` (was "Status: PARKED (2026-11-11) | Priority: P1 | Reason: legacy, evidence unverified; receipt DESK35-STATUS-DONE.MD exists | Reopen: a per-ticket reading identifies the commit that carries the work and the owner confirms it")

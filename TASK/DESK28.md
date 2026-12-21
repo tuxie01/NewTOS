@@ -1,6 +1,6 @@
 # DESK28 — `\AUTO\` sets no working directory
 
-Status: PARKED (2026-11-11) | Priority: P2 | Reason: legacy, evidence unverified; receipt DESK28-STATUS-DONE.MD exists | Reopen: a per-ticket reading identifies the commit that carries the work and the owner confirms it
+Status: OBSOLETE (2026-12-21) | Priority: P2 | Reason: owner 2026-12-21 (LEGACY02): overtaken, docs/audits/2026-12-21-legacy02-part-a.md | Target: PROC04
 
 Migrated (owner batch 19, 2026-11-11, to PARKED), evidence: was IMPLEMENTED with a placeholder commit, NOT VERIFIED: no cited file of the ticket/receipt is touched by b48703149 (fix(desk): AUTO launches start from the root again), named by body
 
@@ -69,3 +69,7 @@ root on every drive) before every program and once after the loop.
 * Open: hardware acceptance, point **55** in
   `docs/api/desktop/_hw-test-2026-09-17.md` — the multi-drive part (C-F) cannot
   be checked in QEMU with one partition.
+
+## Status history
+
+- 2026-12-21: set to OBSOLETE by `cargo xtask set-status` (was "Status: PARKED (2026-11-11) | Priority: P2 | Reason: legacy, evidence unverified; receipt DESK28-STATUS-DONE.MD exists | Reopen: a per-ticket reading identifies the commit that carries the work and the owner confirms it")

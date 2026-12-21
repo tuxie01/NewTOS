@@ -1,6 +1,6 @@
 # DESK56 — Two drop paths in `dir.rs` discard the return value of `do_aopen_drop`
 
-Status: PARKED (2026-11-11) | Priority: P3 | Reason: legacy, evidence unverified; receipt DESK56-STATUS-DONE.MD exists | Reopen: a per-ticket reading identifies the commit that carries the work and the owner confirms it
+Status: OBSOLETE (2026-12-21) | Priority: P3 | Reason: owner 2026-12-21 (LEGACY02): overtaken, docs/audits/2026-12-21-legacy02-part-a.md | Target: DESK62
 
 Migrated (owner batch 20, 2026-11-11, to PARKED), evidence: was IMPLEMENTED with a placeholder commit, NOT VERIFIED: 526ad8ac0 (docs(task): close six open tickets per the open-list review) added the receipt TASK/DESK56-STATUS-DONE.MD itself, the report of this research or measurement ticket (16 files), bookkeeping or bulk commit, not accepted as evidence
 
@@ -24,3 +24,7 @@ EmuTOS place and hold our code against it before anything is changed.
 3. Align 1:1 (ADR-022), without a workaround.
 
 Acceptance: behaviour as EmuTOS, evidence under `measurements/`, baselines kept.
+
+## Status history
+
+- 2026-12-21: set to OBSOLETE by `cargo xtask set-status` (was "Status: PARKED (2026-11-11) | Priority: P3 | Reason: legacy, evidence unverified; receipt DESK56-STATUS-DONE.MD exists | Reopen: a per-ticket reading identifies the commit that carries the work and the owner confirms it")
