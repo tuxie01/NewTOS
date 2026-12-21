@@ -1,0 +1,23 @@
+EMUTOS-1a7484ab-VDI-all-falcontc.BIN vs VDI.BIN -- area VDI, 182 cases from vdi-all.tsv
+
+case 33  opcode 102  vq_extnd 0 SIZ_TAB and DEV_TAB
+    intout[0]              EMUTOS-1a7484ab-VDI-all-falcontc.BIN = 0x027F (639)   VDI.BIN                              = 0x077F (1919)
+    intout[1]              EMUTOS-1a7484ab-VDI-all-falcontc.BIN = 0x01DF (479)   VDI.BIN                              = 0x0437 (1079)
+
+case 34  opcode 102  vq_extnd 1 clipping and extended info
+    ptsout[2]              EMUTOS-1a7484ab-VDI-all-falcontc.BIN = 0x027F (639)   VDI.BIN                              = 0x077F (1919)
+    ptsout[3]              EMUTOS-1a7484ab-VDI-all-falcontc.BIN = 0x01DF (479)   VDI.BIN                              = 0x0437 (1079)
+
+case 173  opcode 5  vq_chcells rows and columns
+    intout[0]              EMUTOS-1a7484ab-VDI-all-falcontc.BIN = 0x001E (30)   VDI.BIN                              = 0x0043 (67)
+    intout[1]              EMUTOS-1a7484ab-VDI-all-falcontc.BIN = 0x0050 (80)   VDI.BIN                              = 0x00F0 (240)
+
+case 252  opcode 102  vq_extnd 1 after vs_clip off
+    ptsout[2]              EMUTOS-1a7484ab-VDI-all-falcontc.BIN = 0x027F (639)   VDI.BIN                              = 0x077F (1919)
+    ptsout[3]              EMUTOS-1a7484ab-VDI-all-falcontc.BIN = 0x01DF (479)   VDI.BIN                              = 0x0437 (1079)
+
+case 274  opcode 100  v_opnvwk opens an additional workstation
+    intout[0]              EMUTOS-1a7484ab-VDI-all-falcontc.BIN = 0x027F (639)   VDI.BIN                              = 0x077F (1919)
+    intout[1]              EMUTOS-1a7484ab-VDI-all-falcontc.BIN = 0x01DF (479)   VDI.BIN                              = 0x0437 (1079)
+
+5 of 182 cases differ

@@ -1,0 +1,72 @@
+RUNINFO PITEST02-PI - real-Pi session of 2026-12-21, evaluated on the Mac (host only, no card or Pi access)
+
+Scope: record the owner's real-Pi session of 2026-12-21 (kernel kern1221.img of b78fa68db, queue card) and accept the IMPLEMENTED
+tickets whose own Pi criterion the session covers; verdict PASS for the 22 accepted tickets, 5 target tickets stay open (below).
+Machine: Ingo's Mac mini; macOS 27.3; Claude Code 2.1.353; host_clang (card manifest line 6): Apple clang version 21.0.0 (clang-2100.5.3.3)
+Tester: agent-abf087aeeb4ed4fed. No clone, no worktree, no cargo target dir: nothing was built, no QEMU run, no board boot by me
+(the tickets are landed, the evidence is the Pi's own files). Scratch: none. Input: the lead's read-only copies of the card,
+/private/tmp/claude-501/s/711090271310/scratchpad/pi1221/ (SHA256SUMS inside; all 17 files verified OK with shasum -c before use).
+
+== Card / image manifest ==
+measurements/measurement-2026-12-21-pitest-queue-card/card.manifest, copied here as card.manifest (the card's C:\CARDMAN.TXT):
+  tree_commit 9baaec8a6be91a643db061b34dad826c6852761e tree_dirty=yes
+  optional_missing none
+  C:\kernel8.img = kern1221.img, sha256 4991649e8ac8892252a58b84468443cfbded45f1dd32274b29feda6169f5053b, 1677608 bytes
+  C:\NEWDESK.INF sha256 133b8618789f2529a024bce3df6c3387172fee148c10baa9688d00cd1fc8f0ca (unchanged, per lead's note)
+The Pi has no clock; every boot starts at 2026-12-21 00:00 (files stamped 00:00-02:00 are the session's).
+
+== Commands (host side; board: real Raspberry Pi 4 for the data, none for the evaluation) ==
+1 shasum -a 256 -c SHA256SUMS in the copy directory -> all OK
+2 tosdump/host/build/tosdiff tosdump/cases/vdi-all.tsv tosdump/reference/EMUTOS-1a7484ab-VDI-all-falcontc.BIN card/VDI.BIN
+  -> exit 1, "5 of 182 cases differ": 33 34 173 252 274 (vq_extnd SIZ_TAB/DEV_TAB, vq_chcells, v_opnvwk: 1920x1080 vs the table's
+  640x480 geometry, device parameters). Cases 54, 160, 161 are NOT in the list (equal to the Falcon-TC oracle). method/tosdiff-VDI-falcontc.txt
+  Sanity of the tool on the same cases: the 2026-09-09 Pi VDI.BIN against EMUTOS14-VDI-all.BIN with its own table shows 54/160/161 with
+  intout[1] 0xFFDF (the V11 defect); method/sanity-old-pi-vdi-cases-54-160-161.txt
+  tosdiff --validate card/VDI.BIN tosdump/cases/vdi-all.tsv -> "matches vdi-all.tsv (182 cases)", "accepted". VDI.LOG: "all 182 cases ran".
+3 tosdiff tosdump/cases/bios-r1.tsv tosdump/reference/EMUTOS-1a7484ab-BIOS-falcontc.BIN card/BIOS.BIN
+  -> exit 1, "25 of 147 cases differ": 70 105 128 178 179 183 189-194 213 215 218-227 235. method/tosdiff-BIOS-falcontc.txt
+  Against the 2026-11-19 run (28 differing, at 32 planes too): that list had 31 36 129 which are now equal; no new case. Cases 230-234 equal.
+  BIOS.LOG: "BIOS.TSV: 147 cases, CRC 583C11E0", "all 147 cases ran", "BIOS.BIN: 147 records, 47072 bytes". Values only (no target set).
+4 diff card/PSPROBE.LOG measurements/measurement-2026-11-27-snd06/newtos/PSPROBE.LOG -> empty (identical, 61 lines). method/psprobe-diff.txt
+5 python3 -I method/fbcmp.py card/P16.FBP txt card/FBEN16.TXT   (16 planes, report vs profile, row by row, 10 %)
+  -> 110 of 110 rows paired, labels all match, 1 outside 10 %: VDI.TEXTEFF "Text with effects" 19319 -> 8572 (-55.6 %).
+  method/fbench16-vs-P16.txt
+6 python3 -I method/fbcmp.py card/P16.FBP fbp card/211226    (32 planes, profile 211226 vs P16.FBP)
+  -> 110 of 110, 4 outside 10 %: VDI.TEXTEFF 19319 -> 8572 (-55.6 %); VDI.M2S Blit mem->scr 64x64 28108 -> 37577 (+33.7 %);
+  ALN.M2S.A 28108 -> 38640 (+37.5 %); ALN.M2S.U 27835 -> 36863 (+32.4 %). method/fbench32-vs-P16.txt
+  Note: P16.FBP is the 2026-11-19 reference (kernel afc2bb1c0, before V41), the new runs are b78fa68db; the mem->scr rows are faster at 32.
+Failures of the harness: none. Reproducing commands: items 2-6 above (cwd = main tree).
+
+== Owner's word (TASK/PITEST02.md, "Real-Pi session of 2026-12-21: results", ca169c772) ==
+Works as wanted: 1.1, N1, 1.4 (DOOM), N4, 2.5, 2.7, the sound steps Q1-Q4 (bell and key click heard; 440 Hz sine read 440 Hz on a
+pitch app), all of Teil 4 except what was not run. Not run: Q11 (DESK09), Q17 (A113, A116, A117; A115), Q18 (SYSINFO02), Q19 (DESK43),
+Q16b (R05). Struck by the owner: PRESENT, serial-adapter steps, A106. Key click sounds "somewhat too high" to the owner: no ticket
+before the pitch is measured (note, not a finding).
+
+== Verdict per target ticket ==
+ACCEPT (PASS): A102 A108 (Q5), A111 A128 (Q13), A35 A37 (Q13/Q14, application side: QED and TeraDesk load their .RSC and show
+  their dialogs and labels intact), A57 A96 (Q12 at 16 planes), A66 (Q6), A78 A94 (Q7), A85 A87 A99 T04 (Q14), DESK08 (Q8), DESK13 (Q9),
+  DESK14 (Q10), SND06 (Q1-Q4: bell, click, both over the DMA tone, chip calls silent; PSPROBE.LOG identical to the QEMU baseline),
+  V11 (VDI.BIN cases 54/160/161 equal to the falcontc oracle), X04 (Q15b TeraDesk Reboot, owner: works).
+NOT ACCEPTED (open): A113, A116, A117 (their only step Q17 was not run); DESK09 (Q11 not run: "schon mehrfach gemacht" is not a result
+  for this commit); DESK43 (Q19 not run); A56 (only indirect: its ap_id 0 shows in the A116W line of Q17(b), not run; Q14(d) does not show it).
+Not in scope, not accepted: A106 (struck), A115 (wake order not visible), R05 (DUMPRAST not run), SYSINFO02 (Esc answer pending).
+
+== Drove vs. could not verify ==
+Drove (evaluated by me): tosdiff of VDI.BIN and BIOS.BIN, PSPROBE.LOG diff, Fbench 16/32 row comparison, file integrity.
+Could not verify myself (owner's word only, no photos were handed to me): every visual and audible step (Q1-Q15, 1.1, N1, N4, 2.5, 2.7),
+the DOOM run, the 440 Hz reading. Screendumps: none (no QEMU, no photos supplied); screendumps/ is empty on purpose.
+
+== Real-Pi-only (not decidable in QEMU, listed, not claimed beyond the owner's word) ==
+Audible bell/click at the jack and during DMA (SND06), HDMI picture at 32 and 16 planes, USB keyboard/mouse input in QED/TeraDesk/NEWDESK,
+Reboot via TeraDesk Quit (X04), cache coherence and QUIRK-001 in daily use (no hang reported), DOOM.
+
+== Out-of-scope observations ==
+- Fbench: VDI.TEXTEFF fell -55.6 % at 16 and at 32 planes (8572 both): the V41 follow-up condition of the lead. At 32 planes mem->scr blits +33 %.
+- BIOS cases 31/36 (Bconstat AUX/Bconmap 6) of 2026-11-19 now equal the oracle at this build.
+- Click pitch "somewhat too high" (owner): needs a measurement first, no ticket yet.
+
+== Gitignored outputs cited ==
+None: all files under card/ and method/ are small and committed (card/ 416K). The copy directory outside the repo
+(/private/tmp/claude-501/s/711090271310/scratchpad/pi1221/) is the lead's scratchpad; sha256 of its files = card/SHA256SUMS.from-lead
+and method/card-copies.sha256. No clone, no target-agents data of mine (du 0).

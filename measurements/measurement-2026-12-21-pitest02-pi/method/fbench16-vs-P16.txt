@@ -1,0 +1,113 @@
+base rows 110 new rows 110
+VDI.PLINE2     Line, 2 points                     base      23404 new      23404    +0.0%
+VDI.PLINE32    Polyline, 32 points                base      783.9 new      783.9    +0.0%
+VDI.WIDELN     Wide line (7px, round)             base     4014.7 new     4014.7    +0.0%
+VDI.DASHLN     Dashed line                        base      21152 new      21152    +0.0%
+VDI.USERLN     User line style                    base      22649 new      22649    +0.0%
+VDI.XORLN      XOR line                           base      20479 new      20479    +0.0%
+VDI.MARKER     Markers x16                        base      23629 new      23629    +0.0%
+VDI.RECT32     Filled rect 32x32                  base      94069 new      94978    +1.0%
+VDI.RECTFUL    Filled rect, full window           base      569.3 new      569.3    +0.0%
+VDI.BAR        Bar, hatched + border              base      53843 new      53843    +0.0%
+VDI.PATTERN    Pattern fill rect                  base      92738 new      93621    +1.0%
+VDI.UDPAT      User pattern fill                  base      93621 new      94522    +1.0%
+VDI.XORFILL    XOR filled rect                    base     120469 new     118723    -1.4%
+VDI.POLYGON    Polygon, 8 points                  base      17470 new      17470    +0.0%
+VDI.CIRCLE     Filled circle                      base     2496.5 new     2496.5    +0.0%
+VDI.ELLIPSE    Filled ellipse                     base     2883.5 new     2897.1    +0.5%
+VDI.ARC        Arc                                base      21053 new      21053    +0.0%
+VDI.PIE        Pie slice                          base     2570.7 new     2570.7    +0.0%
+VDI.ELLARC     Elliptical arc                     base      22414 new      22414    +0.0%
+VDI.ELLPIE     Elliptical pie                     base     2952.8 new     2967.1    +0.5%
+VDI.RBOX       Rounded box                        base      44389 new      44389    +0.0%
+VDI.RFBOX      Filled rounded box                 base     9940.7 new       9798    -1.4%
+VDI.CONTOUR    Contour fill 64x40                 base     6891.3 new     6924.6    +0.5%
+VDI.TEXT       Text, 15 chars                     base      30719 new      30566    -0.5%
+VDI.TEXT80     Text, 84 chars                     base     5362.8 new     5287.3    -1.4%
+VDI.TEXTEFF    Text with effects                  base      19319 new       8572   -55.6% <<<
+VDI.TEXTROT    Text rotated 90                    base      31506 new      33664    +6.8%
+VDI.JUSTIFY    Justified text                     base      18617 new      19139    +2.8%
+VDI.EXTENT     Text extent query                  base     399984 new     399984    +0.0%
+VDI.CPY64      Blit scr->scr 64x64                base      38459 new      38459    +0.0%
+VDI.SCROLL     Blit scroll window                 base      234.3 new      234.3    +0.0%
+VDI.M2S        Blit mem->scr 64x64                base      28108 new      27971    -0.5%
+VDI.S2M        Blit scr->mem 64x64                base      24765 new      24650    -0.5%
+VDI.VRTCPY     Mono blit (vrt_cpyfm)              base      44608 new      44608    +0.0%
+VDI.GETPIX     Get pixel                          base     506557 new     504122    -0.5%
+VDI.MOUSE      Hide/show mouse                    base     107184 new     108708    +1.4%
+VDI.ATTR       Attribute calls x3                 base     173291 new     174128    +0.5%
+VDI.VWK        Open/close workstation             base      48187 new      47719    -1.0%
+AES.CREATE     Window create+delete               base     152408 new     156037    +2.4%
+AES.OPEN       Window open+close                  base      227.6 new      227.6    +0.0%
+AES.MOVE       Window move                        base        696 new        703    +1.0%
+AES.SIZE       Window resize                      base      900.4 new      896.2    -0.5%
+AES.TOP        Window top (2 windows)             base      431.8 new      431.8    +0.0%
+AES.NAME       Set window title                   base     1554.2 new     1554.2    +0.0%
+AES.INFO       Set info line                      base     1561.5 new     1561.5    +0.0%
+AES.SLIDER     Set slider pos+size                base     2391.5 new     2391.5    +0.0%
+AES.SCROLL     Scroll window content              base      216.5 new      210.3    -2.9%
+AES.WGET       wind_get work area                 base     335299 new     333747    -0.5%
+AES.RECTS      Rectangle list walk                base     151702 new     157537    +3.8%
+AES.CALC       wind_calc                          base     313568 new     324434    +3.5%
+AES.UPDATE     wind_update pair                   base     167649 new     173291    +3.4%
+AES.OBJDRAW    objc_draw dialog                   base       4095 new       4095    +0.0%
+AES.OBJFIND    objc_find                          base     299250 new     319686    +6.8%
+AES.FDIAL      form_dial redraw 64x48             base      11263 new      11263    +0.0%
+AES.MENU       Menu bar redraw                    base     5935.2 new     5822.7    -1.9%
+AES.MKSTATE    graf_mkstate                       base     338447 new     338447    +0.0%
+AES.GMOUSE     graf_mouse off+on                  base      87913 new      91444    +4.0%
+AES.EVPOLL     Event poll (evnt_multi)            base     143160 new     148944    +4.0%
+AES.MSG        Message round trip                 base      59361 new      57689    -2.8%
+ALN.RECT.A     Fill 64x64, aligned                base     114687 new     114687    +0.0%
+ALN.RECT.U     Fill 64x64, x+3                    base      45935 new      45935    +0.0%
+ALN.CPY.A      Blit 64x64, aligned                base      56495 new      56495    +0.0%
+ALN.CPY.U      Blit 64x64, src+3 dst+11           base      35107 new      35107    +0.0%
+ALN.M2S.A      Mem->scr 64x64, aligned            base      28108 new      28108    +0.0%
+ALN.M2S.U      Mem->scr 64x64, x+3                base      27835 new      27701    -0.5%
+ALN.VRT.A      Mono blit, aligned                 base      46810 new      46810    +0.0%
+ALN.VRT.U      Mono blit, x+3                     base      44389 new      44389    +0.0%
+ALN.TEXT.A     Text, x on 8 px                    base      35445 new      35107    -1.0%
+ALN.TEXT.U     Text, x+3                          base      29680 new      29396    -1.0%
+ALN.VSC.A      Scroll up, aligned edges           base      216.5 new      217.5    +0.5%
+ALN.VSC.U      Scroll up, edges x+5               base      203.9 new      203.9    +0.0%
+ALN.HSC.A      Scroll left 16 px                  base      182.7 new      182.7    +0.0%
+ALN.HSC.U      Scroll left 3 px                   base      181.9 new      181.9    +0.0%
+ALN.WMOVE.A    Move window, aligned               base      626.4 new      623.4    -0.5%
+ALN.WMOVE.U    Move window, off-grid              base      608.5 new      608.5    +0.0%
+ALN.WOPEN.A    Open/close win, aligned            base      223.3 new      225.4    +0.9%
+ALN.WOPEN.U    Open/close win, off-grid           base      221.8 new        223    +0.5%
+ALN.WSCR.A     Scroll window, aligned             base      759.4 new      759.4    +0.0%
+ALN.WSCR.U     Scroll window, off-grid            base      716.8 new      716.8    +0.0%
+FULL.OPEN      Open/close full window             base      132.4 new      132.4    +0.0%
+FULL.TOGGLE    Full <-> normal size               base        232 new      234.3    +1.0%
+FULL.TOP       Top full / test window             base      273.3 new      273.3    +0.0%
+FULL.FILL      Fill full window                   base        370 new        370    +0.0%
+FULL.VSCR      Scroll up 1 line                   base      173.2 new      173.2    +0.0%
+FULL.HSCR16    Scroll left 16 px                  base        176 new      178.5    +1.4%
+FULL.HSCR8     Scroll left 8 px                   base      126.5 new      127.1    +0.5%
+FULL.HSCR3     Scroll left 3 px                   base      122.1 new      122.1    +0.0%
+FULL.SCR08     Scroll text 8pt                    base        169 new        169    +0.0%
+FULL.SCR10     Scroll text 10pt                   base      173.2 new      173.2    +0.0%
+FULL.SCR12     Scroll text 12pt                   base      173.2 new      173.2    +0.0%
+FULL.SCR14     Scroll text 14pt                   base      173.2 new      173.2    +0.0%
+FULL.SCR18     Scroll text 18pt                   base      171.5 new      172.4    +0.5%
+FULL.SCR24     Scroll text 24pt                   base      180.1 new      180.1    +0.0%
+FULL.SCR36     Scroll text 36pt                   base      180.1 new      180.1    +0.0%
+FULL.SCR48     Scroll text 48pt                   base      180.1 new      180.1    +0.0%
+FULL.GDSCR     Scroll, size per line              base      174.1 new        175    +0.5%
+GDOS.T06       Text 6pt                           base      48424 new      48664    +0.5%
+GDOS.T08       Text 8pt                           base      48664 new      48906    +0.5%
+GDOS.T10       Text 10pt                          base      23075 new      22967    -0.5%
+GDOS.T12       Text 12pt                          base      23075 new      22860    -0.9%
+GDOS.T14       Text 14pt                          base      23404 new      23183    -0.9%
+GDOS.T18       Text 18pt                          base      15983 new      16140    +1.0%
+GDOS.T24       Text 24pt                          base     8612.1 new     8693.3    +0.9%
+GDOS.T36       Text 36pt                          base     8652.5 new     8693.3    +0.5%
+GDOS.T48       Text 48pt                          base     8693.3 new     8734.5    +0.5%
+GDOS.T72       Text 72pt                          base       8493 new       8572    +0.9%
+GDOS.BOLD10    Text 10pt bold                     base      22649 new      21765    -3.9%
+GDOS.POINT     vst_point, 8 sizes                 base     399984 new     399984    +0.0%
+GDOS.SCRMIX    Scroll, mixed sizes                base      216.5 new      217.5    +0.5%
+GDOS.EXTENT    Text extent at 12pt                base     399984 new     399984    +0.0%
+outside 10%: 1 of 110; label mismatches 0
+OUT ('VDI.TEXTEFF', 'Text with effects', 19319.0, 8572.0, -55.6)

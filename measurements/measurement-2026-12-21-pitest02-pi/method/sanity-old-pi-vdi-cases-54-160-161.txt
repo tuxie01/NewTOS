@@ -1,0 +1,11 @@
+case 54  opcode 105  v_get_pixel background pixel after v_clrwk
+    contrl[6]              EMUTOS14-VDI-all.BIN = 0x0002 (2)   VDI.BIN              = 0x0005 (5)
+    intout[1]              EMUTOS14-VDI-all.BIN = 0x0000 (0)   VDI.BIN              = 0xFFDF (-33)
+--
+case 160  opcode 105  v_get_pixel top left corner
+    contrl[6]              EMUTOS14-VDI-all.BIN = 0x0002 (2)   VDI.BIN              = 0x0005 (5)
+    intout[1]              EMUTOS14-VDI-all.BIN = 0x0000 (0)   VDI.BIN              = 0xFFDF (-33)
+--
+case 161  opcode 105  v_get_pixel bottom right corner
+    contrl[6]              EMUTOS14-VDI-all.BIN = 0x0002 (2)   VDI.BIN              = 0x0005 (5)
+    intout[1]              EMUTOS14-VDI-all.BIN = 0x0000 (0)   VDI.BIN              = 0xFFDF (-33)
