@@ -1,6 +1,6 @@
 # DESK12 — Build date: there is no constant, the About box cannot show it
 
-Status: IMPLEMENTED (2026-12-21) | Priority: P3 | Commit: 8a32d0302 | Missing: none
+Status: DONE (2026-12-21) | Priority: P3 | Commit: 846ba999b | Receipt: DESK12-STATUS-DONE-2.MD
 
 Migrated (owner batch 18, 2026-11-11, to PARKED), evidence: was IMPLEMENTED with a placeholder commit, NOT VERIFIED: no cited file of the ticket/receipt is touched by 8a32d0302 (feat(tos-api): stamp the build, and give the OS he), named by body
 
