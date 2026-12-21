@@ -159,3 +159,19 @@ The lead put `C:\KERNDESK.IMG` (sha256 `a95e6766...`, `measurements/measurement-
 in place as `kernel8.img` on the owner's word. Owner: "test bestanden, wie erwartet kommt die gewuenschte Meldung und
 NewTOS landet in EmuCON" (the `No desktop: NEWDESK could not be loaded (GEMDOS error -66).` line, then the console).
 Afterwards the lead copied `kern1221.img` back to `kernel8.img` (sha256 `4991649e...`). A106 is PARKED (`feedf2394`).
+
+### Q17 on the Pi, 2026-12-21 (owner, photos)
+
+The lead made `C:\ACC\` on the owner's word with `A116ACC.NAC`, `A117ACC.NAC` (from `C:\PITEST\Q\ACC\`) and
+`SYSACC.NAC` (from `C:\AC\`), copied in that order; kernel `kern1221.img`, 16 planes. Four photos by the owner (to the
+tester): the `A116W` screen in two frames, the Desk menu, the Desktop info dialog. The lead reads on them: `#1
+appl_init id 0 -> 0`, `#2 appl_find A116ACC 0 -> 2`, P1 `msg 1..8 -> 1`, `msg 9 begin`, the accessory deaf 3 s, then
+`#13 P1 write acc msg 9 returned 9 -> 1`; P2 `self msg 1..8 -> 1`, `msg 9 begin`, the accessory's `appl_read`, then
+`#24 ... returned 9 -> 1` and the `evnt_mesag` lines; no hang. The Desk menu shows `Desktop info...`, then `System Info`
+above `A117 probe`; *Desktop info...* opens the info dialog.
+
+Owner's answers, 2026-12-21:
+
+- SYSINFO02 Q18(a): `Esc` does **not** close the choice list in System Info (the open point of the receipt).
+- DESK09: accept on the owner's word; *Save desktop* and the cold start "work, done several times".
+- Key click: too short to read on a pitch app; the owner accepts the click as it is, no ticket.
