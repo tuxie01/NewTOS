@@ -1,6 +1,6 @@
 # DESK11 — The desktop reads the drive list with `Drvmap`, EmuTOS with `Dsetdrv(Dgetdrv())`
 
-Status: IMPLEMENTED (2026-12-21) | Priority: P4 | Commit: 0ffb333ae | Missing: none
+Status: DONE (2026-12-21) | Priority: P4 | Commit: 846ba999b | Receipt: DESK11-STATUS-DONE-2.MD
 
 Migrated (owner batch 15, 2026-11-11, to PARKED), evidence: was IMPLEMENTED with a placeholder commit, NOT VERIFIED: no cited file of the ticket/receipt is touched by 0ffb333ae (feat(desk): drive map through GEMDOS, Desktop info), named by body
 
