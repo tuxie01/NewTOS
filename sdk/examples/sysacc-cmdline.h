@@ -15,16 +15,19 @@
  *       - `asid=tiny` wins over `asid=on` (asid_switch);
  *       - `bcache=` / `bcachepct=`: the FIRST token with that prefix decides;
  *         its value is 1..10 decimal digits within the maximum, otherwise the
- *         kernel default applies (numeric_setting, Setting::Invalid).
+ *         kernel default applies (numeric_setting, Setting::Invalid);
+ *       - `vdiplanes=`: the same rule, and of the numbers only 16 and 32 are
+ *         depths, every other one keeps the default (vdi_planes, SYSINFO03).
  *
  *  2. cl_merge(): the new file text. Every token the accessory does not
  *     manage stays, in its order (firmware / Linux tokens, unknown ones,
  *     `memprot=verify`, misspellings such as `cpuclk=max`). A managed token is
- *     exactly one the kernel interprets for one of the eight settings:
+ *     exactly one the kernel interprets for one of the nine settings:
  *       memprot=off memprot=strict asid=on asid=tiny emmc=compat
  *       cpuclk=firmware input=aes serial=on bcache=<any> bcachepct=<any>
- *     (`bcache=`/`bcachepct=` with any value: the kernel reads the first of
- *     them, even an invalid one). The first managed token of a setting is
+ *       vdiplanes=<any>
+ *     (the numeric ones with any value: the kernel reads the first of them,
+ *     even an invalid one). The first managed token of a setting is
  *     replaced in place by the setting's new token, every further one is
  *     dropped; a setting equal to the kernel default writes no token. A
  *     setting with a token but none in the old text is appended at the end,
@@ -37,12 +40,13 @@
  * tos-api/src/bios/bcache.rs DEFAULT_KIB / DEFAULT_PCT / MAX_KIB):
  *   memory protection on, ASIDs off, SD fast mode, CPU clock raised to the
  *   maximum, block cache 32768 KiB, cache share 5 %, pointer motion from the
- *   timer tick (no input=aes), serial console off.
+ *   timer tick (no input=aes), serial console off, VDI depth 16 planes.
  *
  * Value codes follow the Ssystem modes of docs/api/gemdos/154-ssystem.md
  * where one exists (2005 memprot, 2006 ASID, 2007 SD mode, 2009 KiB,
  * 2010 percent, 2018 serial); CPU clock 1 = fixed at maximum, 0 = firmware
- * (2004's 0/1); input 1 = pointer moves while busy, 0 = input=aes.
+ * (2004's 0/1); input 1 = pointer moves while busy, 0 = input=aes; the VDI depth is
+ * its plane count (AES ap_planes, no Ssystem mode).
  */
 #ifndef SYSACC_CMDLINE_H
 #define SYSACC_CMDLINE_H
@@ -56,6 +60,7 @@ enum {
     CL_BCACHEPCT, /* percent                         */
     CL_INPUT,     /* 1 moves while busy, 0 input=aes */
     CL_SERIAL,    /* 0 off, 1 on                     */
+    CL_VDIPLANES, /* 16 or 32 planes                 */
     CL_COUNT
 };
 
@@ -63,6 +68,8 @@ enum {
 #define CL_BCACHE_MAX     262144L /* bcache.rs MAX_KIB      */
 #define CL_PCT_DEFAULT    5L      /* bcache.rs DEFAULT_PCT  */
 #define CL_PCT_MAX        100L    /* lib.rs bcache_switch   */
+#define CL_PLANES_DEFAULT 16L     /* bootargs.rs VDI_PLANES_DEFAULT */
+#define CL_PLANES_WIDE    32L     /* bootargs.rs VDI_PLANES_WIDE    */
 
 typedef struct {
     long v[CL_COUNT];
@@ -78,6 +85,7 @@ static void cl_defaults(cl_settings *s)
     s->v[CL_BCACHEPCT] = CL_PCT_DEFAULT;
     s->v[CL_INPUT] = 1;
     s->v[CL_SERIAL] = 0;
+    s->v[CL_VDIPLANES] = CL_PLANES_DEFAULT;
 }
 
 /* ------------------------------------------------------------------------- */
@@ -171,6 +179,8 @@ static int cl_managed(const char *tok, int tl)
         return CL_INPUT;
     if (cl_is(tok, tl, "serial=on"))
         return CL_SERIAL;
+    if (cl_prefix(tok, tl, "vdiplanes="))
+        return CL_VDIPLANES;
     return -1;
 }
 
@@ -184,7 +194,7 @@ static void cl_parse(const char *text, int len, cl_settings *s)
     int n = text ? cl_textlen(text, len) : 0;
     int pos = 0, st, tl;
     int off = 0, strict = 0, on = 0, tiny = 0;
-    int seen_kib = 0, seen_pct = 0;
+    int seen_kib = 0, seen_pct = 0, seen_planes = 0;
 
     cl_defaults(s);
     while ((tl = cl_next(text, n, &pos, &st)) > 0) {
@@ -218,6 +228,13 @@ static void cl_parse(const char *text, int len, cl_settings *s)
                 if (v >= 0)
                     s->v[CL_BCACHE] = v;
                 seen_kib = 1;
+            }
+        } else if (cl_prefix(t, tl, "vdiplanes=")) {
+            if (!seen_planes) {
+                long v = cl_number(t + 10, tl - 10, CL_PLANES_WIDE);
+                if (v == CL_PLANES_DEFAULT || v == CL_PLANES_WIDE)
+                    s->v[CL_VDIPLANES] = v;
+                seen_planes = 1;
             }
         }
     }
@@ -312,6 +329,13 @@ static int cl_token(cl_out *o, int *first, int k, long v)
             return 0;
         cl_sep(o, first);
         cl_puts(o, "bcachepct=");
+        cl_putnum(o, v);
+        return 1;
+    case CL_VDIPLANES:
+        if (v == CL_PLANES_DEFAULT)
+            return 0;
+        cl_sep(o, first);
+        cl_puts(o, "vdiplanes=");
         cl_putnum(o, v);
         return 1;
     default:

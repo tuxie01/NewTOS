@@ -131,6 +131,42 @@ int main(void)
     cl_parse("serial=on\0memprot=off", 21, &s);
     expect_long("text ends at NUL", s.v[CL_MEMPROT], 1);
 
+    /* vdiplanes= (SYSINFO03): the table of 100-v_opnvwk.md, "The boot
+     * argument vdiplanes", and the inputs of bootargs.rs vdi_planes. */
+    {
+        static const struct {
+            const char *text;
+            long planes;
+        } p[] = {
+            { "", 16 },
+            { "serial=on memprot=off", 16 },
+            { "vdiplanes=16", 16 },
+            { "vdiplanes=32", 32 },
+            { "serial=on vdiplanes=32 quiet\r\n", 32 },
+            { "vdiplanes=032", 32 },
+            { "vdiplanes=", 16 },
+            { "vdiplanes=abc", 16 },
+            { "vdiplanes=32x", 16 },
+            { "vdiplanes=-32", 16 },
+            { "vdiplanes=0", 16 },
+            { "vdiplanes=8", 16 },
+            { "vdiplanes=24", 16 },
+            { "vdiplanes=33", 16 },
+            { "vdiplanes=64", 16 },
+            { "vdiplanes=99999999999", 16 },
+            { "VDIPLANES=32", 16 },
+            { "xvdiplanes=32", 16 },
+            { "vdiplanes=32 vdiplanes=16", 32 },
+            { "vdiplanes=16 vdiplanes=32", 16 },
+            { "vdiplanes=24 vdiplanes=32", 16 },
+        };
+        size_t i;
+        for (i = 0; i < sizeof p / sizeof p[0]; i++) {
+            cl_parse(p[i].text, (int)strlen(p[i].text), &s);
+            expect_long(p[i].text, s.v[CL_VDIPLANES], p[i].planes);
+        }
+    }
+
     /* --- merge -------------------------------------------------------------- */
     cl_defaults(&s);
     merge_case("missing file, defaults -> empty line", NULL, &s, "\n");
@@ -189,6 +225,32 @@ int main(void)
     merge_case("bcache off is written as bcache=0", "serial=on", &s,
                "bcache=0\n");
 
+    /* vdiplanes: 32 is written, 16 (the kernel default) writes no token. */
+    cl_defaults(&s);
+    s.v[CL_VDIPLANES] = 32;
+    merge_case("32 planes, missing file", NULL, &s, "vdiplanes=32\n");
+    merge_case("32 planes appended beside other tokens",
+               "console=tty1 quiet\r\n", &s,
+               "console=tty1 quiet vdiplanes=32\r\n");
+    merge_case("vdiplanes=16 replaced in place", "a vdiplanes=16 b", &s,
+               "a vdiplanes=32 b\n");
+    merge_case("invalid vdiplanes replaced in place", "a vdiplanes=24 b", &s,
+               "a vdiplanes=32 b\n");
+    merge_case("vdiplanes=32 kept, duplicate dropped",
+               "vdiplanes=32 a vdiplanes=16", &s, "vdiplanes=32 a\n");
+    s.v[CL_SERIAL] = 1;
+    merge_case("32 planes after the other settings, table order", "x", &s,
+               "x serial=on vdiplanes=32\n");
+    s.v[CL_VDIPLANES] = 16;
+    merge_case("16 planes again: token gone, the others unchanged",
+               "console=tty1 vdiplanes=32 serial=on mdlimit=0 quiet\n", &s,
+               "console=tty1 serial=on mdlimit=0 quiet\n");
+    merge_case("explicit vdiplanes=16 is the default: removed",
+               "vdiplanes=16 serial=on", &s, "serial=on\n");
+    merge_case("look-alikes are not managed",
+               "xvdiplanes=32 serial=on vdiplanes", &s,
+               "xvdiplanes=32 serial=on vdiplanes\n");
+
     {
         char small[8];
         cl_defaults(&s);
@@ -201,6 +263,8 @@ int main(void)
     roundtrip("roundtrip 2", "asid=on asid=tiny emmc=compat cpuclk=firmware input=aes\r\n");
     roundtrip("roundtrip 3", "bcache=junk bcachepct=1000 memprot=off memprot=strict");
     roundtrip("roundtrip 4", "");
+    roundtrip("roundtrip 5", "a vdiplanes=32 serial=on b");
+    roundtrip("roundtrip 6", "vdiplanes=junk vdiplanes=32 a");
 
     printf("sysacc-cmdline-host: %d checks, %d failed\n", checks, fails);
     return fails ? 1 : 0;

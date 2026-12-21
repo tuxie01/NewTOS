@@ -3,11 +3,11 @@
  *
  * A GEM dialog that shows the state the kernel actually runs with -- the
  * machine (CPU clock, temperature, kernel version, ST-RAM / TT-RAM), the
- * display, the SD bus and the keyboard layout -- and the eight start-up
+ * display, the SD bus and the keyboard layout -- and the nine start-up
  * settings that live in the boot arguments (C:\CMDLINE.TXT on the Pi):
  * memory protection, address-space IDs, SD card mode, CPU clock, block
  * cache, cache share, pointer motion while a program computes, serial
- * console. For each setting the dialog shows the value the kernel runs with
+ * console, VDI colour depth. For each setting the dialog shows the value the kernel runs with
  * NOW (asked through NewTOS's own Ssystem subfunctions, GEMDOS 0x154, modes
  * 2000-2020, docs/api/gemdos/154-ssystem.md) and the value selected for the
  * NEXT start (read from C:\CMDLINE.TXT the way the kernel reads its boot
@@ -18,12 +18,15 @@
  * A value the kernel does not report is shown as "not available", never as
  * an invented one. (The pointer-motion mode, `input=aes`, is Ssystem 2020
  * since KEYOWNER; an older kernel answers EINVFN and the NOW column says
- * "not available".)
+ * "not available". The VDI depth has no Ssystem mode: appl_init reports it as
+ * ap_planes, global[10], docs/api/aes/application.md; it cannot change while
+ * the system runs.)
  *
  * History: ACC06 built it as one form_alert (Ssystem 2000/2001); SYSINFO01
  * (2026-10-07) turned it into a read-only dialog; SYSINFO02 (2026-10-08)
  * made the start-up settings selectable and savable; KEYOWNER (2026-10-08)
- * fills the NOW column of "Mouse while busy" from Ssystem 2020.
+ * fills the NOW column of "Mouse while busy" from Ssystem 2020; SYSINFO03
+ * (2026-12-22) adds the VDI colour depth (`vdiplanes`, ADR-038).
  *
  * FILE EXTENSION: `.NAC` (ADR-018, ACC05): a native AArch64 desk accessory.
  * The AES loads it once from C:\ACC\*.NAC and C:\*.NAC at session start
@@ -85,8 +88,8 @@
  * Look: the AES 3D style (memory note aes-dialog-3d-look; the same flags
  * form_alert uses, tos-api/src/aes/form.rs): the root is an OUTLINED G_BOX
  * with FL3DBAK, buttons FL3DACT, the drop-down box FL3DBAK + SHADOWED.
- * 8x16 system font; the dialog is 612 x 452 pixels -- it fits a 640 x 480
- * screen below its menu bar.
+ * 8x16 system font; the dialog is 612 x 449 pixels -- it fits a 640 x 480
+ * screen below its menu bar (at most 455: 480 less the bar, 19, and the outline).
  *
  * Calls used, all against docs/api/ and the EmuTOS AES:
  *   appl_init       AES  10      objc_change     AES  47
@@ -181,6 +184,7 @@ typedef struct {
 
 static short aes_control[6];
 static short aes_global[16];
+#define AP_PLANES 10 /* global[10], written by appl_init: the VDI's planes */
 static short aes_intin[16];
 static short aes_intout[16];
 static long  aes_addrin[4];
@@ -297,7 +301,7 @@ typedef struct {
 #define SBTN_X     (SNOW_X + SNOW_W + 3 * PAD)                           /* 352 */
 #define BTN_CHARS  27
 #define SBTN_W     (BTN_CHARS * CW)                                      /* 216 */
-#define SROW       22             /* a 3D button is drawn 2 px larger all round */
+#define SROW       21             /* a 3D button is drawn 2 px larger all round */
 #define SROW0      (PAD + ROW + 6)
 
 #define MAX_OBJ 96
@@ -528,6 +532,8 @@ static setting_def defs[CL_COUNT] = {
     { "Cache share", 4, { "5 %", "10 %", "25 %", "50 %" }, { 5, 10, 25, 50 } },
     { "Mouse while busy", 2, { "On", "Off" }, { 1, 0 } },
     { "Serial console", 2, { "On", "Off" }, { 1, 0 } },
+    { "VDI colour depth", 2, { "16-plane high colour", "32-plane true colour" },
+      { CL_PLANES_DEFAULT, CL_PLANES_WIDE } },
 };
 
 static char now_text[CL_COUNT][VALUE_LEN];
@@ -605,6 +611,7 @@ static void set_btn_text(int k)
 static void read_values(void)
 {
     int v, w, h;
+    int planes = aes_global[AP_PLANES]; /* the running VDI depth */
     int j;
 
     /* Kernel version: Ssystem 2019 copies at most len-1 characters + NUL. */
@@ -657,9 +664,16 @@ static void read_values(void)
     } else {
         sapp(value[V_RES], 0, NA);
     }
+    /* The framebuffer's bits per pixel and the depth programs see: at 16
+     * planes the VDI draws 16-bit colour into the 32-bit framebuffer. */
     if (sys_value(S_NEWTOS_SCRDEPTH, &v)) {
         j = napp(value[V_DEPTH], 0, v);
-        sapp(value[V_DEPTH], j, v >= 24 ? "-bit truecolour" : "-bit");
+        j = sapp(value[V_DEPTH], j, "-bit");
+        if (planes > 0) {
+            j = sapp(value[V_DEPTH], j, ", VDI ");
+            j = napp(value[V_DEPTH], j, planes);
+            sapp(value[V_DEPTH], j, " planes");
+        }
     } else {
         sapp(value[V_DEPTH], 0, NA);
     }
@@ -722,6 +736,10 @@ static void read_values(void)
         value_textn(now_text[CL_SERIAL], VALUE_LEN, CL_SERIAL, v ? 1 : 0);
     else
         sapp(now_text[CL_SERIAL], 0, NA);
+    if (planes > 0)
+        value_textn(now_text[CL_VDIPLANES], VALUE_LEN, CL_VDIPLANES, planes);
+    else
+        sapp(now_text[CL_VDIPLANES], 0, NA);
 }
 
 /* Read C:\CMDLINE.TXT into file_buf and parse it into file_set. */
@@ -871,16 +889,16 @@ static void build_tree(void)
     }
     y = (short)(y + tree[s].ob_height + 6);
 
-    add(root, G_STRING, 0, 0,
-        (unsigned long)"Changes take effect after restart.",
-        MARGIN + PAD, y, 34 * CW, CH);
-    y = (short)(y + ROW);
     status_obj = add(root, G_STRING, 0, 0, (unsigned long)status_text,
                      MARGIN + PAD, y, (short)(SET_W - 2 * PAD), CH);
     y = (short)(y + ROW + 8);
 
     save_button = add(root, G_BUTTON, SELECTABLE | EXIT | FL3DACT, 0,
                       (unsigned long)"Save", MARGIN + PAD, y, 10 * CW, CH + 2);
+    /* Between Save and Cancel: 36 characters in the 316 pixels there. */
+    add(root, G_STRING, 0, 0,
+        (unsigned long)"Takes effect at the next cold start.",
+        MARGIN + PAD + 10 * CW + 14, (short)(y + 1), 36 * CW, CH);
     cancel_button = add(root, G_BUTTON, SELECTABLE | EXIT | FL3DACT, 0,
                         (unsigned long)"Cancel",
                         (short)(DIALOG_W - MARGIN - PAD - 22 * CW), y,
