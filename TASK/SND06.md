@@ -1,6 +1,6 @@
 # SND06 — Sound: the PSG calls (`Giaccess`, `Dosound`, `Ongibit`, `Offgibit`) play through the sound backend
 
-Status: IMPLEMENTED (2026-11-27) | Priority: P2 | Commit: self | Missing: bell and click tone at the jack on the real Pi 4, also during DMA sound (owner's ear; next Pi test round)
+Status: DONE (2026-12-21) | Priority: P2 | Commit: 68cc81205 | Receipt: SND06-STATUS-DONE.MD
 
 Type: researcher (analysis and ADR draft), then developer, tester. Owner decision 2026-11-20.
 
