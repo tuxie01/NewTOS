@@ -1,6 +1,6 @@
 # DESK43 — Der Desktop muss im User-Space laufen, wie jede andere Anwendung
 
-Status: IMPLEMENTED (2026-11-11) | Priority: P1 | Commit: e074301ab | Missing: Pi counter-check
+Status: DONE (2026-12-21) | Priority: P1 | Commit: e074301ab | Receipt: DESK43-STATUS-DONE.MD
 
 Migrated (owner batch 15, 2026-11-11, to IMPLEMENTED), evidence: commit e074301ab (feat(desk): drift guards before the EL0 move (DESK43 U5a)), VERIFIED: diff of e074301ab (feat(desk): drift guards before the EL0 move (DESK43 U5a)) touches kernel/src/lib.rs, kernel/Cargo.toml, names the id by subject, 46 files, legacy line: ERLEDIGT 2026-10-16 (U1–U10, U10 `f6f90202`, Tester-Lauf `87436d52` PASS, ADR-02
 
