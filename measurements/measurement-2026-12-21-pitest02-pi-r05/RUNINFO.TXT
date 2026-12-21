@@ -1,0 +1,16 @@
+RUNINFO R05 Pi acceptance, addendum to measurements/measurement-2026-12-21-pitest02-pi (new run, the earlier one is not edited)
+Scope: evaluate the Pi's DUMPRAST run at 16 planes (queue sheet Q16b) for R05 (criterion: 0 of 62 cases differ).
+Machine: Ingo's Mac mini; macOS 27.3; Claude Code 2.1.353; host_clang (card.manifest): Apple clang version 21.0.0 (clang-2100.5.3.3)
+Card manifest: card.manifest (copy of measurements/measurement-2026-12-21-pitest-queue-card/card.manifest); optional_missing none
+Tester agent-abf087aeeb4ed4fed; nothing built, no QEMU, no clone; no photos (screendumps/ empty). Input: lead's copy of the card.
+Files (card/, sha256 as in card/SHA256SUMS.from-lead): RASTER.BIN 229184 bytes 718ddfcf369ba4211c74c3f2e8c95de817be08f56373885b4ed7eb0b3fd2764d;
+RASTER.LOG c0772fa470c1671ddf1bb6ec72fb095cfd586b7415c0d954ffa18d879a2af57a ("DUMPRAST build b78f", "table declares screen 640x480 at 16 planes;
+workstation reports 1920x1080 at 16 planes", "all 62 cases ran", "RASTER.BIN: 62 records, 229184 bytes").
+Commands (board: real Pi 4 for the data):
+1 tosdiff tosdump/cases/vdi-raster-screen.tsv tosdump/reference/EMUTOS14-RASTER-screen-falcontc.BIN card/RASTER.BIN
+  -> exit 2, "refusing: EMUTOS14-RASTER-screen-falcontc.BIN is format 2, RASTER.BIN is format 3" (method/tosdiff-raster.txt)
+2 same table with tosdump/reference/EMUTOS-1a7484ab-RASTER-screen-falcontc.BIN (format 3, the pinned oracle)
+  -> exit 0, "0 of 62 cases differ", address and kept checks clean (method/tosdiff-raster-1a7484ab.txt)
+3 tosdiff --validate card/RASTER.BIN tosdump/cases/vdi-raster-screen.tsv -> matches (62 cases), accepted
+Deviation from the handover: the named EMUTOS14 reference cannot be compared (format 2); the pin reference of the same table was used.
+Verdict PASS for R05 (criterion 0 of 62 met against the pinned falcontc oracle). Real-Pi-only: the run itself on silicon (done by the owner).
