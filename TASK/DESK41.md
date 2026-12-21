@@ -1,6 +1,6 @@
 # DESK41 — `TERADESK.INF` belongs in the card image, not only on the card
 
-Status: IMPLEMENTED (2026-12-21) | Priority: P2 | Commit: 337f3553c | Missing: none
+Status: DONE (2026-12-21) | Priority: P2 | Commit: 846ba999b | Receipt: DESK41-STATUS-DONE-2.MD
 
 Migrated (owner batch 19, 2026-11-11, to PARKED), evidence: was IMPLEMENTED with a placeholder commit, NOT VERIFIED: no cited file of the ticket/receipt is touched by 337f3553c (feat(tools): make-sd-image.sh generates TERADESK.I), named by body
 
