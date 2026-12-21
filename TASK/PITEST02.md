@@ -91,3 +91,9 @@ New observation, values only, for the owner to decide on a ticket: `bios-r1` cas
 Owner 2026-11-19 on the two `Bconstat` cases: nothing is connected to the serial inputs of the Pi, so the open input
 floats and delivers noise as received characters. No ticket. Not measured; it is confirmed or refuted by the same
 `bios-r1` run with a USB serial adapter connected (the sheet's optional step A11), which joins the collected list.
+
+## Added 2026-12-21: VDIBench (TASK/TOOL78.md)
+
+TOOL78 landed `2303ab4d3`: VDIBench 3.2 as a native program (`docs/sdk/18-vdibench.md`). Next Pi sheet: the owner
+runs `VDIBENCH.NAP` at 16 and at 32 planes and brings the two `.VBR` files back; they are the Pi baseline for later
+per-call comparisons (QEMU baseline: `measurements/measurement-2026-12-21-tool78-tester/RUNINFO.TXT`).
