@@ -58,7 +58,7 @@ Die neu abgelegten Statusdateien haben Vorrang vor der alten Startempfehlung: M0
 | [A04](A04.md) | wind_get(0, WF_FXYWH): geräteabhängige Geometrie absichern | Geräteunterschied / Test | P2 | DONE | — |
 | [A05](A05.md) | wind_get WF_OWNER: Versionsabweichung belegen | Versionsprüfung | P2 | DONE | — |
 | [A06](A06.md) | appl_init: ap_id | Global-Feldprüfung | P2 | OBSOLETE | — |
-| [A07](A07.md) | appl_init: ap_private | Global-Feldprüfung | P2 | IMPLEMENTED | — |
+| [A07](A07.md) | appl_init: ap_private | Global-Feldprüfung | P2 | DONE | — |
 | [A08](A08.md) | appl_init: ap_planes | Global-Feldprüfung | P2 | IMPLEMENTED | — |
 | [A09](A09.md) | appl_init: ap_3resv | Global-Feldprüfung | P2 | IMPLEMENTED | — |
 | [A10](A10.md) | wind_create: Kapazitätsgrenze | Nachmessung auswerten | P1 | IMPLEMENTED | M01 |
