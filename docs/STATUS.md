@@ -135,8 +135,8 @@ gives its before/after number in its line under *Recent Decisions*.
   [USB01](../TASK/USB01.md) — done 2026-11-04 (receipt; F1/F2/F3/F8 and
   USBSNAP confirmed on real hardware). Remainder: [USB03](../TASK/USB03.md) (parked)
   (report-only mice, wheel of the B100, key 3; P1 since 2026-11-04),
-  [A127](../TASK/A127.md) (new: menu entries only take effect after several
-  clicks, highlight stays black; Ragnar in #3; cause first), more than
+  [A127](../TASK/A127.md) (done 2026-12-21: menu clicks act at the first
+  click; D2/D3 in `docs/DEVIATIONS.md`), more than
   15 commands on the VL805 into the test scenario, [USB04](../TASK/USB04.md) (parked) (P3).
   [ARCH03](../TASK/ARCH03.md) (parked) remainder (see above). [A45](../TASK/A45.md) (parked) is
   blocked (see *Blocked*).
