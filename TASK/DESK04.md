@@ -1,6 +1,6 @@
 # DESK04 — Options → Install devices: create drive icons
 
-Status: IMPLEMENTED (2026-12-21) | Priority: P3 | Commit: 5516ca781 | Missing: none
+Status: DONE (2026-12-21) | Priority: P3 | Commit: 846ba999b | Receipt: DESK04-STATUS-DONE-2.MD
 
 Migrated (owner batch 15, 2026-11-11, to PARKED), evidence: was IMPLEMENTED with a placeholder commit, NOT VERIFIED: no cited file of the ticket/receipt is touched by 7dd743e1f (feat(desk): Read .INF file asks, checks and report), named by body
 
