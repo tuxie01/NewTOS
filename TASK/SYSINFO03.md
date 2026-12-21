@@ -35,7 +35,8 @@ sysinfo accessory einbauen").
 - Real Pi 4: the owner switches the depth from the accessory and the next cold start uses it.
 - `cargo xtask test` green; SDK host tests green; doc-check of the edited docs 0 failures.
 
-## Open before the start
+## Settled before the start (lead, 2026-12-22)
 
-- Whether choosing 16 writes `vdiplanes=16` or removes the token is fixed with the spec of the dialog (the two boot
-  alike except for one boot line).
+- Choosing 16 writes no `vdiplanes` token: SYSINFO02's rule, a setting equal to the kernel default writes no token
+  (`sdk/examples/sysacc-cmdline.h:29@default`), applies here too. "Choose 16 again" in the acceptance therefore means:
+  the token is gone and the other tokens are unchanged.
