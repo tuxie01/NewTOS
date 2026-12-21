@@ -1,6 +1,6 @@
 # DESK05 — Options → Desktop configuration (`.INF` settings)
 
-Status: IMPLEMENTED (2026-12-21) | Priority: P3 | Commit: 09c940b2f | Missing: none
+Status: DONE (2026-12-21) | Priority: P3 | Commit: 846ba999b | Receipt: DESK05-STATUS-DONE-2.MD
 
 Migrated (owner batch 18, 2026-11-11, to PARKED), evidence: was IMPLEMENTED with a placeholder commit, NOT VERIFIED: no cited file of the ticket/receipt is touched by 09c940b2f (feat(desk): Desktop configuration, and the menu sh), named by body
 
