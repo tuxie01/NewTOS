@@ -1,0 +1,25 @@
+# pitest-queue-card.list -- what tools/sync-card.sh would put onto the owner's Pi card for the queue part of the real-Pi session (PITEST02 queue run).
+# Format: tools/sync-card.sh header. Added to (not replacing) measurements/measurement-2026-12-21-pitest-prep/method/pitest-1221-card.list, which is on the card since 2026-12-21.
+# Built at main 45c82f52f (sources identical to b78fa68db for everything built here) in the detached worktree target-agents/agent-a6afe867effdafa7a/wt (method/build-queue.log).
+# Nothing here is written by the tester: a dry run only (method/dryrun-queue-*.txt); --write is for the lead on the owner's word.
+# --- sound (SND06 first-class) -------------------------------------------------------------------------------------------------
+C:\PITEST\Q\SNDBELL.NCP        | measurements/measurement-2026-12-21-pitest-queue/payload/pitest-q/SNDBELL.NCP       | sdk/build.sh measurements/measurement-2026-12-21-pitest-queue/method/sndbell.c SNDBELL.NCP (new tester probe, not product code)
+C:\PITEST\Q\PSPROBE.NAP        | measurements/measurement-2026-12-21-pitest-queue/payload/pitest-q/PSPROBE.NAP | tosdump/build-psprobe-newtos.sh PSPROBE.NAP (SND06: Giaccess/Dosound calls and bell, no tone expected from the chip calls)
+# --- scene programs from sdk/examples (existing sources) ----------------------------------------------------------------------
+C:\PITEST\Q\A96ZOMB.NAP        | measurements/measurement-2026-12-21-pitest-queue/payload/pitest-q/A96ZOMB.NAP       | sdk/build.sh sdk/examples/a96zombie.c A96ZOMB.NAP
+C:\PITEST\Q\WFSCREEN.NAP       | measurements/measurement-2026-12-21-pitest-queue/payload/pitest-q/WFSCREEN.NAP      | sdk/build.sh sdk/examples/wfscreen.c WFSCREEN.NAP
+C:\PITEST\Q\A116W.NAP          | measurements/measurement-2026-12-21-pitest-queue/payload/pitest-q/A116W.NAP         | sdk/build.sh sdk/examples/a116w.c A116W.NAP
+# accessories: staged here, moved to C:\ACC\ by hand at the Mac (the kernel scans C:\ACC\ and C:\ only: kernel/src/accs.rs:103@SEARCH)
+C:\PITEST\Q\ACC\A116ACC.NAC    | measurements/measurement-2026-12-21-pitest-queue/payload/pitest-q/ACC/A116ACC.NAC   | sdk/build.sh sdk/examples/a116acc.c A116ACC.NAC
+C:\PITEST\Q\ACC\A117ACC.NAC    | measurements/measurement-2026-12-21-pitest-queue/payload/pitest-q/ACC/A117ACC.NAC   | sdk/build.sh measurements/measurement-2026-10-25-a117/method/a117acc.c A117ACC.NAC
+# --- dumpers at 16 planes (V11, R05; evaluated by tosdiff at the Mac) ------------------------------------------------------------
+C:\PITEST\Q\VDI\DUMPVDI.NAP     | measurements/measurement-2026-12-21-pitest-queue/payload/pitest-q/vdi/DUMPVDI.NAP     | tosdump/build-dumpvdi-newtos.sh DUMPVDI.NAP (built at main 45c82f52f)
+C:\PITEST\Q\VDI\VDI.TSV         | measurements/measurement-2026-12-21-pitest-queue/payload/pitest-q/vdi/VDI.TSV         | tosdump/cases/vdi-all.tsv (copy; 182 cases)
+C:\PITEST\Q\RAST16\DUMPRAST.NAP  | measurements/measurement-2026-12-21-pitest-queue/payload/pitest-q/rast16/DUMPRAST.NAP | the DUMPRAST.NAP of the prep run (byte-equal to C:\PITEST\RAST32\DUMPRAST.NAP)
+C:\PITEST\Q\RAST16\RASTER.TSV    | measurements/measurement-2026-12-21-pitest-queue/payload/pitest-q/rast16/RASTER.TSV   | tosdump/cases/vdi-raster-screen.tsv (copy; 62 cases, CRC 9780EC39)
+# --- DESK14 .INF files (text, written by the tester) ---------------------------------------------------------------------------
+C:\PITEST\Q\PROBE.INF          | measurements/measurement-2026-12-21-pitest-queue/payload/pitest-q/PROBE.INF         | the card's C:\NEWDESK.INF with the fifth number of the #Q line 7D -> 72 (red background)
+C:\PITEST\Q\KEINE.INF          | measurements/measurement-2026-12-21-pitest-queue/payload/pitest-q/KEINE.INF         | two lines of plain text
+C:\PITEST\Q\KEINZ.INF          | measurements/measurement-2026-12-21-pitest-queue/payload/pitest-q/KEINZ.INF         | first line "#Z ..." (starts with # but not #R/#E)
+# --- DESK43: kernel whose embedded NEWDESK has its ELF header zeroed (tester's own tree, never on a branch) ----------------------
+C:\KERNDESK.IMG                | target-agents/agent-a6afe867effdafa7a/out/kerndesk.img | main 45c82f52f + method/kerndesk-embed.diff, cargo xtask build-programs --board rpi4; zero 64 bytes of NEWDESK.NAP; cargo xtask build --board rpi4 --release
