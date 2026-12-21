@@ -1,0 +1,16 @@
+RUNINFO SYSINFO02 Pi acceptance, 2026-12-21 (owner's word; no file, no photo of the dialog itself)
+Scope: accept SYSINFO02 (line 3: "Missing: one open point (Esc, kernel AES)"; receipt "Offen": Esc point and real Pi not run).
+Machine: Ingo's Mac mini; macOS 27.3; Claude Code 2.1.353; host_clang (measurements/measurement-2026-12-21-pitest-queue-card/card.manifest line 6):
+Apple clang version 21.0.0 (clang-2100.5.3.3). Tester agent-abf087aeeb4ed4fed. Nothing built or run; no card or Pi access.
+Evidence used:
+ 1 TASK/PITEST02.md (8fbfc728b), "Q17 on the Pi", owner's call on Esc: "no time for it while this one dialog is the only effect
+   (das benutzt keiner)"; SYSINFO02 is judged without it; TASK/KEYOWNER.md stays PARKED. The Esc point is therefore DROPPED by owner
+   decision, not passed: Esc does not close the choice list (owner observation Q18a, same file).
+ 2 Q18b (saved boot file read at the next start): the lead's handover states the owner's word "works, done long since". I could not
+   read that word in a TASK file; it is taken from the lead's HANDOVER addendum. No CMDLINE.TXT or SCRNINFO from this session.
+ 3 measurements/measurement-2026-12-21-q17-pi/screendumps/ (photos, sha256 in that run): System Info is listed in the Desk menu, i.e. SYSACC.NAC
+   loaded from C:\ACC on the Pi (kern1221.img, card.manifest copy in that run, "optional_missing none"). The lead states SYSACC also opened;
+   the photos show the menu entry only, not the System Info dialog.
+Verdict: PASS, with the weak points named: Q18b rests on the owner's word through the lead, the dialog itself is not on a photo, the Esc point is
+dropped by owner decision (a known defect remains: Esc, Return and arrows do not act in the choice list; "Mouse while busy Running" = not available).
+Real-Pi-only: all of it.
