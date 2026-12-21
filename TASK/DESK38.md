@@ -1,6 +1,6 @@
 # DESK38 — `Show info` does not exist on a desktop icon
 
-Status: IMPLEMENTED (2026-12-21) | Priority: P3 | Commit: aa76e41f3 | Missing: none
+Status: DONE (2026-12-21) | Priority: P3 | Commit: 846ba999b | Receipt: DESK38-STATUS-DONE-2.MD
 
 Migrated (owner batch 19, 2026-11-11, to PARKED), evidence: was IMPLEMENTED with a placeholder commit, NOT VERIFIED: no cited file of the ticket/receipt is touched by f7c61f863 (feat(desk): rebuild the Show-info dialogs as EmuTO), named by body
 
