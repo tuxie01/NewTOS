@@ -1,6 +1,6 @@
 # DESK42 — The `Show info` box does not resemble EmuTOS's
 
-Status: IMPLEMENTED (2026-12-21) | Priority: P3 | Commit: f7c61f863 | Missing: none
+Status: DONE (2026-12-21) | Priority: P3 | Commit: 846ba999b | Receipt: DESK42-STATUS-DONE-2.MD
 
 Migrated (owner batch 16, 2026-11-11, to PARKED), evidence: was IMPLEMENTED with a placeholder commit, NOT VERIFIED: no cited file of the ticket/receipt is touched by f7c61f863 (feat(desk): rebuild the Show-info dialogs as EmuTO), named by body
 
