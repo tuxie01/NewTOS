@@ -1,0 +1,50 @@
+wait 22
+home
+go 40 8
+wait .5
+go 40 56
+shot 01-menu
+click
+wait 2
+shot 02-open-system
+go 72 136
+click
+shot 03-display
+key 0x48
+shot 04-key-up
+key 0x50
+shot 05-key-down
+key 0x50
+shot 06-key-down-at-end
+go 200 72
+drag 264 104
+wait 1
+shot 07-moved
+go 192 40
+dclick
+wait 2
+shot 08-covered
+go 128 304
+click
+wait 1
+shot 09-topped-by-click
+go 40 200
+click
+wait 2
+shot 10-covered-again
+go 40 8
+wait .5
+go 40 56
+click
+wait 2
+shot 11-topped-by-desk-entry
+go 80 104
+click
+wait 2
+shot 12-closed
+go 40 8
+wait .5
+go 40 56
+click
+wait 2
+shot 13-reopened

@@ -1,0 +1,6 @@
+AES 0x0340
+Sversion 0x2000
+Mxalloc(-1,0) 3433312
+Mxalloc(-1,1) 16198116
+phystop 0
+vdi 640 x 480 planes 16 colours 256

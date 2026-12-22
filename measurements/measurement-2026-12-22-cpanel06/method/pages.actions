@@ -1,0 +1,173 @@
+100 parkbr
+1000 nop
+1220 move 26 9
+1520 move 60 59
+1670 click
+2370 nop
+2590 move 70 106
+2680 click
+2800 nop
+3050 move 320 472
+3200 shot p-sys
+3420 move 70 138
+3510 click
+3630 nop
+3880 move 320 472
+4030 shot p-cpu
+4250 move 70 170
+4340 click
+4460 nop
+4710 move 320 472
+4860 shot p-disp
+5080 move 70 202
+5170 click
+5290 nop
+5540 move 320 472
+5690 shot p-mem
+5910 move 70 234
+6000 click
+6120 nop
+6370 move 320 472
+6520 shot p-sd
+6740 move 70 266
+6830 click
+6950 nop
+7200 move 320 472
+7350 shot p-inp
+7570 move 70 138
+7660 click
+7780 nop
+8000 move 184 114
+8090 click
+8210 nop
+8460 move 320 472
+8610 shot help-cpu1
+8830 move 70 170
+8920 click
+9040 nop
+9260 move 184 114
+9350 click
+9470 nop
+9720 move 320 472
+9870 shot help-disp1
+10090 move 184 162
+10180 click
+10300 nop
+10550 move 320 472
+10700 shot help-disp2
+10920 move 70 202
+11010 click
+11130 nop
+11350 move 184 114
+11440 click
+11560 nop
+11810 move 320 472
+11960 shot help-mem1
+12180 move 184 162
+12270 click
+12390 nop
+12640 move 320 472
+12790 shot help-mem2
+13010 move 70 234
+13100 click
+13220 nop
+13440 move 184 114
+13530 click
+13650 nop
+13900 move 320 472
+14050 shot help-sd1
+14270 move 184 162
+14360 click
+14480 nop
+14730 move 320 472
+14880 shot help-sd2
+15100 move 184 210
+15190 click
+15310 nop
+15560 move 320 472
+15710 shot help-sd3
+15930 move 70 266
+16020 click
+16140 nop
+16360 move 184 114
+16450 click
+16570 nop
+16820 move 320 472
+16970 shot help-inp1
+17190 move 184 162
+17280 click
+17400 nop
+17650 move 320 472
+17800 shot help-inp2
+18020 move 70 170
+18110 click
+18230 nop
+18450 move 404 183
+18540 click
+18660 nop
+18910 move 320 472
+19060 shot res-chosen
+19280 move 188 423
+19370 click
+19490 nop
+19890 move 320 472
+20040 shot res-alert
+20290 key 1C
+20294 key 9C
+21194 move 320 472
+21344 shot snap-config
+21564 move 456 135
+21654 click
+21774 nop
+22024 move 320 472
+22174 shot col-chosen
+22394 move 188 423
+22484 click
+22604 nop
+23004 move 320 472
+23154 shot col-alert
+23404 key 1C
+23408 key 9C
+24308 move 320 472
+24458 shot snap-cmdline
+24678 move 580 423
+24768 click
+24888 nop
+25388 move 320 472
+25538 shot closed
+25758 move 26 9
+26058 move 60 59
+26208 click
+26908 nop
+27158 move 320 472
+27308 shot reopened
+27528 move 70 106
+27618 click
+27738 nop
+27988 move 320 472
+28138 shot after-sys
+28358 move 70 138
+28448 click
+28568 nop
+28818 move 320 472
+28968 shot after-cpu
+29188 move 70 170
+29278 click
+29398 nop
+29648 move 320 472
+29798 shot after-disp
+30018 move 70 202
+30108 click
+30228 nop
+30478 move 320 472
+30628 shot after-mem
+30848 move 70 234
+30938 click
+31058 nop
+31308 move 320 472
+31458 shot after-sd
+31678 move 70 266
+31768 click
+31888 nop
+32138 move 320 472
+32288 shot after-inp

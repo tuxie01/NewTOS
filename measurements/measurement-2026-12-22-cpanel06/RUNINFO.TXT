@@ -1,0 +1,141 @@
+CPANEL06 tester run -- Control Panel for Atari TOS (branch cpanel06, commit 86a5821b3 against cd016df11)
+=====================================================================================================================
+Scope: the m68k accessory in Hatari on the pinned oracle, the ColdFire build, and the NewTOS build behaving as
+before. Phase test; no accept (the branch is not landed).
+Verdict: PASS (every item of the ticket's Acceptance; ColdFire is a build check only).
+
+Machine: Ingo’s Mac mini; macOS 27.3; Claude Code 2.1.355 (Claude Code); QEMU 11.0.2; Hatari 2.6.1
+host_clang: Apple clang version 21.0.0 (clang-2100.5.3.3)
+m68k compiler: m68k-atari-mint-gcc (MiNT 20230908) 7.5.0 (tools/oracle/oracle.env)
+Pinned oracle, unchanged: ROM sha256 323c87bbff65096e54a8dc00b474f6924a950ebf25cc9513bd53d495a2d2750c,
+tools/oracle/hatari.cfg sha256 c8f4998aa139115d97dbb3d14a07e1cc05e8bc848350ff841ecfb9d038f8ae46;
+references/emutos on 1a7484ab, read only.
+
+COMMANDS (board; outcome)
+ 1. method/build.sh (in the clone): SDK libraries, make -C sdk/cpanel clean newtos m68k m5475      OK, 0 warnings
+ 2. sdk/run-host-tests.sh (host)                          41 passed, 0 failed, 0 skipped
+ 3. cargo xtask test (host)                               2658 passed, 0 failed, 7 ignored (baseline 2658/0/7)
+ 4. cargo xtask build --release, qemu-virt and rpi4       OK, OK (no Rust file in the diff; clippy not run)
+ 5. tools/make-sd-image.sh run/std.sd 64; method/boot.sh rpi4 | virt
+      raspi4b: MXPROBE PASS, CPANEL.NAC loaded, "[desk] desktop up (1 drives)", 0 EXC/PANIC/FAIL     PASS
+      qemu-virt: "[desk] desktop up (0 drives)", 0 EXC/PANIC/FAIL                                    PASS
+ 6. Hatari: python3 method/hat.py <run dir> <actions> <machine options>; full command lines in
+    method/cmdline-<run>.txt, starters method/run-*.sh
+ 7. NewTOS, raspi4b, scripted mouse: method/arm.sh, method/newtos.sh pages|life|qed <INF> (same injector
+    kernel and card, once with the accessory of cd016df11, once with 86a5821b3)
+ 8. cargo xtask doc-check --base cd016df11 on the ticket, receipt, design and accessories.md          0 failures
+
+ACCEPTANCE
+ A. Both targets build without warnings from the same core and page sources: PASS. One list COMMON in the
+    Makefile for newtos, m68k and m5475; no #if in core/ or pages/ other than the four include guards.
+    CPANEL.ACC m68k sha256 e61f3fdc33ebc57107fac6d889526ec70189f22f2fc85d6997b1de185574ca5b, m5475
+    201d78f3afa53fdb9e3305cf78550751213a2eef8387e2a29c7ec2bc81eaf9f8 (both equal to the receipt's).
+    The m68k build ran on an emulated 68000 (--cpulevel 0).
+ B. ColdFire: BUILD CHECK ONLY. No ColdFire machine or emulator; the m5475 file was never run. The receipt
+    says so.
+ C. The m68k accessory opens on the pinned oracle and lists System and Display: PASS
+    (screendumps/hatari/d1, tt, tc, mono).
+ D. Facts agree with the machine Hatari was started as: PASS. Compared with checks/FACTS-*.TXT, written on the
+    same machine by method/facts.c (own program, AUTO-started beside the accessory).
+      machine            panel: AES / GEMDOS / ST-RAM / alternate / resolution / depth     probe
+      TT ttmed           3.40 / 0.32 / 3 MB / 15 MB / 640 x 480 / 4 planes, 16 colours    AES 0x0340, Sversion
+                                                    0x2000, 3894112 B, 16320996 B, 640x480, 4 planes, 16
+      Falcon true colour 3.40 / 0.32 / 3 MB / 15 MB / 640 x 480 / 16 planes               3433312 B, 16198116 B,
+                                                                                          640x480, 16 planes
+      ST high, 68000     3.40 / 0.32 / 3 MB / none  / 640 x 400 / 1 plane, 2 colours      3655236 B, 0,
+                                                                                          640x400, 1 plane, 2
+    (0x2000 reads 0.32 by docs/api/gemdos/version/30-sversion.md; sizes are shown rounded down.)
+ E. No Save, Undo or setting on standard TOS: PASS. Both pages have facts and Close only, no status line;
+    the hint reads "Nothing on this page can be changed."; the Hatari drive holds only what was staged
+    (checks/hatari-drive-contents.txt).
+ F. Opened, moved, covered, topped, closed, reopened: PASS.
+      tt   open; topics by mouse and cursor keys (down on the last topic does nothing); moved by the title;
+           covered by the C: window; topped by a click; closed by the closer; reopened at the moved place;
+           closed by Close; reopened.
+      tt2  covered, topped by a click, covered again, topped by the Desk entry, closed, reopened.
+      mono open, moved, closed by Close, reopened.
+    tt's shot 10 follows a click on a desktop icon, which covers nothing; topping by the Desk entry is
+    tt2's shot 11.
+ G. Beside a running GEM program that then ends: PASS with the m68k QED (qed, qedq). Opened from QED's menu;
+    QED's own window covers the panel; panel topped by a click on its visible strip; QED topped again.
+    qed: QED ends by Ctrl-Q with the panel beneath its window. qedq: QED ends by File > Quit with the panel
+    on top. Both times no panel is left on the desktop, and the Desk entry opens it again.
+ H. Below 640x400: PASS (stmed 640x200, stlow 320x200): the alert, no window; a second call of the entry
+    shows the alert again, so the accessory goes on waiting.
+ I. Frames and texts at least 2 free pixels apart on these screens: PASS (method/gap.py, checks/gaps.txt; TT,
+    Falcon true colour, ST high, both pages). Smallest: text to a frame 7, frame to frame 10, text to the
+    work-area edge 2. A button's own label is AES drawing and outside the rule (as in the CPANEL05 run): 1 free
+    row under the descender of "System"/"Display" on TT and Falcon (screendumps/zoom-button-label.png; the same
+    pixels on NewTOS).
+ J. NewTOS as before: PASS (screendumps/newtos, serial/, checks/newtos-old-vs-new.txt).
+      pages  all six pages, ten help texts, a resolution saved (CONFIG.TXT), a colour depth saved
+             (CMDLINE.TXT), Close, reopened, all pages again: 30 of 30 screendumps byte for byte equal to the
+             accessory of cd016df11.
+      files  CONFIG.TXT, CONFIG.BAK, CMDLINE.TXT, CMDLINE.BAK equal between old and new
+             (checks/files-after-save.sha256); CONFIG.TXT differs from the start file in hdmi_mode 82 -> 85
+             only; CMDLINE.TXT "console=tty1 x=y vdiplanes=32"; fsck_msdos -n clean on both cards.
+      life   open, moved, covered, topped, closed by the closer, reopened, closed by Close, reopened:
+             8 of 8 equal.
+      qed    opened beside QED, QED window over it, panel topped, QED ended by Ctrl-Q with the panel open,
+             opened again in the desktop: 6 of 8 equal. The two others differ in the box x 24..26,
+             y 61..78 only, which is QED's blinking text cursor (screendumps/zoom-qed-cursor.png).
+      0 EXC/PANIC in all six serial logs.
+
+ADDITIONAL: AN AES THAT ANSWERS WF_OWNER WITHOUT KNOWING IT (the panel.c change; no such AES here)
+ method/noowner.c wraps mt_wind_get to answer TRUE for field 20 and write nothing (method/noowner-link.sh),
+ run with method/tt2.act. With the tested panel.c (noown-NEW) the screendumps 01-07 are byte for byte those of
+ the unwrapped build (tt2); 08-13 show the same window states, the folder window naming the other file size.
+ With panel.c of cd016df11 (noown-OLD) the panel's window stays empty, cannot be closed and remains: the
+ control fails without the change.
+
+SCRIPT NOTES (first attempts, not cited)
+ EmuTOS' keyboard mouse moves by itself when Shift is pressed and moves 16 px a tap with the button held
+ (bios/ikbd.c, handle_mouse_mode); hat.py uses 8 px steps and 16 px in a drag. NewTOS drives: the Display
+ page offers resolutions only with CONFIG.TXT, START4.ELF and KERNEL8.IMG on C: (dummies for the two);
+ QED needs the trigger up:QED.
+
+NOT DRIVEN / COULD NOT VERIFY
+  A run of the m5475 file (no ColdFire). A real Atari, a real Atari TOS ROM, an AES without WF_OWNER (only the
+  wrapper above). Hatari's and QEMU's screens, not a monitor.
+
+REAL-PI4-ONLY
+  none new in this step: the NewTOS screens and files are those of cd016df11.
+
+OUT-OF-SCOPE OBSERVATIONS
+  docs/analysis/ORACLE.md section 1 names the cross compiler "MiNT 20240501"; the installed one reports
+  "MiNT 20230908" (also in the receipt).
+
+IMAGES: method/*.manifest (tools/mkcard.sh; std: tools/make-sd-image.sh). boot.sd is a clone of std.sd.
+optional_missing lines verbatim, all 7 manifests the same:
+  optional_missing none
+QED for Hatari: copies of QED.APP, QED.RSC, ICONS.RSC, QED.CFG from ~/.nt-hatari/hd/QED (read only). QED for
+NewTOS: sdk/apps/qed/build/QED.NAP sha256 8f1431975b18f33c0aba3aa1ca33acb9fc7dfcacce5b07d0ca2305e07479a8d9,
+qed.rsc 30ac6bf24a28ce2c95fab6a7c663bf29f40de9ad9ee1dd6b80ec36c146264a79 (main tree, not rebuilt).
+
+GITIGNORED OUTPUTS (under target-agents/agent-a3855848ac14b0f53/; wt and inj are clones of 86a5821b3)
+  du -sh: whole directory 8,4G, wt 5,8G, inj 1,8G, run 769M, hat 8,2M.
+  sha256 (checks/outputs.sha256; cards after the run):
+  861c703287b34c396ff1daac5f4548b37a27c05cacebd704331857ebdfffac70  wt/sdk/cpanel/CPANEL.NAC
+  94c79c7f1483ad00b040c5031e5c0e2755ecd41c99223204942886a26aeec266  base/sdk/cpanel/CPANEL.NAC
+  201d78f3afa53fdb9e3305cf78550751213a2eef8387e2a29c7ec2bc81eaf9f8  wt/sdk/cpanel/build/m5475/CPANEL.ACC
+  e61f3fdc33ebc57107fac6d889526ec70189f22f2fc85d6997b1de185574ca5b  wt/sdk/cpanel/build/m68k/CPANEL.ACC
+  5b03285d40894863fc6fbf35d975270cd1d04ae08599eac4ce1e3e9dbaa6408d  noowner/NEW.ACC
+  80e0d50e46ad2c5cf956e1e90e401ec6c30d7136038039a975fd6c68c98d328c  noowner/OLD.ACC
+  4e4877b7d790592d6d524a164d6f207066d9c2361a32f96dd9fd61c58fbf1f8d  m/facts/FACTS.PRG
+  2c09fea44a09e8fe3866e8bcb24fab436927d886a1738816c55a9837cc71f131  qed-m68k/ICONS.RSC
+  7f4f5792b2a039d0713093d8007071ccc0ef74d962fec6c4ed8e8803e8ba1c6e  qed-m68k/QED.APP
+  361fde8618a6d8ac08f806b769174891bd9c29f2dc4fc1b4b238de85828f5738  qed-m68k/QED.CFG
+  1c4a16fd78f41721847fbf4a71d9edfd52b90ea0e294e6f2ca78cd052920b406  qed-m68k/QED.RSC
+  7aca3bc62c05a8a0d5d9f9e34cb03cd3c9403dc9bbe9134461dbcd773d9f9318  bin/kernel-virt.elf
+  7430392b5515043b4dbf9f9e03f0fa5694a311a0a81f483329747e6dc3d93ca3  bin/kernel8.img
+  176b0586b2828f739a593296c6ee1ab7f496a86806fa57c9f2e1fb32ecb26a7b  bin/life.img
+  89da029071170bd5e2b2213405ea19b670c74555335c5dc1c4de03d503c44448  bin/pages.img
+  9158ce89b14b3f3dc6565818999aaef0de331b816acfc7b4fbf952f590f6ca27  bin/qed.img
+  40f5c582476dff283576879f6600000604cfdf86387775094c1190a7cb2e26ba  run/boot.sd
+  040fc7586de9416397b7a4dd05a2459f4472bd5dab2e9c883f405cb8725d3a37  run/life-new.sd
+  bae32035e4b878d14711f813a2b320f1bc1a5dab85dc0faeecd546c8ac4ae091  run/life-old.sd
+  ca35ac2d6aa91fb6503da46c4961e91bb3264a67f2fa3e41f2e551d4a24875b9  run/pages-new.sd
+  4310e6a8c8506da88645c192a8806259893498dcf9001edc4ae7ee6de45fd36f  run/pages-old.sd
+  ceebaf09fd8744d4f21c4520af54a1b95e917e3ccbcfc081ab881fc25ba5b971  run/qed-new.sd
+  3fe2453cf962cf0a2bfb61b6182ecc0594bcd33744122a615ee77a1c1cd31393  run/qed-old.sd
+  40f5c582476dff283576879f6600000604cfdf86387775094c1190a7cb2e26ba  run/std.sd

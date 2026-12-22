@@ -1,0 +1,18 @@
+# NewTOS SD image manifest v1 -- written by tools/mkcard.sh
+image /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a3855848ac14b0f53/run/qed-old.sd
+image_sha256 393a0d1ccca11e4ff48057363a0f208bf07d602031278e04ab3b946bf487bfe9
+size_mib 64
+created 2026-12-22T10:26:42Z
+host_clang Apple clang version 21.0.0 (clang-2100.5.3.3)
+host_cflow /opt/homebrew/bin/cflow (GNU cflow) 1.8
+switch n/a
+optional_missing none
+# file <sha256> <bytes> <path on the card> / metadata <path> (macOS, not hashed)
+file 94c79c7f1483ad00b040c5031e5c0e2755ecd41c99223204942886a26aeec266 142040 C:\ACC\CPANEL.NAC
+file 87339c3e611a7cba759f95db0cc80cca32f4e9e897745da2dd2a883407476017 18 C:\CMDLINE.TXT
+file 62886146d945246fc3dd69c9bc1ef5ba5630bdbf107df4e75b1c101ce6a0b0fa 2856 C:\CONFIG.TXT
+file d3eb539a556352f3f47881d71fb0e5777b2f3e9a4251d283c18c67ce996774b7 6 C:\KERNEL8.IMG
+file 96d12bbb27cbdc10942ad57fce2649570d8494916d829d4aeb7ac9c00c4ad08f 397 C:\NEWDESK.INF
+file 8f1431975b18f33c0aba3aa1ca33acb9fc7dfcacce5b07d0ca2305e07479a8d9 544280 C:\QED\QED.NAP
+file 30ac6bf24a28ce2c95fab6a7c663bf29f40de9ad9ee1dd6b80ec36c146264a79 41378 C:\QED\qed.rsc
+file d3eb539a556352f3f47881d71fb0e5777b2f3e9a4251d283c18c67ce996774b7 6 C:\START4.ELF

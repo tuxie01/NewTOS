@@ -1,0 +1,22 @@
+wait 40
+home
+go 40 8
+wait .5
+go 40 56
+click
+wait 3
+shot 01-panel-over-qed
+# QED ends through its own menu with the panel on top
+go 88 8
+wait 1
+go 88 264
+shot 02-file-quit
+click
+wait 6
+shot 03-desktop
+go 40 8
+wait .5
+go 40 56
+click
+wait 3
+shot 04-reopened

@@ -1,0 +1,58 @@
+wait 22
+home
+go 40 8
+wait .5
+go 40 56
+shot 01-menu
+click
+wait 2
+shot 02-open-system
+go 72 136
+click
+shot 03-display
+key 0x48
+shot 04-key-up
+key 0x50
+shot 05-key-down
+key 0x50
+shot 06-key-down-at-end
+go 200 72
+drag 216 104
+wait 1
+shot 07-moved
+go 192 40
+dclick
+wait 2
+shot 08-covered
+go 80 304
+click
+wait 1
+shot 09-topped-by-click
+go 192 40
+click
+go 40 8
+wait .5
+go 40 56
+click
+wait 1
+shot 10-after-menu-while-open
+go 32 104
+click
+wait 2
+shot 11-closed-by-closer
+go 40 8
+wait .5
+go 40 56
+click
+wait 1.5
+shot 12-reopened
+go 592 456
+click
+wait 2
+shot 13-closed-by-button
+go 40 8
+wait .5
+go 40 56
+click
+wait 1.5
+shot 14-reopened-again

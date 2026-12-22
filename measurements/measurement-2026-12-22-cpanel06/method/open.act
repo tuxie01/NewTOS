@@ -1,0 +1,12 @@
+wait 22
+home
+go 40 8
+wait .5
+go 40 56
+shot 01-menu
+click
+wait 2
+shot 02-system
+go 72 136
+click
+shot 03-display

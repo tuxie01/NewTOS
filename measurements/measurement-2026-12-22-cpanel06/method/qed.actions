@@ -1,0 +1,44 @@
+100 parkbr
+1000 nop
+1600 move 320 472
+1750 shot qed
+1970 move 26 9
+2270 move 60 59
+2420 click
+3120 nop
+3370 move 320 472
+3520 shot over-qed
+3740 move 70 170
+3830 click
+3950 nop
+4200 move 320 472
+4350 shot over-qed-disp
+4570 move 110 9
+4870 move 110 27
+5020 click
+5920 nop
+6170 move 320 472
+6320 shot qed-window
+6540 move 20 438
+6630 click
+6750 nop
+7000 move 320 472
+7150 shot panel-topped
+7370 move 320 30
+7460 click
+7580 nop
+7830 move 320 472
+7980 shot qed-topped
+8280 key 1D
+8290 key 10
+8300 key 90
+8310 key 9D
+9810 nop
+10060 move 320 472
+10210 shot after-ctrlq
+10430 move 26 9
+10730 move 60 59
+10880 click
+11580 nop
+11830 move 320 472
+11980 shot reopened-desktop
