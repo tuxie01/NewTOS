@@ -1,6 +1,6 @@
 # CPANEL03 — Control Panel step 1: window, topic column and System page
 
-Status: IMPLEMENTED (2026-12-22) | Priority: P2 | Commit: self | Missing: tester run in QEMU raspi4b (mouse drive in EmuDESK, TeraDesk and QED, child program, screendumps)
+Status: DONE (2026-12-22) | Priority: P2 | Commit: afefc5072 | Receipt: CPANEL03-STATUS-DONE.MD
 
 Type: developer, then tester. Source: the approved design `docs/analysis/control-panel-design-2026-12-22.md` of TASK/CPANEL01.md.
 
