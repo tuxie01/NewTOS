@@ -1,6 +1,6 @@
 # CPANEL06 — Control Panel step 4: builds for m68k and ColdFire
 
-Status: OPEN (2026-12-22) | Priority: P2
+Status: IMPLEMENTED (2026-12-22) | Priority: P2 | Commit: self | Missing: tester run (three builds, Hatari on the pinned oracle, NewTOS in QEMU)
 
 Type: developer, then tester. After TASK/CPANEL05.md. Source: the approved design `docs/analysis/control-panel-design-2026-12-22.md` of TASK/CPANEL01.md.
 

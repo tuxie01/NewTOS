@@ -5,7 +5,6 @@
 
 static const char *intro[] = {
     "How much memory there is and how it is guarded.",
-    "Click a setting's name to read what it does.",
 };
 
 static const char *memprot_choice[] = { "Off", "On", "Strict" };

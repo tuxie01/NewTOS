@@ -35,6 +35,15 @@ static short knows_owner; /* this AES answers wind_get(WF_OWNER)          */
 static short placed;      /* win_x/win_y hold the last position           */
 static short win_x, win_y;
 
+/* What the AES says about window `win`. */
+static short is_ours(void)
+{
+    short owner = -1, open = 0, top, bottom;
+
+    return wind_get(win, WF_OWNER, &owner, &open, &top, &bottom)
+           && owner == ap_id && open;
+}
+
 /* After a program the shell removes every window, ours included, and tells no
  * owner. After a program's child (Pexec) only the child's windows go and ours
  * stays. AC_CLOSE arrives in both cases, before the windows are removed, so it
@@ -43,11 +52,7 @@ static short win_x, win_y;
  * owner is this accessory. */
 static void check_window(void)
 {
-    short owner = -1, open = 0, top, bottom;
-
-    if (win >= 0 && knows_owner
-        && (!wind_get(win, WF_OWNER, &owner, &open, &top, &bottom)
-            || owner != ap_id || !open))
+    if (win >= 0 && knows_owner && !is_ours())
         win = -1;
 }
 
@@ -167,7 +172,12 @@ static void open_window(void)
     if (!wind_open_grect(win, &outer)) {
         wind_delete(win);
         win = -1;
+        return;
     }
+    /* This window is ours and open. An AES that says otherwise does not know
+     * the field and left the answer to chance. */
+    if (knows_owner)
+        knows_owner = is_ours();
 }
 
 static void close_window(void)

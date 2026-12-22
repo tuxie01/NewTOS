@@ -40,7 +40,8 @@ short plat_info(short id, char *dst, short cap)
 {
     if (!(answers & (1u << id)))
         return 0;
-    if (id == CP_INFO_RESOLUTION && plat_setting(CP_SET_RESOLUTION))
+    if ((id == CP_INFO_RESOLUTION && plat_setting(CP_SET_RESOLUTION))
+        || (id == CP_INFO_PLANES && plat_setting(CP_SET_PLANES)))
         return 0; /* as on NewTOS: the setting shows it */
     cp_str(dst, cap, 0, "a value that is longer than the whole value column");
     return 1;
@@ -398,6 +399,8 @@ static void test_settings(void)
         CHECK(cp_tree[k].ob_x == 8 && cp_tree[k].ob_width == 128);
         CHECK(cp_tree[k].ob_y == 16 + 32 * i);
         CHECK(len(all[i]->title) * 8 < cp_tree[k].ob_width);
+        CHECK((find_text(CP_HINT_SETTINGS) > 0) == (all[i]->nsettings > 0));
+        CHECK((find_text(CP_HINT_FACTS) > 0) == (all[i]->nsettings == 0));
         for (k = 0; k < all[i]->nsettings; k++) {
             CHECK(selected(k) >= 0);
             cp_show_help(k);
@@ -616,7 +619,7 @@ int main(void)
     for (i = 0; i < NPAGES; i++) {
         CHECK(all[i]->abi == CP_PAGE_ABI && all[i]->size == (short)sizeof(cp_page));
         CHECK(len(all[i]->title) <= 16);
-        CHECK(all[i]->nintro <= CP_HELP_LINES);
+        CHECK(all[i]->nintro < CP_HELP_LINES); /* the core adds a line */
         for (k = 0; k < all[i]->nintro; k++)
             CHECK(len(all[i]->intro[k]) <= CP_HELP_CHARS);
         CHECK(all[i]->ninfos <= CP_INFO_LINES);
@@ -689,6 +692,21 @@ int main(void)
     CHECK(find_text("Kernel") < 0 && find_text("GEMDOS version") < 0);
     CHECK(cp_tree[find_text("AES version")].ob_y == 24);
     CHECK(cp_tree[find_text("Free ST-RAM")].ob_y == 56);
+
+    /* what an Atari TOS answers (platform/tos): two pages, facts only */
+    answers = 1u << CP_INFO_AES | 1u << CP_INFO_GEMDOS | 1u << CP_INFO_FREE_ST
+              | 1u << CP_INFO_FREE_ALT | 1u << CP_INFO_RESOLUTION
+              | 1u << CP_INFO_PLANES;
+    CHECK(cp_list_pages(all, NPAGES) == 2 && !cp_has_settings());
+    cp_build(1);
+    CHECK(walk(0) == last_object());
+    nothing_overlaps();
+    CHECK(find_text("DISPLAY") > 0 && find_text("Processor") < 0);
+    CHECK(cp_tree[find_text("Resolution")].ob_y == 24);
+    CHECK(cp_tree[find_text("Colour depth")].ob_y == 40);
+    CHECK(find_text("Screen memory") < 0 && find_text("GPU memory") < 0);
+    CHECK(find_text(CP_HINT_FACTS) > 0 && find_text(CP_HINT_SETTINGS) < 0);
+    CHECK(find_text("Save") < 0 && find_text("Undo") < 0 && find_text("Close") > 0);
 
     test_settings();
 

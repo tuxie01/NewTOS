@@ -5,7 +5,6 @@
 
 static const char *intro[] = {
     "How the system reads and writes the SD card.",
-    "Click a setting's name to read what it does.",
 };
 
 static const char *sdmode_choice[] = { "Fast (multi-block)", "Compatibility" };

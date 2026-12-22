@@ -3,7 +3,6 @@
 
 static const char *intro[] = {
     "Facts about this computer and its system software.",
-    "Nothing on this page can be changed.",
 };
 
 static cp_info infos[] = {

@@ -69,7 +69,9 @@ enum {
     CP_INFO_RESOLUTION, /* width and height of the screen                  */
     CP_INFO_SCREEN_MEM, /* bits per pixel, and the planes of the VDI       */
     CP_INFO_GPU_MEM,    /* memory of the graphics processor                */
-    CP_INFO_KEYBOARD    /* where the keyboard layout comes from            */
+    CP_INFO_KEYBOARD,   /* where the keyboard layout comes from            */
+    CP_INFO_PLANES      /* planes and colours of the VDI, where the colour
+                         * depth is not a setting                          */
 };
 
 typedef struct {               /* one choice setting                    */
@@ -93,7 +95,8 @@ typedef struct {               /* one read-only line                    */
 typedef struct {
     short abi, size;           /* CP_PAGE_ABI, sizeof(cp_page)          */
     const char *title;         /* topic button and heading              */
-    const char *const *intro;  /* help box text of the page             */
+    const char *const *intro;  /* help box text of the page; the core adds
+                                * a line: CP_HINT_... in core/draw.h    */
     short nintro;
     const cp_setting *settings;
     short nsettings;

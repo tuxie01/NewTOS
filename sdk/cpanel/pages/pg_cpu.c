@@ -5,7 +5,6 @@
 
 static const char *intro[] = {
     "Speed and temperature of the processor.",
-    "Click a setting's name to read what it does.",
 };
 
 static const char *clock_choice[] = { "Fixed at maximum", "Firmware-controlled" };

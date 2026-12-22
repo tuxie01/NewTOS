@@ -232,6 +232,7 @@ static short info_y(short lines)
 void cp_build(short sel)
 {
     const cp_page *p = listed[sel];
+    const char *line;
     short i, k, y, row, first;
 
     nobj = 0;
@@ -280,10 +281,13 @@ void cp_build(short sel)
         cp_tree[i].ob_y = (short)(cp_tree[i].ob_y + y);
 
     help_obj = add_box(0, FRAME_SPEC, HELP_X, HELP_Y, HELP_W, HELP_H);
-    for (i = 0; i < CP_HELP_LINES; i++)
-        add_text(help_obj, G_STRING, OF_NONE,
-                 i < p->nintro ? p->intro[i] : "", HELP_PAD,
+    for (i = 0; i < CP_HELP_LINES; i++) {
+        line = i < p->nintro ? p->intro[i]
+               : i > p->nintro ? ""
+               : nshown > 0 ? CP_HINT_SETTINGS : CP_HINT_FACTS;
+        add_text(help_obj, G_STRING, OF_NONE, line, HELP_PAD,
                  (short)(HELP_PAD_Y + i * ROW), CP_HELP_CHARS * 8);
+    }
 
     save_obj = undo_obj = status_obj = -1;
     if (cp_has_settings()) {

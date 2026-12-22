@@ -5,7 +5,6 @@
 
 static const char *intro[] = {
     "What the screen shows and how many colours programs get.",
-    "Click a setting's name to read what it does.",
 };
 
 static const char *planes_choice[] = {
@@ -50,9 +49,11 @@ static cp_setting settings[] = {
       size_choice, 0, size_value, size_help, COUNT(size_help) },
 };
 
-/* The resolution is a line where it cannot be chosen (platform/plat.h). */
+/* Resolution and colour depth are lines where they cannot be chosen
+ * (platform/plat.h). */
 static cp_info infos[] = {
     { CP_INFO_RESOLUTION, "Resolution" },
+    { CP_INFO_PLANES,     "Colour depth" },
     { CP_INFO_SCREEN_MEM, "Screen memory" },
     { CP_INFO_GPU_MEM,    "GPU memory" },
 };

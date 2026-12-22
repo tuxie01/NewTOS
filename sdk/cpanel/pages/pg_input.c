@@ -5,7 +5,6 @@
 
 static const char *intro[] = {
     "Mouse, keyboard and the serial line.",
-    "Click a setting's name to read what it does.",
 };
 
 static const char *on_off[] = { "On", "Off" };

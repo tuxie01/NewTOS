@@ -20,6 +20,11 @@ enum {
 
 extern OBJECT cp_tree[];
 
+/* The line under a page's own help text: whether the page shows a setting
+ * depends on the platform, so the page cannot say it. */
+#define CP_HINT_SETTINGS "Click a setting's name to read what it does."
+#define CP_HINT_FACTS    "Nothing on this page can be changed."
+
 /* The cell size of the system font; all positions follow from it. */
 void cp_set_cell(short wchar, short hchar);
 

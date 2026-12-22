@@ -187,6 +187,9 @@ Standard TOS info lines, answered by both platforms (E7) [D]: AES version (`glob
 GEMDOS version (`docs/api/gemdos/version/30-sversion.md`), free memory (`docs/api/gemdos/memory/44-mxalloc.md`; on a
 system without `Mxalloc` only `Malloc(-1L)`), resolution and planes from a virtual workstation and `vq_extnd`
 (`docs/api/vdi/workstation/102-vq_extnd.md`).
+As built (CPANEL06): the two screen lines come from the Atari platform file only, as `Resolution` and `Colour depth`
+(`4 planes, 16 colours`; above 8 planes without the number); on NewTOS both are settings. The last line of a page's own help
+text (section 7.2) is added by the core: `Nothing on this page can be changed.` on a page that shows no setting.
 
 ### 5.4 Portability rules [D]
 
