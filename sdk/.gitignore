@@ -144,3 +144,7 @@
 
 # Templates (TASK/SDK01 D): what `make` in a template directory produces.
 /templates/*/build/
+
+# Control Panel (TASK/CPANEL03): what `make` in sdk/cpanel produces.
+/cpanel/build/
+/cpanel/CPANEL.NAC

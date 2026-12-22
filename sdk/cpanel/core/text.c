@@ -1,0 +1,31 @@
+/* text.c -- bounded text building for the Control Panel. */
+#include "text.h"
+
+short cp_str(char *dst, short cap, short j, const char *s)
+{
+    while (*s && j < cap - 1)
+        dst[j++] = *s++;
+    dst[j] = '\0';
+    return j;
+}
+
+short cp_num(char *dst, short cap, short j, unsigned long v)
+{
+    char digits[24];
+    short i = (short)sizeof(digits) - 1;
+
+    digits[i] = '\0';
+    do {
+        digits[--i] = (char)('0' + (int)(v % 10));
+        v /= 10;
+    } while (v);
+    return cp_str(dst, cap, j, &digits[i]);
+}
+
+short cp_size(char *dst, short cap, short j, unsigned long bytes)
+{
+    unsigned long kb = bytes >> 10;
+
+    j = cp_num(dst, cap, j, kb >= 1024 ? kb >> 10 : kb);
+    return cp_str(dst, cap, j, kb >= 1024 ? " MB" : " KB");
+}

@@ -1,0 +1,250 @@
+/*
+ * panel.c -- "Control Panel", the desk accessory: menu entry, window and
+ * event loop (docs/analysis/control-panel-design-2026-12-22.md sections 3
+ * and 4; the accessory contract is docs/api/aes/accessories.md section 4).
+ *
+ * The window stays open beside the running program. The accessory only ever
+ * waits in evnt_multi(); it takes the screen lock to draw and never the mouse.
+ */
+#include <gem.h>
+#include "draw.h"
+
+#define WIN_KIND (NAME | CLOSER | MOVER)
+
+#define KEY_UP   0x48 /* scan codes, high byte of the key word */
+#define KEY_DOWN 0x50
+
+/* The AES may keep the pointers to these two: they live as long as we do. */
+static char menu_title[] = "  Control Panel";
+static char win_title[] = "Control Panel";
+
+static cp_page *pages[] = { &pg_system };
+
+static short ap_id, menu_id;
+static short npages;
+static short page;        /* the page shown                               */
+static short win = -1;    /* our window, -1 = none                        */
+static short knows_owner; /* this AES answers wind_get(WF_OWNER)          */
+static short placed;      /* win_x/win_y hold the last position           */
+static short win_x, win_y;
+
+/* After a program the shell removes every window, ours included, and tells no
+ * owner. After a program's child (Pexec) only the child's windows go and ours
+ * stays. AC_CLOSE arrives in both cases, before the windows are removed, so it
+ * does not say which one it is. Therefore the AES is asked each time the
+ * handle is about to be used: the window is still ours if it is open and its
+ * owner is this accessory. */
+static void check_window(void)
+{
+    short owner = -1, open = 0, top, bottom;
+
+    if (win >= 0 && knows_owner
+        && (!wind_get(win, WF_OWNER, &owner, &open, &top, &bottom)
+            || owner != ap_id || !open))
+        win = -1;
+}
+
+/* Put the object tree at the window's work area. */
+static void place_tree(GRECT *work)
+{
+    wind_get_grect(win, WF_WORKXYWH, work);
+    cp_tree[0].ob_x = work->g_x;
+    cp_tree[0].ob_y = work->g_y;
+}
+
+/* Draw the visible parts of the window inside `dirty`. */
+static void redraw(const GRECT *dirty)
+{
+    GRECT work, r;
+
+    wind_update(BEG_UPDATE);
+    place_tree(&work);
+    graf_mouse(M_OFF, 0L);
+    wind_get_grect(win, WF_FIRSTXYWH, &r);
+    while (r.g_w > 0 && r.g_h > 0) {
+        if (rc_intersect(dirty, &r))
+            objc_draw_grect(cp_tree, ROOT, MAX_DEPTH, &r);
+        wind_get_grect(win, WF_NEXTXYWH, &r);
+    }
+    graf_mouse(M_ON, 0L);
+    wind_update(END_UPDATE);
+}
+
+static void redraw_all(void)
+{
+    GRECT work;
+
+    wind_get_grect(win, WF_WORKXYWH, &work);
+    redraw(&work);
+}
+
+static void show_page(short n)
+{
+    page = n;
+    cp_build(page);
+    redraw_all();
+}
+
+static void open_window(void)
+{
+    GRECT desk, work, outer;
+
+    check_window();
+    if (win >= 0) {
+        wind_set(win, WF_TOP, 0, 0, 0, 0);
+        return;
+    }
+
+    cp_build(page);
+    wind_get_grect(0, WF_WORKXYWH, &desk);
+    work.g_x = desk.g_x;
+    work.g_y = desk.g_y;
+    work.g_w = (short)cp_tree[0].ob_width;
+    work.g_h = (short)cp_tree[0].ob_height;
+    wind_calc_grect(WC_BORDER, WIN_KIND, &work, &outer);
+    if (outer.g_w > desk.g_w || outer.g_h > desk.g_h) {
+        form_alert(1, "[1][The Control Panel needs|a screen of 640 x 400|"
+                      "or more.][ OK ]");
+        return;
+    }
+    if (!placed) {
+        win_x = (short)(desk.g_x + (desk.g_w - outer.g_w) / 2);
+        win_y = (short)(desk.g_y + (desk.g_h - outer.g_h) / 2);
+        placed = 1;
+    }
+    outer.g_x = win_x;
+    outer.g_y = win_y;
+
+    win = wind_create_grect(WIN_KIND, &outer);
+    if (win < 0) {
+        win = -1;
+        form_alert(1, "[1][There is no free window.|Close one and try again.]"
+                      "[ OK ]");
+        return;
+    }
+    wind_set_str(win, WF_NAME, win_title);
+    if (!wind_open_grect(win, &outer)) {
+        wind_delete(win);
+        win = -1;
+    }
+}
+
+static void close_window(void)
+{
+    wind_close(win);
+    wind_delete(win);
+    win = -1;
+}
+
+static void on_message(const short msg[8])
+{
+    if (msg[0] == AC_OPEN) {
+        if (msg[4] == menu_id)
+            open_window();
+        return;
+    }
+    if (msg[0] == AC_CLOSE) {
+        /* Never close or delete the window here. An AES that cannot tell the
+         * owner of a window leaves only the usual assumption: it is gone. */
+        if (msg[3] == menu_id && !knows_owner)
+            win = -1;
+        return;
+    }
+
+    check_window();
+    if (win < 0 || msg[3] != win)
+        return;
+    switch (msg[0]) {
+    case WM_REDRAW:
+        redraw((const GRECT *)&msg[4]);
+        break;
+    case WM_TOPPED:
+        wind_set(win, WF_TOP, 0, 0, 0, 0);
+        break;
+    case WM_MOVED:
+        wind_set_grect(win, WF_CURRXYWH, (const GRECT *)&msg[4]);
+        win_x = msg[4];
+        win_y = msg[5];
+        break;
+    case WM_CLOSED:
+        close_window();
+        break;
+    }
+}
+
+static void on_button(short mx, short my)
+{
+    GRECT work;
+    short obj, hit, n = 0, unused;
+
+    check_window();
+    if (win < 0 || wind_find(mx, my) != win)
+        return;
+    place_tree(&work);
+    obj = objc_find(cp_tree, ROOT, MAX_DEPTH, mx, my);
+    hit = obj < 0 ? CP_HIT_NONE : cp_hit(obj, &n);
+
+    if (hit == CP_HIT_TOPIC) {
+        show_page(n); /* also the current one: its values are read again */
+    } else if (hit == CP_HIT_CLOSE) {
+        cp_tree[obj].ob_state |= OS_SELECTED;
+        redraw_all();
+    }
+    evnt_button(1, 1, 0, &unused, &unused, &unused, &unused);
+    if (hit == CP_HIT_CLOSE) {
+        check_window();
+        if (win >= 0)
+            close_window();
+    }
+}
+
+static void on_key(short key)
+{
+    short scan = (short)((key >> 8) & 0xFF);
+
+    check_window();
+    if (win < 0)
+        return;
+    if (scan == KEY_UP && page > 0)
+        show_page((short)(page - 1));
+    else if (scan == KEY_DOWN && page < npages - 1)
+        show_page((short)(page + 1));
+}
+
+int main(void)
+{
+    short msg[8];
+    short wchar, hchar, wbox, hbox, w1, w2, w3, w4;
+    short mx, my, mb, ks, key, clicks, ev;
+
+    ap_id = appl_init();
+    if (ap_id < 0)
+        return 1;
+    graf_handle(&wchar, &hchar, &wbox, &hbox);
+    cp_set_cell(wchar, hchar);
+    knows_owner = wind_get(0, WF_OWNER, &w1, &w2, &w3, &w4) != 0;
+    npages = cp_list_pages(pages, (short)(sizeof(pages) / sizeof(pages[0])));
+
+    menu_id = npages > 0 ? menu_register(ap_id, menu_title) : -1;
+    if (menu_id < 0) {
+        /* Nothing to show or no free entry in the Desk menu. An accessory
+         * must not end (accessories.md section 4, point 6). */
+        for (;;)
+            evnt_mesag(msg);
+    }
+
+    for (;;) {
+        ev = evnt_multi((short)(win >= 0 ? MU_MESAG | MU_BUTTON | MU_KEYBD : MU_MESAG),
+                        1, 1, 1,
+                        0, 0, 0, 0, 0,
+                        0, 0, 0, 0, 0,
+                        msg, 0L,
+                        &mx, &my, &mb, &ks, &key, &clicks);
+        if (ev & MU_MESAG)
+            on_message(msg);
+        if (ev & MU_BUTTON)
+            on_button(mx, my);
+        if (ev & MU_KEYBD)
+            on_key(key);
+    }
+}

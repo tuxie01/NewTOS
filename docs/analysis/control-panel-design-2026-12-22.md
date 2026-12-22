@@ -29,10 +29,10 @@ core uses gemlib and plain AES calls, so the same sources build for NewTOS, m68k
 ## 3. Window form and behaviour [D]
 
 * Name in the Desk menu: `  Control Panel`. File: `CPANEL.NAC` (NewTOS), `CPANEL.ACC` (Atari).
-* Window parts: name, closer, mover. Work area **78 x 22 character cells**, 624 x 352 pixels with the 8x16 font.
+* Window parts: name, closer, mover. Work area **632 x 356 pixels** with the 8x16 font (79 cells wide, 22 rows and 4 pixels).
   With these parts NewTOS adds 1 pixel left, right and bottom and 23 on top
-  (`tos-api/src/aes/window.rs:2364@borders`, `tos-types/src/aes.rs:286@ADJ3DSTD`) [C], so the window is 626 x 376.
-  It fits 640x480 below the 19-pixel menu bar (`tos-api/src/aes/graf.rs:697@gl_hchar`), and also 640x400 [I].
+  (`tos-api/src/aes/window.rs:2364@borders`, `tos-types/src/aes.rs:286@ADJ3DSTD`) [C], so the window is 634 x 380.
+  It fits 640x480 below the 19-pixel menu bar (`tos-api/src/aes/graf.rs:697@gl_hchar`), and also 640x400: 381 lines are free there.
   Below 640x400 the accessory answers `AC_OPEN` with an alert and opens nothing.
 * All positions are computed in cells from `graf_handle`, the outer rectangle with `wind_calc`, the position is
   centred below the menu bar on the first opening and remembered (in memory only) after a move.
@@ -405,8 +405,9 @@ One character is one 8x16 cell; the drawing is the window with its title bar. `[
 | status line | 144 | 314 | height 16 |
 | Save, Undo, Close | 144 ... 616 | 333 | height 16, 3D edge 2 |
 
-The character sketches show the arrangement; where they and this raster differ by part of a row, the raster counts.
-All of it lies inside 624 x 352.
+The character sketches show the arrangement; where they and this raster differ by part of a cell, the raster counts.
+The work area is 632 x 356: 8 pixels stay free right of the help box, and 4 below the 3D edge and outline of the
+button row, so that no frame touches the window border.
 
 The Display page keeps the block at `y` 80 to 128 free for the resolution choice of
 [CPANEL02](../../TASK/CPANEL02.md): the line "Resolution" with the running value is there from the start; its buttons
@@ -685,7 +686,7 @@ Later, not part of this: loadable pages, and the resolution choice (CPANEL02, af
   `wm_new_for_slot` and `mn_cleanup`, not tried.
 * [I] A gemlib accessory with the libc start code: documented (`docs/sdk/16-newtos-cc.md`), no accessory built that way
   was seen in this run.
-* [I] The sizes of section 3 and 6 are computed, not seen on a screen; the m68k layout on real TOS fonts and frames is
+* [I] The sizes of section 3 and 6 are computed; only the System page at 640x480 was seen on a screen. The m68k layout on real TOS fonts and frames is
   unmeasured.
 * [I] mintlib's `Ssystem` wrapper was not read; the NewTOS platform file should call GEMDOS `0x154` directly, as
   `sysacc.c` does.
