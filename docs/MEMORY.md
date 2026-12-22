@@ -905,6 +905,18 @@ confirmed via team lead.)
 **Phase:** cross-cutting (framebuffer driver, VDI workstation, AES globals,
 desktop `deskapp`/`deskwin`/`deskrez`, XBIOS screen group).
 
+### Revision 4 (2026-12-22) — the Control Panel may write the resolution keys of `config.txt`
+
+Owner decision 2026-12-22 (`TASK/CPANEL02.md`). `config.txt` still owns the HDMI mode and there is still no run-time
+switch. New: the Control Panel may change `hdmi_group` and `hdmi_mode` in it, for a fixed list of DMT modes, and no
+other key. This replaces "`config.txt` is never touched" of `TASK/SYSINFO02.md` for these two keys. The old file is
+kept as a backup; the new mode applies at the next start, which the user makes.
+
+*Rejected by the owner:* a trial start with an automatic way back (the firmware's `tryboot`, design
+`docs/analysis/cpanel02-resolution-design-2026-12-22.md` section 5): not needed, correct entries are enough. No kernel
+change. What the firmware does with a mode the monitor cannot show is not documented
+(`docs/hardware/config-txt-display.md` section 8); the real-Pi run of the ticket records it.
+
 ### Revision 3 (2026-11-12) — `Getrez` reports the Falcon-truecolor class
 
 Owner decision 2026-11-12 (`TASK/XBIOS23.md`, "ich stimme allem so zu wie du

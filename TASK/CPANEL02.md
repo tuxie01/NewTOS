@@ -23,18 +23,43 @@ An easy way to switch the resolution without having to edit `config.txt`. The pa
 - The kernel can restart the board (`kernel/src/drivers/bcm2711/pm.rs:51@reboot`); whether a program can ask for it is
   open.
 
+## Decided 2026-12-22 (ADR-017 revision 4)
+
+Design: `docs/analysis/cpanel02-resolution-design-2026-12-22.md`; hardware page: `docs/hardware/config-txt-display.md`.
+The owner chose the simple way: the panel writes the correct entries into `config.txt`, nothing more. No trial start,
+no countdown, no marker file, no restart button, no kernel change. Sections 5 and 9 (M1) of the design do not apply.
+The lead settles the rest:
+
+1. Buttons 1920x1080, 1280x1024, 1280x720, 1024x768, 640x480 (design section 3; the owner did not object, a 16:10 mode
+   can replace one later).
+2. Editing rules: design section 6. The selected button follows the file, "Now:" the running size.
+3. The choice joins the normal *Save*: same question with the list of changes, same status line. `CMDLINE.TXT` is
+   written first, then `CONFIG.TXT`; each file only if its content changes. Backup `C:\CONFIG.BAK`, written before.
+4. Help text, instead of the one in design section 7:
+
+```text
+How many dots the screen shows. With fewer dots, text and
+windows look larger.
+Choose only a size your monitor can show.
+Change it: if 1920 x 1080 looks too small.
+Default: 1920 x 1080.
+Risk: if the screen stays black, copy CONFIG.BAK over
+CONFIG.TXT on another computer.
+```
+
+5. Alerts: REFUSED of design section 7, and "CONFIG.TXT could not be written" in the form of the failure alerts the panel
+   has for `CMDLINE.TXT`. TRY, QUESTION, NOTKEPT and NOTRIAL fall away.
+
 ## Work
 
-1. Researcher: fetch the official documentation of the HDMI keys, name the keys and values for a short list of
-   modes with their source, say how the monitor's own modes can be read, and which part of ADR-017 needs an amendment.
-2. Researcher: design of the way back when the monitor stays black: after a change the panel asks whether to keep the
-   resolution, and without an answer the previous `config.txt` returns and the board restarts. Say what works from the
-   accessory alone and what needs the kernel.
-3. Owner decides mode list, way back and the ADR amendment. Then developer, then tester.
+1. Researcher: done (`b44b4ec18`).
+2. Developer: host-tested editor for the two keys, the setting on the Display page, saving. Then tester.
 
-## Acceptance (to be confirmed with the design)
+## Acceptance
 
-- Host test: only the resolution keys of `config.txt` change, every other line and comment is kept, a backup is
-  written first.
-- Real Pi 4: the owner switches between two resolutions from the panel; an unanswered question brings the old one
-  back. QEMU does not evaluate `config.txt`.
+- Host test: only the values of `hdmi_group` and `hdmi_mode` change, every other byte is kept, a backup is written first;
+  every refusal of design section 6.2 leaves the file untouched; the shipped `boot/rpi4/config.txt` goes through all
+  five modes and back to its original bytes.
+- QEMU raspi4b: choose, save, read the files back; the page at 640x480 and 1920x1080 (QEMU does not evaluate
+  `config.txt`).
+- Real Pi 4 (owner): switch to a second resolution and back; note what the monitor does with a mode it cannot show.
