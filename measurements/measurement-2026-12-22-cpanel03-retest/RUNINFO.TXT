@@ -1,0 +1,86 @@
+CPANEL03 tester retest -- frames keep a gap to the window border, developer commit 75cbcaacd (branch cpanel03)
+==============================================================================================================
+Scope: retest of the rework 75cbcaacd after the FAIL of measurements/measurement-2026-12-22-cpanel03 (item k):
+host tests, build of sdk/cpanel, QEMU raspi4b mouse drive from EmuDESK at 640x480, 16 and 32 planes, baseline
+build/boot. Phase test; no accept (not landed).
+Verdict: PASS.
+
+Machine: Ingo’s Mac mini; macOS 27.3; Claude Code 2.1.354 (Claude Code); host_clang Apple clang version 21.0.0
+(clang-2100.5.3.3)
+Tree under test: detached worktree target-agents/agent-ab67e10e7c2b8a8f5/wt at 75cbcaacd (clean, unmodified).
+Injector tree: target-agents/agent-ab67e10e7c2b8a8f5/inj, same commit + method/inject-arm.py as tools/inject-arm.py
+(copied from the earlier tester tree; never committed to a branch).
+
+DIFF READ (git diff 240e7d3b1 75cbcaacd; checks/diff-stat.txt)
+The only product change is sdk/cpanel/core/draw.c: WORK_W 624 -> 632, WORK_H 352 -> 356. The rest is host tests,
+a comment in sdk/run-host-tests.sh, the design doc and the receipt. It touches only geometry. Therefore the runs of
+measurement-2026-12-22-cpanel03 (commit d5c77a93d on main) under TeraDesk and QED, program start/end, child program
+and key routing count on; they were NOT repeated at 75cbcaacd.
+
+COMMANDS (board; outcome)
+ 1. cargo xtask worktree-setup (wt, inj)                                                   OK
+ 2. method/build.sh: sdk/{gemlib,libm,compiler-rt,libshare,zview}/build-*.sh               each exit 0
+ 3. sdk/run-host-tests.sh                               39 passed, 0 failed, 0 skipped, cpanel-host included
+ 4. cargo xtask test                                    2658 passed, 0 failed, 7 ignored (baseline 2658/0/7)
+ 5. cargo xtask build --board qemu-virt --release / --board rpi4 --release                 OK / OK
+    No Rust file in the diff, clippy not run.
+ 6. make -C sdk/cpanel clean newtos                     no warning (checks/make-cpanel.txt)
+    make -C sdk/templates/gem-hello; cpspawn.c by newtos-cc                                OK
+    sdk/build.sh sdk/examples/sysacc.c <run/SYSACC.NAC>                                    OK
+ 7. bash method/drive.sh (raspi4b, 640x480):
+    TRIG=desktop=a bash method/go.sh a16 EMU.INF 200                    16 planes, 14 of 14 dumps, 0 EXC/PANIC
+    APPEND="serial=on vdiplanes=32" TRIG=desktop=a ... a32 EMU.INF 200  32 planes, 14 of 14 dumps, 0 EXC/PANIC
+    (serial: "[vdi] VDI depth: 32 planes"). A first call without SYSACC.NAC stopped at mkcard ("host file not
+    found", no image written); SYSACC.NAC was built and the runs repeated.
+ 8. boot, unmodified release build: method/boot.sh virt    "[desk] desktop up (0 drives)", 0 EXC/PANIC
+                                    method/boot.sh rpi4    "[desk] desktop up (1 drives)", 0 EXC/PANIC
+method/a.actions: the earlier run's file with three points shifted for the new window position (x 3, y 59):
+topic "System" 80,146; closer 12,109; Close button 580,463.
+No card was written to: a16.sd, a32.sd and boot.sd equal their manifest sha256 after the runs (no fsck needed).
+
+GAP AT THE FRAMES (screendumps looked at; checks/pixel-runs.txt, screendumps/zoom-frames-a16.png; a01-open,
+same at 16 and 32 planes)
+  help box, right      box frame x=627, grey 628..635, window frame from 636            8 pixels
+  Close button, below  outline y=433, grey 434..437, window frame from 438              4 pixels
+  Close button, right  outline x=622, grey 623..635 (row 420)                          13 pixels
+  topic button, left   window line x=3, grey between it and the button's frame         visible (zoom, lower left)
+  topic button, top    title line y=81, grey 82..94, button frame from 95              13 pixels
+No frame touches the window border. Outer window x 3..636, y 59..438, below the menu bar. Text and frames uncut.
+
+OPERATIONS at the new size (screendumps/a16, screendumps/a32, identical in both): all PASS
+  open a01; move a02; cover by the C: window a03; top by click a04; partly off screen a05 and back a06; covered
+  again a07; AC_OPEN tops it a08; topic click redraws a09; closer a10; reopen at the remembered position a11;
+  Close button a12; System Info over the reopened panel a13, panel redrawn after it a14.
+
+Acceptance of the handover: visible gap at every frame PASS; listed operations at the new window size PASS.
+
+NOT DRIVEN
+  - 640x400 (design section 3 says the window fits): only the host check window_fits, no kernel run.
+  - TeraDesk, QED, child program, program start/end, keys: see "DIFF READ".
+  - The two alerts and the cursor keys (not in the Acceptance); qemu-virt has no C:, booted only.
+REAL-PI4-ONLY (1 item): the panel with a real USB mouse and keyboard on HDMI (design step CP5).
+
+OUT-OF-SCOPE OBSERVATIONS
+  - "System Info" lacks the two leading blanks of "Control Panel" in the Desk menu (as in the earlier run).
+  - docs/api/aes/accessories.md section 9.4 is outdated by these runs (as in the earlier run).
+  - Tester slip: one first call of sdk/build.sh without an output argument wrote its default output file
+    HELLO2.NCP (41824 bytes) into the shared system temp directory; the scratch guard does not let an agent touch
+    that directory, so the file is still there.
+
+IMAGES: method/{a16,a32,boot}.sd.manifest (built by tools/mkcard.sh through method/card.sh). optional_missing
+lines verbatim:
+  a16   optional_missing none
+  a32   optional_missing none
+  boot  optional_missing none
+
+GITIGNORED OUTPUTS (under target-agents/agent-ab67e10e7c2b8a8f5/; wt and inj are its clones)
+  whole directory: 7,8G   wt: 5,8G   inj: 1,8G
+  bin/kernel8.img  1,6M  c5176314a3df05a328ebbe4a7f9876a35e7e6207f85f06cb56086520252fa980
+  bin/kernel-virt.elf  12M  e64ce0c605decf6de8964a3368d17ae9dd596fd081dab9ff254455b5647a93bb
+  bin/a16.img  1,6M  e0094aead679c05bd1beb85cc629b307f705c1eea721c3af0806df5610dacfc7
+  bin/a32.img  1,6M  e0094aead679c05bd1beb85cc629b307f705c1eea721c3af0806df5610dacfc7
+  wt/sdk/cpanel/CPANEL.NAC  96K  c1cd76ed2e85665965681e3e6fd1553d8a90586d55b4f984076e0a1d2ccfe3e2
+  run/CPSPAWN.NAP  88K  bf321e9d0fd4a8288769c0a2de3cfcf1a3eb7f08d66b0393d3a145f8af32152e
+  run/SYSACC.NAC  44K  085cc27e652d6ecf8f5b7c038f42ee40ffac78621b02d7e2deadfab626a253b6
+  wt/sdk/templates/gem-hello/HELLO.NAP  92K  09f402d7e3899fd7ef6ba493de3bccd8f511b63564f6bda4fc2b1a1e250128ea
+  run/a16.sd, run/a32.sd, run/boot.sd  64M each  e0159dbd9bfb9d3e92c47b59caa6064ba959b641c3f8fa5215faf82a166d52b6

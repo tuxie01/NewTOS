@@ -1,0 +1,23 @@
+# NewTOS SD image manifest v1 -- written by tools/mkcard.sh
+image /Volumes/Daten/Development/PiRusTOS/target-agents/agent-ab67e10e7c2b8a8f5/run/a16.sd
+image_sha256 e0159dbd9bfb9d3e92c47b59caa6064ba959b641c3f8fa5215faf82a166d52b6
+size_mib 64
+created 2026-12-22T01:37:29Z
+host_clang Apple clang version 21.0.0 (clang-2100.5.3.3)
+host_cflow /opt/homebrew/bin/cflow (GNU cflow) 1.8
+switch n/a
+optional_missing none
+# file <sha256> <bytes> <path on the card> / metadata <path> (macOS, not hashed)
+file c1cd76ed2e85665965681e3e6fd1553d8a90586d55b4f984076e0a1d2ccfe3e2 98184 C:\ACC\CPANEL.NAC
+file 085cc27e652d6ecf8f5b7c038f42ee40ffac78621b02d7e2deadfab626a253b6 41824 C:\ACC\SYSACC.NAC
+file bf321e9d0fd4a8288769c0a2de3cfcf1a3eb7f08d66b0393d3a145f8af32152e 88192 C:\CPSPAWN.NAP
+file 09f402d7e3899fd7ef6ba493de3bccd8f511b63564f6bda4fc2b1a1e250128ea 93608 C:\HELLO.NAP
+file c8e06db3ea921eb3717c9dea85283afe4cdb9a7a2b073c31e4586055ccd12055 374 C:\NEWDESK.INF
+file 8f1431975b18f33c0aba3aa1ca33acb9fc7dfcacce5b07d0ca2305e07479a8d9 544280 C:\QED\QED.NAP
+file 30ac6bf24a28ce2c95fab6a7c663bf29f40de9ad9ee1dd6b80ec36c146264a79 41378 C:\QED\qed.rsc
+file 15bf0993a29e30d7467747b0de996a047b2dfc1d50567c81ca6941fef72fd569 353312 C:\TD\DESKTOP.NAP
+file f659c896166de17c45111839a556b151c7839f0383a63117905d459520bd30e5 3058 C:\TD\TERADESK.INF
+file ee7de7f37985aba9856ccbe01fb852bec47e6ff9d200644ea3aced15231f6241 63650 C:\TD\cicons.rsc
+file 409f69a09bf1d1d869bdf9e712510413917cc2355b05b3ba937e60366b0b0e08 39278 C:\TD\desktop.rsc
+file 8d4bc8a2b8ca8e6890f318677a0445dd26b476b4cd0bf6ee4fc103a0f4f22e75 13284 C:\TD\icons.rsc
+file f659c896166de17c45111839a556b151c7839f0383a63117905d459520bd30e5 3058 C:\TERADESK.INF

@@ -1,0 +1,6 @@
+ TASK/CPANEL03-STATUS-UNFINISHED.MD               | 43 +++++++++++++++++++++++-
+ docs/analysis/control-panel-design-2026-12-22.md | 13 +++----
+ sdk/cpanel/core/draw.c                           |  4 +--
+ sdk/cpanel/tests/cpanel-host.c                   | 40 +++++++++++++++++++++-
+ sdk/run-host-tests.sh                            |  7 ++--
+ 5 files changed, 94 insertions(+), 13 deletions(-)
