@@ -10,6 +10,8 @@ Type: developer, then tester. After TASK/CPANEL04.md. Source: the approved desig
    resolution choice of TASK/CPANEL02.md.
 2. `CPANEL.NAC` replaces `SYSACC.NAC` in `tools/make-sd-image.sh` (owner 2026-12-22); references to System Info in the
    live docs follow.
+3. Topic buttons are 128 pixels wide instead of 136 (lead 2026-12-22): with six topics the last one would overlap the
+   help box, found by the raster host test of TASK/CPANEL04.md. The raster table of the design changes with it.
 
 ## Acceptance
 
