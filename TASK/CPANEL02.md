@@ -7,7 +7,9 @@ TASK/CPANEL01.md is approved; the page belongs to its Display topic.
 
 ## Owner request 2026-12-22
 
-An easy way to switch the resolution without having to edit `config.txt`.
+An easy way to switch the resolution without having to edit `config.txt`. The panel changes the values in
+`config.txt` itself, so that the framebuffer comes up at the new resolution; the restart this needs is accepted
+(owner, same day). No runtime switch.
 
 ## Facts
 
