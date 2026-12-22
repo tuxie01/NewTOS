@@ -1,0 +1,28 @@
+== run/a/snap-nine CMDLINE.TXT
+console=tty1 x=y memprot=strict asid=on emmc=compat cpuclk=firmware bcache=16384 bcachepct=25 input=aes serial=on vdiplanes=32
+== run/a/snap-nine CMDLINE.BAK
+console=tty1 x=y
+== run/a/snap-defaults CMDLINE.TXT
+console=tty1 x=y
+== run/a/snap-defaults CMDLINE.BAK
+console=tty1 x=y memprot=strict asid=on emmc=compat cpuclk=firmware bcache=16384 bcachepct=25 input=aes serial=on vdiplanes=32
+== run/b/snap-defaults CMDLINE.TXT
+console=tty1 x=y
+== run/b/snap-defaults CMDLINE.BAK
+console=tty1 x=y memprot=strict asid=on emmc=compat cpuclk=firmware bcache=16384 bcachepct=25 input=aes serial=on vdiplanes=32
+== run/e/snap-si-saved CMDLINE.TXT
+console=tty1 x=y memprot=off asid=tiny emmc=compat cpuclk=firmware bcache=8192 bcachepct=10 input=aes serial=on vdiplanes=32
+== run/e/snap-si-saved CMDLINE.BAK
+console=tty1 x=y
+== run/e/snap-panel-saved CMDLINE.TXT
+console=tty1 x=y memprot=strict asid=on bcache=65536 bcachepct=50
+== run/e/snap-panel-saved CMDLINE.BAK
+console=tty1 x=y memprot=off asid=tiny emmc=compat cpuclk=firmware bcache=8192 bcachepct=10 input=aes serial=on vdiplanes=32
+== run/t/snap-saved CMDLINE.TXT
+console=tty1 x=y cpuclk=firmware serial=on vdiplanes=32
+== run/t/snap-saved CMDLINE.BAK
+console=tty1 x=y
+== run/q/snap-saved CMDLINE.TXT
+console=tty1 x=y cpuclk=firmware serial=on vdiplanes=32
+== run/q/snap-saved CMDLINE.BAK
+console=tty1 x=y

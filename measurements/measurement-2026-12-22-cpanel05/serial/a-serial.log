@@ -1,0 +1,2466 @@
+RB2
+NewTOS booting on rpi4
+[serial] output on: boot arguments contain `serial=on`
+Phase 02 reached.
+[mm] DTB at 0x0000000000000100
+[mm] firmware: ARM memory bank 0: 0x0000000000000000 + 1006632960 bytes (960 MiB)
+[mm] firmware: VC memory: 0x000000003c000000 + 67108864 bytes (64 MiB)
+[mm] device tree: no usable /memory node (blob invalid or absent)
+[clock] ARM 700 -> 700 MHz (max 700, measured ?, SoC 25.0 C)
+[mm] memory map:
+[mm]   DRAM  : 0x0000000000000000..0x000000003c000000 (1006632960 bytes) — source: firmware
+[mm]   kernel: 0x0000000000080000..0x00000000003c8000 (3440640 bytes)
+[mm]   ST-RAM: 0x0000000000400000..0x0000000000e00000 (10485760 bytes)
+[mm]   TT-RAM: 0x0000000001000000..0x0000000039800000 (947912704 bytes)
+[mm]   OSrsvd: 0x0000000039800000..0x000000003c000000 (41943040 bytes)
+[mm]     bcach: 0x0000000039800000..0x000000003b800000 (33554432 bytes)
+[mm]     heap: 0x000000003b800000..0x000000003c000000 (8388608 bytes)
+[mm]   MMIO 00: 0x00000000fd500000..0x00000000fd510000
+[mm]   MMIO 01: 0x00000000fe000000..0x00000000ff000000
+[mm]   MMIO 02: 0x00000000ff800000..0x0000000100000000
+[mm] MMU reinstalled (high-half via TTBR1, TTBR0 deferred to Phase 06).
+[mm] frames ST-RAM: total=2560 used=0 free=2560 (10485760 B free)
+[mm] frames TT-RAM: total=231424 used=0 free=231424 (947912704 B free)
+[mm] alloc ST-RAM frame -> 0x0000000000400000
+[mm] alloc TT-RAM frame -> 0x0000000001000000
+[mm] heap after init: total=8388608 used=0 free=8388608 largest=8388608 blocks=1
+[mm] heap smoke OK
+[mm] heap after smoke: total=8388608 used=0 free=8388608 largest=8388608 blocks=1
+[fb] VideoCore display geometry detected: 640x480
+[fb] alpha mode = 2
+[fb] 640x480 pitch 2560 virtual height 960 -> 2 screen page(s), 2400 KiB
+[fb] VideoCore fb up: 640x480 stride 640px
+[mm] MEM05 per-process block limit: 8192 allocated blocks (default)
+[mm] MEM05 MD supply: 117 MDs static, grows by 117 MDs per 4096-byte page from the kernel heap; page budget 512 pages (2048 KiB) for MDs + block records + snapshot + F_KEEP flags
+[mm] memory protection ON: table arena 0x01000000+2415 tables
+[mm] BDOS pools: ST-RAM 0x00400000+10485760 TT-RAM 0x0196f000+938020864
+[mm] user address space: pools mapped VA = PA (453 shared L3 tables, 4-KiB pages, rights per process)
+[mm] BDOS ST-RAM after init: total=10485760 free=10485760 used=0 largest_free=10485760 (free_mds=1 alloc_mds=0)
+[mm] BDOS TT-RAM after init: total=938020864 free=938020864 used=0 largest_free=938020864 (free_mds=1 alloc_mds=0)
+[mm] MEM05 after init: MDs in_use=2 capacity=117 (+0 pages); pages held=0/512 (md=0 recs=0 snap=0 kept=0) peak=0 refused budget=0 heap=0; records=0 snapshot_cap=0 snapshot_short=0; heap used=0 free=8388608 largest=8388608
+[clock] no RTC: clock starts at the build date 2026-12-22 00:00:00 (Gettime 0x5d960000, os_dosdate 0x5d96)
+[sound] no PWM clock (firmware: set clock state Some(1), no measured rate) — no sound backend, _SND absent
+[input] keyboard/mouse pump: AES waits and console reads; pointer motion also from the 200 Hz tick while a program runs (input=aes switches that off)
+[bcache] FS09 block read cache: 32768 KiB at 0x39800000 (asked 32768 KiB, default), 61680 sectors of 512 B, linear-read share 5 % (default), write-through
+[emmc] SD card on controller @ 0xffff0000fe300000
+[emmc] M1 SLOTISR_VER=0x24020000 (SDHCI spec 0x02) CAPABILITIES=0x052134b4 (base 52 MHz)
+[emmc] M1 CONTROL0=0x00000f02 CONTROL1=0x000e0207 div=2 -> SDCLK ~13000000 Hz
+[emmc] M1 mailbox clock rate: EMMC(1)=50000000 Hz EMMC2(12)=700000000 Hz
+[emmc] FS08 mode: multi-block (CMD18/CMD25 + Auto CMD12) — bus 4-bit (ACMD6 ok, SCR SD_BUS_WIDTHS=0x5), CONTROL0[1] Data Transfer Width=1
+[emmc] M1 during identification: 2 error(s), 0 timeout(s), 2 recovery(ies) CTO=2
+[pcie] RC not present (no response at RC_BASE); USB disabled
+[proc] stand-in PDs: initial_basepage 0x0021c000, AES PD 0x0021c100, accdesk 0x0021c300, EmuCON 0x0021c400 (read-only to all)
+[acc] loaded C:\ACC\CPANEL.NAC into slot 0 (entry 0x1971000)
+[acc] 1 file(s) found, 1 process(es) started
+[aes] gsx_malloc: screen buffer pa=0x0198b000 len=614400 (kernel-owned, WF_SCREEN)
+[sched] switch -> slot 0
+[sched] running
+[sched] switch -> kernel client
+[sched] switch -> slot 0
+[sched] running
+[sched] switch -> kernel client
+[sched] switch -> slot 0
+[sched] running
+[sched] switch -> kernel client
+[sched] switch -> slot 0
+[sched] running
+[sched] switch -> kernel client
+[sched] switch -> slot 0
+[sched] running
+[sched] switch -> kernel client
+[acc] all accessories have issued their message wait
+[shell] sh_ldapp: starting desktop NEWDESK (D.s_cmd NEWDESK), sh_nextapp=3, sh_isgem=1
+[launch] EL0: slot 1 entry 0x1a34000
+[desk] desktop up (1 drives)
+[inj] desktop armed at hz_200 3047 (slot Some(1) name NEWDESK)
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 3154 (+107)
+[inj] desktop feed 0x7f at hz_200 3154 (+107)
+[inj] desktop feed 0x7f at hz_200 3154 (+107)
+[inj] desktop feed 0xf8 at hz_200 3154 (+107)
+[inj] desktop feed 0x7f at hz_200 3154 (+107)
+[inj] desktop feed 0x7f at hz_200 3154 (+107)
+[inj] desktop feed 0xf8 at hz_200 3154 (+107)
+[inj] desktop feed 0x7f at hz_200 3154 (+107)
+[inj] desktop feed 0x7f at hz_200 3154 (+107)
+[inj] desktop feed 0xf8 at hz_200 3154 (+107)
+[inj] desktop feed 0x7f at hz_200 3154 (+107)
+[inj] desktop feed 0x7f at hz_200 3154 (+107)
+[inj] desktop feed 0xf8 at hz_200 3154 (+107)
+[inj] desktop feed 0x7f at hz_200 3154 (+107)
+[inj] desktop feed 0x7f at hz_200 3154 (+107)
+[inj] desktop feed 0xf8 at hz_200 3154 (+107)
+[inj] desktop feed 0x7f at hz_200 3154 (+107)
+[inj] desktop feed 0x7f at hz_200 3154 (+107)
+[inj] desktop feed 0xf8 at hz_200 3154 (+107)
+[inj] desktop feed 0x7f at hz_200 3154 (+107)
+[inj] desktop feed 0x7f at hz_200 3154 (+107)
+[inj] desktop feed 0xf8 at hz_200 3154 (+107)
+[inj] desktop feed 0x7f at hz_200 3154 (+107)
+[inj] desktop feed 0x7f at hz_200 3154 (+107)
+[inj] desktop feed 0xf8 at hz_200 3155 (+108)
+[inj] desktop feed 0x7f at hz_200 3155 (+108)
+[inj] desktop feed 0x7f at hz_200 3155 (+108)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 3156 (+109)
+[inj] desktop feed 0x7f at hz_200 3156 (+109)
+[inj] desktop feed 0x7f at hz_200 3156 (+109)
+[inj] desktop feed 0xf8 at hz_200 3157 (+110)
+[inj] desktop feed 0x7f at hz_200 3157 (+110)
+[inj] desktop feed 0x7f at hz_200 3157 (+110)
+[inj] desktop feed 0xf8 at hz_200 3158 (+111)
+[inj] desktop feed 0x7f at hz_200 3158 (+111)
+[inj] desktop feed 0x7f at hz_200 3158 (+111)
+[inj] desktop feed 0xf8 at hz_200 3159 (+112)
+[inj] desktop feed 0x7f at hz_200 3159 (+112)
+[inj] desktop feed 0x7f at hz_200 3159 (+112)
+[inj] desktop feed 0xf8 at hz_200 3160 (+113)
+[inj] desktop feed 0x7f at hz_200 3160 (+113)
+[inj] desktop feed 0x7f at hz_200 3160 (+113)
+[inj] desktop feed 0xf8 at hz_200 3161 (+114)
+[inj] desktop feed 0x7f at hz_200 3161 (+114)
+[inj] desktop feed 0x7f at hz_200 3161 (+114)
+[inj] desktop feed 0xf8 at hz_200 3162 (+115)
+[inj] desktop feed 0x7f at hz_200 3162 (+115)
+[inj] desktop feed 0x7f at hz_200 3162 (+115)
+[inj] desktop feed 0xf8 at hz_200 3163 (+116)
+[inj] desktop feed 0x7f at hz_200 3163 (+116)
+[inj] desktop feed 0x7f at hz_200 3163 (+116)
+[inj] desktop feed 0xf8 at hz_200 3164 (+117)
+[inj] desktop feed 0x7f at hz_200 3164 (+117)
+[inj] desktop feed 0x7f at hz_200 3164 (+117)
+[inj] desktop feed 0xf8 at hz_200 3165 (+118)
+[inj] desktop feed 0x7f at hz_200 3165 (+118)
+[inj] desktop feed 0x7f at hz_200 3165 (+118)
+[inj] desktop feed 0xf8 at hz_200 3166 (+119)
+[inj] desktop feed 0x7f at hz_200 3166 (+119)
+[inj] desktop feed 0x7f at hz_200 3166 (+119)
+[inj] desktop feed 0xf8 at hz_200 4047 (+1000)
+[inj] desktop feed 0x00 at hz_200 4047 (+1000)
+[inj] desktop feed 0x00 at hz_200 4047 (+1000)
+[inj] desktop feed 0xf8 at hz_200 4267 (+1220)
+[inj] desktop feed 0x81 at hz_200 4267 (+1220)
+[inj] desktop feed 0x81 at hz_200 4267 (+1220)
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 4268 (+1221)
+[inj] desktop feed 0x81 at hz_200 4268 (+1221)
+[inj] desktop feed 0x81 at hz_200 4268 (+1221)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 4269 (+1222)
+[inj] desktop feed 0x81 at hz_200 4269 (+1222)
+[inj] desktop feed 0x81 at hz_200 4269 (+1222)
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 4270 (+1223)
+[inj] desktop feed 0x81 at hz_200 4270 (+1223)
+[inj] desktop feed 0xa7 at hz_200 4270 (+1223)
+[inj] desktop feed 0xf8 at hz_200 4271 (+1224)
+[inj] desktop feed 0x97 at hz_200 4271 (+1224)
+[inj] desktop feed 0x00 at hz_200 4271 (+1224)
+[inj] desktop feed 0xf8 at hz_200 4567 (+1520)
+[inj] desktop feed 0x22 at hz_200 4567 (+1520)
+[inj] desktop feed 0x32 at hz_200 4567 (+1520)
+[inj] desktop feed 0xfa at hz_200 4717 (+1670)
+[inj] desktop feed 0x00 at hz_200 4717 (+1670)
+[inj] desktop feed 0x00 at hz_200 4717 (+1670)
+[inj] desktop feed 0xf8 at hz_200 4720 (+1673)
+[inj] desktop feed 0x00 at hz_200 4720 (+1673)
+[inj] desktop feed 0x00 at hz_200 4720 (+1673)
+[sched] switch -> slot 1
+[sched] running
+[sched] switch -> slot 0
+[sched] running
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 5417 (+2370)
+[inj] desktop feed 0x00 at hz_200 5417 (+2370)
+[inj] desktop feed 0x00 at hz_200 5417 (+2370)
+[inj] desktop feed 0xf8 at hz_200 5637 (+2590)
+[inj] desktop feed 0x0a at hz_200 5637 (+2590)
+[inj] desktop feed 0x2f at hz_200 5637 (+2590)
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xfa at hz_200 5727 (+2680)
+[inj] desktop feed 0x00 at hz_200 5727 (+2680)
+[inj] desktop feed 0x00 at hz_200 5727 (+2680)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 5730 (+2683)
+[inj] desktop feed 0x00 at hz_200 5730 (+2683)
+[inj] desktop feed 0x00 at hz_200 5730 (+2683)
+[sched] switch -> slot 0
+[sched] running
+[sched] switch -> slot 1
+[sched] running
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 5977 (+2930)
+[inj] desktop feed 0x7f at hz_200 5977 (+2930)
+[inj] desktop feed 0x7f at hz_200 5977 (+2930)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 5978 (+2931)
+[inj] desktop feed 0x7b at hz_200 5978 (+2931)
+[inj] desktop feed 0x7f at hz_200 5978 (+2931)
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 5979 (+2932)
+[inj] desktop feed 0x00 at hz_200 5979 (+2932)
+[inj] desktop feed 0x70 at hz_200 5979 (+2932)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 6127 (+3080)
+[inj] desktop feed 0x00 at hz_200 6127 (+3080)
+[inj] desktop feed 0x00 at hz_200 6127 (+3080)
+[inj] desktop feed 0xf8 at hz_200 6347 (+3300)
+[inj] desktop feed 0x81 at hz_200 6347 (+3300)
+[inj] desktop feed 0x81 at hz_200 6347 (+3300)
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 6348 (+3301)
+[inj] desktop feed 0x85 at hz_200 6348 (+3301)
+[inj] desktop feed 0x81 at hz_200 6348 (+3301)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 6349 (+3302)
+[inj] desktop feed 0x00 at hz_200 6349 (+3302)
+[inj] desktop feed 0xb0 at hz_200 6349 (+3302)
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xfa at hz_200 6437 (+3390)
+[inj] desktop feed 0x00 at hz_200 6437 (+3390)
+[inj] desktop feed 0x00 at hz_200 6437 (+3390)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 6440 (+3393)
+[inj] desktop feed 0x00 at hz_200 6440 (+3393)
+[inj] desktop feed 0x00 at hz_200 6440 (+3393)
+[sched] switch -> slot 0
+[sched] running
+[sched] switch -> slot 1
+[sched] running
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 6687 (+3640)
+[inj] desktop feed 0x7f at hz_200 6687 (+3640)
+[inj] desktop feed 0x7f at hz_200 6687 (+3640)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 6688 (+3641)
+[inj] desktop feed 0x7b at hz_200 6688 (+3641)
+[inj] desktop feed 0x7f at hz_200 6688 (+3641)
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 6689 (+3642)
+[inj] desktop feed 0x00 at hz_200 6689 (+3642)
+[inj] desktop feed 0x50 at hz_200 6689 (+3642)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 6837 (+3790)
+[inj] desktop feed 0x00 at hz_200 6837 (+3790)
+[inj] desktop feed 0x00 at hz_200 6837 (+3790)
+[inj] desktop feed 0xf8 at hz_200 7057 (+4010)
+[inj] desktop feed 0x81 at hz_200 7057 (+4010)
+[inj] desktop feed 0x81 at hz_200 7057 (+4010)
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 7058 (+4011)
+[inj] desktop feed 0x85 at hz_200 7058 (+4011)
+[inj] desktop feed 0x81 at hz_200 7058 (+4011)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 7059 (+4012)
+[inj] desktop feed 0x00 at hz_200 7059 (+4012)
+[inj] desktop feed 0xd0 at hz_200 7059 (+4012)
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xfa at hz_200 7147 (+4100)
+[inj] desktop feed 0x00 at hz_200 7147 (+4100)
+[inj] desktop feed 0x00 at hz_200 7147 (+4100)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 7150 (+4103)
+[inj] desktop feed 0x00 at hz_200 7150 (+4103)
+[inj] desktop feed 0x00 at hz_200 7150 (+4103)
+[sched] switch -> slot 0
+[sched] running
+[sched] switch -> slot 1
+[sched] running
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 7397 (+4350)
+[inj] desktop feed 0x7f at hz_200 7397 (+4350)
+[inj] desktop feed 0x7f at hz_200 7397 (+4350)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 7398 (+4351)
+[inj] desktop feed 0x7b at hz_200 7398 (+4351)
+[inj] desktop feed 0x7f at hz_200 7398 (+4351)
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 7399 (+4352)
+[inj] desktop feed 0x00 at hz_200 7399 (+4352)
+[inj] desktop feed 0x30 at hz_200 7399 (+4352)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 7547 (+4500)
+[inj] desktop feed 0x00 at hz_200 7547 (+4500)
+[inj] desktop feed 0x00 at hz_200 7547 (+4500)
+[inj] desktop feed 0xf8 at hz_200 7767 (+4720)
+[inj] desktop feed 0x81 at hz_200 7767 (+4720)
+[inj] desktop feed 0x81 at hz_200 7767 (+4720)
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 7768 (+4721)
+[inj] desktop feed 0x85 at hz_200 7768 (+4721)
+[inj] desktop feed 0x81 at hz_200 7768 (+4721)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 7769 (+4722)
+[inj] desktop feed 0x00 at hz_200 7769 (+4722)
+[inj] desktop feed 0xf0 at hz_200 7769 (+4722)
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xfa at hz_200 7857 (+4810)
+[inj] desktop feed 0x00 at hz_200 7857 (+4810)
+[inj] desktop feed 0x00 at hz_200 7857 (+4810)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 7860 (+4813)
+[inj] desktop feed 0x00 at hz_200 7860 (+4813)
+[inj] desktop feed 0x00 at hz_200 7860 (+4813)
+[sched] switch -> slot 0
+[sched] running
+[sched] switch -> slot 1
+[sched] running
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 8114 (+5067)
+[inj] desktop feed 0x7f at hz_200 8114 (+5067)
+[inj] desktop feed 0x7f at hz_200 8114 (+5067)
+[inj] desktop feed 0xf8 at hz_200 8114 (+5067)
+[inj] desktop feed 0x7b at hz_200 8114 (+5067)
+[inj] desktop feed 0x7f at hz_200 8114 (+5067)
+[inj] desktop feed 0xf8 at hz_200 8114 (+5067)
+[inj] desktop feed 0x00 at hz_200 8114 (+5067)
+[inj] desktop feed 0x10 at hz_200 8114 (+5067)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 8257 (+5210)
+[inj] desktop feed 0x00 at hz_200 8257 (+5210)
+[inj] desktop feed 0x00 at hz_200 8257 (+5210)
+[inj] desktop feed 0xf8 at hz_200 8477 (+5430)
+[inj] desktop feed 0x81 at hz_200 8477 (+5430)
+[inj] desktop feed 0x81 at hz_200 8477 (+5430)
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 8478 (+5431)
+[inj] desktop feed 0x85 at hz_200 8478 (+5431)
+[inj] desktop feed 0x91 at hz_200 8478 (+5431)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xfa at hz_200 8567 (+5520)
+[inj] desktop feed 0x00 at hz_200 8567 (+5520)
+[inj] desktop feed 0x00 at hz_200 8567 (+5520)
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 8570 (+5523)
+[inj] desktop feed 0x00 at hz_200 8570 (+5523)
+[inj] desktop feed 0x00 at hz_200 8570 (+5523)
+[sched] switch -> slot 1
+[sched] running
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 8817 (+5770)
+[inj] desktop feed 0x7f at hz_200 8817 (+5770)
+[inj] desktop feed 0x7f at hz_200 8817 (+5770)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 8818 (+5771)
+[inj] desktop feed 0x7b at hz_200 8818 (+5771)
+[inj] desktop feed 0x6f at hz_200 8818 (+5771)
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 8967 (+5920)
+[inj] desktop feed 0x00 at hz_200 8967 (+5920)
+[inj] desktop feed 0x00 at hz_200 8967 (+5920)
+[inj] desktop feed 0xf8 at hz_200 9187 (+6140)
+[inj] desktop feed 0x81 at hz_200 9187 (+6140)
+[inj] desktop feed 0x81 at hz_200 9187 (+6140)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 9188 (+6141)
+[inj] desktop feed 0x85 at hz_200 9188 (+6141)
+[inj] desktop feed 0xb1 at hz_200 9188 (+6141)
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xfa at hz_200 9277 (+6230)
+[inj] desktop feed 0x00 at hz_200 9277 (+6230)
+[inj] desktop feed 0x00 at hz_200 9277 (+6230)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 9280 (+6233)
+[inj] desktop feed 0x00 at hz_200 9280 (+6233)
+[inj] desktop feed 0x00 at hz_200 9280 (+6233)
+[sched] switch -> slot 0
+[sched] running
+[sched] switch -> slot 1
+[sched] running
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 9527 (+6480)
+[inj] desktop feed 0x7f at hz_200 9527 (+6480)
+[inj] desktop feed 0x7f at hz_200 9527 (+6480)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 9528 (+6481)
+[inj] desktop feed 0x7b at hz_200 9528 (+6481)
+[inj] desktop feed 0x4f at hz_200 9528 (+6481)
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 9677 (+6630)
+[inj] desktop feed 0x00 at hz_200 9677 (+6630)
+[inj] desktop feed 0x00 at hz_200 9677 (+6630)
+[inj] desktop feed 0xf8 at hz_200 9897 (+6850)
+[inj] desktop feed 0x81 at hz_200 9897 (+6850)
+[inj] desktop feed 0x81 at hz_200 9897 (+6850)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 9901 (+6854)
+[inj] desktop feed 0x85 at hz_200 9901 (+6854)
+[inj] desktop feed 0x81 at hz_200 9901 (+6854)
+[inj] desktop feed 0xf8 at hz_200 9901 (+6854)
+[inj] desktop feed 0x00 at hz_200 9901 (+6854)
+[inj] desktop feed 0xb0 at hz_200 9901 (+6854)
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xfa at hz_200 9987 (+6940)
+[inj] desktop feed 0x00 at hz_200 9987 (+6940)
+[inj] desktop feed 0x00 at hz_200 9987 (+6940)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 9990 (+6943)
+[inj] desktop feed 0x00 at hz_200 9990 (+6943)
+[inj] desktop feed 0x00 at hz_200 9990 (+6943)
+[sched] switch -> slot 0
+[sched] running
+[sched] switch -> slot 1
+[sched] running
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 10207 (+7160)
+[inj] desktop feed 0x72 at hz_200 10207 (+7160)
+[inj] desktop feed 0xe8 at hz_200 10207 (+7160)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xfa at hz_200 10297 (+7250)
+[inj] desktop feed 0x00 at hz_200 10297 (+7250)
+[inj] desktop feed 0x00 at hz_200 10297 (+7250)
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 10300 (+7253)
+[inj] desktop feed 0x00 at hz_200 10300 (+7253)
+[inj] desktop feed 0x00 at hz_200 10300 (+7253)
+[sched] switch -> slot 1
+[sched] running
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 10547 (+7500)
+[inj] desktop feed 0x7f at hz_200 10547 (+7500)
+[inj] desktop feed 0x7f at hz_200 10547 (+7500)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 10548 (+7501)
+[inj] desktop feed 0x09 at hz_200 10548 (+7501)
+[inj] desktop feed 0x7f at hz_200 10548 (+7501)
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 10549 (+7502)
+[inj] desktop feed 0x00 at hz_200 10549 (+7502)
+[inj] desktop feed 0x68 at hz_200 10549 (+7502)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 10697 (+7650)
+[inj] desktop feed 0x00 at hz_200 10697 (+7650)
+[inj] desktop feed 0x00 at hz_200 10697 (+7650)
+[inj] desktop feed 0xf8 at hz_200 10917 (+7870)
+[inj] desktop feed 0x81 at hz_200 10917 (+7870)
+[inj] desktop feed 0x81 at hz_200 10917 (+7870)
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 10918 (+7871)
+[inj] desktop feed 0x85 at hz_200 10918 (+7871)
+[inj] desktop feed 0x81 at hz_200 10918 (+7871)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 10919 (+7872)
+[inj] desktop feed 0x00 at hz_200 10919 (+7872)
+[inj] desktop feed 0xd0 at hz_200 10919 (+7872)
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xfa at hz_200 11007 (+7960)
+[inj] desktop feed 0x00 at hz_200 11007 (+7960)
+[inj] desktop feed 0x00 at hz_200 11007 (+7960)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 11010 (+7963)
+[inj] desktop feed 0x00 at hz_200 11010 (+7963)
+[inj] desktop feed 0x00 at hz_200 11010 (+7963)
+[sched] switch -> slot 0
+[sched] running
+[sched] switch -> slot 1
+[sched] running
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 11227 (+8180)
+[inj] desktop feed 0x72 at hz_200 11227 (+8180)
+[inj] desktop feed 0xc8 at hz_200 11227 (+8180)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xfa at hz_200 11317 (+8270)
+[inj] desktop feed 0x00 at hz_200 11317 (+8270)
+[inj] desktop feed 0x00 at hz_200 11317 (+8270)
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 11320 (+8273)
+[inj] desktop feed 0x00 at hz_200 11320 (+8273)
+[inj] desktop feed 0x00 at hz_200 11320 (+8273)
+[sched] switch -> slot 1
+[sched] running
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 11567 (+8520)
+[inj] desktop feed 0x7f at hz_200 11567 (+8520)
+[inj] desktop feed 0x7f at hz_200 11567 (+8520)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 11568 (+8521)
+[inj] desktop feed 0x09 at hz_200 11568 (+8521)
+[inj] desktop feed 0x7f at hz_200 11568 (+8521)
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 11569 (+8522)
+[inj] desktop feed 0x00 at hz_200 11569 (+8522)
+[inj] desktop feed 0x68 at hz_200 11569 (+8522)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 11717 (+8670)
+[inj] desktop feed 0x00 at hz_200 11717 (+8670)
+[inj] desktop feed 0x00 at hz_200 11717 (+8670)
+[inj] desktop feed 0xf8 at hz_200 11937 (+8890)
+[inj] desktop feed 0x81 at hz_200 11937 (+8890)
+[inj] desktop feed 0x81 at hz_200 11937 (+8890)
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 11938 (+8891)
+[inj] desktop feed 0x85 at hz_200 11938 (+8891)
+[inj] desktop feed 0x81 at hz_200 11938 (+8891)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 11939 (+8892)
+[inj] desktop feed 0x00 at hz_200 11939 (+8892)
+[inj] desktop feed 0xf0 at hz_200 11939 (+8892)
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xfa at hz_200 12027 (+8980)
+[inj] desktop feed 0x00 at hz_200 12027 (+8980)
+[inj] desktop feed 0x00 at hz_200 12027 (+8980)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 12030 (+8983)
+[inj] desktop feed 0x00 at hz_200 12030 (+8983)
+[inj] desktop feed 0x00 at hz_200 12030 (+8983)
+[sched] switch -> slot 0
+[sched] running
+[sched] switch -> slot 1
+[sched] running
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 12247 (+9200)
+[inj] desktop feed 0x72 at hz_200 12247 (+9200)
+[inj] desktop feed 0xa8 at hz_200 12247 (+9200)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xfa at hz_200 12337 (+9290)
+[inj] desktop feed 0x00 at hz_200 12337 (+9290)
+[inj] desktop feed 0x00 at hz_200 12337 (+9290)
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 12340 (+9293)
+[inj] desktop feed 0x00 at hz_200 12340 (+9293)
+[inj] desktop feed 0x00 at hz_200 12340 (+9293)
+[sched] switch -> slot 1
+[sched] running
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 12587 (+9540)
+[inj] desktop feed 0x7f at hz_200 12587 (+9540)
+[inj] desktop feed 0x7f at hz_200 12587 (+9540)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 12588 (+9541)
+[inj] desktop feed 0x09 at hz_200 12588 (+9541)
+[inj] desktop feed 0x7f at hz_200 12588 (+9541)
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 12589 (+9542)
+[inj] desktop feed 0x00 at hz_200 12589 (+9542)
+[inj] desktop feed 0x68 at hz_200 12589 (+9542)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 12737 (+9690)
+[inj] desktop feed 0x00 at hz_200 12737 (+9690)
+[inj] desktop feed 0x00 at hz_200 12737 (+9690)
+[inj] desktop feed 0xf8 at hz_200 12957 (+9910)
+[inj] desktop feed 0x81 at hz_200 12957 (+9910)
+[inj] desktop feed 0x81 at hz_200 12957 (+9910)
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 12958 (+9911)
+[inj] desktop feed 0xf7 at hz_200 12958 (+9911)
+[inj] desktop feed 0x81 at hz_200 12958 (+9911)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 12959 (+9912)
+[inj] desktop feed 0x00 at hz_200 12959 (+9912)
+[inj] desktop feed 0xc8 at hz_200 12959 (+9912)
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xfa at hz_200 13047 (+10000)
+[inj] desktop feed 0x00 at hz_200 13047 (+10000)
+[inj] desktop feed 0x00 at hz_200 13047 (+10000)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 13051 (+10004)
+[inj] desktop feed 0x00 at hz_200 13051 (+10004)
+[inj] desktop feed 0x00 at hz_200 13051 (+10004)
+[sched] switch -> slot 0
+[sched] running
+[sched] switch -> slot 1
+[sched] running
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 13297 (+10250)
+[inj] desktop feed 0x7f at hz_200 13297 (+10250)
+[inj] desktop feed 0x7f at hz_200 13297 (+10250)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 13298 (+10251)
+[inj] desktop feed 0x09 at hz_200 13298 (+10251)
+[inj] desktop feed 0x7f at hz_200 13298 (+10251)
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 13299 (+10252)
+[inj] desktop feed 0x00 at hz_200 13299 (+10252)
+[inj] desktop feed 0x38 at hz_200 13299 (+10252)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 13447 (+10400)
+[inj] desktop feed 0x00 at hz_200 13447 (+10400)
+[inj] desktop feed 0x00 at hz_200 13447 (+10400)
+[inj] desktop feed 0xf8 at hz_200 13667 (+10620)
+[inj] desktop feed 0x81 at hz_200 13667 (+10620)
+[inj] desktop feed 0x81 at hz_200 13667 (+10620)
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 13668 (+10621)
+[inj] desktop feed 0x85 at hz_200 13668 (+10621)
+[inj] desktop feed 0x91 at hz_200 13668 (+10621)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xfa at hz_200 13757 (+10710)
+[inj] desktop feed 0x00 at hz_200 13757 (+10710)
+[inj] desktop feed 0x00 at hz_200 13757 (+10710)
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 13760 (+10713)
+[inj] desktop feed 0x00 at hz_200 13760 (+10713)
+[inj] desktop feed 0x00 at hz_200 13760 (+10713)
+[sched] switch -> slot 1
+[sched] running
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 13977 (+10930)
+[inj] desktop feed 0x72 at hz_200 13977 (+10930)
+[inj] desktop feed 0x88 at hz_200 13977 (+10930)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xfa at hz_200 14067 (+11020)
+[inj] desktop feed 0x00 at hz_200 14067 (+11020)
+[inj] desktop feed 0x00 at hz_200 14067 (+11020)
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 14070 (+11023)
+[inj] desktop feed 0x00 at hz_200 14070 (+11023)
+[inj] desktop feed 0x00 at hz_200 14070 (+11023)
+[sched] switch -> slot 1
+[sched] running
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 14317 (+11270)
+[inj] desktop feed 0x7f at hz_200 14317 (+11270)
+[inj] desktop feed 0x7f at hz_200 14317 (+11270)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 14318 (+11271)
+[inj] desktop feed 0x09 at hz_200 14318 (+11271)
+[inj] desktop feed 0x7f at hz_200 14318 (+11271)
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 14319 (+11272)
+[inj] desktop feed 0x00 at hz_200 14319 (+11272)
+[inj] desktop feed 0x68 at hz_200 14319 (+11272)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 14467 (+11420)
+[inj] desktop feed 0x00 at hz_200 14467 (+11420)
+[inj] desktop feed 0x00 at hz_200 14467 (+11420)
+[inj] desktop feed 0xf8 at hz_200 14687 (+11640)
+[inj] desktop feed 0x81 at hz_200 14687 (+11640)
+[inj] desktop feed 0x81 at hz_200 14687 (+11640)
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 14688 (+11641)
+[inj] desktop feed 0xf7 at hz_200 14688 (+11641)
+[inj] desktop feed 0x81 at hz_200 14688 (+11641)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 14689 (+11642)
+[inj] desktop feed 0x00 at hz_200 14689 (+11642)
+[inj] desktop feed 0xc8 at hz_200 14689 (+11642)
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xfa at hz_200 14777 (+11730)
+[inj] desktop feed 0x00 at hz_200 14777 (+11730)
+[inj] desktop feed 0x00 at hz_200 14777 (+11730)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 14780 (+11733)
+[inj] desktop feed 0x00 at hz_200 14780 (+11733)
+[inj] desktop feed 0x00 at hz_200 14780 (+11733)
+[sched] switch -> slot 0
+[sched] running
+[sched] switch -> slot 1
+[sched] running
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 15027 (+11980)
+[inj] desktop feed 0x7f at hz_200 15027 (+11980)
+[inj] desktop feed 0x7f at hz_200 15027 (+11980)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 15028 (+11981)
+[inj] desktop feed 0x09 at hz_200 15028 (+11981)
+[inj] desktop feed 0x7f at hz_200 15028 (+11981)
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 15029 (+11982)
+[inj] desktop feed 0x00 at hz_200 15029 (+11982)
+[inj] desktop feed 0x38 at hz_200 15029 (+11982)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 15177 (+12130)
+[inj] desktop feed 0x00 at hz_200 15177 (+12130)
+[inj] desktop feed 0x00 at hz_200 15177 (+12130)
+[inj] desktop feed 0xf8 at hz_200 15397 (+12350)
+[inj] desktop feed 0x81 at hz_200 15397 (+12350)
+[inj] desktop feed 0x81 at hz_200 15397 (+12350)
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 15398 (+12351)
+[inj] desktop feed 0xf7 at hz_200 15398 (+12351)
+[inj] desktop feed 0x81 at hz_200 15398 (+12351)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 15399 (+12352)
+[inj] desktop feed 0x00 at hz_200 15399 (+12352)
+[inj] desktop feed 0xf8 at hz_200 15399 (+12352)
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xfa at hz_200 15487 (+12440)
+[inj] desktop feed 0x00 at hz_200 15487 (+12440)
+[inj] desktop feed 0x00 at hz_200 15487 (+12440)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 15497 (+12450)
+[inj] desktop feed 0x00 at hz_200 15497 (+12450)
+[inj] desktop feed 0x00 at hz_200 15497 (+12450)
+[sched] switch -> slot 0
+[sched] running
+[sched] switch -> slot 1
+[sched] running
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 15737 (+12690)
+[inj] desktop feed 0x7f at hz_200 15737 (+12690)
+[inj] desktop feed 0x7f at hz_200 15737 (+12690)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 15738 (+12691)
+[inj] desktop feed 0x09 at hz_200 15738 (+12691)
+[inj] desktop feed 0x7f at hz_200 15738 (+12691)
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 15739 (+12692)
+[inj] desktop feed 0x00 at hz_200 15739 (+12692)
+[inj] desktop feed 0x08 at hz_200 15739 (+12692)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 15887 (+12840)
+[inj] desktop feed 0x00 at hz_200 15887 (+12840)
+[inj] desktop feed 0x00 at hz_200 15887 (+12840)
+[inj] desktop feed 0xf8 at hz_200 16107 (+13060)
+[inj] desktop feed 0x81 at hz_200 16107 (+13060)
+[inj] desktop feed 0x81 at hz_200 16107 (+13060)
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 16108 (+13061)
+[inj] desktop feed 0x85 at hz_200 16108 (+13061)
+[inj] desktop feed 0xb1 at hz_200 16108 (+13061)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xfa at hz_200 16198 (+13151)
+[inj] desktop feed 0x00 at hz_200 16198 (+13151)
+[inj] desktop feed 0x00 at hz_200 16198 (+13151)
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 16200 (+13153)
+[inj] desktop feed 0x00 at hz_200 16200 (+13153)
+[inj] desktop feed 0x00 at hz_200 16200 (+13153)
+[sched] switch -> slot 1
+[sched] running
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 16417 (+13370)
+[inj] desktop feed 0x72 at hz_200 16417 (+13370)
+[inj] desktop feed 0x81 at hz_200 16417 (+13370)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 16418 (+13371)
+[inj] desktop feed 0x00 at hz_200 16418 (+13371)
+[inj] desktop feed 0xe7 at hz_200 16418 (+13371)
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xfa at hz_200 16507 (+13460)
+[inj] desktop feed 0x00 at hz_200 16507 (+13460)
+[inj] desktop feed 0x00 at hz_200 16507 (+13460)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 16510 (+13463)
+[inj] desktop feed 0x00 at hz_200 16510 (+13463)
+[inj] desktop feed 0x00 at hz_200 16510 (+13463)
+[sched] switch -> slot 0
+[sched] running
+[sched] switch -> slot 1
+[sched] running
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 16757 (+13710)
+[inj] desktop feed 0x7f at hz_200 16757 (+13710)
+[inj] desktop feed 0x7f at hz_200 16757 (+13710)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 16758 (+13711)
+[inj] desktop feed 0x09 at hz_200 16758 (+13711)
+[inj] desktop feed 0x7f at hz_200 16758 (+13711)
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 16759 (+13712)
+[inj] desktop feed 0x00 at hz_200 16759 (+13712)
+[inj] desktop feed 0x68 at hz_200 16759 (+13712)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 16908 (+13861)
+[inj] desktop feed 0x00 at hz_200 16908 (+13861)
+[inj] desktop feed 0x00 at hz_200 16908 (+13861)
+[inj] desktop feed 0xf8 at hz_200 17127 (+14080)
+[inj] desktop feed 0x81 at hz_200 17127 (+14080)
+[inj] desktop feed 0x81 at hz_200 17127 (+14080)
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 17128 (+14081)
+[inj] desktop feed 0xf7 at hz_200 17128 (+14081)
+[inj] desktop feed 0x81 at hz_200 17128 (+14081)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 17129 (+14082)
+[inj] desktop feed 0x00 at hz_200 17129 (+14082)
+[inj] desktop feed 0xc8 at hz_200 17129 (+14082)
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xfa at hz_200 17217 (+14170)
+[inj] desktop feed 0x00 at hz_200 17217 (+14170)
+[inj] desktop feed 0x00 at hz_200 17217 (+14170)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 17220 (+14173)
+[inj] desktop feed 0x00 at hz_200 17220 (+14173)
+[inj] desktop feed 0x00 at hz_200 17220 (+14173)
+[sched] switch -> slot 0
+[sched] running
+[sched] switch -> slot 1
+[sched] running
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 17467 (+14420)
+[inj] desktop feed 0x7f at hz_200 17467 (+14420)
+[inj] desktop feed 0x7f at hz_200 17467 (+14420)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 17468 (+14421)
+[inj] desktop feed 0x09 at hz_200 17468 (+14421)
+[inj] desktop feed 0x7f at hz_200 17468 (+14421)
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 17469 (+14422)
+[inj] desktop feed 0x00 at hz_200 17469 (+14422)
+[inj] desktop feed 0x38 at hz_200 17469 (+14422)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 17617 (+14570)
+[inj] desktop feed 0x00 at hz_200 17617 (+14570)
+[inj] desktop feed 0x00 at hz_200 17617 (+14570)
+[inj] desktop feed 0xf8 at hz_200 17837 (+14790)
+[inj] desktop feed 0x81 at hz_200 17837 (+14790)
+[inj] desktop feed 0x81 at hz_200 17837 (+14790)
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 17838 (+14791)
+[inj] desktop feed 0x85 at hz_200 17838 (+14791)
+[inj] desktop feed 0x81 at hz_200 17838 (+14791)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 17839 (+14792)
+[inj] desktop feed 0x00 at hz_200 17839 (+14792)
+[inj] desktop feed 0xb0 at hz_200 17839 (+14792)
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xfa at hz_200 17927 (+14880)
+[inj] desktop feed 0x00 at hz_200 17927 (+14880)
+[inj] desktop feed 0x00 at hz_200 17927 (+14880)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 17930 (+14883)
+[inj] desktop feed 0x00 at hz_200 17930 (+14883)
+[inj] desktop feed 0x00 at hz_200 17930 (+14883)
+[sched] switch -> slot 0
+[sched] running
+[sched] switch -> slot 1
+[sched] running
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 18147 (+15100)
+[inj] desktop feed 0x7f at hz_200 18147 (+15100)
+[inj] desktop feed 0xfd at hz_200 18147 (+15100)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 18148 (+15101)
+[inj] desktop feed 0x7f at hz_200 18148 (+15101)
+[inj] desktop feed 0x00 at hz_200 18148 (+15101)
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 18149 (+15102)
+[inj] desktop feed 0x60 at hz_200 18149 (+15102)
+[inj] desktop feed 0x00 at hz_200 18149 (+15102)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xfa at hz_200 18237 (+15190)
+[inj] desktop feed 0x00 at hz_200 18237 (+15190)
+[inj] desktop feed 0x00 at hz_200 18237 (+15190)
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 18240 (+15193)
+[inj] desktop feed 0x00 at hz_200 18240 (+15193)
+[inj] desktop feed 0x00 at hz_200 18240 (+15193)
+[sched] switch -> slot 1
+[sched] running
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 18487 (+15440)
+[inj] desktop feed 0x9c at hz_200 18487 (+15440)
+[inj] desktop feed 0x7f at hz_200 18487 (+15440)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 18488 (+15441)
+[inj] desktop feed 0x00 at hz_200 18488 (+15441)
+[inj] desktop feed 0x7f at hz_200 18488 (+15441)
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 18489 (+15442)
+[inj] desktop feed 0x00 at hz_200 18489 (+15442)
+[inj] desktop feed 0x53 at hz_200 18489 (+15442)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 18637 (+15590)
+[inj] desktop feed 0x00 at hz_200 18637 (+15590)
+[inj] desktop feed 0x00 at hz_200 18637 (+15590)
+[inj] desktop feed 0xf8 at hz_200 18857 (+15810)
+[inj] desktop feed 0x81 at hz_200 18857 (+15810)
+[inj] desktop feed 0x81 at hz_200 18857 (+15810)
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 18858 (+15811)
+[inj] desktop feed 0x85 at hz_200 18858 (+15811)
+[inj] desktop feed 0x81 at hz_200 18858 (+15811)
+[inj] desktop feed 0xf8 at hz_200 18860 (+15813)
+[inj] desktop feed 0x00 at hz_200 18860 (+15813)
+[inj] desktop feed 0xd0 at hz_200 18860 (+15813)
+[sched] switch -> slot 1
+[sched] running
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xfa at hz_200 18947 (+15900)
+[inj] desktop feed 0x00 at hz_200 18947 (+15900)
+[inj] desktop feed 0x00 at hz_200 18947 (+15900)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 18950 (+15903)
+[inj] desktop feed 0x00 at hz_200 18950 (+15903)
+[inj] desktop feed 0x00 at hz_200 18950 (+15903)
+[sched] switch -> slot 0
+[sched] running
+[sched] switch -> slot 1
+[sched] running
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 19167 (+16120)
+[inj] desktop feed 0x7f at hz_200 19167 (+16120)
+[inj] desktop feed 0xdd at hz_200 19167 (+16120)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 19168 (+16121)
+[inj] desktop feed 0x7f at hz_200 19168 (+16121)
+[inj] desktop feed 0x00 at hz_200 19168 (+16121)
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 19169 (+16122)
+[inj] desktop feed 0x7f at hz_200 19169 (+16122)
+[inj] desktop feed 0x00 at hz_200 19169 (+16122)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 19170 (+16123)
+[inj] desktop feed 0x05 at hz_200 19170 (+16123)
+[inj] desktop feed 0x00 at hz_200 19170 (+16123)
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xfa at hz_200 19257 (+16210)
+[inj] desktop feed 0x00 at hz_200 19257 (+16210)
+[inj] desktop feed 0x00 at hz_200 19257 (+16210)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 19260 (+16213)
+[inj] desktop feed 0x00 at hz_200 19260 (+16213)
+[inj] desktop feed 0x00 at hz_200 19260 (+16213)
+[sched] switch -> slot 0
+[sched] running
+[sched] switch -> slot 1
+[sched] running
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 19507 (+16460)
+[inj] desktop feed 0x81 at hz_200 19507 (+16460)
+[inj] desktop feed 0x7f at hz_200 19507 (+16460)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 19508 (+16461)
+[inj] desktop feed 0xf7 at hz_200 19508 (+16461)
+[inj] desktop feed 0x7f at hz_200 19508 (+16461)
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 19509 (+16462)
+[inj] desktop feed 0x00 at hz_200 19509 (+16462)
+[inj] desktop feed 0x53 at hz_200 19509 (+16462)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 19657 (+16610)
+[inj] desktop feed 0x00 at hz_200 19657 (+16610)
+[inj] desktop feed 0x00 at hz_200 19657 (+16610)
+[inj] desktop feed 0xf8 at hz_200 19877 (+16830)
+[inj] desktop feed 0x81 at hz_200 19877 (+16830)
+[inj] desktop feed 0x81 at hz_200 19877 (+16830)
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 19878 (+16831)
+[inj] desktop feed 0x85 at hz_200 19878 (+16831)
+[inj] desktop feed 0x81 at hz_200 19878 (+16831)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 19879 (+16832)
+[inj] desktop feed 0x00 at hz_200 19879 (+16832)
+[inj] desktop feed 0xf0 at hz_200 19879 (+16832)
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xfa at hz_200 19967 (+16920)
+[inj] desktop feed 0x00 at hz_200 19967 (+16920)
+[inj] desktop feed 0x00 at hz_200 19967 (+16920)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 19970 (+16923)
+[inj] desktop feed 0x00 at hz_200 19970 (+16923)
+[inj] desktop feed 0x00 at hz_200 19970 (+16923)
+[sched] switch -> slot 0
+[sched] running
+[sched] switch -> slot 1
+[sched] running
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 20187 (+17140)
+[inj] desktop feed 0x7f at hz_200 20187 (+17140)
+[inj] desktop feed 0xbd at hz_200 20187 (+17140)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 20188 (+17141)
+[inj] desktop feed 0x7b at hz_200 20188 (+17141)
+[inj] desktop feed 0x00 at hz_200 20188 (+17141)
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xfa at hz_200 20277 (+17230)
+[inj] desktop feed 0x00 at hz_200 20277 (+17230)
+[inj] desktop feed 0x00 at hz_200 20277 (+17230)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 20280 (+17233)
+[inj] desktop feed 0x00 at hz_200 20280 (+17233)
+[inj] desktop feed 0x00 at hz_200 20280 (+17233)
+[sched] switch -> slot 0
+[sched] running
+[sched] switch -> slot 1
+[sched] running
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 20497 (+17450)
+[inj] desktop feed 0xb8 at hz_200 20497 (+17450)
+[inj] desktop feed 0x30 at hz_200 20497 (+17450)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xfa at hz_200 20587 (+17540)
+[inj] desktop feed 0x00 at hz_200 20587 (+17540)
+[inj] desktop feed 0x00 at hz_200 20587 (+17540)
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 20590 (+17543)
+[inj] desktop feed 0x00 at hz_200 20590 (+17543)
+[inj] desktop feed 0x00 at hz_200 20590 (+17543)
+[sched] switch -> slot 1
+[sched] running
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 20837 (+17790)
+[inj] desktop feed 0x48 at hz_200 20837 (+17790)
+[inj] desktop feed 0x7f at hz_200 20837 (+17790)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 20838 (+17791)
+[inj] desktop feed 0x00 at hz_200 20838 (+17791)
+[inj] desktop feed 0x7f at hz_200 20838 (+17791)
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 20839 (+17792)
+[inj] desktop feed 0x00 at hz_200 20839 (+17792)
+[inj] desktop feed 0x23 at hz_200 20839 (+17792)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 20987 (+17940)
+[inj] desktop feed 0x00 at hz_200 20987 (+17940)
+[inj] desktop feed 0x00 at hz_200 20987 (+17940)
+[inj] desktop feed 0xf8 at hz_200 21207 (+18160)
+[inj] desktop feed 0x81 at hz_200 21207 (+18160)
+[inj] desktop feed 0x81 at hz_200 21207 (+18160)
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 21208 (+18161)
+[inj] desktop feed 0x85 at hz_200 21208 (+18161)
+[inj] desktop feed 0x91 at hz_200 21208 (+18161)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xfa at hz_200 21297 (+18250)
+[inj] desktop feed 0x00 at hz_200 21297 (+18250)
+[inj] desktop feed 0x00 at hz_200 21297 (+18250)
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 21300 (+18253)
+[inj] desktop feed 0x00 at hz_200 21300 (+18253)
+[inj] desktop feed 0x00 at hz_200 21300 (+18253)
+[sched] switch -> slot 1
+[sched] running
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 21517 (+18470)
+[inj] desktop feed 0x7f at hz_200 21517 (+18470)
+[inj] desktop feed 0x9d at hz_200 21517 (+18470)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 21518 (+18471)
+[inj] desktop feed 0x7f at hz_200 21518 (+18471)
+[inj] desktop feed 0x00 at hz_200 21518 (+18471)
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 21519 (+18472)
+[inj] desktop feed 0x58 at hz_200 21519 (+18472)
+[inj] desktop feed 0x00 at hz_200 21519 (+18472)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xfa at hz_200 21607 (+18560)
+[inj] desktop feed 0x00 at hz_200 21607 (+18560)
+[inj] desktop feed 0x00 at hz_200 21607 (+18560)
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 21610 (+18563)
+[inj] desktop feed 0x00 at hz_200 21610 (+18563)
+[inj] desktop feed 0x00 at hz_200 21610 (+18563)
+[sched] switch -> slot 1
+[sched] running
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 21827 (+18780)
+[inj] desktop feed 0xb0 at hz_200 21827 (+18780)
+[inj] desktop feed 0x30 at hz_200 21827 (+18780)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xfa at hz_200 21917 (+18870)
+[inj] desktop feed 0x00 at hz_200 21917 (+18870)
+[inj] desktop feed 0x00 at hz_200 21917 (+18870)
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 21920 (+18873)
+[inj] desktop feed 0x00 at hz_200 21920 (+18873)
+[inj] desktop feed 0x00 at hz_200 21920 (+18873)
+[sched] switch -> slot 1
+[sched] running
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 22137 (+19090)
+[inj] desktop feed 0xfc at hz_200 22137 (+19090)
+[inj] desktop feed 0x30 at hz_200 22137 (+19090)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xfa at hz_200 22227 (+19180)
+[inj] desktop feed 0x00 at hz_200 22227 (+19180)
+[inj] desktop feed 0x00 at hz_200 22227 (+19180)
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 22230 (+19183)
+[inj] desktop feed 0x00 at hz_200 22230 (+19183)
+[inj] desktop feed 0x00 at hz_200 22230 (+19183)
+[sched] switch -> slot 1
+[sched] running
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 22477 (+19430)
+[inj] desktop feed 0xf8 at hz_200 22477 (+19430)
+[inj] desktop feed 0x7f at hz_200 22477 (+19430)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 22478 (+19431)
+[inj] desktop feed 0x00 at hz_200 22478 (+19431)
+[inj] desktop feed 0x72 at hz_200 22478 (+19431)
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 22627 (+19580)
+[inj] desktop feed 0x00 at hz_200 22627 (+19580)
+[inj] desktop feed 0x00 at hz_200 22627 (+19580)
+[inj] desktop feed 0xf8 at hz_200 22847 (+19800)
+[inj] desktop feed 0x81 at hz_200 22847 (+19800)
+[inj] desktop feed 0x81 at hz_200 22847 (+19800)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 22848 (+19801)
+[inj] desktop feed 0x85 at hz_200 22848 (+19801)
+[inj] desktop feed 0xb1 at hz_200 22848 (+19801)
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xfa at hz_200 22937 (+19890)
+[inj] desktop feed 0x00 at hz_200 22937 (+19890)
+[inj] desktop feed 0x00 at hz_200 22937 (+19890)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 22940 (+19893)
+[inj] desktop feed 0x00 at hz_200 22940 (+19893)
+[inj] desktop feed 0x00 at hz_200 22940 (+19893)
+[sched] switch -> slot 0
+[sched] running
+[sched] switch -> slot 1
+[sched] running
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 23157 (+20110)
+[inj] desktop feed 0x7f at hz_200 23157 (+20110)
+[inj] desktop feed 0x81 at hz_200 23157 (+20110)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 23158 (+20111)
+[inj] desktop feed 0x2f at hz_200 23158 (+20111)
+[inj] desktop feed 0xfc at hz_200 23158 (+20111)
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xfa at hz_200 23247 (+20200)
+[inj] desktop feed 0x00 at hz_200 23247 (+20200)
+[inj] desktop feed 0x00 at hz_200 23247 (+20200)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 23250 (+20203)
+[inj] desktop feed 0x00 at hz_200 23250 (+20203)
+[inj] desktop feed 0x00 at hz_200 23250 (+20203)
+[sched] switch -> slot 0
+[sched] running
+[sched] switch -> slot 1
+[sched] running
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 23467 (+20420)
+[inj] desktop feed 0xc4 at hz_200 23467 (+20420)
+[inj] desktop feed 0x30 at hz_200 23467 (+20420)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xfa at hz_200 23557 (+20510)
+[inj] desktop feed 0x00 at hz_200 23557 (+20510)
+[inj] desktop feed 0x00 at hz_200 23557 (+20510)
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 23560 (+20513)
+[inj] desktop feed 0x00 at hz_200 23560 (+20513)
+[inj] desktop feed 0x00 at hz_200 23560 (+20513)
+[sched] switch -> slot 1
+[sched] running
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 23807 (+20760)
+[inj] desktop feed 0x7f at hz_200 23807 (+20760)
+[inj] desktop feed 0x7f at hz_200 23807 (+20760)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 23808 (+20761)
+[inj] desktop feed 0x09 at hz_200 23808 (+20761)
+[inj] desktop feed 0x7f at hz_200 23808 (+20761)
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 23809 (+20762)
+[inj] desktop feed 0x00 at hz_200 23809 (+20762)
+[inj] desktop feed 0x23 at hz_200 23809 (+20762)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 23957 (+20910)
+[inj] desktop feed 0x00 at hz_200 23957 (+20910)
+[inj] desktop feed 0x00 at hz_200 23957 (+20910)
+[inj] desktop feed 0xf8 at hz_200 24177 (+21130)
+[inj] desktop feed 0x81 at hz_200 24177 (+21130)
+[inj] desktop feed 0xcf at hz_200 24177 (+21130)
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 24178 (+21131)
+[inj] desktop feed 0xfb at hz_200 24178 (+21131)
+[inj] desktop feed 0x00 at hz_200 24178 (+21131)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xfa at hz_200 24267 (+21220)
+[inj] desktop feed 0x00 at hz_200 24267 (+21220)
+[inj] desktop feed 0x00 at hz_200 24267 (+21220)
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 24270 (+21223)
+[inj] desktop feed 0x00 at hz_200 24270 (+21223)
+[inj] desktop feed 0x00 at hz_200 24270 (+21223)
+[sched] switch -> slot 1
+[sched] running
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 24667 (+21620)
+[inj] desktop feed 0x7f at hz_200 24667 (+21620)
+[inj] desktop feed 0x31 at hz_200 24667 (+21620)
+[inj] desktop feed 0xf8 at hz_200 24668 (+21621)
+[inj] desktop feed 0x05 at hz_200 24668 (+21621)
+[inj] desktop feed 0x00 at hz_200 24668 (+21621)
+[inj] desktop feed 0xf8 at hz_200 24817 (+21770)
+[inj] desktop feed 0x00 at hz_200 24817 (+21770)
+[inj] desktop feed 0x00 at hz_200 24817 (+21770)
+[inj] desktop feed 0x1c at hz_200 25067 (+22020)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0x9c at hz_200 25071 (+22024)
+[inj] desktop feed 0xf8 at hz_200 25921 (+22874)
+[inj] desktop feed 0x00 at hz_200 25921 (+22874)
+[inj] desktop feed 0x00 at hz_200 25921 (+22874)
+[inj] desktop feed 0xf8 at hz_200 26141 (+23094)
+[inj] desktop feed 0x7f at hz_200 26141 (+23094)
+[inj] desktop feed 0xcf at hz_200 26141 (+23094)
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 26142 (+23095)
+[inj] desktop feed 0x7f at hz_200 26142 (+23095)
+[inj] desktop feed 0x00 at hz_200 26142 (+23095)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 26143 (+23096)
+[inj] desktop feed 0x06 at hz_200 26143 (+23096)
+[inj] desktop feed 0x00 at hz_200 26143 (+23096)
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xfa at hz_200 26231 (+23184)
+[inj] desktop feed 0x00 at hz_200 26231 (+23184)
+[inj] desktop feed 0x00 at hz_200 26231 (+23184)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 26234 (+23187)
+[inj] desktop feed 0x00 at hz_200 26234 (+23187)
+[inj] desktop feed 0x00 at hz_200 26234 (+23187)
+[sched] switch -> slot 0
+[sched] running
+[sched] switch -> slot 1
+[sched] running
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 26451 (+23404)
+[inj] desktop feed 0x81 at hz_200 26451 (+23404)
+[inj] desktop feed 0x81 at hz_200 26451 (+23404)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 26452 (+23405)
+[inj] desktop feed 0x81 at hz_200 26452 (+23405)
+[inj] desktop feed 0x81 at hz_200 26452 (+23405)
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 26453 (+23406)
+[inj] desktop feed 0x81 at hz_200 26453 (+23406)
+[inj] desktop feed 0x81 at hz_200 26453 (+23406)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 26454 (+23407)
+[inj] desktop feed 0x81 at hz_200 26454 (+23407)
+[inj] desktop feed 0xdf at hz_200 26454 (+23407)
+[inj] desktop feed 0xf8 at hz_200 26455 (+23408)
+[inj] desktop feed 0xd2 at hz_200 26455 (+23408)
+[inj] desktop feed 0x00 at hz_200 26455 (+23408)
+[inj] desktop feed 0xf8 at hz_200 26751 (+23704)
+[inj] desktop feed 0x22 at hz_200 26751 (+23704)
+[inj] desktop feed 0x32 at hz_200 26751 (+23704)
+[inj] desktop feed 0xfa at hz_200 26901 (+23854)
+[inj] desktop feed 0x00 at hz_200 26901 (+23854)
+[inj] desktop feed 0x00 at hz_200 26901 (+23854)
+[inj] desktop feed 0xf8 at hz_200 26904 (+23857)
+[inj] desktop feed 0x00 at hz_200 26904 (+23857)
+[inj] desktop feed 0x00 at hz_200 26904 (+23857)
+[sched] switch -> slot 0
+[sched] running
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 27601 (+24554)
+[inj] desktop feed 0x00 at hz_200 27601 (+24554)
+[inj] desktop feed 0x00 at hz_200 27601 (+24554)
+[inj] desktop feed 0xf8 at hz_200 27821 (+24774)
+[inj] desktop feed 0x0a at hz_200 27821 (+24774)
+[inj] desktop feed 0x2f at hz_200 27821 (+24774)
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xfa at hz_200 27911 (+24864)
+[inj] desktop feed 0x00 at hz_200 27911 (+24864)
+[inj] desktop feed 0x00 at hz_200 27911 (+24864)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 27914 (+24867)
+[inj] desktop feed 0x00 at hz_200 27914 (+24867)
+[inj] desktop feed 0x00 at hz_200 27914 (+24867)
+[sched] switch -> slot 0
+[sched] running
+[sched] switch -> slot 1
+[sched] running
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 28161 (+25114)
+[inj] desktop feed 0x7f at hz_200 28161 (+25114)
+[inj] desktop feed 0x7f at hz_200 28161 (+25114)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 28162 (+25115)
+[inj] desktop feed 0x7b at hz_200 28162 (+25115)
+[inj] desktop feed 0x7f at hz_200 28162 (+25115)
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 28163 (+25116)
+[inj] desktop feed 0x00 at hz_200 28163 (+25116)
+[inj] desktop feed 0x70 at hz_200 28163 (+25116)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 28311 (+25264)
+[inj] desktop feed 0x00 at hz_200 28311 (+25264)
+[inj] desktop feed 0x00 at hz_200 28311 (+25264)
+[inj] desktop feed 0xf8 at hz_200 28531 (+25484)
+[inj] desktop feed 0x81 at hz_200 28531 (+25484)
+[inj] desktop feed 0x81 at hz_200 28531 (+25484)
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 28532 (+25485)
+[inj] desktop feed 0x85 at hz_200 28532 (+25485)
+[inj] desktop feed 0x81 at hz_200 28532 (+25485)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 28533 (+25486)
+[inj] desktop feed 0x00 at hz_200 28533 (+25486)
+[inj] desktop feed 0xb0 at hz_200 28533 (+25486)
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xfa at hz_200 28621 (+25574)
+[inj] desktop feed 0x00 at hz_200 28621 (+25574)
+[inj] desktop feed 0x00 at hz_200 28621 (+25574)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 28624 (+25577)
+[inj] desktop feed 0x00 at hz_200 28624 (+25577)
+[inj] desktop feed 0x00 at hz_200 28624 (+25577)
+[sched] switch -> slot 0
+[sched] running
+[sched] switch -> slot 1
+[sched] running
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 28871 (+25824)
+[inj] desktop feed 0x7f at hz_200 28871 (+25824)
+[inj] desktop feed 0x7f at hz_200 28871 (+25824)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 28872 (+25825)
+[inj] desktop feed 0x7b at hz_200 28872 (+25825)
+[inj] desktop feed 0x7f at hz_200 28872 (+25825)
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 28873 (+25826)
+[inj] desktop feed 0x00 at hz_200 28873 (+25826)
+[inj] desktop feed 0x50 at hz_200 28873 (+25826)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 29021 (+25974)
+[inj] desktop feed 0x00 at hz_200 29021 (+25974)
+[inj] desktop feed 0x00 at hz_200 29021 (+25974)
+[inj] desktop feed 0xf8 at hz_200 29241 (+26194)
+[inj] desktop feed 0x81 at hz_200 29241 (+26194)
+[inj] desktop feed 0x81 at hz_200 29241 (+26194)
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 29242 (+26195)
+[inj] desktop feed 0x85 at hz_200 29242 (+26195)
+[inj] desktop feed 0x81 at hz_200 29242 (+26195)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 29243 (+26196)
+[inj] desktop feed 0x00 at hz_200 29243 (+26196)
+[inj] desktop feed 0xd0 at hz_200 29243 (+26196)
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xfa at hz_200 29331 (+26284)
+[inj] desktop feed 0x00 at hz_200 29331 (+26284)
+[inj] desktop feed 0x00 at hz_200 29331 (+26284)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 29334 (+26287)
+[inj] desktop feed 0x00 at hz_200 29334 (+26287)
+[inj] desktop feed 0x00 at hz_200 29334 (+26287)
+[sched] switch -> slot 0
+[sched] running
+[sched] switch -> slot 1
+[sched] running
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 29581 (+26534)
+[inj] desktop feed 0x7f at hz_200 29581 (+26534)
+[inj] desktop feed 0x7f at hz_200 29581 (+26534)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 29583 (+26536)
+[inj] desktop feed 0x7b at hz_200 29583 (+26536)
+[inj] desktop feed 0x7f at hz_200 29583 (+26536)
+[inj] desktop feed 0xf8 at hz_200 29583 (+26536)
+[inj] desktop feed 0x00 at hz_200 29583 (+26536)
+[inj] desktop feed 0x30 at hz_200 29583 (+26536)
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 29731 (+26684)
+[inj] desktop feed 0x00 at hz_200 29731 (+26684)
+[inj] desktop feed 0x00 at hz_200 29731 (+26684)
+[inj] desktop feed 0xf8 at hz_200 29951 (+26904)
+[inj] desktop feed 0x81 at hz_200 29951 (+26904)
+[inj] desktop feed 0x81 at hz_200 29951 (+26904)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 29952 (+26905)
+[inj] desktop feed 0x85 at hz_200 29952 (+26905)
+[inj] desktop feed 0x81 at hz_200 29952 (+26905)
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 29953 (+26906)
+[inj] desktop feed 0x00 at hz_200 29953 (+26906)
+[inj] desktop feed 0xf0 at hz_200 29953 (+26906)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xfa at hz_200 30041 (+26994)
+[inj] desktop feed 0x00 at hz_200 30041 (+26994)
+[inj] desktop feed 0x00 at hz_200 30041 (+26994)
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 30044 (+26997)
+[inj] desktop feed 0x00 at hz_200 30044 (+26997)
+[inj] desktop feed 0x00 at hz_200 30044 (+26997)
+[sched] switch -> slot 1
+[sched] running
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 30291 (+27244)
+[inj] desktop feed 0x7f at hz_200 30291 (+27244)
+[inj] desktop feed 0x7f at hz_200 30291 (+27244)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 30292 (+27245)
+[inj] desktop feed 0x7b at hz_200 30292 (+27245)
+[inj] desktop feed 0x7f at hz_200 30292 (+27245)
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 30293 (+27246)
+[inj] desktop feed 0x00 at hz_200 30293 (+27246)
+[inj] desktop feed 0x10 at hz_200 30293 (+27246)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 30441 (+27394)
+[inj] desktop feed 0x00 at hz_200 30441 (+27394)
+[inj] desktop feed 0x00 at hz_200 30441 (+27394)
+[inj] desktop feed 0xf8 at hz_200 30661 (+27614)
+[inj] desktop feed 0x81 at hz_200 30661 (+27614)
+[inj] desktop feed 0x81 at hz_200 30661 (+27614)
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 30662 (+27615)
+[inj] desktop feed 0x85 at hz_200 30662 (+27615)
+[inj] desktop feed 0x91 at hz_200 30662 (+27615)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xfa at hz_200 30751 (+27704)
+[inj] desktop feed 0x00 at hz_200 30751 (+27704)
+[inj] desktop feed 0x00 at hz_200 30751 (+27704)
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 30754 (+27707)
+[inj] desktop feed 0x00 at hz_200 30754 (+27707)
+[inj] desktop feed 0x00 at hz_200 30754 (+27707)
+[sched] switch -> slot 1
+[sched] running
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 31001 (+27954)
+[inj] desktop feed 0x7f at hz_200 31001 (+27954)
+[inj] desktop feed 0x7f at hz_200 31001 (+27954)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 31002 (+27955)
+[inj] desktop feed 0x7b at hz_200 31002 (+27955)
+[inj] desktop feed 0x6f at hz_200 31002 (+27955)
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 31151 (+28104)
+[inj] desktop feed 0x00 at hz_200 31151 (+28104)
+[inj] desktop feed 0x00 at hz_200 31151 (+28104)
+[inj] desktop feed 0xf8 at hz_200 31371 (+28324)
+[inj] desktop feed 0x81 at hz_200 31371 (+28324)
+[inj] desktop feed 0x81 at hz_200 31371 (+28324)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 31372 (+28325)
+[inj] desktop feed 0x85 at hz_200 31372 (+28325)
+[inj] desktop feed 0xb1 at hz_200 31372 (+28325)
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xfa at hz_200 31461 (+28414)
+[inj] desktop feed 0x00 at hz_200 31461 (+28414)
+[inj] desktop feed 0x00 at hz_200 31461 (+28414)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 31464 (+28417)
+[inj] desktop feed 0x00 at hz_200 31464 (+28417)
+[inj] desktop feed 0x00 at hz_200 31464 (+28417)
+[sched] switch -> slot 0
+[sched] running
+[sched] switch -> slot 1
+[sched] running
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 31711 (+28664)
+[inj] desktop feed 0x7f at hz_200 31711 (+28664)
+[inj] desktop feed 0x7f at hz_200 31711 (+28664)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 31712 (+28665)
+[inj] desktop feed 0x7b at hz_200 31712 (+28665)
+[inj] desktop feed 0x4f at hz_200 31712 (+28665)
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 31861 (+28814)
+[inj] desktop feed 0x00 at hz_200 31861 (+28814)
+[inj] desktop feed 0x00 at hz_200 31861 (+28814)
+[inj] desktop feed 0xf8 at hz_200 32081 (+29034)
+[inj] desktop feed 0x81 at hz_200 32081 (+29034)
+[inj] desktop feed 0x81 at hz_200 32081 (+29034)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 32082 (+29035)
+[inj] desktop feed 0x85 at hz_200 32082 (+29035)
+[inj] desktop feed 0x81 at hz_200 32082 (+29035)
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 32083 (+29036)
+[inj] desktop feed 0x00 at hz_200 32083 (+29036)
+[inj] desktop feed 0xb0 at hz_200 32083 (+29036)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xfa at hz_200 32171 (+29124)
+[inj] desktop feed 0x00 at hz_200 32171 (+29124)
+[inj] desktop feed 0x00 at hz_200 32171 (+29124)
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 32174 (+29127)
+[inj] desktop feed 0x00 at hz_200 32174 (+29127)
+[inj] desktop feed 0x00 at hz_200 32174 (+29127)
+[sched] switch -> slot 1
+[sched] running
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 32393 (+29346)
+[inj] desktop feed 0x7f at hz_200 32393 (+29346)
+[inj] desktop feed 0xfd at hz_200 32393 (+29346)
+[inj] desktop feed 0xf8 at hz_200 32393 (+29346)
+[inj] desktop feed 0x2b at hz_200 32393 (+29346)
+[inj] desktop feed 0x00 at hz_200 32393 (+29346)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xfa at hz_200 32481 (+29434)
+[inj] desktop feed 0x00 at hz_200 32481 (+29434)
+[inj] desktop feed 0x00 at hz_200 32481 (+29434)
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 32484 (+29437)
+[inj] desktop feed 0x00 at hz_200 32484 (+29437)
+[inj] desktop feed 0x00 at hz_200 32484 (+29437)
+[sched] switch -> slot 1
+[sched] running
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 32731 (+29684)
+[inj] desktop feed 0x50 at hz_200 32731 (+29684)
+[inj] desktop feed 0x7f at hz_200 32731 (+29684)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 32732 (+29685)
+[inj] desktop feed 0x00 at hz_200 32732 (+29685)
+[inj] desktop feed 0x7f at hz_200 32732 (+29685)
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 32733 (+29686)
+[inj] desktop feed 0x00 at hz_200 32733 (+29686)
+[inj] desktop feed 0x53 at hz_200 32733 (+29686)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 32881 (+29834)
+[inj] desktop feed 0x00 at hz_200 32881 (+29834)
+[inj] desktop feed 0x00 at hz_200 32881 (+29834)
+[inj] desktop feed 0xf8 at hz_200 33101 (+30054)
+[inj] desktop feed 0x81 at hz_200 33101 (+30054)
+[inj] desktop feed 0x81 at hz_200 33101 (+30054)
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 33102 (+30055)
+[inj] desktop feed 0x85 at hz_200 33102 (+30055)
+[inj] desktop feed 0x81 at hz_200 33102 (+30055)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 33103 (+30056)
+[inj] desktop feed 0x00 at hz_200 33103 (+30056)
+[inj] desktop feed 0xd0 at hz_200 33103 (+30056)
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xfa at hz_200 33191 (+30144)
+[inj] desktop feed 0x00 at hz_200 33191 (+30144)
+[inj] desktop feed 0x00 at hz_200 33191 (+30144)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 33194 (+30147)
+[inj] desktop feed 0x00 at hz_200 33194 (+30147)
+[inj] desktop feed 0x00 at hz_200 33194 (+30147)
+[sched] switch -> slot 0
+[sched] running
+[sched] switch -> slot 1
+[sched] running
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 33411 (+30364)
+[inj] desktop feed 0x7f at hz_200 33411 (+30364)
+[inj] desktop feed 0xdd at hz_200 33411 (+30364)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 33412 (+30365)
+[inj] desktop feed 0x3b at hz_200 33412 (+30365)
+[inj] desktop feed 0x00 at hz_200 33412 (+30365)
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xfa at hz_200 33501 (+30454)
+[inj] desktop feed 0x00 at hz_200 33501 (+30454)
+[inj] desktop feed 0x00 at hz_200 33501 (+30454)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 33504 (+30457)
+[inj] desktop feed 0x00 at hz_200 33504 (+30457)
+[inj] desktop feed 0x00 at hz_200 33504 (+30457)
+[sched] switch -> slot 0
+[sched] running
+[sched] switch -> slot 1
+[sched] running
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 33751 (+30704)
+[inj] desktop feed 0x40 at hz_200 33751 (+30704)
+[inj] desktop feed 0x7f at hz_200 33751 (+30704)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 33752 (+30705)
+[inj] desktop feed 0x00 at hz_200 33752 (+30705)
+[inj] desktop feed 0x7f at hz_200 33752 (+30705)
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 33753 (+30706)
+[inj] desktop feed 0x00 at hz_200 33753 (+30706)
+[inj] desktop feed 0x53 at hz_200 33753 (+30706)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 33901 (+30854)
+[inj] desktop feed 0x00 at hz_200 33901 (+30854)
+[inj] desktop feed 0x00 at hz_200 33901 (+30854)
+[inj] desktop feed 0xf8 at hz_200 34121 (+31074)
+[inj] desktop feed 0x81 at hz_200 34121 (+31074)
+[inj] desktop feed 0x81 at hz_200 34121 (+31074)
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 34122 (+31075)
+[inj] desktop feed 0x85 at hz_200 34122 (+31075)
+[inj] desktop feed 0x81 at hz_200 34122 (+31075)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 34123 (+31076)
+[inj] desktop feed 0x00 at hz_200 34123 (+31076)
+[inj] desktop feed 0xf0 at hz_200 34123 (+31076)
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xfa at hz_200 34211 (+31164)
+[inj] desktop feed 0x00 at hz_200 34211 (+31164)
+[inj] desktop feed 0x00 at hz_200 34211 (+31164)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 34214 (+31167)
+[inj] desktop feed 0x00 at hz_200 34214 (+31167)
+[inj] desktop feed 0x00 at hz_200 34214 (+31167)
+[sched] switch -> slot 0
+[sched] running
+[sched] switch -> slot 1
+[sched] running
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 34431 (+31384)
+[inj] desktop feed 0x7f at hz_200 34431 (+31384)
+[inj] desktop feed 0xbd at hz_200 34431 (+31384)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 34432 (+31385)
+[inj] desktop feed 0x33 at hz_200 34432 (+31385)
+[inj] desktop feed 0x00 at hz_200 34432 (+31385)
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xfa at hz_200 34521 (+31474)
+[inj] desktop feed 0x00 at hz_200 34521 (+31474)
+[inj] desktop feed 0x00 at hz_200 34521 (+31474)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 34524 (+31477)
+[inj] desktop feed 0x00 at hz_200 34524 (+31477)
+[inj] desktop feed 0x00 at hz_200 34524 (+31477)
+[sched] switch -> slot 0
+[sched] running
+[sched] switch -> slot 1
+[sched] running
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 34741 (+31694)
+[inj] desktop feed 0xc4 at hz_200 34741 (+31694)
+[inj] desktop feed 0x30 at hz_200 34741 (+31694)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xfa at hz_200 34831 (+31784)
+[inj] desktop feed 0x00 at hz_200 34831 (+31784)
+[inj] desktop feed 0x00 at hz_200 34831 (+31784)
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 34834 (+31787)
+[inj] desktop feed 0x00 at hz_200 34834 (+31787)
+[inj] desktop feed 0x00 at hz_200 34834 (+31787)
+[sched] switch -> slot 1
+[sched] running
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 35081 (+32034)
+[inj] desktop feed 0x7f at hz_200 35081 (+32034)
+[inj] desktop feed 0x7f at hz_200 35081 (+32034)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 35082 (+32035)
+[inj] desktop feed 0x05 at hz_200 35082 (+32035)
+[inj] desktop feed 0x7f at hz_200 35082 (+32035)
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 35083 (+32036)
+[inj] desktop feed 0x00 at hz_200 35083 (+32036)
+[inj] desktop feed 0x23 at hz_200 35083 (+32036)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 35231 (+32184)
+[inj] desktop feed 0x00 at hz_200 35231 (+32184)
+[inj] desktop feed 0x00 at hz_200 35231 (+32184)
+[inj] desktop feed 0xf8 at hz_200 35451 (+32404)
+[inj] desktop feed 0x81 at hz_200 35451 (+32404)
+[inj] desktop feed 0x81 at hz_200 35451 (+32404)
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 35452 (+32405)
+[inj] desktop feed 0x85 at hz_200 35452 (+32405)
+[inj] desktop feed 0x91 at hz_200 35452 (+32405)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xfa at hz_200 35541 (+32494)
+[inj] desktop feed 0x00 at hz_200 35541 (+32494)
+[inj] desktop feed 0x00 at hz_200 35541 (+32494)
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 35544 (+32497)
+[inj] desktop feed 0x00 at hz_200 35544 (+32497)
+[inj] desktop feed 0x00 at hz_200 35544 (+32497)
+[sched] switch -> slot 1
+[sched] running
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 35761 (+32714)
+[inj] desktop feed 0x7f at hz_200 35761 (+32714)
+[inj] desktop feed 0x9d at hz_200 35761 (+32714)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 35762 (+32715)
+[inj] desktop feed 0x33 at hz_200 35762 (+32715)
+[inj] desktop feed 0x00 at hz_200 35762 (+32715)
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xfa at hz_200 35851 (+32804)
+[inj] desktop feed 0x00 at hz_200 35851 (+32804)
+[inj] desktop feed 0x00 at hz_200 35851 (+32804)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 35854 (+32807)
+[inj] desktop feed 0x00 at hz_200 35854 (+32807)
+[inj] desktop feed 0x00 at hz_200 35854 (+32807)
+[sched] switch -> slot 0
+[sched] running
+[sched] switch -> slot 1
+[sched] running
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 36071 (+33024)
+[inj] desktop feed 0x7f at hz_200 36071 (+33024)
+[inj] desktop feed 0x30 at hz_200 36071 (+33024)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 36072 (+33025)
+[inj] desktop feed 0x25 at hz_200 36072 (+33025)
+[inj] desktop feed 0x00 at hz_200 36072 (+33025)
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xfa at hz_200 36161 (+33114)
+[inj] desktop feed 0x00 at hz_200 36161 (+33114)
+[inj] desktop feed 0x00 at hz_200 36161 (+33114)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 36164 (+33117)
+[inj] desktop feed 0x00 at hz_200 36164 (+33117)
+[inj] desktop feed 0x00 at hz_200 36164 (+33117)
+[sched] switch -> slot 0
+[sched] running
+[sched] switch -> slot 1
+[sched] running
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 36381 (+33334)
+[inj] desktop feed 0x81 at hz_200 36381 (+33334)
+[inj] desktop feed 0x30 at hz_200 36381 (+33334)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 36382 (+33335)
+[inj] desktop feed 0x9f at hz_200 36382 (+33335)
+[inj] desktop feed 0x00 at hz_200 36382 (+33335)
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xfa at hz_200 36471 (+33424)
+[inj] desktop feed 0x00 at hz_200 36471 (+33424)
+[inj] desktop feed 0x00 at hz_200 36471 (+33424)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 36474 (+33427)
+[inj] desktop feed 0x00 at hz_200 36474 (+33427)
+[inj] desktop feed 0x00 at hz_200 36474 (+33427)
+[sched] switch -> slot 0
+[sched] running
+[sched] switch -> slot 1
+[sched] running
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 36721 (+33674)
+[inj] desktop feed 0x7f at hz_200 36721 (+33674)
+[inj] desktop feed 0x7f at hz_200 36721 (+33674)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 36722 (+33675)
+[inj] desktop feed 0x05 at hz_200 36722 (+33675)
+[inj] desktop feed 0x72 at hz_200 36722 (+33675)
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 36871 (+33824)
+[inj] desktop feed 0x00 at hz_200 36871 (+33824)
+[inj] desktop feed 0x00 at hz_200 36871 (+33824)
+[inj] desktop feed 0xf8 at hz_200 37091 (+34044)
+[inj] desktop feed 0x81 at hz_200 37091 (+34044)
+[inj] desktop feed 0x81 at hz_200 37091 (+34044)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 37092 (+34045)
+[inj] desktop feed 0x85 at hz_200 37092 (+34045)
+[inj] desktop feed 0xb1 at hz_200 37092 (+34045)
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xfa at hz_200 37181 (+34134)
+[inj] desktop feed 0x00 at hz_200 37181 (+34134)
+[inj] desktop feed 0x00 at hz_200 37181 (+34134)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 37184 (+34137)
+[inj] desktop feed 0x00 at hz_200 37184 (+34137)
+[inj] desktop feed 0x00 at hz_200 37184 (+34137)
+[sched] switch -> slot 0
+[sched] running
+[sched] switch -> slot 1
+[sched] running
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 37401 (+34354)
+[inj] desktop feed 0x72 at hz_200 37401 (+34354)
+[inj] desktop feed 0x81 at hz_200 37401 (+34354)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 37402 (+34355)
+[inj] desktop feed 0x00 at hz_200 37402 (+34355)
+[inj] desktop feed 0xfc at hz_200 37402 (+34355)
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xfa at hz_200 37491 (+34444)
+[inj] desktop feed 0x00 at hz_200 37491 (+34444)
+[inj] desktop feed 0x00 at hz_200 37491 (+34444)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 37494 (+34447)
+[inj] desktop feed 0x00 at hz_200 37494 (+34447)
+[inj] desktop feed 0x00 at hz_200 37494 (+34447)
+[sched] switch -> slot 0
+[sched] running
+[sched] switch -> slot 1
+[sched] running
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 37711 (+34664)
+[inj] desktop feed 0x3c at hz_200 37711 (+34664)
+[inj] desktop feed 0x30 at hz_200 37711 (+34664)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xfa at hz_200 37801 (+34754)
+[inj] desktop feed 0x00 at hz_200 37801 (+34754)
+[inj] desktop feed 0x00 at hz_200 37801 (+34754)
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 37804 (+34757)
+[inj] desktop feed 0x00 at hz_200 37804 (+34757)
+[inj] desktop feed 0x00 at hz_200 37804 (+34757)
+[sched] switch -> slot 1
+[sched] running
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 38051 (+35004)
+[inj] desktop feed 0x4c at hz_200 38051 (+35004)
+[inj] desktop feed 0x7f at hz_200 38051 (+35004)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 38052 (+35005)
+[inj] desktop feed 0x00 at hz_200 38052 (+35005)
+[inj] desktop feed 0x7f at hz_200 38052 (+35005)
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 38053 (+35006)
+[inj] desktop feed 0x00 at hz_200 38053 (+35006)
+[inj] desktop feed 0x23 at hz_200 38053 (+35006)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 38201 (+35154)
+[inj] desktop feed 0x00 at hz_200 38201 (+35154)
+[inj] desktop feed 0x00 at hz_200 38201 (+35154)
+[inj] desktop feed 0xf8 at hz_200 38421 (+35374)
+[inj] desktop feed 0x81 at hz_200 38421 (+35374)
+[inj] desktop feed 0xcf at hz_200 38421 (+35374)
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 38422 (+35375)
+[inj] desktop feed 0xfb at hz_200 38422 (+35375)
+[inj] desktop feed 0x00 at hz_200 38422 (+35375)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xfa at hz_200 38511 (+35464)
+[inj] desktop feed 0x00 at hz_200 38511 (+35464)
+[inj] desktop feed 0x00 at hz_200 38511 (+35464)
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 38514 (+35467)
+[inj] desktop feed 0x00 at hz_200 38514 (+35467)
+[inj] desktop feed 0x00 at hz_200 38514 (+35467)
+[sched] switch -> slot 1
+[sched] running
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 38911 (+35864)
+[inj] desktop feed 0x7f at hz_200 38911 (+35864)
+[inj] desktop feed 0x31 at hz_200 38911 (+35864)
+[inj] desktop feed 0xf8 at hz_200 38912 (+35865)
+[inj] desktop feed 0x05 at hz_200 38912 (+35865)
+[inj] desktop feed 0x00 at hz_200 38912 (+35865)
+[inj] desktop feed 0xf8 at hz_200 39061 (+36014)
+[inj] desktop feed 0x00 at hz_200 39061 (+36014)
+[inj] desktop feed 0x00 at hz_200 39061 (+36014)
+[inj] desktop feed 0x1c at hz_200 39311 (+36264)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0x9c at hz_200 39315 (+36268)
+[inj] desktop feed 0xf8 at hz_200 40165 (+37118)
+[inj] desktop feed 0x00 at hz_200 40165 (+37118)
+[inj] desktop feed 0x00 at hz_200 40165 (+37118)
+[inj] desktop feed 0xf8 at hz_200 40385 (+37338)
+[inj] desktop feed 0x7f at hz_200 40385 (+37338)
+[inj] desktop feed 0xcf at hz_200 40385 (+37338)
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 40386 (+37339)
+[inj] desktop feed 0x7f at hz_200 40386 (+37339)
+[inj] desktop feed 0x00 at hz_200 40386 (+37339)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 40387 (+37340)
+[inj] desktop feed 0x06 at hz_200 40387 (+37340)
+[inj] desktop feed 0x00 at hz_200 40387 (+37340)
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xfa at hz_200 40475 (+37428)
+[inj] desktop feed 0x00 at hz_200 40475 (+37428)
+[inj] desktop feed 0x00 at hz_200 40475 (+37428)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 40478 (+37431)
+[inj] desktop feed 0x00 at hz_200 40478 (+37431)
+[inj] desktop feed 0x00 at hz_200 40478 (+37431)
+[sched] switch -> slot 0
+[sched] running
+[sched] switch -> slot 1
+[sched] running
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 40695 (+37648)
+[inj] desktop feed 0x81 at hz_200 40695 (+37648)
+[inj] desktop feed 0x81 at hz_200 40695 (+37648)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 40696 (+37649)
+[inj] desktop feed 0x81 at hz_200 40696 (+37649)
+[inj] desktop feed 0x81 at hz_200 40696 (+37649)
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 40697 (+37650)
+[inj] desktop feed 0x81 at hz_200 40697 (+37650)
+[inj] desktop feed 0x81 at hz_200 40697 (+37650)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 40698 (+37651)
+[inj] desktop feed 0x81 at hz_200 40698 (+37651)
+[inj] desktop feed 0xdf at hz_200 40698 (+37651)
+[inj] desktop feed 0xf8 at hz_200 40699 (+37652)
+[inj] desktop feed 0xd2 at hz_200 40699 (+37652)
+[inj] desktop feed 0x00 at hz_200 40699 (+37652)
+[inj] desktop feed 0xf8 at hz_200 40995 (+37948)
+[inj] desktop feed 0x22 at hz_200 40995 (+37948)
+[inj] desktop feed 0x32 at hz_200 40995 (+37948)
+[inj] desktop feed 0xfa at hz_200 41145 (+38098)
+[inj] desktop feed 0x00 at hz_200 41145 (+38098)
+[inj] desktop feed 0x00 at hz_200 41145 (+38098)
+[inj] desktop feed 0xf8 at hz_200 41148 (+38101)
+[inj] desktop feed 0x00 at hz_200 41148 (+38101)
+[inj] desktop feed 0x00 at hz_200 41148 (+38101)
+[sched] switch -> slot 0
+[sched] running
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 41845 (+38798)
+[inj] desktop feed 0x00 at hz_200 41845 (+38798)
+[inj] desktop feed 0x00 at hz_200 41845 (+38798)
+[inj] desktop feed 0xf8 at hz_200 42065 (+39018)
+[inj] desktop feed 0x0a at hz_200 42065 (+39018)
+[inj] desktop feed 0x2f at hz_200 42065 (+39018)
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xfa at hz_200 42155 (+39108)
+[inj] desktop feed 0x00 at hz_200 42155 (+39108)
+[inj] desktop feed 0x00 at hz_200 42155 (+39108)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 42158 (+39111)
+[inj] desktop feed 0x00 at hz_200 42158 (+39111)
+[inj] desktop feed 0x00 at hz_200 42158 (+39111)
+[sched] switch -> slot 0
+[sched] running
+[sched] switch -> slot 1
+[sched] running
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 42405 (+39358)
+[inj] desktop feed 0x7f at hz_200 42405 (+39358)
+[inj] desktop feed 0x7f at hz_200 42405 (+39358)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 42406 (+39359)
+[inj] desktop feed 0x7b at hz_200 42406 (+39359)
+[inj] desktop feed 0x7f at hz_200 42406 (+39359)
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 42407 (+39360)
+[inj] desktop feed 0x00 at hz_200 42407 (+39360)
+[inj] desktop feed 0x70 at hz_200 42407 (+39360)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 42555 (+39508)
+[inj] desktop feed 0x00 at hz_200 42555 (+39508)
+[inj] desktop feed 0x00 at hz_200 42555 (+39508)
+[inj] desktop feed 0xf8 at hz_200 42775 (+39728)
+[inj] desktop feed 0x81 at hz_200 42775 (+39728)
+[inj] desktop feed 0x81 at hz_200 42775 (+39728)
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 42776 (+39729)
+[inj] desktop feed 0x85 at hz_200 42776 (+39729)
+[inj] desktop feed 0x81 at hz_200 42776 (+39729)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 42777 (+39730)
+[inj] desktop feed 0x00 at hz_200 42777 (+39730)
+[inj] desktop feed 0xb0 at hz_200 42777 (+39730)
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xfa at hz_200 42865 (+39818)
+[inj] desktop feed 0x00 at hz_200 42865 (+39818)
+[inj] desktop feed 0x00 at hz_200 42865 (+39818)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 42868 (+39821)
+[inj] desktop feed 0x00 at hz_200 42868 (+39821)
+[inj] desktop feed 0x00 at hz_200 42868 (+39821)
+[sched] switch -> slot 0
+[sched] running
+[sched] switch -> slot 1
+[sched] running
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 43115 (+40068)
+[inj] desktop feed 0x7f at hz_200 43115 (+40068)
+[inj] desktop feed 0x7f at hz_200 43115 (+40068)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 43116 (+40069)
+[inj] desktop feed 0x7b at hz_200 43116 (+40069)
+[inj] desktop feed 0x7f at hz_200 43116 (+40069)
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 43117 (+40070)
+[inj] desktop feed 0x00 at hz_200 43117 (+40070)
+[inj] desktop feed 0x50 at hz_200 43117 (+40070)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 43265 (+40218)
+[inj] desktop feed 0x00 at hz_200 43265 (+40218)
+[inj] desktop feed 0x00 at hz_200 43265 (+40218)
+[inj] desktop feed 0xf8 at hz_200 43485 (+40438)
+[inj] desktop feed 0x81 at hz_200 43485 (+40438)
+[inj] desktop feed 0x81 at hz_200 43485 (+40438)
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 43486 (+40439)
+[inj] desktop feed 0x85 at hz_200 43486 (+40439)
+[inj] desktop feed 0x81 at hz_200 43486 (+40439)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 43487 (+40440)
+[inj] desktop feed 0x00 at hz_200 43487 (+40440)
+[inj] desktop feed 0xd0 at hz_200 43487 (+40440)
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xfa at hz_200 43575 (+40528)
+[inj] desktop feed 0x00 at hz_200 43575 (+40528)
+[inj] desktop feed 0x00 at hz_200 43575 (+40528)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 43578 (+40531)
+[inj] desktop feed 0x00 at hz_200 43578 (+40531)
+[inj] desktop feed 0x00 at hz_200 43578 (+40531)
+[sched] switch -> slot 0
+[sched] running
+[sched] switch -> slot 1
+[sched] running
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 43825 (+40778)
+[inj] desktop feed 0x7f at hz_200 43825 (+40778)
+[inj] desktop feed 0x7f at hz_200 43825 (+40778)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 43826 (+40779)
+[inj] desktop feed 0x7b at hz_200 43826 (+40779)
+[inj] desktop feed 0x7f at hz_200 43826 (+40779)
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 43827 (+40780)
+[inj] desktop feed 0x00 at hz_200 43827 (+40780)
+[inj] desktop feed 0x30 at hz_200 43827 (+40780)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 43975 (+40928)
+[inj] desktop feed 0x00 at hz_200 43975 (+40928)
+[inj] desktop feed 0x00 at hz_200 43975 (+40928)
+[inj] desktop feed 0xf8 at hz_200 44195 (+41148)
+[inj] desktop feed 0x81 at hz_200 44195 (+41148)
+[inj] desktop feed 0x81 at hz_200 44195 (+41148)
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 44196 (+41149)
+[inj] desktop feed 0x85 at hz_200 44196 (+41149)
+[inj] desktop feed 0x81 at hz_200 44196 (+41149)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 44197 (+41150)
+[inj] desktop feed 0x00 at hz_200 44197 (+41150)
+[inj] desktop feed 0xf0 at hz_200 44197 (+41150)
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xfa at hz_200 44285 (+41238)
+[inj] desktop feed 0x00 at hz_200 44285 (+41238)
+[inj] desktop feed 0x00 at hz_200 44285 (+41238)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 44288 (+41241)
+[inj] desktop feed 0x00 at hz_200 44288 (+41241)
+[inj] desktop feed 0x00 at hz_200 44288 (+41241)
+[sched] switch -> slot 0
+[sched] running
+[sched] switch -> slot 1
+[sched] running
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 44535 (+41488)
+[inj] desktop feed 0x7f at hz_200 44535 (+41488)
+[inj] desktop feed 0x7f at hz_200 44535 (+41488)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 44536 (+41489)
+[inj] desktop feed 0x7b at hz_200 44536 (+41489)
+[inj] desktop feed 0x7f at hz_200 44536 (+41489)
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 44537 (+41490)
+[inj] desktop feed 0x00 at hz_200 44537 (+41490)
+[inj] desktop feed 0x10 at hz_200 44537 (+41490)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 44685 (+41638)
+[inj] desktop feed 0x00 at hz_200 44685 (+41638)
+[inj] desktop feed 0x00 at hz_200 44685 (+41638)
+[inj] desktop feed 0xf8 at hz_200 44905 (+41858)
+[inj] desktop feed 0x81 at hz_200 44905 (+41858)
+[inj] desktop feed 0x81 at hz_200 44905 (+41858)
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 44906 (+41859)
+[inj] desktop feed 0x85 at hz_200 44906 (+41859)
+[inj] desktop feed 0x91 at hz_200 44906 (+41859)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xfa at hz_200 44995 (+41948)
+[inj] desktop feed 0x00 at hz_200 44995 (+41948)
+[inj] desktop feed 0x00 at hz_200 44995 (+41948)
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 44998 (+41951)
+[inj] desktop feed 0x00 at hz_200 44998 (+41951)
+[inj] desktop feed 0x00 at hz_200 44998 (+41951)
+[sched] switch -> slot 1
+[sched] running
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 45245 (+42198)
+[inj] desktop feed 0x7f at hz_200 45245 (+42198)
+[inj] desktop feed 0x7f at hz_200 45245 (+42198)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 45246 (+42199)
+[inj] desktop feed 0x7b at hz_200 45246 (+42199)
+[inj] desktop feed 0x6f at hz_200 45246 (+42199)
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 45395 (+42348)
+[inj] desktop feed 0x00 at hz_200 45395 (+42348)
+[inj] desktop feed 0x00 at hz_200 45395 (+42348)
+[inj] desktop feed 0xf8 at hz_200 45615 (+42568)
+[inj] desktop feed 0x81 at hz_200 45615 (+42568)
+[inj] desktop feed 0x81 at hz_200 45615 (+42568)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 45616 (+42569)
+[inj] desktop feed 0x85 at hz_200 45616 (+42569)
+[inj] desktop feed 0xb1 at hz_200 45616 (+42569)
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xfa at hz_200 45705 (+42658)
+[inj] desktop feed 0x00 at hz_200 45705 (+42658)
+[inj] desktop feed 0x00 at hz_200 45705 (+42658)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 45708 (+42661)
+[inj] desktop feed 0x00 at hz_200 45708 (+42661)
+[inj] desktop feed 0x00 at hz_200 45708 (+42661)
+[sched] switch -> slot 0
+[sched] running
+[sched] switch -> slot 1
+[sched] running
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 45955 (+42908)
+[inj] desktop feed 0x7f at hz_200 45955 (+42908)
+[inj] desktop feed 0x7f at hz_200 45955 (+42908)
+[sched] switch -> slot 1
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 45956 (+42909)
+[inj] desktop feed 0x7b at hz_200 45956 (+42909)
+[inj] desktop feed 0x4f at hz_200 45956 (+42909)
+[sched] switch -> slot 0
+[sched] running
+[inj] desktop feed 0xf8 at hz_200 46105 (+43058)
+[inj] desktop feed 0x00 at hz_200 46105 (+43058)
+[inj] desktop feed 0x00 at hz_200 46105 (+43058)

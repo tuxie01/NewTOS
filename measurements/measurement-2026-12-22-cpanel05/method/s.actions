@@ -1,0 +1,26 @@
+100 parkbr
+1000 nop
+1220 move 26 9
+1620 move 120 59
+1920 shot menu
+2070 click
+2970 nop
+3270 move 320 472
+3420 shot first
+3640 move 70 138
+3730 click
+3980 move 320 472
+4130 shot first-cpu
+4350 move 580 423
+4440 click
+5040 nop
+5260 move 26 9
+5560 move 60 75
+5710 click
+6410 nop
+6910 move 320 472
+7060 shot second
+7280 move 70 266
+7370 click
+7620 move 320 472
+7770 shot second-inp

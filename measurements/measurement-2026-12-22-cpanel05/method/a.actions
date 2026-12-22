@@ -1,0 +1,228 @@
+100 parkbr
+1000 nop
+1220 move 26 9
+1520 move 60 59
+1670 click
+2370 nop
+2590 move 70 106
+2680 click
+2930 move 320 472
+3080 shot p-sys
+3300 move 70 138
+3390 click
+3640 move 320 472
+3790 shot p-cpu
+4010 move 70 170
+4100 click
+4350 move 320 472
+4500 shot p-disp
+4720 move 70 202
+4810 click
+5060 move 320 472
+5210 shot p-mem
+5430 move 70 234
+5520 click
+5770 move 320 472
+5920 shot p-sd
+6140 move 70 266
+6230 click
+6480 move 320 472
+6630 shot p-inp
+6850 move 70 138
+6940 click
+7160 move 184 114
+7250 click
+7500 move 320 472
+7650 shot a-help-cpu1
+7870 move 70 170
+7960 click
+8180 move 184 114
+8270 click
+8520 move 320 472
+8670 shot a-help-disp1
+8890 move 70 202
+8980 click
+9200 move 184 114
+9290 click
+9540 move 320 472
+9690 shot a-help-mem1
+9910 move 184 162
+10000 click
+10250 move 320 472
+10400 shot a-help-mem2
+10620 move 70 234
+10710 click
+10930 move 184 114
+11020 click
+11270 move 320 472
+11420 shot a-help-sd1
+11640 move 184 162
+11730 click
+11980 move 320 472
+12130 shot a-help-sd2
+12350 move 184 210
+12440 click
+12690 move 320 472
+12840 shot a-help-sd3
+13060 move 70 266
+13150 click
+13370 move 184 114
+13460 click
+13710 move 320 472
+13860 shot a-help-inp1
+14080 move 184 162
+14170 click
+14420 move 320 472
+14570 shot a-help-inp2
+14790 move 70 138
+14880 click
+15100 move 420 135
+15190 click
+15440 move 320 472
+15590 shot chosen-cpu
+15810 move 70 170
+15900 click
+16120 move 456 135
+16210 click
+16460 move 320 472
+16610 shot chosen-disp
+16830 move 70 202
+16920 click
+17140 move 320 135
+17230 click
+17450 move 248 183
+17540 click
+17790 move 320 472
+17940 shot chosen-mem
+18160 move 70 234
+18250 click
+18470 move 412 135
+18560 click
+18780 move 332 183
+18870 click
+19090 move 328 231
+19180 click
+19430 move 320 472
+19580 shot chosen-sd
+19800 move 70 266
+19890 click
+20110 move 244 135
+20200 click
+20420 move 184 183
+20510 click
+20760 move 320 472
+20910 shot chosen-inp
+21130 move 188 423
+21220 click
+21620 move 320 472
+21770 shot nine-alert
+22020 key 1C
+22024 key 9C
+22724 move 320 472
+22874 shot snap-nine
+23094 move 580 423
+23184 click
+23404 move 26 9
+23704 move 60 59
+23854 click
+24554 nop
+24774 move 70 106
+24864 click
+25114 move 320 472
+25264 shot reopen-sys
+25484 move 70 138
+25574 click
+25824 move 320 472
+25974 shot reopen-cpu
+26194 move 70 170
+26284 click
+26534 move 320 472
+26684 shot reopen-disp
+26904 move 70 202
+26994 click
+27244 move 320 472
+27394 shot reopen-mem
+27614 move 70 234
+27704 click
+27954 move 320 472
+28104 shot reopen-sd
+28324 move 70 266
+28414 click
+28664 move 320 472
+28814 shot reopen-inp
+29034 move 70 138
+29124 click
+29344 move 240 135
+29434 click
+29684 move 320 472
+29834 shot def-cpu
+30054 move 70 170
+30144 click
+30364 move 256 135
+30454 click
+30704 move 320 472
+30854 shot def-disp
+31074 move 70 202
+31164 click
+31384 move 248 135
+31474 click
+31694 move 188 183
+31784 click
+32034 move 320 472
+32184 shot def-mem
+32404 move 70 234
+32494 click
+32714 move 248 135
+32804 click
+33024 move 412 183
+33114 click
+33334 move 188 231
+33424 click
+33674 move 320 472
+33824 shot def-sd
+34044 move 70 266
+34134 click
+34354 move 184 135
+34444 click
+34664 move 244 183
+34754 click
+35004 move 320 472
+35154 shot def-inp
+35374 move 188 423
+35464 click
+35864 move 320 472
+36014 shot defaults-alert
+36264 key 1C
+36268 key 9C
+36968 move 320 472
+37118 shot snap-defaults
+37338 move 580 423
+37428 click
+37648 move 26 9
+37948 move 60 59
+38098 click
+38798 nop
+39018 move 70 106
+39108 click
+39358 move 320 472
+39508 shot afterdef-sys
+39728 move 70 138
+39818 click
+40068 move 320 472
+40218 shot afterdef-cpu
+40438 move 70 170
+40528 click
+40778 move 320 472
+40928 shot afterdef-disp
+41148 move 70 202
+41238 click
+41488 move 320 472
+41638 shot afterdef-mem
+41858 move 70 234
+41948 click
+42198 move 320 472
+42348 shot afterdef-sd
+42568 move 70 266
+42658 click
+42908 move 320 472
+43058 shot afterdef-inp

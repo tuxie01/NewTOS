@@ -1,0 +1,74 @@
+100 parkbr
+1000 nop
+1500 move 26 9
+1900 move 60 60
+2200 shot menu
+2300 move 60 59
+2450 click
+3350 nop
+3650 move 320 472
+3800 shot open
+4020 move 70 138
+4110 click
+4360 move 320 472
+4510 shot page-cpu
+4730 move 184 114
+4820 click
+5070 move 320 472
+5220 shot help-cpu1
+5440 move 70 170
+5530 click
+5780 move 320 472
+5930 shot page-disp
+6150 move 184 114
+6240 click
+6490 move 320 472
+6640 shot help-disp1
+6860 move 70 266
+6950 click
+7200 move 320 472
+7350 shot page-inp
+7570 move 184 114
+7660 click
+7910 move 320 472
+8060 shot help-inp1
+8280 move 184 162
+8370 click
+8620 move 320 472
+8770 shot help-inp2
+8990 move 70 138
+9080 click
+9300 move 420 135
+9390 click
+9640 move 320 472
+9790 shot chosen-cpu
+10010 move 70 170
+10100 click
+10320 move 456 135
+10410 click
+10660 move 320 472
+10810 shot chosen-disp
+11030 move 70 266
+11120 click
+11340 move 184 183
+11430 click
+11680 move 320 472
+11830 shot chosen-inp
+12050 move 188 423
+12140 click
+12540 move 320 472
+12690 shot saved-alert
+12940 key 1C
+12944 key 9C
+13644 move 320 472
+13794 shot snap-saved
+14014 move 580 423
+14104 click
+14604 move 320 472
+14754 shot closed
+14974 move 26 9
+15274 move 60 59
+15424 click
+16124 nop
+16624 move 320 472
+16774 shot reopened

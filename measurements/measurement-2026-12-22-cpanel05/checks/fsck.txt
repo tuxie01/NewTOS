@@ -1,0 +1,56 @@
+== a
+** log/fat.img
+** Phase 1 - Preparing FAT
+** Phase 2 - Checking Directories
+** Phase 3 - Checking for Orphan Clusters
+Warning: 5 files, 65212 KiB free (32606 clusters)
+exit 0
+== b
+** log/fat.img
+** Phase 1 - Preparing FAT
+** Phase 2 - Checking Directories
+** Phase 3 - Checking for Orphan Clusters
+Warning: 5 files, 65212 KiB free (32606 clusters)
+exit 0
+== c
+** log/fat.img
+** Phase 1 - Preparing FAT
+** Phase 2 - Checking Directories
+** Phase 3 - Checking for Orphan Clusters
+Warning: 4 files, 65214 KiB free (32607 clusters)
+exit 0
+== d
+** log/fat.img
+** Phase 1 - Preparing FAT
+** Phase 2 - Checking Directories
+** Phase 3 - Checking for Orphan Clusters
+Warning: 4 files, 65214 KiB free (32607 clusters)
+exit 0
+== e
+** log/fat.img
+** Phase 1 - Preparing FAT
+** Phase 2 - Checking Directories
+** Phase 3 - Checking for Orphan Clusters
+Warning: 6 files, 65170 KiB free (32585 clusters)
+exit 0
+== t
+** log/fat.img
+** Phase 1 - Preparing FAT
+** Phase 2 - Checking Directories
+** Phase 3 - Checking for Orphan Clusters
+Warning: 11 files, 64742 KiB free (32371 clusters)
+exit 0
+== q
+** log/fat.img
+** Phase 1 - Preparing FAT
+** Phase 2 - Checking Directories
+** Phase 3 - Checking for Orphan Clusters
+Warning: 9 files, 64634 KiB free (32317 clusters)
+exit 0
+== s
+** log/fat.img
+** Phase 1 - Preparing FAT
+** Phase 2 - Checking Directories
+** Phase 3 - Checking for Orphan Clusters
+Warning: 100 files, 58922 KiB free (29461 clusters)
+exit 0

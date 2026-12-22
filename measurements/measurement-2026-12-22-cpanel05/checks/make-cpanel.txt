@@ -1,0 +1,15 @@
+rm -rf build CPANEL.NAC
+/Volumes/Daten/Development/PiRusTOS/target-agents/agent-a76805e8e6b8d804a/wt/sdk/bin/newtos-cc -nac   -Os -Wall -Wextra -MMD -MP -c core/panel.c -o build/core/panel.o
+/Volumes/Daten/Development/PiRusTOS/target-agents/agent-a76805e8e6b8d804a/wt/sdk/bin/newtos-cc -nac   -Os -Wall -Wextra -MMD -MP -c core/draw.c -o build/core/draw.o
+/Volumes/Daten/Development/PiRusTOS/target-agents/agent-a76805e8e6b8d804a/wt/sdk/bin/newtos-cc -nac   -Os -Wall -Wextra -MMD -MP -c core/model.c -o build/core/model.o
+/Volumes/Daten/Development/PiRusTOS/target-agents/agent-a76805e8e6b8d804a/wt/sdk/bin/newtos-cc -nac   -Os -Wall -Wextra -MMD -MP -c core/text.c -o build/core/text.o
+/Volumes/Daten/Development/PiRusTOS/target-agents/agent-a76805e8e6b8d804a/wt/sdk/bin/newtos-cc -nac   -Os -Wall -Wextra -MMD -MP -c pages/pg_system.c -o build/pages/pg_system.o
+/Volumes/Daten/Development/PiRusTOS/target-agents/agent-a76805e8e6b8d804a/wt/sdk/bin/newtos-cc -nac   -Os -Wall -Wextra -MMD -MP -c pages/pg_cpu.c -o build/pages/pg_cpu.o
+/Volumes/Daten/Development/PiRusTOS/target-agents/agent-a76805e8e6b8d804a/wt/sdk/bin/newtos-cc -nac   -Os -Wall -Wextra -MMD -MP -c pages/pg_display.c -o build/pages/pg_display.o
+/Volumes/Daten/Development/PiRusTOS/target-agents/agent-a76805e8e6b8d804a/wt/sdk/bin/newtos-cc -nac   -Os -Wall -Wextra -MMD -MP -c pages/pg_memory.c -o build/pages/pg_memory.o
+/Volumes/Daten/Development/PiRusTOS/target-agents/agent-a76805e8e6b8d804a/wt/sdk/bin/newtos-cc -nac   -Os -Wall -Wextra -MMD -MP -c pages/pg_sdcard.c -o build/pages/pg_sdcard.o
+/Volumes/Daten/Development/PiRusTOS/target-agents/agent-a76805e8e6b8d804a/wt/sdk/bin/newtos-cc -nac   -Os -Wall -Wextra -MMD -MP -c pages/pg_input.c -o build/pages/pg_input.o
+/Volumes/Daten/Development/PiRusTOS/target-agents/agent-a76805e8e6b8d804a/wt/sdk/bin/newtos-cc -nac   -Os -Wall -Wextra -MMD -MP -c platform/std_info.c -o build/platform/std_info.o
+/Volumes/Daten/Development/PiRusTOS/target-agents/agent-a76805e8e6b8d804a/wt/sdk/bin/newtos-cc -nac   -Os -Wall -Wextra -MMD -MP -c platform/newtos/plat_newtos.c -o build/platform/newtos/plat_newtos.o
+/Volumes/Daten/Development/PiRusTOS/target-agents/agent-a76805e8e6b8d804a/wt/sdk/bin/newtos-cc -nac   -Os -Wall -Wextra -MMD -MP -c platform/newtos/startfile.c -o build/platform/newtos/startfile.o
+/Volumes/Daten/Development/PiRusTOS/target-agents/agent-a76805e8e6b8d804a/wt/sdk/bin/newtos-cc -nac      build/core/panel.o build/core/draw.o build/core/model.o build/core/text.o build/pages/pg_system.o build/pages/pg_cpu.o build/pages/pg_display.o build/pages/pg_memory.o build/pages/pg_sdcard.o build/pages/pg_input.o build/platform/std_info.o build/platform/newtos/plat_newtos.o build/platform/newtos/startfile.o -o CPANEL.NAC

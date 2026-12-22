@@ -1,0 +1,122 @@
+100 parkbr
+1000 nop
+1220 move 26 9
+1520 move 60 59
+1670 click
+2370 nop
+2590 move 70 106
+2680 click
+2930 move 320 472
+3080 shot p-sys
+3300 move 70 138
+3390 click
+3640 move 320 472
+3790 shot p-cpu
+4010 move 70 170
+4100 click
+4350 move 320 472
+4500 shot p-disp
+4720 move 70 202
+4810 click
+5060 move 320 472
+5210 shot p-mem
+5430 move 70 234
+5520 click
+5770 move 320 472
+5920 shot p-sd
+6140 move 70 266
+6230 click
+6480 move 320 472
+6630 shot p-inp
+6850 move 70 138
+6940 click
+7160 move 184 114
+7250 click
+7500 move 320 472
+7650 shot b-help-cpu1
+7870 move 70 170
+7960 click
+8180 move 184 114
+8270 click
+8520 move 320 472
+8670 shot b-help-disp1
+8890 move 70 266
+8980 click
+9200 move 184 114
+9290 click
+9540 move 320 472
+9690 shot b-help-inp1
+9910 move 184 162
+10000 click
+10250 move 320 472
+10400 shot b-help-inp2
+10620 move 70 138
+10710 click
+10930 move 240 135
+11020 click
+11270 move 320 472
+11420 shot def-cpu
+11640 move 70 170
+11730 click
+11950 move 256 135
+12040 click
+12290 move 320 472
+12440 shot def-disp
+12660 move 70 202
+12750 click
+12970 move 248 135
+13060 click
+13280 move 188 183
+13370 click
+13620 move 320 472
+13770 shot def-mem
+13990 move 70 234
+14080 click
+14300 move 248 135
+14390 click
+14610 move 412 183
+14700 click
+14920 move 188 231
+15010 click
+15260 move 320 472
+15410 shot def-sd
+15630 move 70 266
+15720 click
+15940 move 184 135
+16030 click
+16250 move 244 183
+16340 click
+16590 move 320 472
+16740 shot def-inp
+16960 move 188 423
+17050 click
+17450 move 320 472
+17600 shot defaults-alert
+17850 key 1C
+17854 key 9C
+18554 move 320 472
+18704 shot snap-defaults
+18924 move 70 106
+19014 click
+19264 move 320 472
+19414 shot after-sys
+19634 move 70 138
+19724 click
+19974 move 320 472
+20124 shot after-cpu
+20344 move 70 170
+20434 click
+20684 move 320 472
+20834 shot after-disp
+21054 move 70 202
+21144 click
+21394 move 320 472
+21544 shot after-mem
+21764 move 70 234
+21854 click
+22104 move 320 472
+22254 shot after-sd
+22474 move 70 266
+22564 click
+22814 move 320 472
+22964 shot after-inp

@@ -1,0 +1,1 @@
+console=tty1 x=y memprot=strict asid=on emmc=compat cpuclk=firmware bcache=16384 bcachepct=25 input=aes serial=on vdiplanes=32

@@ -1,0 +1,108 @@
+CPANEL05 tester run -- Control Panel step 3 (pages Processor, Display, Input & console; on the card), developer commit
+92f11872d (branch cpanel05)
+======================================================================================================================
+Scope: host tests, builds, the standard image, QEMU raspi4b mouse drive of one build of the commit, baseline boot.
+Phase test; no accept (not landed).
+Verdict: PASS.
+
+Machine: Ingo’s Mac mini; macOS 27.3; Claude Code 2.1.354 (Claude Code); QEMU 11.0.2; host_clang Apple clang version
+21.0.0 (clang-2100.5.3.3)
+Trees: target-agents/agent-a76805e8e6b8d804a/wt at 92f11872d (unmodified); inj, same commit, carries the scripted
+input (tools/inject-arm.py of the tree, reset after each build, never committed).
+
+COMMANDS (board; outcome)
+ 1. cargo xtask worktree-setup (wt, inj)                                                   OK
+ 2. method/build.sh (every step exit 0): libc, argvtest, clocktest, setjmp, mxprobe, libm, ldg, gemlib, compiler-rt,
+    libshare, zview, dumpvdi, vdidraw, present, make -C sdk/cpanel clean newtos (no warning, checks/make-cpanel.txt)
+    QED, TeraDesk, CoreMark: the main tree's prebuilt files through worktree-setup's links, not rebuilt.
+ 3. sdk/run-host-tests.sh (host)                     40 passed, 0 failed, 0 skipped
+ 4. cargo xtask test (host)                          2658 passed, 0 failed, 7 ignored (baseline 2658/0/7)
+ 5. cargo xtask build --board qemu-virt --release    OK
+    cargo xtask build --board rpi4 --release         OK       (no Rust file changed, clippy not run)
+ 6. tools/make-sd-image.sh run/std.sd 64             image written, optional missing none, no SYSACC on it
+    SD_ACC_ROOT_ONLY=1 tools/make-sd-image.sh run/root.sd 64   only C:\CPANEL2.NAC, optional_missing none
+ 7. method/boot.sh virt | rpi4 (unmodified release build, 70 s; rpi4 boots a clone of the standard image)
+    qemu-virt "[desk] desktop up (0 drives)"; raspi4b both accessories loaded, "[desk] desktop up (1 drives)",
+    MXPROBE PASS; 0 EXC/PANIC
+ 8. raspi4b mouse drives, method/go.sh NAME INF TIMEOUT (env TRIG, EXTRA, APPEND, W, H, STD; method/drive1.sh..4.sh)
+    0 EXC/PANIC in all
+      a  640x480, 16 planes: six pages, nine help texts, all nine settings chosen, saved, reopened, reset, saved
+      b  640x480, booted with the nine tokens of a as kernel command line (32 planes): six pages, help texts of the
+         three new pages, reset to the defaults, saved
+      c  1920x1080, 16 planes: six pages, help texts of the three new pages
+      d  1920x1080, "serial=on vdiplanes=32": the same
+      e  System Info and Control Panel on one card, one boot, both directions
+      t  TeraDesk        q  QED        s  the standard image, both Desk entries
+    method/drive2.sh holds the first e, t, q: see "Discarded runs".
+ 9. method/rows.py over the 640x480 dumps and the 640x480 crop of the 1920x1080 dumps (checks/rows.txt);
+    method/decode.py (checks/help-texts.txt); mtype of CMDLINE.TXT/.BAK from card copies (checks/cmdline-files.txt);
+    fsck_msdos -n of the FAT partition of a,b,c,d,e,t,q,s: exit 0 each (checks/fsck.txt)
+10. cargo xtask doc-check on the seven docs the commit edits                               0 failures
+
+ACCEPTANCE
+ A. All nine settings chosen, saved, read back, reset: PASS. a: CMDLINE.TXT after the first save is
+    "console=tty1 x=y memprot=strict asid=on emmc=compat cpuclk=firmware bcache=16384 bcachepct=25 input=aes
+    serial=on vdiplanes=32" (CR LF), .BAK the previous file; the alert names three changes and "... and 6 more";
+    closed and reopened, every page shows the choices. b: booted with these tokens, "Now:" reports all nine
+    (Firmware-controlled, 32-plane, Strict, On, Compatibility with 1-bit, 16 MB, 25 %, Off, On). After the reset
+    (a and b) the file is "console=tty1 x=y" again, byte for byte.
+ B. Six pages at 640x480 and 1920x1080, each at 16 and 32 planes: PASS (screendumps/a, b, c, d; looked at).
+    Resolution reads 640 x 480 / 1920 x 1080, Screen memory "32-bit, VDI 16 planes" / "VDI 32 planes".
+ C. Help texts of Processor, Display, Input & console word for word as design 7.3: PASS, read cell by cell from the
+    pixels in all four combinations. The other five texts (a) and the six intros match too.
+ D. At least 2 free pixel rows text/frame and frame/frame: PASS. Smallest: text above a frame 2, below 4, frame to
+    frame 5 (sixth topic to help box, horizontal) and 10 (vertical), frame to work-area edge 4, help text to its box 5.
+    A button's own label is AES drawing and outside the rule: the "&" of "Input & console" reaches the light bevel row
+    of its button, the black outline is not touched (screendumps/zoom-topic-button.png).
+ E. System Info <-> Control Panel: PASS (screendumps/e). System Info sets all nine and saves; the panel's five
+    setting pages show the same nine choices. The panel then changes all nine and saves; System Info shows the same.
+    System Info is built from sdk/examples/sysacc.c of the commit (sha256 below).
+ F. TeraDesk and QED: PASS (screendumps/t, q): open from the Desk menu, help texts, three choices on the three new
+    pages, save (file and backup as expected), close, reopen.
+ G. Standard image (ticket Work 2): PASS (screendumps/s). Desk menu has two "Control Panel" entries (intended), both
+    open the panel; no System Info.
+ H. Topic buttons 128 pixels (ticket Work 3): frames 134 pixels with the 3-pixel edge on each side, no overlap with
+    the help box.
+
+DISCARDED RUNS (the tester's own script errors, not product results; not copied here)
+  The first e opened the Control Panel instead of System Info (entry order assumed wrong: System Info is y 59,
+  Control Panel y 75). The first t and q clicked y 75 with one accessory on the card (entry is y 59), so no panel
+  opened. All three were repeated with corrected click points; method/act.py is the corrected generator.
+
+NOT DRIVEN / COULD NOT VERIFY (not in the acceptance)
+  "Now: Off" of the serial console (every driven boot needs serial=on for the injector's clock); the m68k and ColdFire
+  builds; 640x400; write-failure alerts (driven in the CPANEL04 run).
+
+REAL-PI4-ONLY (4 items): a cold start with the saved CMDLINE.TXT (firmware reads it; QEMU took -append); measured
+CPU clock and real temperature; "Firmware (max denied)"; the panel with a USB mouse on an HDMI monitor.
+
+OUT-OF-SCOPE OBSERVATIONS
+  - tools/release/package-release.sh still packs SYSACC.NAC (known: TASK/CPANEL08.md).
+
+IMAGES: method/*.sd.manifest (tools/mkcard.sh through method/card.sh; std and root: tools/make-sd-image.sh; s.sd and
+boot.sd are clones of std.sd). optional_missing lines verbatim, one per manifest (a, b, c, d, e, q, root, std, t):
+  optional_missing none
+
+GITIGNORED OUTPUTS (under target-agents/agent-a76805e8e6b8d804a/; wt, inj are clones)
+  du -sh: whole directory 9,2G, wt 5,8G, inj 1,8G. Size and sha256 (cards: after the run):
+  run/std.sd        64M  d08a4b0340d269bc72bb33f1f0080d9e7e3846c5417e68750c72e08f0d3cff31  (same as boot.sd, s.sd)
+  run/root.sd       64M  5289ea7bf03a0b698e2e7129feea90d7d05860ef14fd97b4e83e30653d2f2062
+  run/a.sd          64M  4d4903ba0aabe09a773ebbbc0b5406f24a166e3235f4c8dd560a3f341aa557c3
+  run/b.sd          64M  92bb8d058f21844efc1734320ba3da01a5036536d41b3a4cb14a9e1db5f443c2
+  run/c.sd          64M  86afdc89adc02241467f388f11f0ece69d523866111a61d3b0d0ec580fdbdee6
+  run/d.sd          64M  86afdc89adc02241467f388f11f0ece69d523866111a61d3b0d0ec580fdbdee6
+  run/e.sd          64M  17fb3c99843fd2546f020f96de9cde7839ed8ebf4681f42caa242387d8c06b11
+  run/t.sd          64M  ef487afa86658659c927b1a4353cbbfc0dfd8d072c0b262fead11fd03efe745b
+  run/q.sd          64M  0152e2c5c39f66cab78a50af099b67808315a0dea591f9b9c1621c2221514583
+  bin/kernel8.img   1,6M fa1c698dd9471337446ba7a87177f253fb029c7fc19bb3c7e0602ec6ee57f407
+  bin/kernel-virt.elf 12M 286fd4f85a2bebc55e2befbaeee9cd967b0c3143d9e51290d54c07b2be5aa9bd
+  bin/a.img         1,6M 628a74443cb7c0762ad3d56c9bd42208eca6796ec0cbd1a832e52b9763aebe1a
+  bin/b.img         1,6M cf466f70395e5d601843eb859a96a9007cc5fc2ae4458a8f6004406be1dedb4d
+  bin/c.img, d.img  1,6M 8a7af8541f80fa89fb7ad38df149db4faca2164de555a701c652daf3412032c8
+  bin/e.img         1,6M f8b74e4fe5a1f05611f564579799fe5dfb6a4a18b60a56a32ed31106b937db89
+  bin/t.img         1,6M 9b56c332d4c0f9ebe51fb6ae756f7e5e49075a52738dc4527ed5ee8572b63a73
+  bin/q.img         1,6M ac696f1fe71ddb75fbaa3407b2c90fecb9585913eb77bd418c20057a008a8727
+  bin/s.img         1,6M 8f53ff557fe35007f552f34cac247cfe5347012e6b5adc4246acfd42b91123cc
+  wt/sdk/cpanel/CPANEL.NAC 124K 453a34b68f18c2654c4f8078b5723229c70e2c373afd5f2abe9bc29e04466319
+                    (differs from the developer's receipt: other clone; this run tests the own build)
+  run/SYSACC.NAC    44K  085cc27e652d6ecf8f5b7c038f42ee40ffac78621b02d7e2deadfab626a253b6

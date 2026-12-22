@@ -1,0 +1,170 @@
+100 parkbr
+1000 nop
+1220 move 26 9
+1620 move 60 60
+1870 shot menu
+1970 move 60 59
+2120 click
+3020 nop
+3420 move 320 472
+3570 shot si-open
+3790 move 486 231
+3880 click
+4480 nop
+4700 move 486 215
+4790 click
+5090 nop
+5310 move 486 252
+5400 click
+6000 nop
+6220 move 486 284
+6310 click
+6610 nop
+6830 move 486 273
+6920 click
+7520 nop
+7740 move 486 289
+7830 click
+8130 nop
+8350 move 486 294
+8440 click
+9040 nop
+9260 move 486 310
+9350 click
+9650 nop
+9870 move 486 315
+9960 click
+10560 nop
+10780 move 486 283
+10870 click
+11170 nop
+11390 move 486 336
+11480 click
+12080 nop
+12300 move 486 352
+12390 click
+12690 nop
+12910 move 486 357
+13000 click
+13600 nop
+13820 move 486 373
+13910 click
+14210 nop
+14430 move 486 378
+14520 click
+15120 nop
+15340 move 486 362
+15430 click
+15730 nop
+15950 move 486 399
+16040 click
+16640 nop
+16860 move 486 415
+16950 click
+17250 nop
+17650 move 320 472
+17800 shot si-chosen
+18020 move 74 455
+18110 click
+18610 move 320 472
+18760 shot si-alert
+19010 key 1C
+19014 key 9C
+19914 move 320 472
+20064 shot snap-si-saved
+20284 move 566 455
+20374 click
+21274 nop
+21524 move 320 472
+21674 shot si-closed
+21894 move 26 9
+22194 move 60 75
+22344 click
+23044 nop
+23264 move 70 106
+23354 click
+23604 move 320 472
+23754 shot panel-after-si-sys
+23974 move 70 138
+24064 click
+24314 move 320 472
+24464 shot panel-after-si-cpu
+24684 move 70 170
+24774 click
+25024 move 320 472
+25174 shot panel-after-si-disp
+25394 move 70 202
+25484 click
+25734 move 320 472
+25884 shot panel-after-si-mem
+26104 move 70 234
+26194 click
+26444 move 320 472
+26594 shot panel-after-si-sd
+26814 move 70 266
+26904 click
+27154 move 320 472
+27304 shot panel-after-si-inp
+27524 move 70 202
+27614 click
+27834 move 320 135
+27924 click
+28144 move 248 183
+28234 click
+28484 move 320 472
+28634 shot panel-choose-mem
+28854 move 70 234
+28944 click
+29164 move 248 135
+29254 click
+29504 move 320 472
+29654 shot panel-choose-sd
+29874 move 70 138
+29964 click
+30184 move 240 135
+30274 click
+30524 move 320 472
+30674 shot panel-choose-cpu
+30894 move 70 234
+30984 click
+31204 move 492 183
+31294 click
+31514 move 400 231
+31604 click
+31854 move 320 472
+32004 shot panel-choose-sd
+32224 move 70 266
+32314 click
+32534 move 184 135
+32624 click
+32844 move 244 183
+32934 click
+33184 move 320 472
+33334 shot panel-choose-inp
+33554 move 70 170
+33644 click
+33864 move 256 135
+33954 click
+34204 move 320 472
+34354 shot panel-choose-disp
+34574 move 188 423
+34664 click
+35064 move 320 472
+35214 shot panel-saved-alert
+35464 key 1C
+35468 key 9C
+36168 move 320 472
+36318 shot snap-panel-saved
+36538 move 580 423
+36628 click
+37228 nop
+37448 move 26 9
+37748 move 60 59
+37898 click
+38598 nop
+39498 move 320 472
+39648 shot si-after-panel
+39868 move 470 455
+39958 click
+40558 move 320 472
+40708 shot si-closed2
