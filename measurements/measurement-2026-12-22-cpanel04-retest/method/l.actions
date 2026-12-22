@@ -1,0 +1,18 @@
+100 parkbr
+400 move 38 35
+700 dclick
+1700 move 26 9
+2000 move 60 75
+2200 click
+2420 move 80 138
+2510 click
+2760 move 320 472
+2910 shot 01-mem
+3130 move 184 114
+3220 click
+3470 move 320 472
+3620 shot 02-help
+3840 move 80 170
+3930 click
+4180 move 320 472
+4330 shot 05-sd

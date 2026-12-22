@@ -1,0 +1,39 @@
+== c-snap-r1
+console=tty1 cpuclk=firmware x=y vdiplanes=32 serial=on input=aes memprot=off asid=on emmc=compat bcache=0 bcachepct=10^M
+
+ BAK: console=tty1 cpuclk=firmware x=y vdiplanes=32 serial=on input=aes^M
+
+== c-snap-r2
+console=tty1 cpuclk=firmware x=y vdiplanes=32 serial=on input=aes memprot=strict asid=tiny bcache=8192 bcachepct=25^M
+
+ BAK: console=tty1 cpuclk=firmware x=y vdiplanes=32 serial=on input=aes memprot=off asid=on emmc=compat bcache=0 bcachepct=10^M
+
+== c-snap-r3
+console=tty1 cpuclk=firmware x=y vdiplanes=32 serial=on input=aes bcache=16384 bcachepct=50 emmc=compat^M
+
+ BAK: console=tty1 cpuclk=firmware x=y vdiplanes=32 serial=on input=aes memprot=strict asid=tiny bcache=8192 bcachepct=25^M
+
+== c-snap-r4
+console=tty1 cpuclk=firmware x=y vdiplanes=32 serial=on input=aes bcache=65536 memprot=off asid=on^M
+
+ BAK: console=tty1 cpuclk=firmware x=y vdiplanes=32 serial=on input=aes bcache=16384 bcachepct=50 emmc=compat^M
+
+== c-snap-r5
+console=tty1 cpuclk=firmware x=y vdiplanes=32 serial=on input=aes^M
+
+ BAK: console=tty1 cpuclk=firmware x=y vdiplanes=32 serial=on input=aes bcache=65536 memprot=off asid=on^M
+
+== c-snap-u9
+console=tty1 cpuclk=firmware x=y vdiplanes=32 serial=on input=aes bcachepct=10^M
+
+ BAK: console=tty1 cpuclk=firmware x=y vdiplanes=32 serial=on input=aes^M
+
+== n-snap-05
+memprot=strict
+
+ BAK: 
+== o-snap-13
+bcache=12288 x=y bcachepct=7 memprot=strict^M
+
+ BAK: bcache=12288 x=y bcachepct=7^M
+

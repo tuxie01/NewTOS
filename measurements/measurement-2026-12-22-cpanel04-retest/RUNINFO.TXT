@@ -1,0 +1,100 @@
+CPANEL04 retest -- the rework of the raster, developer commit 2029d323d (branch cpanel04) against fef250432
+===========================================================================================================
+Scope: no text touches a frame on any page, and the change broke nothing. Phase test; no accept (not landed).
+Verdict: PASS. Smallest distance text/frame 2 free pixel rows, frame/frame 10, measured on own dumps.
+
+Machine: Ingo’s Mac mini; macOS 27.3; Claude Code 2.1.354 (Claude Code); host_clang Apple clang version 21.0.0
+(clang-2100.5.3.3)
+Trees: target-agents/agent-a402dfbecceace950/wt at 2029d323d (clean); inj, same commit, carries the scripted input
+(tools/inject-arm.py of the tree, reset after each build, never committed).
+
+DIFF READ (git diff fef250432 2029d323d, 5 files)
+  sdk/cpanel/core/draw.c (positions, help box height 128->124, its line padding), tests/cpanel-host.c (distance check,
+  new y values), run-host-tests.sh (comment), design section 6, the receipt. No Rust file, no model, text, page table
+  or platform code: geometry only. Therefore the runs of bb3081935 (measurements/measurement-2026-12-22-cpanel04/)
+  for TeraDesk, QED, program start and end, System Info beside the panel, read-only file and boot read-back of the
+  saved files count on and were not repeated.
+
+COMMANDS (board; outcome)
+ 1. cargo xtask worktree-setup (wt, inj)                                                   OK
+ 2. method/build.sh: sdk/{gemlib,libm,compiler-rt,libshare,zview}/build-*.sh               each exit 0
+ 3. sdk/run-host-tests.sh (host)                     40 passed, 0 failed, 0 skipped (checks/sdk-host-tests.txt)
+ 4. cargo xtask test (host)                          2658 passed, 0 failed, 7 ignored (baseline 2658/0/7)
+ 5. cargo xtask build --board qemu-virt|rpi4 --release                                     OK / OK
+    No Rust file changed, clippy not run.
+ 6. make -C sdk/cpanel clean newtos                  no warning (checks/make-cpanel.txt); CPANEL.NAC sha256 below
+    differs from the one in the developer's receipt (other clone); this run tests the own build.
+    sdk/build.sh sdk/examples/sysacc.c (SYSACC.NAC sha256 as in bb3081935), gem-hello, cpspawn
+ 7. method/boot.sh virt | rpi4 (unmodified release build, 70 s)
+    qemu-virt "[desk] desktop up (0 drives)", raspi4b "[desk] desktop up (1 drives)", 0 EXC/PANIC
+ 8. raspi4b drives, 640x480, new click points (method/act.py), method/go.sh NAME INF TIMEOUT; 0 EXC/PANIC in all
+      TRIG=desktop=c EXTRA="CMDLINE.TXT=m/INIT.TXT" go.sh c EMU.INF 400     39 of 39 dumps
+      TRIG=desktop=o EXTRA="CMDLINE.TXT=m/ODD.TXT" go.sh o EMU.INF 200      13 of 13   "Now: ..., next: ..." case
+      TRIG=desktop=n go.sh n EMU.INF 200                                     5 of 5    no start file
+      TRIG=desktop=l EXTRA="CMDLINE.TXT=m/BIG.TXT" go.sh l EMU.INF 200       3 of 3    file of 4 KB
+      APPEND="serial=on vdiplanes=32" TRIG=desktop=rb32 EXTRA="CMDLINE.TXT=m/ODD32.TXT" go.sh rb32 EMU.INF 250
+                                                                             8 of 8    32 planes (serial log)
+ 9. python3 method/rows.py <dumps without alerts and without the two where the panel is closed>  (checks/rows.txt)
+10. python3 method/decode.py tos-api/src/vdi/font_data.rs <design> run/c/0*.png run/rb32/0*.png (checks/help-texts.txt)
+11. CMDLINE.TXT / .BAK read with mtype from the card copies (checks/cmdline-files.txt); fsck_msdos -n of the FAT
+    partition of c, o, n, l, rb32: exit 0 each (checks/fsck.txt)
+
+DISTANCES (free pixels, smallest over all measured dumps, both depths)
+    text above a frame                2   ("y" of "Memory protection"/"Off", "p" of "Address-space IDs"/"On",
+                                          commas of "Now: 32 MB, next: 12 MB" and "Now: 5 %, next: 7 %")
+    text below a frame                4   (status line under the help box)
+    text left of / right of a frame   13 or more
+    help-box text to the box          5
+    frame to frame                    10 vertical, 10 horizontal
+    frame to work-area edge           4
+    heading to the window title line  2   (screendumps/c/02-mem.png, rows 82, 83 free below the line at 81)
+    label inside its OWN button       2 unselected; 1 selected (see below)
+  The last line is not the raster: the AES draws the label of a SELECTED 3D button one pixel down and right, so the
+  descenders of "System", "Memory", "Compatibility" keep 1 free row to the white edge of their own button (2 to the
+  black outline; screendumps/zoom-selected.png). No glyph touches. I read the rule "between every text and every
+  frame" as the design states it (section 6) and as the host test checks it: a button's label is part of its frame.
+  This code is unchanged from fef250432.
+
+OPERATIONS with the new click points
+  All three pages shown; five help texts and the three intros equal design 7.2/7.3 word for word at 16 and 32 planes.
+  Every button chosen and saved in c rounds 1..5, each file as design 5.3 (defaults without token, foreign tokens in
+  order, CR LF), each .BAK the previous file. Undo restores (u1 -> u2). Closing question from Close and closer:
+  Cancel keeps the panel (u4), Discard closes (u6), Save closes and writes bcachepct=10 (snap-u9, checks/cmdline-
+  files.txt); reopened panel shows it (u10). Values without a button: shown, written back unchanged (o, snap-13).
+  No file: status "No C:\CMDLINE.TXT yet: ...", Save writes memprot=strict, "Saved.", no .BAK (n). 4 KB file: buttons
+  and Save grey, help shown (l). No redraw remains seen in the dumps.
+
+NOT DRIVEN / COULD NOT VERIFY
+  TeraDesk, QED, program start/end, System Info beside the panel, read-only file, other failure alerts, 640x400,
+  boot read-back of each saved file: not repeated (see DIFF READ; 640x400 and other alerts were never driven).
+REAL-PI4-ONLY (2 items): a cold start with the saved file (firmware reads CMDLINE.TXT); the panel with a USB mouse on
+HDMI.
+
+OUT-OF-SCOPE OBSERVATIONS
+  - The overlap of a sixth topic button with the help box is known (TASK/CPANEL05.md), not visible with three.
+
+IMAGES: method/*.sd.manifest (tools/mkcard.sh through method/card.sh). optional_missing lines verbatim, one per
+manifest (boot, c, l, n, o, rb32):
+  optional_missing none
+QED, TeraDesk: prebuilt files of the main tree, read only. Scripts in method/ are m/ of the scratch directory
+(layout m/ run/ log/ bin/ wt/ inj/). zoom-*.png are enlargements of the dumps.
+
+GITIGNORED OUTPUTS (under target-agents/agent-a402dfbecceace950/; wt, inj are clones; du -sh, sha256)
+  whole directory: 8,5G   wt: 5,8G   inj: 1,8G   (cards: sha256 after the run)
+  run/boot.sd  64M 5884743af4d06dcadee64bda145571604e1d5feae906ebd971977618eaaa0bd6
+  run/c.sd  64M ae388f17ef1108ad279809308209025bedf911b22020019c4423990c2c3c7f42
+  run/l.sd  64M 2f748ac42ec312a16ac0b653d8dd31739887581621e2502a507229351b59c9a8
+  run/n.sd  64M 6d0cd3185847de92f1a7cec09dd6f016d95a318e6d1c5faccb755f6b3cc3b273
+  run/o.sd  64M d8a7ca76c98755beb0db93d9a31a41302e8085571d9e63c8fdfc43c8afc202ab
+  run/rb32.sd  64M 89b4f6fb2dd730b1eeec7ddc5293602a584d25c405079b3ee6a914be9527bbb2
+  bin/c.img 1,6M 2e21281be403b5910aa2300b6daa1b078eccaed76304c8cdc401eee6545f2961
+  bin/kernel-virt.elf  12M d131065ac9910670de57be400c47751802f2d69b09568b9a2465bfd98f838900
+  bin/kernel8.img 1,6M 5ef295a885422ba0c8f105ec3a9ccc5be138b8afa986dbcfd4f7b212d3e2b47e
+  bin/l.img 1,6M c91fd462b719bea2ca96f01b9a0eac17c06e63ddf18a25a437e03f2ecfe20897
+  bin/n.img 1,6M 739165060a9d8faa849f66462d2e404cbb522bd25f657ad4fdf29b4ae2ea49b4
+  bin/o.img 1,6M eb244ed7291cf639e935205f17fc984419a6e2b8ddb1f186f91a5512fc0e8d70
+  bin/rb32.img 1,6M 854b2d68afeebd64d279f5a51f59f569740c574a2886c756de20e278520e0384
+  wt/sdk/cpanel/CPANEL.NAC 116K d17b500e922483265b07792cee4e2c9fb09fbae0f6b8f6b08b5b9618e782e9c5
+  run/SYSACC.NAC  44K 085cc27e652d6ecf8f5b7c038f42ee40ffac78621b02d7e2deadfab626a253b6
+  run/CPSPAWN.NAP  88K c54391f71f4f7533df94fca04f2160bfdcf3bf520045e6a24a2fc2276580fb2a
+  wt/sdk/templates/gem-hello/HELLO.NAP  92K 198d7403515483bad99dd3052fbbcac3c66a1063e8e3df4ff8fd4d60a9fd49c9

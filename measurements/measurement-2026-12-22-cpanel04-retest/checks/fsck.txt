@@ -1,0 +1,35 @@
+-- c
+** log/p.img
+** Phase 1 - Preparing FAT
+** Phase 2 - Checking Directories
+** Phase 3 - Checking for Orphan Clusters
+Warning: 18 files, 63948 KiB free (31974 clusters)
+exit 0
+-- o
+** log/p.img
+** Phase 1 - Preparing FAT
+** Phase 2 - Checking Directories
+** Phase 3 - Checking for Orphan Clusters
+Warning: 18 files, 63948 KiB free (31974 clusters)
+exit 0
+-- n
+** log/p.img
+** Phase 1 - Preparing FAT
+** Phase 2 - Checking Directories
+** Phase 3 - Checking for Orphan Clusters
+Warning: 17 files, 63950 KiB free (31975 clusters)
+exit 0
+-- l
+** log/p.img
+** Phase 1 - Preparing FAT
+** Phase 2 - Checking Directories
+** Phase 3 - Checking for Orphan Clusters
+Warning: 17 files, 63948 KiB free (31974 clusters)
+exit 0
+-- rb32
+** log/p.img
+** Phase 1 - Preparing FAT
+** Phase 2 - Checking Directories
+** Phase 3 - Checking for Orphan Clusters
+Warning: 17 files, 63950 KiB free (31975 clusters)
+exit 0
