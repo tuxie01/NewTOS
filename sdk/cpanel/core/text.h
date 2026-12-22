@@ -13,4 +13,7 @@ short cp_size(char *dst, short cap, short j, unsigned long bytes);
 /* A size in KiB without loss: "<n> MB" if it is whole MB, else "<n> KB". */
 short cp_kib(char *dst, short cap, short j, unsigned long kib);
 
+/* v / div with one decimal, rounded towards 0; div is 10 or a multiple. */
+short cp_fix1(char *dst, short cap, short j, long v, long div);
+
 #endif

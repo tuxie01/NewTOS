@@ -5,7 +5,7 @@
  *
  * Saving:
  *   1. the new text: every token the accessories do not manage stays in its
- *      order; settings no page shows keep the value the file gives them;
+ *      order;
  *   2. C:\CMDLINE.BAK = the old file, if there was one;
  *   3. C:\CMDLINE.NEW = the new text;
  *   4. C:\CMDLINE.TXT deleted, C:\CMDLINE.NEW renamed to it (Frename does not
@@ -38,6 +38,7 @@ static cl_settings in_file;
 /* CP_SET_... -> CL_... */
 static const short cl_index[CP_SET_COUNT] = {
     CL_MEMPROT, CL_ASID, CL_SDMODE, CL_BCACHE, CL_BCACHEPCT,
+    CL_CPUCLK, CL_VDIPLANES, CL_INPUT, CL_SERIAL,
 };
 
 short plat_load(long next[], short *status)

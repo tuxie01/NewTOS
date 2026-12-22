@@ -245,13 +245,34 @@ int main(void)
     CHECK(plat_load(next, &status) && status == CP_FILE_MISSING);
     CHECK(next[CP_SET_MEMPROT] == 1 && next[CP_SET_ASID] == 0);
     CHECK(next[CP_SET_SDMODE] == 0 && next[CP_SET_BCACHE] == 32768);
-    CHECK(next[CP_SET_BCACHEPCT] == 5);
+    CHECK(next[CP_SET_BCACHEPCT] == 5 && next[CP_SET_CPUCLK] == 1);
+    CHECK(next[CP_SET_PLANES] == 16 && next[CP_SET_BUSYMOUSE] == 1);
+    CHECK(next[CP_SET_SERIAL] == 0);
     next[CP_SET_ASID] = 2;
     next[CP_SET_BCACHEPCT] = 50;
     CHECK(plat_save(next) && holds(TXT, "asid=tiny bcachepct=50\n"));
     CHECK(!file[BAK].exists && !file[NEW].exists && alerts == 0);
 
-    /* replaced: foreign tokens and the settings of no page stay */
+    /* every setting on, then back to its default: no token is left */
+    CHECK(plat_load(next, &status) && next[CP_SET_ASID] == 2);
+    next[CP_SET_ASID] = 0;
+    next[CP_SET_BCACHEPCT] = 5;
+    next[CP_SET_CPUCLK] = 0;
+    next[CP_SET_PLANES] = 32;
+    next[CP_SET_BUSYMOUSE] = 0;
+    next[CP_SET_SERIAL] = 1;
+    CHECK(plat_save(next)
+          && holds(TXT, "cpuclk=firmware input=aes serial=on vdiplanes=32\n"));
+    CHECK(plat_load(next, &status) && next[CP_SET_CPUCLK] == 0);
+    CHECK(next[CP_SET_PLANES] == 32 && next[CP_SET_BUSYMOUSE] == 0);
+    CHECK(next[CP_SET_SERIAL] == 1);
+    next[CP_SET_CPUCLK] = 1;
+    next[CP_SET_PLANES] = 16;
+    next[CP_SET_BUSYMOUSE] = 1;
+    next[CP_SET_SERIAL] = 0;
+    CHECK(plat_save(next) && holds(TXT, "\n"));
+
+    /* replaced: foreign tokens and unchanged settings stay */
     only(OLD);
     put(BAK, "an older backup");
     CHECK(plat_load(next, &status) && status == CP_FILE_READ);

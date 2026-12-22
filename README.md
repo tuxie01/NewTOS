@@ -80,7 +80,7 @@ what we need. A photo of the crash report helps a lot.
 - Doom (doomgeneric), CoreMark
 - Libraries: mintlib, gemlib, cflib, WinDom, LDG, libshare, zlib, libpng,
   IJG libjpeg, giflib, libexif, OpenLibm
-- Our own tools: System Info / settings accessory, `PRESENT.NAP` slide show,
+- Our own tools: Control Panel accessory (system facts and settings), `PRESENT.NAP` slide show,
   test and benchmark programs
 
 Native programs use their own extensions — `.NAP` (GEM application), `.NCP`
@@ -140,7 +140,7 @@ On a real Pi 4: put `kernel8.img`, the Raspberry Pi firmware (`start4.elf`,
 `fixup4.dat`, `bcm2711-rpi-4-b.dtb`) and [`boot/rpi4/config.txt`](boot/rpi4/config.txt)
 on the FAT16 boot partition (MBR, at most 2 GB). Kernel options go into `cmdline.txt`
 (for example `serial=on` for the UART log, `memprot=`, `bcache=`, `cpuclk=`);
-the System Info accessory shows and edits them in plain words.
+the Control Panel accessory shows and edits them in plain words.
 
 ## Writing programs for NewTOS
 

@@ -395,8 +395,9 @@ clock that moves and a die that warms up.
 
 #### System-information modes (2003–2020) — SYSINFO01, KEYOWNER
 
-The settings and machine facts a system-information tool shows (the SYSACC desk
-accessory, `sdk/examples/sysacc.c`, TASK/SYSINFO01). Every mode reports the
+The settings and machine facts a system-information tool shows (the Control Panel
+accessory, `sdk/cpanel/platform/newtos/plat_newtos.c:1@plat_newtos`, TASK/CPANEL05; before it
+System Info, `sdk/examples/sysacc.c`, TASK/SYSINFO01). Every mode reports the
 **effective** state the kernel runs with — what the boot code actually did with
 the boot arguments (`cmdline.txt`, `kernel/src/bootargs.rs`) and what the
 hardware actually negotiated — never the text of a configuration file. A

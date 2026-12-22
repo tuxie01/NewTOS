@@ -96,6 +96,7 @@ REQUIRED=(
   "sdk/libc/build/setjmptst.NCP|sdk/libc/build-libc.sh sdk/examples/setjmptst.c sdk/libc/build/setjmptst.NCP"
   "sdk/libc/build/MXPROBE.NCP|sdk/libc/build-libc.sh sdk/libc/tests/mxprobe.c sdk/libc/build/MXPROBE.NCP"
   "sdk/libm/build/mathtst.NCP|sdk/libm/build-libm.sh"
+  "sdk/cpanel/CPANEL.NAC|make -C sdk/cpanel"
   "sdk/ldg/build/EX_LIB.NLD|sdk/ldg/build-ldg-demo.sh"
   "sdk/ldg/build/LDGTEST.NCP|sdk/ldg/build-ldg-demo.sh"
   "sdk/zview/build/dist/ZVIEW/ZVIEW.NAP|sdk/zview/build-zview.sh"
@@ -236,7 +237,7 @@ head -c 4096 /dev/urandom                                                    > "
 head -c 512  /dev/urandom                                                    > "$V/LYNXBOOT.IMG"
 head -c 4096 /dev/urandom                                                    > "$V/DATA.BIN"
 # C:\ACC\ is the first of the two desk-accessory search locations (ACC02);
-# the SYSACC.NAC install block below fills it.
+# the CPANEL.NAC install block below fills it.
 mkdir -p "$V/ACC"
 mkdir -p "$V/GEMSYS"
 mkdir -p "$V/SUB";  printf 'A file inside SUB.\r\n'                           > "$V/SUB/INSIDE.TXT"
@@ -404,26 +405,27 @@ fi
 build_example usbsnap.c "$V/USBSNAP.NCP"
 echo "built + installed C:\\USBSNAP.NCP (Ssystem 2022 USB snapshot recorder)"
 
-# ACC05 / ACC02: the desk accessories. SYSACC.NAC is the accessory half of the
-# ACC06 pair (SYSINFO.NCP above is the console half): it registers " System
-# Info" under *Desk* and answers AC_OPEN with the SYSINFO01 dialog (clock,
-# temperature, memory, protection, SD card, display, keyboard, serial).
+# ACC05 / ACC02: the desk accessory. CPANEL.NAC is the Control Panel (TASK/
+# CPANEL05): it registers "  Control Panel" under *Desk* and opens a window
+# with the machine's facts and the start settings of C:\CMDLINE.TXT. It has
+# replaced System Info (sdk/examples/sysacc.c), which stays in the tree but is
+# no longer installed. Built beforehand (`make -C sdk/cpanel`).
 #
 # Installed in BOTH search locations so one card exercises both halves of the
-# two-place scan (docs/api/aes/accessories.md §7.3): C:\ACC\SYSACC.NAC is
-# found first, C:\SYSACC2.NAC is the root copy. The names deliberately DIFFER
+# two-place scan (docs/api/aes/accessories.md §7.3): C:\ACC\CPANEL.NAC is
+# found first, C:\CPANEL2.NAC is the root copy. The names deliberately DIFFER
 # -- a same-named file in the root is skipped by the scan's file-name dedupe,
 # which is the rule, not a defect; two names prove both locations are read.
 # Set SD_ACC_ROOT_ONLY=1 to install only the root copy (the scan then finds
 # exactly one accessory, in the second location).
-build_example sysacc.c "$V/ACC/SYSACC.NAC"
-echo "built + installed C:\\ACC\\SYSACC.NAC (desk accessory, folder location)"
 if [ "${SD_ACC_ROOT_ONLY:-0}" = "1" ]; then
-  mv "$V/ACC/SYSACC.NAC" "$V/SYSACC2.NAC"
-  echo "  moved to C:\\SYSACC2.NAC (SD_ACC_ROOT_ONLY=1: root location only)"
+  cp "$ROOT/sdk/cpanel/CPANEL.NAC" "$V/CPANEL2.NAC"
+  echo "installed C:\\CPANEL2.NAC (SD_ACC_ROOT_ONLY=1: root location only)"
 else
-  cp "$V/ACC/SYSACC.NAC" "$V/SYSACC2.NAC"
-  echo "  + C:\\SYSACC2.NAC (root location; a second, independently loaded copy)"
+  cp "$ROOT/sdk/cpanel/CPANEL.NAC" "$V/ACC/CPANEL.NAC"
+  echo "installed C:\\ACC\\CPANEL.NAC (desk accessory, folder location)"
+  cp "$ROOT/sdk/cpanel/CPANEL.NAC" "$V/CPANEL2.NAC"
+  echo "  + C:\\CPANEL2.NAC (root location; a second, independently loaded copy)"
 fi
 
 # libc milestone (mintlib port): LIBTEST.NCP is the mintlib-linked proof — real

@@ -87,7 +87,10 @@ short plat_save(const long next[])
     return 1;
 }
 
-static cp_page *all[] = { &pg_system, &pg_memory, &pg_sdcard };
+static cp_page *all[] = {
+    &pg_system, &pg_cpu, &pg_display, &pg_memory, &pg_sdcard, &pg_input
+};
+enum { PG_SYSTEM, PG_CPU, PG_DISPLAY, PG_MEMORY, PG_SDCARD, PG_INPUT };
 #define NPAGES ((short)(sizeof(all) / sizeof(all[0])))
 
 /* Walks the children of `parent`; returns the number of objects below it. */
@@ -286,6 +289,9 @@ static void test_settings(void)
     running[CP_SET_MEMPROT] = in_file[CP_SET_MEMPROT] = 1;
     running[CP_SET_BCACHE] = in_file[CP_SET_BCACHE] = 32768;
     running[CP_SET_BCACHEPCT] = in_file[CP_SET_BCACHEPCT] = 5;
+    running[CP_SET_CPUCLK] = in_file[CP_SET_CPUCLK] = 1;
+    running[CP_SET_PLANES] = in_file[CP_SET_PLANES] = 16;
+    running[CP_SET_BUSYMOUSE] = in_file[CP_SET_BUSYMOUSE] = 1;
     load_status = CP_FILE_MISSING;
     save_ok = 1;
     cp_reload();
@@ -299,7 +305,12 @@ static void test_settings(void)
         frames_clear_of_border();
         nothing_overlaps();
         frames_keep_distance();
+        k = (short)find_text(all[i]->title);
+        CHECK(cp_tree[k].ob_x == 8 && cp_tree[k].ob_width == 128);
+        CHECK(cp_tree[k].ob_y == 16 + 32 * i);
+        CHECK(len(all[i]->title) * 8 < cp_tree[k].ob_width);
         for (k = 0; k < all[i]->nsettings; k++) {
+            CHECK(selected(k) >= 0);
             cp_show_help(k);
             CHECK(walk(0) == last_object());
             for (c = 0; c < all[i]->settings[k].nhelp; c++)
@@ -311,7 +322,7 @@ static void test_settings(void)
     CHECK(same(cp_status(0), "No C:\\CMDLINE.TXT yet: the defaults apply."));
 
     /* the SD card page: places of the approved raster */
-    cp_build(2);
+    cp_build(PG_SDCARD);
     CHECK(cp_tree[find_text("SD card mode")].ob_y == 24);
     CHECK(cp_tree[find_text("Compatibility")].ob_y == 45);
     CHECK(cp_tree[find_text("Block cache")].ob_y == 72);
@@ -334,6 +345,36 @@ static void test_settings(void)
     cp_area(CP_AREA_HELP, 0, &r);
     CHECK(r.g_x == 100 + 144 && r.g_y == 50 + 184 && r.g_h == 124);
 
+    /* the Processor page, and a maximum the firmware refused */
+    cp_build(PG_CPU);
+    CHECK(cp_tree[find_text("CPU clock")].ob_y == 24);
+    CHECK(cp_tree[find_text("Clock rate")].ob_y == 72);
+    CHECK(cp_tree[find_text("Temperature")].ob_y == 104);
+    CHECK(selected(0) == 0 && find_text("Now: Fixed at maximum") > 0);
+    run_state = CP_RUN_DENIED;
+    cp_build(PG_CPU);
+    CHECK(selected(0) == 0 && find_text("Now: Firmware (max denied)") > 0);
+    run_state = CP_RUN_VALUE;
+
+    /* the Display page: rows 88 to 119 stay free for CPANEL02 */
+    cp_build(PG_DISPLAY);
+    CHECK(cp_tree[find_text("Colour depth")].ob_y == 24);
+    CHECK(cp_tree[find_text("Resolution")].ob_y == 72);
+    CHECK(cp_tree[find_text("Screen memory")].ob_y == 120);
+    CHECK(cp_tree[find_text("GPU memory")].ob_y == 136);
+    for (i = cp_tree[0].ob_head; i != 0; i = cp_tree[i].ob_next)
+        CHECK(cp_tree[i].ob_x < 144 || cp_tree[i].ob_y >= 120
+              || cp_tree[i].ob_y + cp_tree[i].ob_height <= 88);
+
+    /* the Input & console page */
+    cp_build(PG_INPUT);
+    CHECK(cp_tree[find_text("INPUT & CONSOLE")].ob_y == 0);
+    CHECK(cp_tree[find_text("Mouse while busy")].ob_y == 24);
+    CHECK(cp_tree[find_text("Serial console")].ob_y == 72);
+    CHECK(cp_tree[find_text("Keyboard")].ob_y == 120);
+    CHECK(selected(0) == 0 && selected(1) == 1);
+    CHECK(find_text("Now: On") > 0 && find_text("Now: Off") > 0);
+
     /* choose, change the page, undo */
     cp_choose(CP_SET_BCACHE, 8192);
     cp_update();
@@ -341,7 +382,7 @@ static void test_settings(void)
     CHECK(find_text("Not saved yet. Takes effect at the next cold start.") > 0);
     cp_build(0);
     CHECK(find_text("Not saved yet. Takes effect at the next cold start.") > 0);
-    cp_build(2);
+    cp_build(PG_SDCARD);
     CHECK(selected(1) == 1);
     cp_undo();
     cp_update();
@@ -378,7 +419,7 @@ static void test_settings(void)
     in_file[CP_SET_BCACHE] = 12288;
     in_file[CP_SET_BCACHEPCT] = 7;
     cp_undo();
-    cp_build(2);
+    cp_build(PG_SDCARD);
     CHECK(selected(1) == -1 && selected(2) == -1);
     CHECK(find_text("Now: 32 MB, next: 12 MB") > 0);
     CHECK(find_text("Now: 5 %, next: 7 %") > 0);
@@ -392,10 +433,10 @@ static void test_settings(void)
     in_file[CP_SET_BCACHE] = 262143;
     cp_undo();
     run_state = CP_RUN_UNKNOWN;
-    cp_build(2);
+    cp_build(PG_SDCARD);
     CHECK(find_text("Now: not available, next: 262143 KB") > 0);
     run_state = CP_RUN_NONE;
-    cp_build(2);
+    cp_build(PG_SDCARD);
     CHECK(find_text("Now: -, next: 7 %") > 0);
     run_state = CP_RUN_VALUE;
 
@@ -405,7 +446,7 @@ static void test_settings(void)
     cp_choose(CP_SET_BCACHE, 8192);
     load_status = CP_FILE_UNREADABLE;
     cp_reload();
-    cp_build(2);
+    cp_build(PG_SDCARD);
     CHECK(!cp_file_ok() && cp_changes() == 0 && selected(1) == -1);
     CHECK(cp_tree[find_text("Save")].ob_state & OS_DISABLED);
     CHECK(cp_tree[find_text("8 MB")].ob_state & OS_DISABLED);
@@ -444,6 +485,15 @@ static void test_settings(void)
     CHECK(same(alert, "[2][For the next start:|Protection: Strict|Address IDs: Test"
                       "|SD card: Compatibility|... and 2 more][Save|Cancel]"));
     CHECK(longest_line(alert, &lines) <= CP_ALERT_CHARS && lines == 5);
+    in_file[CP_SET_SERIAL] = 0;
+    cp_undo();
+    cp_choose(CP_SET_SERIAL, 1);
+    cp_choose(CP_SET_BUSYMOUSE, 0);
+    cp_choose(CP_SET_PLANES, 32);
+    cp_choose(CP_SET_CPUCLK, 0);
+    cp_save_alert(alert, CP_ALERT_SIZE, all, NPAGES);
+    CHECK(same(alert, "[2][For the next start:|CPU: Firmware|Colours: 32 planes"
+                      "|Busy mouse: Off|Serial: On][Save|Cancel]"));
     CHECK(saves == 4);
     has = 0;
 }
@@ -467,6 +517,19 @@ int main(void)
     CHECK(same(b, "12 MB"));
     cp_kib(b, 8, 0, 1536);
     CHECK(same(b, "1536 KB"));
+
+    {
+        char f[24];
+        cp_fix1(f, 24, 0, 1500000000L, 1000000L);
+        CHECK(same(f, "1500.0"));
+        cp_fix1(f, 24, 0, 599999999L, 1000000L);
+        CHECK(same(f, "599.9"));
+        cp_fix1(f, 24, 0, 48686L, 1000L);
+        CHECK(same(f, "48.6"));
+        cp_fix1(f, 24, 0, -512L, 1000L);
+        CHECK(same(f, "-0.5"));
+        CHECK(cp_fix1(b, 8, 0, 1500000000L, 1000L) == 7); /* cut, no overrun */
+    }
 
     /* limits of every page's texts */
     for (i = 0; i < NPAGES; i++) {

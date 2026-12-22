@@ -37,3 +37,16 @@ short cp_kib(char *dst, short cap, short j, unsigned long kib)
     j = cp_num(dst, cap, j, whole ? kib / 1024 : kib);
     return cp_str(dst, cap, j, whole ? " MB" : " KB");
 }
+
+short cp_fix1(char *dst, short cap, short j, long v, long div)
+{
+    unsigned long tenths;
+
+    if (v < 0)
+        j = cp_str(dst, cap, j, "-");
+    tenths = (v < 0 ? -(unsigned long)v : (unsigned long)v)
+             / (unsigned long)(div / 10);
+    j = cp_num(dst, cap, j, tenths / 10);
+    j = cp_str(dst, cap, j, ".");
+    return cp_num(dst, cap, j, tenths % 10);
+}

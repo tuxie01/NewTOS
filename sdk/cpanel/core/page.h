@@ -32,6 +32,10 @@ enum {
     CP_SET_SDMODE,      /* SD card mode: 0 fast, 1 compatibility           */
     CP_SET_BCACHE,      /* block cache, KiB, 0 = off                       */
     CP_SET_BCACHEPCT,   /* cache share, percent                            */
+    CP_SET_CPUCLK,      /* CPU clock: 0 firmware-controlled, 1 maximum     */
+    CP_SET_PLANES,      /* colour depth: 16 or 32 planes                   */
+    CP_SET_BUSYMOUSE,   /* mouse while busy: 0 off, 1 on                   */
+    CP_SET_SERIAL,      /* serial console: 0 off, 1 on                     */
     CP_SET_COUNT
 };
 
@@ -48,7 +52,14 @@ enum {
     CP_INFO_FREE_ALT,   /* largest free block of alternate RAM             */
     CP_INFO_ST_RAM,     /* size of the ST-RAM                              */
     CP_INFO_TT_RAM,     /* size of the TT-RAM                              */
-    CP_INFO_SD_LINES    /* data lines the SD card is driven with           */
+    CP_INFO_SD_LINES,   /* data lines the SD card is driven with           */
+    CP_INFO_CLOCK,      /* CPU clock rate that was asked for               */
+    CP_INFO_MEASURED,   /* CPU clock rate measured                         */
+    CP_INFO_TEMP,       /* temperature of the processor                    */
+    CP_INFO_RESOLUTION, /* width and height of the screen                  */
+    CP_INFO_SCREEN_MEM, /* bits per pixel, and the planes of the VDI       */
+    CP_INFO_GPU_MEM,    /* memory of the graphics processor                */
+    CP_INFO_KEYBOARD    /* where the keyboard layout comes from            */
 };
 
 typedef struct {               /* one choice setting                    */
@@ -82,7 +93,10 @@ typedef struct {
 
 /* The pages, in the order of the topic column (pages/pg_*.c). */
 extern cp_page pg_system;
+extern cp_page pg_cpu;
+extern cp_page pg_display;
 extern cp_page pg_memory;
 extern cp_page pg_sdcard;
+extern cp_page pg_input;
 
 #endif

@@ -36,7 +36,7 @@ core uses gemlib and plain AES calls, so the same sources build for NewTOS, m68k
   Below 640x400 the accessory answers `AC_OPEN` with an alert and opens nothing.
 * All positions are computed in cells from `graf_handle`, the outer rectangle with `wind_calc`, the position is
   centred below the menu bar on the first opening and remembered (in memory only) after a move.
-* Topic column: six buttons of 17 cells. Page: 58 to 60 cells wide. Help box: 7 lines of 58 characters.
+* Topic column: six buttons of 16 cells. Page: 58 to 60 cells wide. Help box: 7 lines of 58 characters.
 * Look: the AES 3D style as System Info has it (`sdk/examples/sysacc.c:91@dialog`).
 * One *Save* covers all pages: the settings live in one file. A page change keeps unsaved choices.
 * A value in the start file that no button offers (for example a 12 MB cache) leaves the group without a selected
@@ -398,7 +398,7 @@ One character is one 8x16 cell; the drawing is the window with its title bar. `[
 
 | Element | x | y | size |
 |---|---|---|---|
-| topic buttons | 8 | 16, then every 32 | 136 x 16 (17 cells) |
+| topic buttons | 8 | 16, then every 32 | 128 x 16 (16 cells; 136 would overlap the help box from the sixth topic on, CPANEL05) |
 | heading | 160 | 0 | |
 | setting blocks | 160 | 24, 72, 120: name line, button line 21 below it | button height 16, 3D edge and outline 3 |
 | information lines | 160 | after the last block (24, 72, 120), every 16; "Data lines in use" on the SD card page 164 | |

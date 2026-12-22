@@ -18,7 +18,9 @@ short plat_setting(short id);
 enum {
     CP_RUN_UNKNOWN, /* the system does not report it, *value unchanged     */
     CP_RUN_VALUE,   /* in *value                                           */
-    CP_RUN_NONE     /* it has no meaning now (share of a cache that is off) */
+    CP_RUN_NONE,    /* it has no meaning now (share of a cache that is off) */
+    CP_RUN_DENIED   /* CPU clock: the maximum was asked for, the firmware
+                     * refused it and controls the clock                   */
 };
 short plat_running(short id, long *value);
 

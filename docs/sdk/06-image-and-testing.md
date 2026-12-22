@@ -39,6 +39,7 @@ freestanding examples):
 | `C:\HELLO2.NCP`, `BIG.NCP`, `PHYSBASE.NCP`, `SCRFLIP.NCP`, `DTACHILD.NCP` | `sdk/examples/*.c` | `sdk/build.sh`, run **by the script** | `:78-136` |
 | `C:\PTERMCH.NCP`, `C:\CTRLCPAR.NCP` (PROC06: the `Pexec` exit-code child for APITEST T33, and the Ctrl-C'd-child proof, which waits for a key) | `sdk/examples/{ptermch,ctrlcpar}.c` | `sdk/build.sh`, run **by the script** | DTACHILD block |
 | `C:\USBSNAP.NCP` (USB01: the USB device recorder, writes one text file per device to `C:\USB\`; spec `docs/api/usb/usb-snapshot.md` §4) | `sdk/examples/usbsnap.c` | `sdk/build.sh`, run **by the script** | USBSNAP block |
+| `C:\ACC\CPANEL.NAC`, `C:\CPANEL2.NAC` (the Control Panel accessory in both search locations, two Desk entries; TASK/CPANEL05) | `sdk/cpanel/` | you: `make -C sdk/cpanel` (needs `sdk/gemlib/build-gemlib.sh`) | CPANEL block |
 | `C:\LIBTEST.NCP`, `C:\CLOCKTST.NCP` | `sdk/libc/build/{libtest,clocktest}.NCP` | you: `sdk/libc/build-libc.sh [sdk/libc/tests/clocktest.c]` | `:143-166` |
 | `C:\SETJMPT.NCP`, `C:\MATHTST.NCP` (T07) | `sdk/libc/build/setjmptst.NCP`, `sdk/libm/build/mathtst.NCP` | you: `sdk/libc/build-libc.sh sdk/examples/setjmptst.c sdk/libc/build/setjmptst.NCP`, `sdk/libm/build-libm.sh` | `:169-200` |
 | `C:\COREMARK\{CORE,COREVAL}.NCP` | `sdk/apps/coremark/build/` | you: `sdk/apps/build-coremark.sh` | `:189-201` |
@@ -173,6 +174,8 @@ sdk/libc/build-libc.sh sdk/examples/setjmptst.c sdk/libc/build/setjmptst.NCP
 sdk/libc/build-libc.sh sdk/libc/tests/mxprobe.c sdk/libc/build/MXPROBE.NCP
 sdk/libm/build-libm.sh                                                    # libm.a + mathtst.NCP
 sdk/ldg/build-ldg-demo.sh                                                 # EX_LIB.NLD + LDGTEST.NCP
+sdk/gemlib/build-gemlib.sh                                                # gemlib.a
+make -C sdk/cpanel                                                        # CPANEL.NAC
 sdk/zview/build-zview.sh
 sdk/apps/build-coremark.sh
 make -C tosdump dumpvdi-newtos                                            # DUMPVDI.NAP

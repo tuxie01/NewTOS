@@ -384,7 +384,7 @@ run_c cpanel-host -D__NEWTOS__ -O1 -g -fsanitize=address,undefined \
 
 # startfile-host (CPANEL04): reading and saving C:\CMDLINE.TXT as the Control
 # Panel does it (sdk/cpanel/platform/newtos/startfile.c) against a small GEMDOS
-# in memory -- foreign tokens and the settings no page shows stay, the backup is
+# in memory -- foreign tokens and unchanged settings stay, the backup is
 # the old file, and every step that can fail leaves the old text in place or in
 # the backup and says so in an alert with lines of at most 30 characters.
 run_c startfile-host -D__NEWTOS__ -O1 -g -fsanitize=address,undefined \

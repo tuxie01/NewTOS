@@ -3,11 +3,16 @@
  * the kernel tells through its own Ssystem modes (docs/api/gemdos/
  * 154-ssystem.md, "System-information modes").
  */
+#include <gem.h>
 #include "../../core/page.h"
 #include "../../core/text.h"
 #include "../plat.h"
 
 #define SSYSTEM            0x154
+#define S_NEWTOS_CPUCLOCK  2000 /* requested, Hz          */
+#define S_NEWTOS_CPUTEMP   2001 /* 1/1000 degree C        */
+#define S_NEWTOS_CPUMEAS   2003 /* measured, Hz           */
+#define S_NEWTOS_CPUPOLICY 2004 /* 2 = maximum refused    */
 #define S_NEWTOS_MEMPROT   2005
 #define S_NEWTOS_ASID      2006
 #define S_NEWTOS_SDMODE    2007
@@ -16,7 +21,18 @@
 #define S_NEWTOS_BCACHEPCT 2010 /* an error without cache */
 #define S_NEWTOS_STRAM     2011 /* KiB                    */
 #define S_NEWTOS_TTRAM     2012 /* KiB, 0 = none          */
+#define S_NEWTOS_SCRWIDTH  2013 /* pixels                 */
+#define S_NEWTOS_SCRHEIGHT 2014 /* pixels                 */
+#define S_NEWTOS_SCRDEPTH  2015 /* bits per pixel         */
+#define S_NEWTOS_GPUMEM    2016 /* KiB                    */
+#define S_NEWTOS_KEYBOARD  2017
+#define S_NEWTOS_SERIAL    2018
 #define S_NEWTOS_KVERSION  2019
+#define S_NEWTOS_INPUTMODE 2020 /* 1 = pointer stands while busy */
+
+/* The planes of the VDI, which appl_init() stores (docs/api/aes/
+ * application.md, ap_planes); there is no Ssystem mode for them. */
+#define AP_PLANES          10
 
 /* GEMDOS Ssystem by the native trap ABI (id in x8, arguments in x0..x2, LONG
  * result in x0); a kernel call may change the caller-saved vector registers
@@ -57,7 +73,7 @@ short plat_setting(short id)
 
 short plat_running(short id, long *value)
 {
-    long cache;
+    long cache, v;
 
     switch (id) {
     case CP_SET_MEMPROT:
@@ -73,13 +89,48 @@ short plat_running(short id, long *value)
             return CP_RUN_VALUE;
         return sys_value(S_NEWTOS_BCACHE, &cache) && cache == 0
                    ? CP_RUN_NONE : CP_RUN_UNKNOWN;
+    case CP_SET_CPUCLK:
+        if (!sys_value(S_NEWTOS_CPUPOLICY, &v))
+            return CP_RUN_UNKNOWN;
+        if (v == 2)
+            return CP_RUN_DENIED;
+        *value = v;
+        return CP_RUN_VALUE;
+    case CP_SET_PLANES:
+        if (aes_global[AP_PLANES] <= 0)
+            return CP_RUN_UNKNOWN;
+        *value = aes_global[AP_PLANES];
+        return CP_RUN_VALUE;
+    case CP_SET_BUSYMOUSE:
+        if (!sys_value(S_NEWTOS_INPUTMODE, &v))
+            return CP_RUN_UNKNOWN;
+        *value = v == 0;
+        return CP_RUN_VALUE;
+    case CP_SET_SERIAL:
+        return sys_value(S_NEWTOS_SERIAL, value) ? CP_RUN_VALUE : CP_RUN_UNKNOWN;
     }
     return CP_RUN_UNKNOWN;
 }
 
+/* A line with a clock rate in Hz. */
+static void clock_line(char *dst, short cap, long mode, const char *unit)
+{
+    long hz;
+
+    if (sys_value(mode, &hz))
+        cp_str(dst, cap, cp_fix1(dst, cap, 0, hz, 1000000L), unit);
+    else
+        cp_str(dst, cap, 0, "not available");
+}
+
 short plat_info(short id, char *dst, short cap)
 {
-    long v;
+    static const char *keyboard[] = { /* not const: see core/page.h */
+        "US (built-in)", "German (built-in)", "KEYBOARD.KBD",
+        "Changed by program"
+    };
+    long v, w;
+    short j;
 
     switch (id) {
     case CP_INFO_KERNEL:
@@ -99,6 +150,52 @@ short plat_info(short id, char *dst, short cap)
     case CP_INFO_SD_LINES:
         if (sys_value(S_NEWTOS_SDBUS, &v))
             cp_str(dst, cap, cp_num(dst, cap, 0, (unsigned long)v), "-bit");
+        else
+            cp_str(dst, cap, 0, "not available");
+        return 1;
+    case CP_INFO_CLOCK:
+        clock_line(dst, cap, S_NEWTOS_CPUCLOCK, " MHz requested");
+        return 1;
+    case CP_INFO_MEASURED:
+        clock_line(dst, cap, S_NEWTOS_CPUMEAS, " MHz");
+        return 1;
+    case CP_INFO_TEMP: /* 0xF8: degree sign of the Atari character set */
+        if (sys_value(S_NEWTOS_CPUTEMP, &v))
+            cp_str(dst, cap, cp_fix1(dst, cap, 0, v, 1000L), " \xF8""C");
+        else
+            cp_str(dst, cap, 0, "not available");
+        return 1;
+    case CP_INFO_RESOLUTION:
+        if (sys_value(S_NEWTOS_SCRWIDTH, &w) && sys_value(S_NEWTOS_SCRHEIGHT, &v)) {
+            j = cp_num(dst, cap, 0, (unsigned long)w);
+            j = cp_str(dst, cap, j, " x ");
+            cp_num(dst, cap, j, (unsigned long)v);
+        } else {
+            cp_str(dst, cap, 0, "not available");
+        }
+        return 1;
+    case CP_INFO_SCREEN_MEM:
+        if (sys_value(S_NEWTOS_SCRDEPTH, &v)) {
+            j = cp_num(dst, cap, 0, (unsigned long)v);
+            j = cp_str(dst, cap, j, "-bit");
+            if (aes_global[AP_PLANES] > 0) {
+                j = cp_str(dst, cap, j, ", VDI ");
+                j = cp_num(dst, cap, j, (unsigned long)aes_global[AP_PLANES]);
+                cp_str(dst, cap, j, " planes");
+            }
+        } else {
+            cp_str(dst, cap, 0, "not available");
+        }
+        return 1;
+    case CP_INFO_GPU_MEM:
+        if (sys_value(S_NEWTOS_GPUMEM, &v))
+            cp_size(dst, cap, 0, (unsigned long)v << 10);
+        else
+            cp_str(dst, cap, 0, "not available");
+        return 1;
+    case CP_INFO_KEYBOARD:
+        if (sys_value(S_NEWTOS_KEYBOARD, &v) && v >= 0 && v <= 3)
+            cp_str(dst, cap, 0, keyboard[v]);
         else
             cp_str(dst, cap, 0, "not available");
         return 1;

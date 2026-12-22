@@ -22,7 +22,9 @@
 static char menu_title[] = "  Control Panel";
 static char win_title[] = "Control Panel";
 
-static cp_page *pages[] = { &pg_system, &pg_memory, &pg_sdcard };
+static cp_page *pages[] = {
+    &pg_system, &pg_cpu, &pg_display, &pg_memory, &pg_sdcard, &pg_input
+};
 
 static short ap_id, menu_id;
 static short npages;

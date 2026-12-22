@@ -14,7 +14,7 @@
 #define TOPIC_X   8
 #define TOPIC_Y   16
 #define TOPIC_DY  32
-#define TOPIC_W   136
+#define TOPIC_W   128
 #define PAGE_X    160
 #define BLOCK_Y   24
 #define BLOCK_DY  48  /* a setting: name line, button line, free line */
@@ -189,6 +189,9 @@ static void add_setting(const cp_setting *s)
         break;
     case CP_RUN_NONE:
         now_len[n] = cp_str(now_text[n], cap, now_len[n], "-");
+        break;
+    case CP_RUN_DENIED:
+        now_len[n] = cp_str(now_text[n], cap, now_len[n], "Firmware (max denied)");
         break;
     default:
         now_len[n] = cp_str(now_text[n], cap, now_len[n], "not available");
