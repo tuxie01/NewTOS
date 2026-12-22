@@ -68,3 +68,15 @@ CONFIG.TXT on another computer.
 - QEMU raspi4b: choose, save, read the files back; the page at 640x480 and 1920x1080 (QEMU does not evaluate
   `config.txt`).
 - Real Pi 4 (owner): switch to a second resolution and back; note what the monitor does with a mode it cannot show.
+
+## Owner's report from the real Pi 4 (2026-12-22)
+
+Panel `CPANEL.NAC` b5f0daae738796ca34aeb3f268887cfe1ad8e3c5051962995f98da9b178af20f (tested on 93b6f0d2e, landed in
+`5726ea521`), kernel 4991649e8ac8892252a58b84468443cfbded45f1dd32274b29feda6169f5053b (of `b78fa68db`), in `C:\ACC` beside
+System Info. In the owner's words:
+
+- "das control panel funktioniert wunderbar aber das design sieht nicht toll aus" (the look: TASK/CPANEL09.md)
+- on the resolution: "umgestellt ja und fbench durchlaufen lassen"
+- on 32 planes: "32 läuft auch alles auch das cookie stimmt"
+
+Which resolutions were tried is not stated. The files have not been read back from the card yet.

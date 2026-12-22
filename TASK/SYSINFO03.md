@@ -40,3 +40,8 @@ sysinfo accessory einbauen").
 - Choosing 16 writes no `vdiplanes` token: SYSINFO02's rule, a setting equal to the kernel default writes no token
   (`sdk/cpanel/platform/newtos/cmdline.h:29@default`), applies here too. "Choose 16 again" in the acceptance therefore means:
   the token is gone and the other tokens are unchanged.
+
+## Owner's report from the real Pi 4 (2026-12-22)
+
+The depth was switched to 32 planes and used after a cold start ("32 läuft auch alles auch das cookie stimmt"); report and
+file hashes: TASK/CPANEL07.md. Whether System Info or the Control Panel was used is not stated; both share the token code.
