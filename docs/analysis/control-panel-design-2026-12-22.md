@@ -413,9 +413,12 @@ button row, so that no frame touches the window border.
 At least 2 pixel rows stay free between every text (descenders and commas use the last row of the 16-pixel cell) and
 every frame, and between frames; `sdk/cpanel/tests/cpanel-host.c` checks it for every page.
 
-The Display page keeps the block at `y` 72 to 120 free for the resolution choice of
-[CPANEL02](../../TASK/CPANEL02.md): the line "Resolution" with the running value is there from the start; its buttons
-and help text are that ticket's.
+A choice button is 3 characters wider than its text, and the next one begins 16 pixels after it. A line that would
+pass the right edge of the help box (x 624) that way gets 2 characters and 12 pixels instead; only the resolution does.
+
+The Display page shows the resolution choice of [CPANEL02](../../TASK/CPANEL02.md) as its second block, `y` 72. Without
+`CONFIG.TXT`, `START4.ELF` and `KERNEL8.IMG` on C: the resolution is an information line there. The labels, the help
+text and the alerts are that ticket's.
 
 ## 7. Wording
 
@@ -653,6 +656,9 @@ Status line (one line of the window):
 | normal | `Takes effect at the next cold start.` |
 | choices differ from the file | `Not saved yet. Takes effect at the next cold start.` |
 | just saved, a file existed | `Saved. The old file is C:\CMDLINE.BAK.` |
+| just saved, only the resolution (CPANEL02) | `Saved. The old file is C:\CONFIG.BAK.` |
+| just saved, the resolution and another setting | `Saved. Old files: C:\CMDLINE.BAK and C:\CONFIG.BAK.` |
+| just saved, `CONFIG.BAK` not replaced | `Saved. C:\CONFIG.BAK keeps the last size that ran.` |
 | just saved, no file before | `Saved.` |
 | no start file | `No C:\CMDLINE.TXT yet: the defaults apply.` |
 | file unreadable | `C:\CMDLINE.TXT cannot be read: saving is off.` |

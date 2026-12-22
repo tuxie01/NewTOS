@@ -1,6 +1,6 @@
 # CPANEL02 — Control Panel: choose the screen resolution, no editing of `config.txt`
 
-Status: OPEN (2026-12-22) | Priority: P2
+Status: IMPLEMENTED (2026-12-22) | Priority: P2 | Commit: self | Missing: tester run (host, QEMU raspi4b); real Pi 4: a second resolution and back
 
 Type: researcher (Track B), owner decision, developer, tester. Owner request 2026-12-22. Starts after the design of
 TASK/CPANEL01.md is approved; the page belongs to its Display topic.
@@ -35,6 +35,11 @@ The lead settles the rest:
 2. Editing rules: design section 6. The selected button follows the file, "Now:" the running size.
 3. The choice joins the normal *Save*: same question with the list of changes, same status line. `CMDLINE.TXT` is
    written first, then `CONFIG.TXT`; each file only if its content changes. Backup `C:\CONFIG.BAK`, written before.
+   The backup is the last configuration that ran (lead, 2026-12-22): an existing one is replaced only if the size in the
+   present `CONFIG.TXT` equals the running size, or if the two cannot be compared; otherwise it stays, and the status line
+   says so. Without a backup one is always written.
+   A file of which fewer bytes are read than its size in the directory counts as unreadable (lead, 2026-12-22), also
+   `CMDLINE.TXT`: nothing is written and no backup is touched. A file that really has 0 bytes is not an error.
 4. Help text, instead of the one in design section 7:
 
 ```text

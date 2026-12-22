@@ -47,6 +47,11 @@
 #define CHOICE_PAD 3
 #define CHOICE_GAP 2
 
+/* A line of buttons that would pass the right edge of the help box that way
+ * gets narrower buttons and gaps, not shorter texts: 2 characters, 12 pixels. */
+#define TIGHT_PAD 2
+#define TIGHT_GAP 12
+
 /* ob_spec of a box: the frame's thickness in bits 16..23, inside positive,
  * then the colour word; 0x1100 = black frame and text, hollow. */
 #define ROOT_SPEC  0x00001100L
@@ -177,6 +182,7 @@ static void add_setting(const cp_setting *s)
 {
     short n = nshown++, y = (short)(BLOCK_Y + n * BLOCK_DY), x = PAGE_X;
     short i, w, cap = CP_VALUE_CHARS + 1;
+    short pad = CHOICE_PAD, gap = CHOICE_GAP * 8, end = PAGE_X - CHOICE_GAP * 8;
     long running;
 
     shown[n] = s;
@@ -198,12 +204,18 @@ static void add_setting(const cp_setting *s)
     }
     add_text(0, G_STRING, OF_NONE, now_text[n], PAGE_X + CP_LABEL_CHARS * 8, y,
              CP_VALUE_CHARS * 8);
+    for (i = 0; i < s->nchoices && i < CP_CHOICES; i++)
+        end = (short)(end + gap + (text_len(s->choice[i]) + pad) * 8);
+    if (end > HELP_X + HELP_W) {
+        pad = TIGHT_PAD;
+        gap = TIGHT_GAP;
+    }
     for (i = 0; i < s->nchoices && i < CP_CHOICES; i++) {
-        w = (short)((text_len(s->choice[i]) + CHOICE_PAD) * 8);
+        w = (short)((text_len(s->choice[i]) + pad) * 8);
         choice_obj[n][i] = add_text(0, G_BUTTON,
                                     OF_SELECTABLE | OF_RBUTTON | OF_FL3DACT,
                                     s->choice[i], x, (short)(y + CHOICE_DY), w);
-        x = (short)(x + w + CHOICE_GAP * 8);
+        x = (short)(x + w + gap);
     }
 }
 

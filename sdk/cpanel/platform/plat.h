@@ -35,8 +35,18 @@ enum {
 };
 short plat_load(long next[], short *status);
 
+/* Why setting `id` cannot be changed now, in the state the last plat_load()
+ * found: the alert to show. 0 = it can be changed. */
+const char *plat_refusal(short id);
+
 /* Write next[] to the start file, in the state the last plat_load() found it.
- * 0 = failed: the platform has shown an alert that says which step. */
+ * The resolution stands in a second file; only a file with a changed setting is
+ * written. 0 = failed: the platform has shown an alert that says which step. */
+enum {
+    CP_SAVED = 1,
+    CP_SAVED_KEPT /* CONFIG.BAK was not replaced: it holds the last size that
+                   * ran, and the old file asked for another one */
+};
 short plat_save(const long next[]);
 
 /* The lines every TOS answers with standard calls (std_info.c); the

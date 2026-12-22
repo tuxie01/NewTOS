@@ -382,14 +382,31 @@ run_c cpanel-host -D__NEWTOS__ -O1 -g -fsanitize=address,undefined \
   "$CPT/tests/cpanel-host.c" "$CPT/core/draw.c" "$CPT/core/model.c" \
   "$CPT/core/text.c" "$CPT"/pages/pg_*.c
 
-# startfile-host (CPANEL04): reading and saving C:\CMDLINE.TXT as the Control
-# Panel does it (sdk/cpanel/platform/newtos/startfile.c) against a small GEMDOS
-# in memory -- foreign tokens and unchanged settings stay, the backup is
+# startfile-host (CPANEL04, CPANEL02): reading and saving C:\CMDLINE.TXT and
+# C:\CONFIG.TXT as the Control Panel does it (sdk/cpanel/platform/newtos/
+# startfile.c) against a small GEMDOS in memory -- foreign tokens and unchanged
+# settings stay, a file without a changed setting is not touched, the backup is
 # the old file, and every step that can fail leaves the old text in place or in
-# the backup and says so in an alert with lines of at most 30 characters.
+# the backup and says so in an alert with lines of at most 30 characters. A
+# file of which less is read than its size counts as unreadable.
 run_c startfile-host -D__NEWTOS__ -O1 -g -fsanitize=address,undefined \
   -Wall -Wextra -Werror -Wno-macro-redefined -isystem "$GT" -isystem "$MINT" \
-  "$CPT/tests/startfile-host.c" "$CPT/core/text.c"
+  "$CPT/tests/startfile-host.c" "$CPT/core/text.c" "$CPT/core/model.c" \
+  "$CPT/platform/newtos/configtxt.c"
+
+# configtxt-host (CPANEL02): the editor for hdmi_group and hdmi_mode
+# (sdk/cpanel/platform/newtos/configtxt.c) -- the shipped boot/rpi4/config.txt
+# through all five modes and back to its bytes, every other byte kept, missing
+# lines added, and every text whose meaning is not certain refused.
+if "$CC" -O1 -g -fsanitize=address,undefined -Wall -Wextra -Werror \
+     -o "$WORK/configtxt-host" "$CPT/tests/configtxt-host.c" \
+     "$CPT/platform/newtos/configtxt.c" > "$WORK/configtxt-host.log" 2>&1; then
+  "$WORK/configtxt-host" "$ROOT/boot/rpi4/config.txt" >> "$WORK/configtxt-host.log" 2>&1; rc=$?
+  [ $rc -eq 0 ] || sed 's/^/      /' "$WORK/configtxt-host.log"
+  report configtxt-host $rc
+else
+  echo "FAIL  configtxt-host (did not build)"; sed 's/^/      /' "$WORK/configtxt-host.log"; fail=$((fail+1))
+fi
 
 # custom-font-host (ZVIEW01): zView's draw_text() (zview/custom_font.c as the
 # SDK builds it -- the overlay) hands vrt_cpyfm each glyph as host-order WORDs

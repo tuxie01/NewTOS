@@ -106,7 +106,7 @@ The six cases of the ticket:
 
 | Case | What happens | Accessory alone | Kernel change |
 |---|---|---|---|
-| User confirms | `CONFIG.NEW` is written, `CONFIG.TXT` renamed away, `CONFIG.NEW` renamed to it; marker and `TRYBOOT.TXT` deleted | yes: GEMDOS calls, as `sdk/cpanel/platform/newtos/startfile.c:117@plat_save` | none |
+| User confirms | `CONFIG.NEW` is written, `CONFIG.TXT` renamed away, `CONFIG.NEW` renamed to it; marker and `TRYBOOT.TXT` deleted | yes: GEMDOS calls, as `sdk/cpanel/platform/newtos/startfile.c:288@plat_save` | none |
 | No answer | countdown ends; marker and `TRYBOOT.TXT` deleted; `Ssystem(2021, 0, 0)` restarts, and the firmware reads `config.txt` | yes: the call exists (`tos-api/src/bios/reset.rs:181@s_newtos_reset`, `kernel/src/reset.rs:26@restart`), and the dispatcher does not restrict who calls it (`tos-api/src/gemdos/ssystem.rs:139@S_NEWTOS_RESET`) | none |
 | Black screen | as "no answer": the countdown runs although nothing is visible. Ctrl+Alt+Del (`kernel/src/reset.rs:13@kbd_int`) or power off and on also give the old mode | yes | none |
 | Hang or crash in the new mode | power off and on: the flag is used up, the old mode comes | no program needed | none |
@@ -141,7 +141,7 @@ The firmware reads the first bootable FAT partition (hardware page section 5). N
 letters from C: in MBR order (`tos-api/src/bios/drive.rs:65@mount`), and a program reads the boot drive from `_bootdev`
 (`$446`, `tos-api/src/bdos/process/loader.rs:1234@bootdev`; `tos-api/src/bdos/fs/drive.rs:55@boot_drive`) **[C]**. On the
 supported card (first partition FAT16, holding the firmware) both are C: **[I]**. **[D]** The panel uses C:, as for
-`CMDLINE.TXT` (`sdk/cpanel/platform/newtos/startfile.c:28@path_txt`), and shows the resolution buttons only if
+`CMDLINE.TXT` (`sdk/cpanel/platform/newtos/startfile.c:44@start_file`), and shows the resolution buttons only if
 `C:\CONFIG.TXT`, `C:\START4.ELF` and `C:\KERNEL8.IMG` exist. The QEMU image has a one-line placeholder
 `CONFIG.TXT` (`tools/make-sd-image.sh:233@placeholder`) and QEMU does not evaluate the file, so a QEMU test needs its
 own card files and can show the file edits, not the mode.
@@ -168,7 +168,7 @@ should word it without a number.
 
 ## 7. The page and its texts
 
-Display page, in the block reserved for this ticket (`sdk/cpanel/pages/pg_display.c:35@infos`): label "Resolution",
+Display page, in the block reserved for this ticket (`sdk/cpanel/pages/pg_display.c:54@infos`): label "Resolution",
 "Now: 1920 x 1080", five buttons (five is the core's limit, `sdk/cpanel/core/page.h:25@CP_CHOICES`). The read-only line
 "Resolution" and the two gaps go away.
 

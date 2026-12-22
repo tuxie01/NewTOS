@@ -10,7 +10,7 @@ SRCS   = core/panel.c core/draw.c core/model.c core/text.c \
          pages/pg_system.c pages/pg_cpu.c pages/pg_display.c \
          pages/pg_memory.c pages/pg_sdcard.c pages/pg_input.c \
          platform/std_info.c platform/newtos/plat_newtos.c \
-         platform/newtos/startfile.c
+         platform/newtos/startfile.c platform/newtos/configtxt.c
 LIBS   =
 CFLAGS = -Os -Wall -Wextra
 

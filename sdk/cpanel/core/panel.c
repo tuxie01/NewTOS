@@ -10,6 +10,7 @@
 #include <gem.h>
 #include "draw.h"
 #include "model.h"
+#include "../platform/plat.h"
 
 #define WIN_KIND (NAME | CLOSER | MOVER)
 
@@ -258,6 +259,7 @@ static void on_message(const short msg[8])
 static void on_button(short mx, short my)
 {
     GRECT work;
+    const char *refusal = 0;
     short obj, hit, n = 0, choice = 0, unused;
 
     check_window();
@@ -272,7 +274,9 @@ static void on_button(short mx, short my)
         show_page(n); /* also the current one: its values are read again */
         break;
     case CP_HIT_CHOICE:
-        if (cp_file_ok()) {
+        if (cp_file_ok())
+            refusal = plat_refusal(cp_shown(n)->id);
+        if (cp_file_ok() && !refusal) {
             cp_choose(cp_shown(n)->id, cp_shown(n)->value[choice]);
             cp_update();
             redraw_part(CP_AREA_SETTING, n);
@@ -296,6 +300,8 @@ static void on_button(short mx, short my)
         break;
     }
     evnt_button(1, 1, 0, &unused, &unused, &unused, &unused);
+    if (refusal)
+        form_alert(1, refusal);
     if (hit != CP_HIT_SAVE && hit != CP_HIT_UNDO && hit != CP_HIT_CLOSE)
         return;
 

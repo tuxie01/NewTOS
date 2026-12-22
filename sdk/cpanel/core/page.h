@@ -36,11 +36,21 @@ enum {
     CP_SET_PLANES,      /* colour depth: 16 or 32 planes                   */
     CP_SET_BUSYMOUSE,   /* mouse while busy: 0 off, 1 on                   */
     CP_SET_SERIAL,      /* serial console: 0 off, 1 on                     */
+    CP_SET_RESOLUTION,  /* size of the screen: CP_SCREEN(...) below        */
     CP_SET_COUNT
 };
 
-/* How a value is written that is none of a setting's choices. */
-enum { CP_UNIT_NONE, CP_UNIT_KIB, CP_UNIT_PERCENT };
+/* How a value is written that is none of a setting's choices. A screen size is
+ * always written as numbers, whatever its button says. */
+enum { CP_UNIT_NONE, CP_UNIT_KIB, CP_UNIT_PERCENT, CP_UNIT_SCREEN };
+
+/* The value of a resolution: the size, or what the firmware's configuration
+ * says instead of a size the panel knows. */
+#define CP_SCREEN(w, h)         ((long)(w) * 65536L + (h))
+#define CP_SCREEN_AUTO          (-1L) /* the monitor decides            */
+#define CP_SCREEN_UNKNOWN       (-2L) /* the file cannot be judged      */
+#define CP_SCREEN_NOT_SET       (-3L) /* the file does not say          */
+#define CP_SCREEN_MODE(g, m)    (-((long)(g) * 1000L + (m))) /* group 1 or 2 */
 
 /* Information lines, the platform's keys (plat_info). */
 enum {

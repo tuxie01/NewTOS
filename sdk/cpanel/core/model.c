@@ -10,7 +10,14 @@ static long next_value[CP_SET_COUNT]; /* the same with the choices     */
 static short loaded;                  /* the two above are valid       */
 static short file_status = CP_FILE_UNREADABLE;
 
-static enum { NOTE_NONE, NOTE_SAVED, NOTE_SAVED_BACKUP } note;
+static enum {
+    NOTE_NONE,
+    NOTE_SAVED,
+    NOTE_BACKUP,        /* the start file was replaced       */
+    NOTE_BACKUP_SCREEN, /* the file with the resolution was  */
+    NOTE_BACKUP_BOTH,
+    NOTE_BACKUP_KEPT    /* ... and its backup stayed         */
+} note;
 
 void cp_reload(void)
 {
@@ -73,12 +80,16 @@ void cp_undo(void)
 short cp_save(void)
 {
     short had_file = file_status == CP_FILE_READ;
+    short screen = next_value[CP_SET_RESOLUTION] != file_value[CP_SET_RESOLUTION];
+    short others = cp_changes() > screen;
     short ok = plat_save(next_value);
 
     /* What the panel shows from here on is what the file says. */
     cp_reload();
     if (ok)
-        note = had_file ? NOTE_SAVED_BACKUP : NOTE_SAVED;
+        note = screen && ok == CP_SAVED_KEPT ? NOTE_BACKUP_KEPT
+               : had_file && others ? screen ? NOTE_BACKUP_BOTH : NOTE_BACKUP
+                                  : screen ? NOTE_BACKUP_SCREEN : NOTE_SAVED;
     return ok;
 }
 
@@ -90,8 +101,14 @@ const char *cp_status(short with_settings)
         return "C:\\CMDLINE.TXT is 4 KB or larger: saving is off.";
     if (cp_changes() > 0)
         return "Not saved yet. Takes effect at the next cold start.";
-    if (note == NOTE_SAVED_BACKUP)
+    if (note == NOTE_BACKUP)
         return "Saved. The old file is C:\\CMDLINE.BAK.";
+    if (note == NOTE_BACKUP_SCREEN)
+        return "Saved. The old file is C:\\CONFIG.BAK.";
+    if (note == NOTE_BACKUP_KEPT)
+        return "Saved. C:\\CONFIG.BAK keeps the last size that ran.";
+    if (note == NOTE_BACKUP_BOTH)
+        return "Saved. Old files: C:\\CMDLINE.BAK and C:\\CONFIG.BAK.";
     if (note == NOTE_SAVED)
         return "Saved.";
     if (file_status == CP_FILE_MISSING)
@@ -99,10 +116,29 @@ const char *cp_status(short with_settings)
     return with_settings ? "Takes effect at the next cold start." : "";
 }
 
+static short screen_text(char *dst, short cap, short j, long value)
+{
+    if (value == CP_SCREEN_AUTO)
+        return cp_str(dst, cap, j, "automatic");
+    if (value == CP_SCREEN_NOT_SET)
+        return cp_str(dst, cap, j, "not set");
+    if (value == CP_SCREEN_UNKNOWN)
+        return cp_str(dst, cap, j, "unknown");
+    if (value < 0) { /* CP_SCREEN_MODE */
+        j = cp_str(dst, cap, j, -value < 2000 ? "CEA " : "DMT ");
+        return cp_num(dst, cap, j, (unsigned long)(-value % 1000));
+    }
+    j = cp_num(dst, cap, j, (unsigned long)(value / 65536L));
+    j = cp_str(dst, cap, j, " x ");
+    return cp_num(dst, cap, j, (unsigned long)(value % 65536L));
+}
+
 short cp_value_text(char *dst, short cap, short j, const cp_setting *s, long value)
 {
     short i;
 
+    if (s->unit == CP_UNIT_SCREEN)
+        return screen_text(dst, cap, j, value);
     for (i = 0; i < s->nchoices; i++)
         if (s->value[i] == value)
             return cp_str(dst, cap, j, s->choice[i]);

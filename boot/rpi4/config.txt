@@ -10,7 +10,7 @@ kernel=kernel8.img
 
 # ── HDMI display ────────────────────────────────────────────────────
 # Force a known HDMI mode so the VideoCore framebuffer comes up headless
-# (DMT 1080p60 = group 2 / mode 82). hotplug forces output even with no
+# (a DMT mode; the Control Panel can change it). hotplug forces output even with no
 # monitor attached at boot.
 hdmi_group=2
 hdmi_mode=82

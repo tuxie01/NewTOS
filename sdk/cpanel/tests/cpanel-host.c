@@ -40,6 +40,8 @@ short plat_info(short id, char *dst, short cap)
 {
     if (!(answers & (1u << id)))
         return 0;
+    if (id == CP_INFO_RESOLUTION && plat_setting(CP_SET_RESOLUTION))
+        return 0; /* as on NewTOS: the setting shows it */
     cp_str(dst, cap, 0, "a value that is longer than the whole value column");
     return 1;
 }
@@ -84,7 +86,7 @@ short plat_save(const long next[])
     for (i = 0; i < CP_SET_COUNT; i++)
         in_file[i] = next[i];
     load_status = CP_FILE_READ;
-    return 1;
+    return save_ok;
 }
 
 static cp_page *all[] = {
@@ -272,6 +274,92 @@ static int selected(short n)
     }
 }
 
+/* The Display page: the resolution as a setting and as a line. */
+static void test_display(void)
+{
+    static const struct { long next; const char *text; } other[] = {
+        { CP_SCREEN(1920, 1200),   "Now: 1920 x 1080, next: 1920 x 1200" },
+        { CP_SCREEN_AUTO,          "Now: 1920 x 1080, next: automatic" },
+        { CP_SCREEN_UNKNOWN,       "Now: 1920 x 1080, next: unknown" },
+        { CP_SCREEN_NOT_SET,       "Now: 1920 x 1080, next: not set" },
+        { CP_SCREEN_MODE(1, 107),  "Now: 1920 x 1080, next: CEA 107" },
+        { CP_SCREEN_MODE(2, 87),   "Now: 1920 x 1080, next: DMT 87" },
+        { CP_SCREEN_MODE(2, 0),    "Now: 1920 x 1080, next: DMT 0" },
+    };
+    const cp_setting *s = setting(CP_SET_RESOLUTION);
+    int x = 160;
+    short i, o;
+
+    cp_build(PG_DISPLAY);
+    CHECK(cp_tree[find_text("Colour depth")].ob_y == 24);
+    CHECK(cp_tree[find_text("Resolution")].ob_y == 72);
+    CHECK(cp_tree[find_text("Screen memory")].ob_y == 120);
+    CHECK(cp_tree[find_text("GPU memory")].ob_y == 136);
+    CHECK(selected(0) == 0 && selected(1) == 0);
+    CHECK(find_text("Now: 1920 x 1080") > 0);
+
+    /* five buttons, narrower than usual and still wider than their text */
+    CHECK(s->nchoices == 5);
+    for (i = 0; i < s->nchoices; i++) {
+        o = (short)find_text(s->choice[i]);
+        CHECK(o > 0 && cp_tree[o].ob_x == x && cp_tree[o].ob_y == 93);
+        CHECK(cp_tree[o].ob_width == (len(s->choice[i]) + 2) * 8);
+        x += cp_tree[o].ob_width + 12;
+    }
+    CHECK(x - 12 == 616); /* flush with Close */
+    o = (short)find_text("Close");
+    CHECK(cp_tree[o].ob_x + cp_tree[o].ob_width == 616);
+
+    /* what the file says and no button does */
+    for (i = 0; i < (short)(sizeof(other) / sizeof(other[0])); i++) {
+        in_file[CP_SET_RESOLUTION] = other[i].next;
+        cp_undo();
+        cp_build(PG_DISPLAY);
+        CHECK(selected(1) == -1 && find_text(other[i].text) > 0);
+    }
+
+    /* saving: the status line names the file that was replaced */
+    in_file[CP_SET_RESOLUTION] = CP_SCREEN(1920, 1080);
+    cp_undo();
+    cp_choose(CP_SET_RESOLUTION, CP_SCREEN(1280, 720));
+    cp_build(PG_DISPLAY);
+    CHECK(selected(1) == 2 && cp_changes() == 1);
+    CHECK(cp_save() && same(cp_status(1), "Saved. The old file is C:\\CONFIG.BAK."));
+    cp_choose(CP_SET_RESOLUTION, CP_SCREEN(1024, 768));
+    cp_choose(CP_SET_PLANES, 32);
+    CHECK(cp_save() && same(cp_status(1),
+                            "Saved. Old files: C:\\CMDLINE.BAK and C:\\CONFIG.BAK."));
+    CHECK(len(cp_status(1)) <= CP_HELP_CHARS);
+
+    /* the backup stayed: never "the old file is C:\\CONFIG.BAK" */
+    save_ok = CP_SAVED_KEPT;
+    cp_choose(CP_SET_RESOLUTION, CP_SCREEN(640, 480));
+    CHECK(cp_save() && same(cp_status(1),
+                            "Saved. C:\\CONFIG.BAK keeps the last size that ran."));
+    cp_choose(CP_SET_RESOLUTION, CP_SCREEN(1024, 768));
+    cp_choose(CP_SET_PLANES, 16);
+    CHECK(cp_save() && same(cp_status(1),
+                            "Saved. C:\\CONFIG.BAK keeps the last size that ran."));
+    save_ok = CP_SAVED;
+    load_status = CP_FILE_MISSING;
+    cp_undo();
+    cp_choose(CP_SET_RESOLUTION, CP_SCREEN(1920, 1080));
+    cp_choose(CP_SET_PLANES, 32);
+    CHECK(cp_save() && same(cp_status(1), "Saved. The old file is C:\\CONFIG.BAK."));
+    in_file[CP_SET_PLANES] = 16;
+    load_status = CP_FILE_MISSING;
+    cp_reload();
+
+    /* a card without the firmware's files: a line, as before */
+    has &= ~(1u << CP_SET_RESOLUTION);
+    cp_build(PG_DISPLAY);
+    CHECK(cp_tree[find_text("Resolution")].ob_y == 72);
+    CHECK(cp_tree[find_text("Screen memory")].ob_y == 88);
+    CHECK(find_text("1280x720") < 0 && selected(1) == -1);
+    frames_keep_distance();
+    has |= 1u << CP_SET_RESOLUTION;
+}
+
 static void test_settings(void)
 {
     char alert[CP_ALERT_SIZE];
@@ -292,6 +380,7 @@ static void test_settings(void)
     running[CP_SET_CPUCLK] = in_file[CP_SET_CPUCLK] = 1;
     running[CP_SET_PLANES] = in_file[CP_SET_PLANES] = 16;
     running[CP_SET_BUSYMOUSE] = in_file[CP_SET_BUSYMOUSE] = 1;
+    running[CP_SET_RESOLUTION] = in_file[CP_SET_RESOLUTION] = CP_SCREEN(1920, 1080);
     load_status = CP_FILE_MISSING;
     save_ok = 1;
     cp_reload();
@@ -356,15 +445,7 @@ static void test_settings(void)
     CHECK(selected(0) == 0 && find_text("Now: Firmware (max denied)") > 0);
     run_state = CP_RUN_VALUE;
 
-    /* the Display page: rows 88 to 119 stay free for CPANEL02 */
-    cp_build(PG_DISPLAY);
-    CHECK(cp_tree[find_text("Colour depth")].ob_y == 24);
-    CHECK(cp_tree[find_text("Resolution")].ob_y == 72);
-    CHECK(cp_tree[find_text("Screen memory")].ob_y == 120);
-    CHECK(cp_tree[find_text("GPU memory")].ob_y == 136);
-    for (i = cp_tree[0].ob_head; i != 0; i = cp_tree[i].ob_next)
-        CHECK(cp_tree[i].ob_x < 144 || cp_tree[i].ob_y >= 120
-              || cp_tree[i].ob_y + cp_tree[i].ob_height <= 88);
+    test_display();
 
     /* the Input & console page */
     cp_build(PG_INPUT);
@@ -494,7 +575,7 @@ static void test_settings(void)
     cp_save_alert(alert, CP_ALERT_SIZE, all, NPAGES);
     CHECK(same(alert, "[2][For the next start:|CPU: Firmware|Colours: 32 planes"
                       "|Busy mouse: Off|Serial: On][Save|Cancel]"));
-    CHECK(saves == 4);
+    CHECK(saves == 9);
     has = 0;
 }
 

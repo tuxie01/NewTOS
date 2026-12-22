@@ -7,6 +7,7 @@
 #include "../../core/page.h"
 #include "../../core/text.h"
 #include "../plat.h"
+#include "startfile.h"
 
 #define SSYSTEM            0x154
 #define S_NEWTOS_CPUCLOCK  2000 /* requested, Hz          */
@@ -68,12 +69,14 @@ static short sys_value(long mode, long *value)
 
 short plat_setting(short id)
 {
+    if (id == CP_SET_RESOLUTION)
+        return resolution_in_file();
     return id >= 0 && id < CP_SET_COUNT;
 }
 
 short plat_running(short id, long *value)
 {
-    long cache, v;
+    long cache, v, w;
 
     switch (id) {
     case CP_SET_MEMPROT:
@@ -108,6 +111,11 @@ short plat_running(short id, long *value)
         return CP_RUN_VALUE;
     case CP_SET_SERIAL:
         return sys_value(S_NEWTOS_SERIAL, value) ? CP_RUN_VALUE : CP_RUN_UNKNOWN;
+    case CP_SET_RESOLUTION:
+        if (!sys_value(S_NEWTOS_SCRWIDTH, &w) || !sys_value(S_NEWTOS_SCRHEIGHT, &v))
+            return CP_RUN_UNKNOWN;
+        *value = CP_SCREEN(w, v);
+        return CP_RUN_VALUE;
     }
     return CP_RUN_UNKNOWN;
 }
@@ -165,7 +173,9 @@ short plat_info(short id, char *dst, short cap)
         else
             cp_str(dst, cap, 0, "not available");
         return 1;
-    case CP_INFO_RESOLUTION:
+    case CP_INFO_RESOLUTION: /* the setting shows it, if there is one */
+        if (resolution_in_file())
+            return 0;
         if (sys_value(S_NEWTOS_SCRWIDTH, &w) && sys_value(S_NEWTOS_SCRHEIGHT, &v)) {
             j = cp_num(dst, cap, 0, (unsigned long)w);
             j = cp_str(dst, cap, j, " x ");

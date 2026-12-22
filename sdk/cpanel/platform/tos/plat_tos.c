@@ -30,6 +30,12 @@ short plat_load(long next[], short *status)
     return 0;
 }
 
+const char *plat_refusal(short id)
+{
+    (void)id;
+    return 0;
+}
+
 short plat_save(const long next[])
 {
     (void)next;

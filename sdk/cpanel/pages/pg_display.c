@@ -23,19 +23,36 @@ static const char *planes_help[] = {
     "may show empty areas instead of pictures.",
 };
 
+static const char *size_choice[] = {
+    "1920x1080", "1280x1024", "1280x720", "1024x768", "640x480"
+};
+static const long size_value[] = {
+    CP_SCREEN(1920, 1080), CP_SCREEN(1280, 1024), CP_SCREEN(1280, 720),
+    CP_SCREEN(1024, 768), CP_SCREEN(640, 480)
+};
+static const char *size_help[] = {
+    "How many dots the screen shows. With fewer dots, text and",
+    "windows look larger.",
+    "Choose only a size your monitor can show.",
+    "Change it: if 1920 x 1080 looks too small.",
+    "Default: 1920 x 1080.",
+    "Risk: if the screen stays black, copy CONFIG.BAK over",
+    "CONFIG.TXT on another computer.",
+};
+
 static cp_setting settings[] = {
     { CP_SET_PLANES, CP_UNIT_NONE, COUNT(planes_choice),
       "Colour depth", "Colours",
       planes_choice, planes_alert, planes_value, planes_help,
       COUNT(planes_help) },
+    { CP_SET_RESOLUTION, CP_UNIT_SCREEN, COUNT(size_choice),
+      "Resolution", "Resolution",
+      size_choice, 0, size_value, size_help, COUNT(size_help) },
 };
 
-/* The two gaps keep the room of a second setting for the choice of the
- * resolution (TASK/CPANEL02.md). */
+/* The resolution is a line where it cannot be chosen (platform/plat.h). */
 static cp_info infos[] = {
     { CP_INFO_RESOLUTION, "Resolution" },
-    { CP_INFO_GAP,        "" },
-    { CP_INFO_GAP,        "" },
     { CP_INFO_SCREEN_MEM, "Screen memory" },
     { CP_INFO_GPU_MEM,    "GPU memory" },
 };
