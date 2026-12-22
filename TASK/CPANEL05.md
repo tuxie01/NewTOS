@@ -1,6 +1,6 @@
 # CPANEL05 — Control Panel step 3: pages Processor, Display, Input and console; System Info is replaced
 
-Status: IMPLEMENTED (2026-12-22) | Priority: P2 | Commit: self | Missing: tester run (all six pages at 640x480 and 1920x1080, 16 and 32 planes; every setting changed and saved)
+Status: DONE (2026-12-22) | Priority: P2 | Commit: 59bf361f8 | Receipt: CPANEL05-STATUS-DONE.MD
 
 Type: developer, then tester. After TASK/CPANEL04.md. Source: the approved design `docs/analysis/control-panel-design-2026-12-22.md` of TASK/CPANEL01.md.
 
