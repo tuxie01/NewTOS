@@ -1,0 +1,39 @@
+== c/snap-r1.img
+TXT: b'console=tty1 cpuclk=firmware x=y vdiplanes=32 serial=on input=aes memprot=off asid=on emmc=compat bcache=0 bcachepct=10\r\n'
+BAK: b'console=tty1 cpuclk=firmware x=y vdiplanes=32 serial=on input=aes\r\n'
+== c/snap-r2.img
+TXT: b'console=tty1 cpuclk=firmware x=y vdiplanes=32 serial=on input=aes memprot=strict asid=tiny bcache=8192 bcachepct=25\r\n'
+BAK: b'console=tty1 cpuclk=firmware x=y vdiplanes=32 serial=on input=aes memprot=off asid=on emmc=compat bcache=0 bcachepct=10\r\n'
+== c/snap-r3.img
+TXT: b'console=tty1 cpuclk=firmware x=y vdiplanes=32 serial=on input=aes bcache=16384 bcachepct=50 emmc=compat\r\n'
+BAK: b'console=tty1 cpuclk=firmware x=y vdiplanes=32 serial=on input=aes memprot=strict asid=tiny bcache=8192 bcachepct=25\r\n'
+== c/snap-r4.img
+TXT: b'console=tty1 cpuclk=firmware x=y vdiplanes=32 serial=on input=aes bcache=65536 memprot=off asid=on\r\n'
+BAK: b'console=tty1 cpuclk=firmware x=y vdiplanes=32 serial=on input=aes bcache=16384 bcachepct=50 emmc=compat\r\n'
+== c/snap-r5.img
+TXT: b'console=tty1 cpuclk=firmware x=y vdiplanes=32 serial=on input=aes\r\n'
+BAK: b'console=tty1 cpuclk=firmware x=y vdiplanes=32 serial=on input=aes bcache=65536 memprot=off asid=on\r\n'
+== c/snap-u9.img
+TXT: b'console=tty1 cpuclk=firmware x=y vdiplanes=32 serial=on input=aes bcachepct=10\r\n'
+BAK: b'console=tty1 cpuclk=firmware x=y vdiplanes=32 serial=on input=aes\r\n'
+== n/snap-05.img
+TXT: b'memprot=strict\n'
+BAK: b''
+== f/snap-03.img
+TXT: b'console=tty1 x=y\r\n'
+BAK: b'console=tty1 x=y\r\n'
+== p/snap-p13.img
+TXT: b'console=tty1 cpuclk=firmware x=y vdiplanes=32 input=aes memprot=strict\r\n'
+BAK: b'console=tty1 cpuclk=firmware x=y vdiplanes=32 serial=on input=aes\r\n'
+== p/snap-p17.img
+TXT: b'console=tty1 cpuclk=firmware x=y vdiplanes=32 input=aes memprot=strict bcache=8192\r\n'
+BAK: b'console=tty1 cpuclk=firmware x=y vdiplanes=32 input=aes memprot=strict\r\n'
+== t/snap-06.img
+TXT: b'console=tty1 cpuclk=firmware x=y vdiplanes=32 serial=on input=aes memprot=strict bcache=8192\r\n'
+BAK: b'console=tty1 cpuclk=firmware x=y vdiplanes=32 serial=on input=aes\r\n'
+== q/snap-06.img
+TXT: b'console=tty1 cpuclk=firmware x=y vdiplanes=32 serial=on input=aes memprot=strict bcache=8192\r\n'
+BAK: b'console=tty1 cpuclk=firmware x=y vdiplanes=32 serial=on input=aes\r\n'
+== o/snap-03.img
+TXT: b'bcache=12288 x=y bcachepct=7 emmc=compat\r\n'
+BAK: b'bcache=12288 x=y bcachepct=7\r\n'

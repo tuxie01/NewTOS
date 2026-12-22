@@ -1,0 +1,28 @@
+100 parkbr
+400 move 38 35
+700 dclick
+1700 move 26 9
+2000 move 60 75
+2200 click
+2800 shot 01-system
+3020 move 80 138
+3110 click
+3360 shot 02-mem
+3580 move 184 122
+3670 click
+3920 shot 03-help-memprot
+4140 move 184 170
+4230 click
+4480 shot 04-help-asid
+4700 move 80 170
+4790 click
+5040 shot 05-sd
+5260 move 184 122
+5350 click
+5600 shot 06-help-sdmode
+5820 move 184 170
+5910 click
+6160 shot 07-help-cache
+6380 move 184 218
+6470 click
+6720 shot 08-help-share

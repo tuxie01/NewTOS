@@ -1,0 +1,6 @@
+c/02-mem.png frame row 130 touched at x=205,206,207,208,209; frame row 178 touched at x=237,238
+c/u1-unsaved.png frame row 412 touched at x=229
+c/05-sd.png no contact
+n/01-nofile.png frame row 130 touched at x=205,206,207,208,209; frame row 178 touched at x=237,238; frame row 412 touched at x=293,294,295,296,297
+o/01-odd.png frame row 178 touched at x=422; frame row 226 touched at x=406
+rb1/02-mem.png frame row 130 touched at x=205,206,207,208,209; frame row 178 touched at x=237,238

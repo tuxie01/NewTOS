@@ -1,0 +1,80 @@
+01-system.png HELP= intro System
+     status: ''
+     row0: 'Kernel                NewTOS 0.7.2 2026-12-22 (fef25043)'
+     row1: 'GEMDOS version        0.48'
+     row2: 'Free alternate RAM    893 MB'
+02-mem.png HELP= intro Memory
+     status: 'Takes effect at the next cold start.'
+     row0: 'Memory protection     Now: On'
+     row1: 'Address-space IDs     Now: Off'
+     row2: 'ST-RAM                10 MB'
+03-help-memprot.png HELP= help Memory protection
+     status: 'Takes effect at the next cold start.'
+     row0: 'Me??ry protection     Now: On'
+     row1: 'Address-space IDs     Now: Off'
+     row2: 'ST-RAM                10 MB'
+04-help-asid.png HELP= help Address-space IDs
+     status: 'Takes effect at the next cold start.'
+     row0: 'Memory protection     Now: On'
+     row1: 'Ad??ess-space IDs     Now: Off'
+     row2: 'ST-RAM                10 MB'
+05-sd.png HELP= intro SD card
+     status: 'Takes effect at the next cold start.'
+     row0: 'SD card mode          Now: Fast (multi-block)'
+     row1: 'Block cache           Now: 32 MB'
+     row2: 'Cache share           Now: 5 %'
+06-help-sdmode.png HELP= help SD card mode
+     status: 'Takes effect at the next cold start.'
+     row0: 'SD??ard mode          Now: Fast (multi-block)'
+     row1: 'Block cache           Now: 32 MB'
+     row2: 'Cache share           Now: 5 %'
+07-help-cache.png HELP= help Block cache
+     status: 'Takes effect at the next cold start.'
+     row0: 'SD card mode          Now: Fast (multi-block)'
+     row1: 'Bl??k cache           Now: 32 MB'
+     row2: 'Cache share           Now: 5 %'
+08-help-share.png HELP= help Cache share
+     status: 'Takes effect at the next cold start.'
+     row0: 'SD card mode          Now: Fast (multi-block)'
+     row1: 'Block cache           Now: 32 MB'
+     row2: 'Ca??e share           Now: 5 %'
+01-system.png HELP= intro System
+     status: ''
+     row0: 'Kernel                NewTOS 0.7.2 2026-12-22 (fef25043)'
+     row1: 'GEMDOS version        0.48'
+     row2: 'Free alternate RAM    933 MB'
+02-mem.png HELP= intro Memory
+     status: 'Takes effect at the next cold start.'
+     row0: 'Memory protection     Now: Off'
+     row1: 'Address-space IDs     Now: On'
+     row2: 'ST-RAM                10 MB'
+03-help-memprot.png HELP= help Memory protection
+     status: 'Takes effect at the next cold start.'
+     row0: 'Me??ry protection     Now: Off'
+     row1: 'Address-space IDs     Now: On'
+     row2: 'ST-RAM                10 MB'
+04-help-asid.png HELP= help Address-space IDs
+     status: 'Takes effect at the next cold start.'
+     row0: 'Memory protection     Now: Off'
+     row1: 'Ad??ess-space IDs     Now: On'
+     row2: 'ST-RAM                10 MB'
+05-sd.png HELP= intro SD card
+     status: 'Takes effect at the next cold start.'
+     row0: 'SD card mode          Now: Compatibility'
+     row1: 'Block cache           Now: Off'
+     row2: 'Cache share           Now: -'
+06-help-sdmode.png HELP= help SD card mode
+     status: 'Takes effect at the next cold start.'
+     row0: 'SD??ard mode          Now: Compatibility'
+     row1: 'Block cache           Now: Off'
+     row2: 'Cache share           Now: -'
+07-help-cache.png HELP= help Block cache
+     status: 'Takes effect at the next cold start.'
+     row0: 'SD card mode          Now: Compatibility'
+     row1: 'Bl??k cache           Now: Off'
+     row2: 'Cache share           Now: -'
+08-help-share.png HELP= help Cache share
+     status: 'Takes effect at the next cold start.'
+     row0: 'SD card mode          Now: Compatibility'
+     row1: 'Block cache           Now: Off'
+     row2: 'Ca??e share           Now: -'

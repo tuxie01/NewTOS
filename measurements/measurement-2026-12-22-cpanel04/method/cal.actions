@@ -1,0 +1,10 @@
+100 parkbr
+400 move 38 35
+700 dclick
+1700 move 26 9
+2000 move 60 59
+2200 click
+3200 shot 01-si
+3500 move 480 378
+3600 click
+4300 shot 02-popup

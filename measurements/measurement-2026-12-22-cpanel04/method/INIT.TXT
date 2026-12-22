@@ -1,0 +1,1 @@
+console=tty1 cpuclk=firmware x=y vdiplanes=32 serial=on input=aes

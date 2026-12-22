@@ -1,0 +1,56 @@
+== c
+** /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a853338cd3a20c44c/run/c.fat
+** Phase 1 - Preparing FAT
+** Phase 2 - Checking Directories
+** Phase 3 - Checking for Orphan Clusters
+Warning: 18 files, 63948 KiB free (31974 clusters)
+exit 0
+== n
+** /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a853338cd3a20c44c/run/n.fat
+** Phase 1 - Preparing FAT
+** Phase 2 - Checking Directories
+** Phase 3 - Checking for Orphan Clusters
+Warning: 17 files, 63950 KiB free (31975 clusters)
+exit 0
+== f
+** /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a853338cd3a20c44c/run/f.fat
+** Phase 1 - Preparing FAT
+** Phase 2 - Checking Directories
+** Phase 3 - Checking for Orphan Clusters
+Warning: 18 files, 63948 KiB free (31974 clusters)
+exit 0
+== p
+** /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a853338cd3a20c44c/run/p.fat
+** Phase 1 - Preparing FAT
+** Phase 2 - Checking Directories
+** Phase 3 - Checking for Orphan Clusters
+Warning: 18 files, 63948 KiB free (31974 clusters)
+exit 0
+== t
+** /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a853338cd3a20c44c/run/t.fat
+** Phase 1 - Preparing FAT
+** Phase 2 - Checking Directories
+** Phase 3 - Checking for Orphan Clusters
+Warning: 18 files, 63948 KiB free (31974 clusters)
+exit 0
+== q
+** /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a853338cd3a20c44c/run/q.fat
+** Phase 1 - Preparing FAT
+** Phase 2 - Checking Directories
+** Phase 3 - Checking for Orphan Clusters
+Warning: 19 files, 63946 KiB free (31973 clusters)
+exit 0
+== o
+** /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a853338cd3a20c44c/run/o.fat
+** Phase 1 - Preparing FAT
+** Phase 2 - Checking Directories
+** Phase 3 - Checking for Orphan Clusters
+Warning: 18 files, 63948 KiB free (31974 clusters)
+exit 0
+== l
+** /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a853338cd3a20c44c/run/l.fat
+** Phase 1 - Preparing FAT
+** Phase 2 - Checking Directories
+** Phase 3 - Checking for Orphan Clusters
+Warning: 17 files, 63948 KiB free (31974 clusters)
+exit 0

@@ -1,0 +1,143 @@
+CPANEL04 tester run -- settings, help texts, saving, pages Memory and SD card, developer commit fef250432 (branch cpanel04)
+=========================================================================================================================
+Scope: host tests, builds of sdk/cpanel and System Info, QEMU raspi4b mouse drive of one build of the commit, baseline
+build/boot. Phase test; no accept (not landed).
+Verdict: FAIL. Every item of the ticket's Acceptance PASSES. The handover point "frames and texts uncut and not
+touching at 640x480" FAILS: descenders of panel texts lie directly on the 3D frames of buttons (below). Nothing is cut.
+
+Machine: Ingo’s Mac mini; macOS 27.3; Claude Code 2.1.354 (Claude Code); host_clang Apple clang version 21.0.0
+(clang-2100.5.3.3)
+Trees: target-agents/agent-a853338cd3a20c44c/wt at fef250432 (clean, unmodified); inj, same commit, carries the
+scripted input (method/inject-arm.py, identical to tools/inject-arm.py; reset after each build, never committed);
+base at 47f821f82 (not built; the parent's System Info sources were compiled with wt's sdk/build.sh).
+
+THE FAILURE
+  A button's frame starts in the pixel row right below the text cell above it; y, p and the comma use the cell's last
+  row. No free pixel between glyph and frame (screendumps/zoom-descender-contacts.png, zoom-comma-contacts.png,
+  checks/frame-contacts.txt; 640x480 screen coordinates):
+    Memory page, always   "y" of "Memory protection"   on the frame of "Off"   rows 129/130, x 205..209
+    Memory page, always   "p" of "Address-space IDs"   on the frame of "On"    rows 177/178, x 237..238
+    status line           "y" of "Not saved yet."      on the frame of "Save"  rows 411/412, x 229
+    status line           "y" of "... TXT yet:"        on the frame of "Undo"  rows 411/412, x 293..297
+    SD card page, file    ","  of "Now: 32 MB, next:"  on a frame              rows 177/178, x 422
+    value without button  ","  of "Now: 5 %, next:"    on a frame              rows 225/226, x 406
+  Same at 32 planes (rb1). The SD card page is free of it unless the file holds a value without a button.
+  Reproduce: a card with method/EMU.INF, open Control Panel, click "Memory"
+    TRIG=desktop=c EXTRA="CMDLINE.TXT=<scratch>/m/INIT.TXT" bash m/go.sh c EMU.INF 600, screendump c/02-mem.png.
+  Likely source (reading, not measured): the raster of design section 6 reckons with a 3D edge of 2 pixels, the edge
+  drawn is 3 (sdk/cpanel/core/draw.c, EDGE); the developer moved the button lines down for the same reason, to the
+  first row that no longer cuts.
+
+COMMANDS (board; outcome)
+ 1. cargo xtask worktree-setup (wt, inj, base)                                             OK
+ 2. method/build.sh: sdk/{gemlib,libm,compiler-rt,libshare,zview}/build-*.sh               each exit 0
+ 3. sdk/run-host-tests.sh (host)            40 passed, 0 failed, 0 skipped (checks/sdk-host-tests.txt)
+ 4. cargo xtask test (host)                 2658 passed, 0 failed, 7 ignored (baseline 2658/0/7)
+ 5. cargo xtask build --board qemu-virt --release / --board rpi4 --release                 OK / OK
+    No Rust file differs from 47f821f82, clippy not run.
+ 6. make -C sdk/cpanel clean newtos         no warning (checks/make-cpanel.txt)
+    gem-hello, cpspawn; sdk/build.sh sdk/examples/sysacc.c at fef250432 and the 47f821f82 sources
+    SYSACC.NAC byte-identical, sha256 085cc27e652d6ecf8f5b7c038f42ee40ffac78621b02d7e2deadfab626a253b6
+ 7. method/boot.sh virt | rpi4 (unmodified release build, 70 s)
+    qemu-virt "[desk] desktop up (0 drives)", raspi4b "[desk] desktop up (1 drives)", 0 EXC/PANIC
+ 8. raspi4b drives, 640x480, one CPANEL.NAC, method/go.sh NAME INF TIMEOUT (TRIG, EXTRA, APPEND); 0 EXC/PANIC in all
+    c   EmuDESK  intros, five help texts, five save rounds, Undo, Cancel, Discard, Save on close
+    rb1..rb4 (method/drive1.sh)  boot with the files saved in rounds 1..4 as kernel command line; 32 planes, since
+        those files hold vdiplanes=32; all five help texts in each
+    n   no start file        l   file of 4096 bytes       f   read-only file
+    o   bcache=12288 bcachepct=7 (values without a button)
+    p   EmuDESK: unsaved choice, HELLO.NAP started and ended, System Info saves beside the open panel
+    t   TeraDesk             q   QED
+    cal System Info popup positions only
+ 9. fsck_msdos -n on the FAT partition (sector 63) of c, n, f, p, t, q, o, l: exit 0 each (checks/fsck.txt; its last
+    line begins "Warning:" also on l, a card nothing was written to).
+An earlier run of c had no CMDLINE.TXT on its card (tester's card.sh lacked EXTRA); it was discarded and repeated.
+
+ACCEPTANCE (ticket)
+ a. Host tests of the token handling green; alert lines within 30 characters: PASS (step 3; on screen the longest is
+    "Deleting C:\CMDLINE.TXT failed", 30, f/02-fail.png).
+ b. Each setting of both pages chosen, saved and read back: PASS. Saved: c rounds 1..5, each file read from a copy
+    of the card taken after the save (checks/cmdline-files.txt). Every button chosen: protection Off/On/Strict, IDs
+    Off/On/Test, mode Fast/Compatibility, cache Off/8/16/32/64 MB, share 5/10/25/50 %. Read back: rb1..rb4 show each
+    saved value as "Now:" and as selected button (cache Off: share "-"; Compatibility: 1-bit); the defaults in c.
+ c. Foreign tokens kept, in order, CR LF kept: PASS (console=tty1, x=y). The backup is the old file, byte for byte,
+    after every save (rounds 2..5 against the previous round, round 1 against method/INIT.TXT): PASS.
+ d. Every help text of both pages as a screendump, nothing cut off: PASS. Five texts, read from the pixels against the
+    8x16 font (method/decode.py, checks/help-texts.txt): equal to design 7.3 line by line, word for word, at 16 planes
+    (c) and 32 planes (rb1). The intro texts of System, Memory, SD card equal 7.2.
+
+HANDOVER POINTS
+ e. Frames and texts uncut at 640x480: PASS. Not touching: FAIL (above). Panel frames against the window border and
+    the help box: no contact.
+ f. One run at vdiplanes=32: PASS (rb1..rb4).
+ g. One run each from TeraDesk and QED: PASS (t, q: open, help, choose on both pages, save, close, reopen; same file
+    in both: foreign tokens plus memprot=strict bcache=8192, backup = old file).
+ h. Unsaved choices survive a program start and end: PASS (p01, p03-p05, p06b: 8 MB still selected, "Not saved yet").
+    The window is removed for the program and opened again from the Desk menu at its remembered position.
+ i. Start file changed by another program while the panel is open: PASS. System Info writes memprot=strict and drops
+    serial=on; the panel's Save asks only for "Cache: 8 MB" and the file keeps both changes plus bcache=8192
+    (p12-p17, checks/cmdline-files.txt).
+ j. Settings of pages still missing keep their value: PASS (cpuclk=firmware, vdiplanes=32, serial=on, input=aes
+    through five saves).
+ k. System Info behaves as before: PASS (byte-identical binary; opened, popups, save alert, "Saved to ... old one is
+    C:\CMDLINE.BAK", and shows the panel's file afterwards, p07-p13, p19).
+ l. Also driven: Undo (c u1-u2); closing question from Close and closer, Cancel, Discard, Save without a second
+    question (u3-u11); no file: Save without a change does nothing, first save "Saved.", no backup (n); 4 KB file:
+    buttons and Save grey, help still shown, file unchanged (l); read-only file: alert "Deleting ... failed (GEMDOS
+    error -36)", file unchanged (f); a value without a button is shown and written back unchanged (o).
+
+NOTES (no verdict rests on them)
+  - After System Info saved, the panel's Memory page still shows "On" selected until the next Save, Undo or opening
+    (p15); this is decision 3 of the receipt.
+  - "next:" in "Now: 32 MB, next: 12 MB" is not approved wording (receipt decision 1, the owner's question).
+
+NOT DRIVEN / COULD NOT VERIFY
+  - Other failure alerts (write of BAK/NEW, rename, "would be 4 KB or larger"), "cannot be read": host tests only.
+  - 640x400; the m68k/ColdFire compile the receipt mentions; qemu-virt has no C:, booted only.
+REAL-PI4-ONLY (2 items): a real cold start with the saved file (the firmware reading CMDLINE.TXT; design step CP5);
+the panel with a real USB mouse on HDMI.
+
+OUT-OF-SCOPE OBSERVATIONS
+  - The C: window of EmuDESK shows 10/17/26 for card files (mkcard's fixed stamp); no finding.
+
+IMAGES: method/*.sd.manifest (tools/mkcard.sh through method/card.sh). optional_missing lines verbatim, one per
+manifest (boot, c, cal, f, l, n, o, p, q, rb1, rb2, rb3, rb4, t):
+  optional_missing none
+f.sd had the read-only attribute set by mattrib after mkcard. QED, TeraDesk: prebuilt files of the main tree, read
+only. Scripts in method/ are m/ of the scratch directory (layout m/ run/ log/ bin/ wt/ inj/).
+
+GITIGNORED OUTPUTS (under target-agents/agent-a853338cd3a20c44c/; wt, inj, base are clones; du -sh, sha256)
+  whole directory: 11G   wt: 5,8G   inj: 1,8G   base: 1,7G   (cards: sha256 after the run)
+  bin/c.img  1,6M  a6f0ad23960d4af4b9c7462b73b44dae5653064d2330787a7aa7b5252b714027
+  bin/cal.img  1,6M  d9453cdab50c5770bb672869b0490673426a2bdaee28301a237bc3d2897dc8e8
+  bin/f.img  1,6M  ae65e38afe0415ad7d17b9425e0e92346961b6e2be3642f22ebbeff562205fab
+  bin/kernel8.img  1,6M  2e62c617e58a194d730f8ce9e9c532cc5783b4015f9077e1f9b22bb62bb9217d
+  bin/l.img  1,6M  1177e7a769dde8104716ea5fdd2778edf8105e5c3330c3b084cbcc3e52c209c4
+  bin/n.img  1,6M  97f34ddce988bc6d02a154403ced00a795b9e697448c622a6538104fb3b44fa9
+  bin/o.img  1,6M  127f8af480d8678655f06d4ec1aeebb52c59e763058ecf5fcca578274fad4428
+  bin/p.img  1,6M  7e071d7552388df49a9e02724a971785bd0a699f6521623832b8dd6c39f87a4e
+  bin/q.img  1,6M  043c01a636066341a4aa1c92261b16eb61c65745f5acea5097230b4d1280d213
+  bin/rb1.img  1,6M  14506ee991cdf212184cb57e3873786c58606fcd7713d86fbc2e10a169473afc
+  bin/rb2.img  1,6M  14506ee991cdf212184cb57e3873786c58606fcd7713d86fbc2e10a169473afc
+  bin/rb3.img  1,6M  14506ee991cdf212184cb57e3873786c58606fcd7713d86fbc2e10a169473afc
+  bin/rb4.img  1,6M  14506ee991cdf212184cb57e3873786c58606fcd7713d86fbc2e10a169473afc
+  bin/t.img  1,6M  51ead37723e3322d941c85ad50c553b1a9df26524cc92c435a22ee2e900b8f11
+  bin/kernel-virt.elf  12M  e16c20506bc68c2971f75e318a95fca69a5158a79050e89e7b9e3d1cfcfa2486
+  wt/sdk/cpanel/CPANEL.NAC  116K  63d8acc657e3d3bd8de500f1a66bfea7d839eef6502c89445498bf6bb1bd6f48
+  run/SYSACC.NAC  44K  085cc27e652d6ecf8f5b7c038f42ee40ffac78621b02d7e2deadfab626a253b6
+  run/CPSPAWN.NAP  88K  6c5ff497d8ab95edcd66aa1b4b80ff7c7f37c5b89625ecd5e36da9803b1b4bb5
+  wt/sdk/templates/gem-hello/HELLO.NAP  92K  9b2e260974701b6af543dd2f150755d74893c7cfe4155b02a425b4a451559fef
+  run/boot.sd  64M  caf42687fb72bf472ea8a7060437b1090a0fee971eab350631ca34d4ba121340
+  run/c.sd  64M  5d44b4b9d3aaf2919c1a05046a43da4e5a89b078cfb0e5f7202d893ec075b58e
+  run/cal.sd  64M  2db611e4902ffac1454d7c681b8d07613cd0977f1ae4aeaca70c5ba1d28dc0a9
+  run/f.sd  64M  0f17f3fe51333831b2dad82fd26fd4283bdbc03ad6490d7d7260105962a3ae18
+  run/l.sd  64M  ae27ca07fd3e2e20db64e29065911bca2040009910239b0fe706603638d4dce1
+  run/n.sd  64M  51e19ca21abfeced8b2506988e11adcbc7e2522a9e301f20f220444ab7b69111
+  run/o.sd  64M  96bff80fcbf2fa459d4c3bff2e7b5ef087b1b4303744517419a3ec7c8ab2741d
+  run/p.sd  64M  2893871dbeb70fa96d76fe3f76e930a5552f74dfd4cb955152accc8d9da2d3b2
+  run/q.sd  64M  0e7a913f16cd9c90c57ce9833809e325955fb00198b46bfa52f2928152b2a442
+  run/rb1.sd  64M  1e7a1def7ff570d62190a3fa1fa042dde57305985c91ed7bd099b9522d422bb6
+  run/rb2.sd  64M  302a9b56b78b23c6974337e7d8cb6e1669ff1c5eeea656184e03075af355d9c0
+  run/rb3.sd  64M  233a25bb9cfaa762683156cc195a915c4314bef9de847242556a0e9804131981
+  run/rb4.sd  64M  d2966cfc32c946508cba40b647bce2c975fbeb4e0d4e56ad4a72e8bb754bddbd
+  run/t.sd  64M  4c3bc72da7f4594d8c45f256814606dbb4453d01a6542db4879abbf333117d4b

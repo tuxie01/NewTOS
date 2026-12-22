@@ -1,0 +1,37 @@
+300 parkbr
+500 key 1D
+504 key 31
+508 key B1
+512 key 9D
+1320 move 26 9
+1620 move 60 75
+1770 click
+2470 nop
+2970 shot 01-open
+3190 move 80 138
+3280 click
+3500 move 184 122
+3590 click
+3990 shot 02-mem-help
+4210 move 320 141
+4300 click
+4700 shot 03-chosen
+4920 move 80 170
+5010 click
+5230 move 256 189
+5320 click
+5720 shot 04-sd
+5940 move 188 423
+6030 click
+6630 shot 05-alert
+6880 key 1C
+6884 key 9C
+7884 shot snap-06
+8104 move 580 423
+8194 click
+8794 shot 07-closed
+9014 move 26 9
+9314 move 60 75
+9464 click
+10164 nop
+10664 shot 08-reopened

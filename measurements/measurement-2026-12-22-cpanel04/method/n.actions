@@ -1,0 +1,21 @@
+100 parkbr
+400 move 38 35
+700 dclick
+1700 move 26 9
+2000 move 60 75
+2200 click
+2420 move 80 138
+2510 click
+2760 shot 01-nofile
+2980 move 188 423
+3070 click
+3420 shot 02-save-nochange
+3640 move 320 141
+3730 click
+3980 shot 03-chosen
+4200 move 188 423
+4290 click
+4640 shot 04-alert
+4890 key 1C
+4894 key 9C
+5494 shot snap-05

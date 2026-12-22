@@ -1,0 +1,17 @@
+100 parkbr
+400 move 38 35
+700 dclick
+1700 move 26 9
+2000 move 60 75
+2200 click
+2420 move 80 170
+2510 click
+2910 shot 01-odd
+3130 move 412 141
+3220 click
+3440 move 188 423
+3530 click
+4030 shot 02-alert
+4280 key 1C
+4284 key 9C
+5184 shot snap-03

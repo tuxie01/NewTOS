@@ -1,0 +1,87 @@
+100 parkbr
+400 move 38 35
+700 dclick
+1700 move 26 9
+2000 move 60 75
+2200 click
+2420 move 80 170
+2510 click
+2730 move 256 189
+2820 click
+3070 shot p01-unsaved
+3320 move 300 70
+3520 down
+3620 drag 300 370
+3820 up
+4420 nop
+4670 shot p02-moved
+4890 move 200 300
+4980 click
+5680 move 118 181
+5980 dclick
+7380 shot p03-hello
+7580 key 01
+7586 key 81
+8486 shot p04-quit-alert
+8736 key 1C
+8740 key 9C
+10140 shot p05-ended
+10360 move 26 9
+10660 move 60 75
+10810 click
+11510 nop
+11810 shot p06-reopened-low
+12060 move 300 370
+12260 down
+12360 drag 300 70
+12560 up
+13160 nop
+13410 shot p06b-restored
+13710 move 26 9
+14010 move 60 59
+14210 click
+15110 nop
+15360 shot p07-si
+15660 move 480 230
+15760 click
+16460 shot p08-popup-mem
+16680 move 405 246
+16770 click
+17370 shot p09-mem-strict
+17670 move 480 377
+17770 click
+18470 shot p10-popup-serial
+18690 move 405 395
+18780 click
+19380 shot p11-serial-off
+19600 move 75 455
+19690 click
+20490 shot p12-si-alert
+20740 key 1C
+20744 key 9C
+21644 shot snap-p13
+21864 move 470 455
+21954 click
+22854 shot p14-panel-after-si
+23074 move 80 138
+23164 click
+23414 shot p15-mem-before-save
+23634 move 80 170
+23724 click
+23944 move 188 423
+24034 click
+24434 shot p16-panel-alert
+24684 key 1C
+24688 key 9C
+25388 shot snap-p17
+25608 move 80 138
+25698 click
+25948 shot p18-mem-after-save
+26248 move 26 9
+26548 move 60 59
+26748 click
+27648 nop
+27898 shot p19-si-reads
+28118 move 470 455
+28208 click
+29108 shot p20-done

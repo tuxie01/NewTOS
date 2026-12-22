@@ -1,0 +1,179 @@
+100 parkbr
+400 move 38 35
+700 dclick
+1700 move 26 9
+2000 move 60 75
+2200 click
+2800 shot 01-system
+3020 move 80 138
+3110 click
+3360 shot 02-mem
+3580 move 184 122
+3670 click
+3920 shot 03-help-memprot
+4140 move 184 170
+4230 click
+4480 shot 04-help-asid
+4700 move 80 170
+4790 click
+5040 shot 05-sd
+5260 move 184 122
+5350 click
+5600 shot 06-help-sdmode
+5820 move 184 170
+5910 click
+6160 shot 07-help-cache
+6380 move 184 218
+6470 click
+6720 shot 08-help-share
+6940 move 80 138
+7030 click
+7250 move 188 141
+7340 click
+7560 move 248 189
+7650 click
+7900 shot r1-mem-chosen
+8120 move 80 170
+8210 click
+8430 move 412 141
+8520 click
+8740 move 188 189
+8830 click
+9050 move 256 237
+9140 click
+9390 shot r1-sd-chosen
+9610 move 188 423
+9700 click
+10050 shot r1-alert
+10300 key 1C
+10304 key 9C
+10904 shot snap-r1
+11124 move 80 138
+11214 click
+11434 move 320 141
+11524 click
+11744 move 356 189
+11834 click
+12084 shot r2-mem-chosen
+12304 move 80 170
+12394 click
+12614 move 248 141
+12704 click
+12924 move 256 189
+13014 click
+13234 move 328 237
+13324 click
+13574 shot r2-sd-chosen
+13794 move 188 423
+13884 click
+14234 shot r2-alert
+14484 key 1C
+14488 key 9C
+15088 shot snap-r2
+15308 move 80 138
+15398 click
+15618 move 248 141
+15708 click
+15928 move 188 189
+16018 click
+16268 shot r3-mem-chosen
+16488 move 80 170
+16578 click
+16798 move 412 141
+16888 click
+17108 move 332 189
+17198 click
+17418 move 400 237
+17508 click
+17758 shot r3-sd-chosen
+17978 move 188 423
+18068 click
+18418 shot r3-alert
+18668 key 1C
+18672 key 9C
+19272 shot snap-r3
+19492 move 80 138
+19582 click
+19802 move 188 141
+19892 click
+20112 move 248 189
+20202 click
+20452 shot r4-mem-chosen
+20672 move 80 170
+20762 click
+20982 move 248 141
+21072 click
+21292 move 492 189
+21382 click
+21602 move 188 237
+21692 click
+21942 shot r4-sd-chosen
+22162 move 188 423
+22252 click
+22602 shot r4-alert
+22852 key 1C
+22856 key 9C
+23456 shot snap-r4
+23676 move 80 138
+23766 click
+23986 move 248 141
+24076 click
+24296 move 188 189
+24386 click
+24636 shot r5-mem-chosen
+24856 move 80 170
+24946 click
+25166 move 248 141
+25256 click
+25476 move 412 189
+25566 click
+25786 move 188 237
+25876 click
+26126 shot r5-sd-chosen
+26346 move 188 423
+26436 click
+26786 shot r5-alert
+27036 key 1C
+27040 key 9C
+27640 shot snap-r5
+27860 move 256 189
+27950 click
+28200 shot u1-unsaved
+28420 move 284 423
+28510 click
+28760 shot u2-undone
+28980 move 256 189
+29070 click
+29290 move 580 423
+29380 click
+29730 shot u3-close-alert
+29950 move 405 268
+30040 click
+30390 shot u4-cancelled
+30610 move 14 70
+30700 click
+31050 shot u5-closer-alert
+31270 move 319 268
+31360 click
+31710 shot u6-discarded
+31930 move 26 9
+32230 move 60 75
+32380 click
+33080 nop
+33380 shot u7-reopened
+33600 move 256 237
+33690 click
+33910 move 580 423
+34000 click
+34350 shot u8-close-alert
+34600 key 1C
+34604 key 9C
+35204 shot snap-u9
+35424 move 26 9
+35724 move 60 75
+35874 click
+36574 nop
+36874 shot u10-reopened
+37094 move 80 138
+37184 click
+37484 shot u11-mem
