@@ -10,6 +10,12 @@ More information for each switch is wanted, and one screen is too small for it. 
 (TASK/SYSINFO03.md is finished and landed first), then extend System Info into a Control Panel. COPS is the model; the
 panel is our own program, not a port, and is to be portable to ColdFire and m68k if possible.
 
+## Design approved 2026-12-22
+
+The owner approved `docs/analysis/control-panel-design-2026-12-22.md` with its wording and all recommendations of section 2, among them: one AES
+window, six topics (Processor added), System Info is replaced once the panel covers it, no restart button for now.
+The steps are TASK/CPANEL03.md to TASK/CPANEL07.md.
+
 ## Facts
 
 - `sdk/examples/sysacc.c` and `sdk/examples/sysacc-cmdline.h` show the running state and save nine start settings to
