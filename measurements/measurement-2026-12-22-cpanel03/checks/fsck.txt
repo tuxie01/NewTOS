@@ -1,0 +1,28 @@
+== q
+** /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a68405346b364aa2a/run/q.part
+** Phase 1 - Preparing FAT
+** Phase 2 - Checking Directories
+** Phase 3 - Checking for Orphan Clusters
+Warning: 17 files, 63970 KiB free (31985 clusters)
+exit 0
+== qc
+** /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a68405346b364aa2a/run/qc.part
+** Phase 1 - Preparing FAT
+** Phase 2 - Checking Directories
+** Phase 3 - Checking for Orphan Clusters
+Warning: 17 files, 63970 KiB free (31985 clusters)
+exit 0
+== qk
+** /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a68405346b364aa2a/run/qk.part
+** Phase 1 - Preparing FAT
+** Phase 2 - Checking Directories
+** Phase 3 - Checking for Orphan Clusters
+Warning: 17 files, 63970 KiB free (31985 clusters)
+exit 0
+== t
+** /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a68405346b364aa2a/run/t.part
+** Phase 1 - Preparing FAT
+** Phase 2 - Checking Directories
+** Phase 3 - Checking for Orphan Clusters
+Warning: 17 files, 63970 KiB free (31985 clusters)
+exit 0

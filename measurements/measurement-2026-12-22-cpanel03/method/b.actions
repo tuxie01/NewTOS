@@ -1,0 +1,29 @@
+100 parkbr
+400 move 38 35
+700 dclick
+1700 move 26 9
+2000 move 60 75
+2200 click
+3000 move 300 73
+3200 down
+3300 drag 300 373
+3500 up
+4200 move 200 300
+4400 click
+5100 shot b01-cwin-top-panel-open
+5300 move 100 167
+5600 dclick
+7000 shot b02-hello-running
+7200 key 01
+7206 key 81
+8000 shot b03-quit-alert
+8200 key 1C
+8206 key 9C
+9600 shot b04-hello-ended
+9800 move 26 9
+10100 move 60 75
+10300 click
+11200 shot b05-reopened
+11400 move 16 371
+11600 click
+12300 shot b06-closed

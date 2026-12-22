@@ -1,0 +1,62 @@
+300 parkbr
+500 move 26 9
+800 move 60 75
+1000 click
+1900 shot t01-open
+2100 move 300 73
+2300 down
+2400 drag 300 313
+2600 up
+3400 shot t02-moved
+3600 move 195 32
+3800 dclick
+5200 shot t03-cwin-covers
+5400 move 20 450
+5600 click
+6500 shot t04-panel-topped
+6700 move 16 311
+6900 click
+7700 shot t05-closer
+7900 move 26 9
+8200 move 60 75
+8400 click
+9300 shot t06-reopen
+9500 move 300 313
+9700 down
+9800 drag 300 113
+10000 up
+10800 shot t07-moved-up
+11000 move 584 465
+11200 click
+12000 shot t08-closebutton
+12200 move 26 9
+12500 move 60 75
+12700 click
+13600 shot t09-reopen2
+13800 move 300 113
+14000 down
+14100 drag 300 313
+14300 up
+15100 move 620 250
+15300 click
+16100 shot t10-before-launch
+16300 move 427 206
+16500 dclick
+18000 move 347 206
+18300 dclick
+21000 shot t11-qed-started
+21200 move 26 9
+21500 move 60 75
+21700 click
+22700 shot t12-open-from-qed
+22900 move 80 9
+23300 move 99 267
+23500 click
+26000 shot t13-qed-quit
+26200 move 26 9
+26500 move 60 75
+26700 click
+27700 shot t14-teradesk-again
+27900 move 16 111
+28100 click
+29000 shot t15-closed

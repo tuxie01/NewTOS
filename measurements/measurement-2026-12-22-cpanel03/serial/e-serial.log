@@ -1,0 +1,436 @@
+RB2
+NewTOS booting on rpi4
+[serial] output on: boot arguments contain `serial=on`
+Phase 02 reached.
+[mm] DTB at 0x0000000000000100
+[mm] firmware: ARM memory bank 0: 0x0000000000000000 + 1006632960 bytes (960 MiB)
+[mm] firmware: VC memory: 0x000000003c000000 + 67108864 bytes (64 MiB)
+[mm] device tree: no usable /memory node (blob invalid or absent)
+[clock] ARM 700 -> 700 MHz (max 700, measured ?, SoC 25.0 C)
+[mm] memory map:
+[mm]   DRAM  : 0x0000000000000000..0x000000003c000000 (1006632960 bytes) — source: firmware
+[mm]   kernel: 0x0000000000080000..0x00000000003c6000 (3432448 bytes)
+[mm]   ST-RAM: 0x0000000000400000..0x0000000000e00000 (10485760 bytes)
+[mm]   TT-RAM: 0x0000000001000000..0x0000000039800000 (947912704 bytes)
+[mm]   OSrsvd: 0x0000000039800000..0x000000003c000000 (41943040 bytes)
+[mm]     bcach: 0x0000000039800000..0x000000003b800000 (33554432 bytes)
+[mm]     heap: 0x000000003b800000..0x000000003c000000 (8388608 bytes)
+[mm]   MMIO 00: 0x00000000fd500000..0x00000000fd510000
+[mm]   MMIO 01: 0x00000000fe000000..0x00000000ff000000
+[mm]   MMIO 02: 0x00000000ff800000..0x0000000100000000
+[mm] MMU reinstalled (high-half via TTBR1, TTBR0 deferred to Phase 06).
+[mm] frames ST-RAM: total=2560 used=0 free=2560 (10485760 B free)
+[mm] frames TT-RAM: total=231424 used=0 free=231424 (947912704 B free)
+[mm] alloc ST-RAM frame -> 0x0000000000400000
+[mm] alloc TT-RAM frame -> 0x0000000001000000
+[mm] heap after init: total=8388608 used=0 free=8388608 largest=8388608 blocks=1
+[mm] heap smoke OK
+[mm] heap after smoke: total=8388608 used=0 free=8388608 largest=8388608 blocks=1
+[fb] VideoCore display geometry detected: 640x480
+[fb] alpha mode = 2
+[fb] 640x480 pitch 2560 virtual height 960 -> 2 screen page(s), 2400 KiB
+[fb] VideoCore fb up: 640x480 stride 640px
+[mm] MEM05 per-process block limit: 8192 allocated blocks (default)
+[mm] MEM05 MD supply: 117 MDs static, grows by 117 MDs per 4096-byte page from the kernel heap; page budget 512 pages (2048 KiB) for MDs + block records + snapshot + F_KEEP flags
+[mm] memory protection ON: table arena 0x01000000+2415 tables
+[mm] BDOS pools: ST-RAM 0x00400000+10485760 TT-RAM 0x0196f000+938020864
+[mm] user address space: pools mapped VA = PA (453 shared L3 tables, 4-KiB pages, rights per process)
+[mm] BDOS ST-RAM after init: total=10485760 free=10485760 used=0 largest_free=10485760 (free_mds=1 alloc_mds=0)
+[mm] BDOS TT-RAM after init: total=938020864 free=938020864 used=0 largest_free=938020864 (free_mds=1 alloc_mds=0)
+[mm] MEM05 after init: MDs in_use=2 capacity=117 (+0 pages); pages held=0/512 (md=0 recs=0 snap=0 kept=0) peak=0 refused budget=0 heap=0; records=0 snapshot_cap=0 snapshot_short=0; heap used=0 free=8388608 largest=8388608
+[clock] no RTC: clock starts at the build date 2026-12-22 00:00:00 (Gettime 0x5d960000, os_dosdate 0x5d96)
+[sound] no PWM clock (firmware: set clock state Some(1), no measured rate) — no sound backend, _SND absent
+[input] keyboard/mouse pump: AES waits and console reads; pointer motion also from the 200 Hz tick while a program runs (input=aes switches that off)
+[bcache] FS09 block read cache: 32768 KiB at 0x39800000 (asked 32768 KiB, default), 61680 sectors of 512 B, linear-read share 5 % (default), write-through
+[emmc] SD card on controller @ 0xffff0000fe300000
+[emmc] M1 SLOTISR_VER=0x24020000 (SDHCI spec 0x02) CAPABILITIES=0x052134b4 (base 52 MHz)
+[emmc] M1 CONTROL0=0x00000f02 CONTROL1=0x000e0207 div=2 -> SDCLK ~13000000 Hz
+[emmc] M1 mailbox clock rate: EMMC(1)=50000000 Hz EMMC2(12)=700000000 Hz
+[emmc] FS08 mode: multi-block (CMD18/CMD25 + Auto CMD12) — bus 4-bit (ACMD6 ok, SCR SD_BUS_WIDTHS=0x5), CONTROL0[1] Data Transfer Width=1
+[emmc] M1 during identification: 2 error(s), 0 timeout(s), 2 recovery(ies) CTO=2
+[pcie] RC not present (no response at RC_BASE); USB disabled
+[proc] stand-in PDs: initial_basepage 0x0021a000, AES PD 0x0021a100, accdesk 0x0021a300, EmuCON 0x0021a400 (read-only to all)
+[acc] loaded C:\ACC\CPANEL.NAC into slot 0 (entry 0x1971000)
+[acc] loaded C:\ACC\SYSACC.NAC into slot 1 (entry 0x1985000)
+[acc] 2 file(s) found, 2 process(es) started
+[aes] gsx_malloc: screen buffer pa=0x01991000 len=614400 (kernel-owned, WF_SCREEN)
+[sched] switch -> slot 1
+[sched] running
+[sched] switch -> slot 0
+[sched] running
+[sched] switch -> kernel client
+[sched] switch -> slot 1
+[sched] running
+[sched] switch -> slot 0
+[sched] running
+[sched] switch -> kernel client
+[sched] switch -> slot 1
+[sched] running
+[sched] switch -> slot 0
+[sched] running
+[sched] switch -> kernel client
+[sched] switch -> slot 0
+[sched] running
+[sched] switch -> kernel client
+[sched] switch -> slot 0
+[sched] running
+[sched] switch -> kernel client
+[acc] all accessories have issued their message wait
+[shell] sh_ldapp: starting C:\CPSPAWN.NAP, sh_nextapp=2, sh_isgem=1
+[launch] EL0: slot 2 entry 0x1a4a000
+[inj] up:CPSPAWN armed at hz_200 3068 (slot Some(2) name CPSPAWN)
+[sched] switch -> slot 0
+[sched] running
+[inj] up:CPSPAWN feed 0xf8 at hz_200 3368 (+300)
+[inj] up:CPSPAWN feed 0x7f at hz_200 3368 (+300)
+[inj] up:CPSPAWN feed 0x7f at hz_200 3368 (+300)
+[sched] switch -> slot 2
+[sched] running
+[inj] up:CPSPAWN feed 0xf8 at hz_200 3369 (+301)
+[inj] up:CPSPAWN feed 0x7f at hz_200 3369 (+301)
+[inj] up:CPSPAWN feed 0x7f at hz_200 3369 (+301)
+[sched] switch -> slot 0
+[sched] running
+[inj] up:CPSPAWN feed 0xf8 at hz_200 3370 (+302)
+[inj] up:CPSPAWN feed 0x7f at hz_200 3370 (+302)
+[inj] up:CPSPAWN feed 0x7f at hz_200 3370 (+302)
+[sched] switch -> slot 2
+[sched] running
+[inj] up:CPSPAWN feed 0xf8 at hz_200 3371 (+303)
+[inj] up:CPSPAWN feed 0x7f at hz_200 3371 (+303)
+[inj] up:CPSPAWN feed 0x7f at hz_200 3371 (+303)
+[inj] up:CPSPAWN feed 0xf8 at hz_200 3372 (+304)
+[inj] up:CPSPAWN feed 0x7f at hz_200 3372 (+304)
+[inj] up:CPSPAWN feed 0x7f at hz_200 3372 (+304)
+[inj] up:CPSPAWN feed 0xf8 at hz_200 3373 (+305)
+[inj] up:CPSPAWN feed 0x7f at hz_200 3373 (+305)
+[inj] up:CPSPAWN feed 0x7f at hz_200 3373 (+305)
+[inj] up:CPSPAWN feed 0xf8 at hz_200 3568 (+500)
+[inj] up:CPSPAWN feed 0x81 at hz_200 3568 (+500)
+[inj] up:CPSPAWN feed 0x81 at hz_200 3568 (+500)
+[sched] switch -> slot 0
+[sched] running
+[inj] up:CPSPAWN feed 0xf8 at hz_200 3569 (+501)
+[inj] up:CPSPAWN feed 0x81 at hz_200 3569 (+501)
+[inj] up:CPSPAWN feed 0x81 at hz_200 3569 (+501)
+[sched] switch -> slot 2
+[sched] running
+[inj] up:CPSPAWN feed 0xf8 at hz_200 3570 (+502)
+[inj] up:CPSPAWN feed 0x81 at hz_200 3570 (+502)
+[inj] up:CPSPAWN feed 0x81 at hz_200 3570 (+502)
+[sched] switch -> slot 0
+[sched] running
+[inj] up:CPSPAWN feed 0xf8 at hz_200 3571 (+503)
+[inj] up:CPSPAWN feed 0x81 at hz_200 3571 (+503)
+[inj] up:CPSPAWN feed 0xa7 at hz_200 3571 (+503)
+[sched] switch -> slot 2
+[sched] running
+[inj] up:CPSPAWN feed 0xf8 at hz_200 3572 (+504)
+[inj] up:CPSPAWN feed 0x97 at hz_200 3572 (+504)
+[inj] up:CPSPAWN feed 0x00 at hz_200 3572 (+504)
+[inj] up:CPSPAWN feed 0xf8 at hz_200 3868 (+800)
+[inj] up:CPSPAWN feed 0x22 at hz_200 3868 (+800)
+[inj] up:CPSPAWN feed 0x42 at hz_200 3868 (+800)
+[inj] up:CPSPAWN feed 0xfa at hz_200 4068 (+1000)
+[inj] up:CPSPAWN feed 0x00 at hz_200 4068 (+1000)
+[inj] up:CPSPAWN feed 0x00 at hz_200 4068 (+1000)
+[sched] switch -> slot 0
+[sched] running
+[sched] switch -> slot 2
+[sched] running
+[inj] up:CPSPAWN feed 0xf8 at hz_200 4071 (+1003)
+[inj] up:CPSPAWN feed 0x00 at hz_200 4071 (+1003)
+[inj] up:CPSPAWN feed 0x00 at hz_200 4071 (+1003)
+[sched] switch -> slot 0
+[sched] running
+[inj] up:CPSPAWN feed 0xf8 at hz_200 4968 (+1900)
+[inj] up:CPSPAWN feed 0x00 at hz_200 4968 (+1900)
+[inj] up:CPSPAWN feed 0x00 at hz_200 4968 (+1900)
+[inj] up:CPSPAWN feed 0xf8 at hz_200 5168 (+2100)
+[inj] up:CPSPAWN feed 0x1c at hz_200 5168 (+2100)
+[inj] up:CPSPAWN feed 0xbe at hz_200 5168 (+2100)
+[inj] up:CPSPAWN feed 0xf8 at hz_200 5568 (+2500)
+[inj] up:CPSPAWN feed 0x02 at hz_200 5568 (+2500)
+[inj] up:CPSPAWN feed 0x12 at hz_200 5568 (+2500)
+[inj] up:CPSPAWN feed 0xfa at hz_200 5768 (+2700)
+[inj] up:CPSPAWN feed 0x00 at hz_200 5768 (+2700)
+[inj] up:CPSPAWN feed 0x00 at hz_200 5768 (+2700)
+[sched] switch -> slot 2
+[sched] running
+[exec] preparing program (slot 3)
+[exec] launching
+[inj] up:CPSPAWN feed 0xf8 at hz_200 5788 (+2720)
+[inj] up:CPSPAWN feed 0x00 at hz_200 5788 (+2720)
+[inj] up:CPSPAWN feed 0x00 at hz_200 5788 (+2720)
+[sched] switch -> slot 0
+[sched] running
+[inj] up:CPSPAWN feed 0xf8 at hz_200 7868 (+4800)
+[inj] up:CPSPAWN feed 0x00 at hz_200 7868 (+4800)
+[inj] up:CPSPAWN feed 0x00 at hz_200 7868 (+4800)
+[inj] up:CPSPAWN feed 0xf8 at hz_200 8068 (+5000)
+[inj] up:CPSPAWN feed 0x6e at hz_200 8068 (+5000)
+[inj] up:CPSPAWN feed 0x29 at hz_200 8068 (+5000)
+[sched] switch -> slot 3
+[sched] running
+[inj] up:CPSPAWN feed 0xfa at hz_200 8268 (+5200)
+[inj] up:CPSPAWN feed 0x00 at hz_200 8268 (+5200)
+[inj] up:CPSPAWN feed 0x00 at hz_200 8268 (+5200)
+[inj] up:CPSPAWN feed 0xfa at hz_200 8368 (+5300)
+[inj] up:CPSPAWN feed 0x7f at hz_200 8368 (+5300)
+[inj] up:CPSPAWN feed 0x7f at hz_200 8368 (+5300)
+[inj] up:CPSPAWN feed 0xfa at hz_200 8369 (+5301)
+[inj] up:CPSPAWN feed 0x7f at hz_200 8369 (+5301)
+[inj] up:CPSPAWN feed 0x69 at hz_200 8369 (+5301)
+[inj] up:CPSPAWN feed 0xfa at hz_200 8370 (+5302)
+[inj] up:CPSPAWN feed 0x2e at hz_200 8370 (+5302)
+[inj] up:CPSPAWN feed 0x00 at hz_200 8370 (+5302)
+[inj] up:CPSPAWN feed 0xf8 at hz_200 8568 (+5500)
+[inj] up:CPSPAWN feed 0x00 at hz_200 8568 (+5500)
+[inj] up:CPSPAWN feed 0x00 at hz_200 8568 (+5500)
+[sched] switch -> slot 0
+[sched] running
+[sched] switch -> slot 3
+[sched] running
+[sched] switch -> slot 0
+[sched] running
+[sched] switch -> slot 3
+[sched] running
+[inj] up:CPSPAWN feed 0xf8 at hz_200 9368 (+6300)
+[inj] up:CPSPAWN feed 0x00 at hz_200 9368 (+6300)
+[inj] up:CPSPAWN feed 0x00 at hz_200 9368 (+6300)
+[inj] up:CPSPAWN feed 0x01 at hz_200 9568 (+6500)
+[inj] up:CPSPAWN feed 0x81 at hz_200 9574 (+6506)
+[inj] up:CPSPAWN feed 0x1c at hz_200 10468 (+7400)
+[sched] switch -> slot 0
+[sched] running
+[sched] switch -> slot 3
+[sched] running
+[sched] switch -> slot 0
+[sched] running
+[sched] switch -> slot 3
+[sched] running
+[sched] switch -> slot 1
+[sched] running
+[sched] switch -> slot 0
+[sched] running
+[sched] switch -> slot 3
+[sched] running
+[sched] switch -> slot 1
+[sched] running
+[sched] switch -> slot 3
+[sched] running
+[sched] switch -> slot 0
+[sched] running
+[sched] switch -> slot 2
+[sched] running
+[sched] switch -> slot 0
+[sched] running
+[sched] switch -> slot 2
+[sched] running
+[sched] switch -> slot 0
+[sched] running
+[inj] up:CPSPAWN feed 0x9c at hz_200 10474 (+7406)
+[inj] up:CPSPAWN feed 0xf8 at hz_200 12068 (+9000)
+[inj] up:CPSPAWN feed 0x00 at hz_200 12068 (+9000)
+[inj] up:CPSPAWN feed 0x00 at hz_200 12068 (+9000)
+[inj] up:CPSPAWN feed 0xf8 at hz_200 12268 (+9200)
+[inj] up:CPSPAWN feed 0x81 at hz_200 12268 (+9200)
+[inj] up:CPSPAWN feed 0x81 at hz_200 12268 (+9200)
+[sched] switch -> slot 2
+[sched] running
+[inj] up:CPSPAWN feed 0xf8 at hz_200 12269 (+9201)
+[inj] up:CPSPAWN feed 0xb7 at hz_200 12269 (+9201)
+[inj] up:CPSPAWN feed 0x9c at hz_200 12269 (+9201)
+[sched] switch -> slot 0
+[sched] running
+[inj] up:CPSPAWN feed 0xfa at hz_200 12468 (+9400)
+[inj] up:CPSPAWN feed 0x00 at hz_200 12468 (+9400)
+[inj] up:CPSPAWN feed 0x00 at hz_200 12468 (+9400)
+[inj] up:CPSPAWN feed 0xfa at hz_200 12568 (+9500)
+[inj] up:CPSPAWN feed 0x00 at hz_200 12568 (+9500)
+[inj] up:CPSPAWN feed 0x7f at hz_200 12568 (+9500)
+[inj] up:CPSPAWN feed 0xfa at hz_200 12569 (+9501)
+[inj] up:CPSPAWN feed 0x00 at hz_200 12569 (+9501)
+[inj] up:CPSPAWN feed 0x71 at hz_200 12569 (+9501)
+[inj] up:CPSPAWN feed 0xf8 at hz_200 12768 (+9700)
+[inj] up:CPSPAWN feed 0x00 at hz_200 12768 (+9700)
+[inj] up:CPSPAWN feed 0x00 at hz_200 12768 (+9700)
+[sched] switch -> slot 2
+[sched] running
+[sched] switch -> slot 0
+[sched] running
+[sched] switch -> slot 2
+[sched] running
+[inj] up:CPSPAWN feed 0xf8 at hz_200 13568 (+10500)
+[inj] up:CPSPAWN feed 0x00 at hz_200 13568 (+10500)
+[inj] up:CPSPAWN feed 0x00 at hz_200 13568 (+10500)
+[inj] up:CPSPAWN feed 0xf8 at hz_200 13768 (+10700)
+[inj] up:CPSPAWN feed 0x81 at hz_200 13768 (+10700)
+[inj] up:CPSPAWN feed 0x81 at hz_200 13768 (+10700)
+[sched] switch -> slot 0
+[sched] running
+[inj] up:CPSPAWN feed 0xf8 at hz_200 13769 (+10701)
+[inj] up:CPSPAWN feed 0x81 at hz_200 13769 (+10701)
+[inj] up:CPSPAWN feed 0x81 at hz_200 13769 (+10701)
+[sched] switch -> slot 2
+[sched] running
+[inj] up:CPSPAWN feed 0xf8 at hz_200 13770 (+10702)
+[inj] up:CPSPAWN feed 0xec at hz_200 13770 (+10702)
+[inj] up:CPSPAWN feed 0xce at hz_200 13770 (+10702)
+[inj] up:CPSPAWN feed 0xf8 at hz_200 14068 (+11000)
+[inj] up:CPSPAWN feed 0x22 at hz_200 14068 (+11000)
+[inj] up:CPSPAWN feed 0x42 at hz_200 14068 (+11000)
+[inj] up:CPSPAWN feed 0xfa at hz_200 14268 (+11200)
+[inj] up:CPSPAWN feed 0x00 at hz_200 14268 (+11200)
+[inj] up:CPSPAWN feed 0x00 at hz_200 14268 (+11200)
+[sched] switch -> slot 0
+[sched] running
+[sched] switch -> slot 2
+[sched] running
+[inj] up:CPSPAWN feed 0xf8 at hz_200 14271 (+11203)
+[inj] up:CPSPAWN feed 0x00 at hz_200 14271 (+11203)
+[inj] up:CPSPAWN feed 0x00 at hz_200 14271 (+11203)
+[sched] switch -> slot 0
+[sched] running
+[inj] up:CPSPAWN feed 0xf8 at hz_200 15068 (+12000)
+[inj] up:CPSPAWN feed 0x00 at hz_200 15068 (+12000)
+[inj] up:CPSPAWN feed 0x00 at hz_200 15068 (+12000)
+[inj] up:CPSPAWN feed 0xf8 at hz_200 15268 (+12200)
+[inj] up:CPSPAWN feed 0xd4 at hz_200 15268 (+12200)
+[inj] up:CPSPAWN feed 0x7f at hz_200 15268 (+12200)
+[sched] switch -> slot 2
+[sched] running
+[inj] up:CPSPAWN feed 0xf8 at hz_200 15269 (+12201)
+[inj] up:CPSPAWN feed 0x00 at hz_200 15269 (+12201)
+[inj] up:CPSPAWN feed 0x6d at hz_200 15269 (+12201)
+[sched] switch -> slot 0
+[sched] running
+[inj] up:CPSPAWN feed 0xfa at hz_200 15468 (+12400)
+[inj] up:CPSPAWN feed 0x00 at hz_200 15468 (+12400)
+[inj] up:CPSPAWN feed 0x00 at hz_200 15468 (+12400)
+[inj] up:CPSPAWN feed 0xf8 at hz_200 15471 (+12403)
+[inj] up:CPSPAWN feed 0x00 at hz_200 15471 (+12403)
+[inj] up:CPSPAWN feed 0x00 at hz_200 15471 (+12403)
+[sched] switch -> slot 2
+[sched] running
+[sched] switch -> slot 0
+[sched] running
+[sched] switch -> slot 2
+[sched] running
+[inj] up:CPSPAWN feed 0xf8 at hz_200 16168 (+13100)
+[inj] up:CPSPAWN feed 0x00 at hz_200 16168 (+13100)
+[inj] up:CPSPAWN feed 0x00 at hz_200 16168 (+13100)
+[inj] up:CPSPAWN feed 0xf8 at hz_200 16368 (+13300)
+[inj] up:CPSPAWN feed 0x0a at hz_200 16368 (+13300)
+[inj] up:CPSPAWN feed 0x81 at hz_200 16368 (+13300)
+[sched] switch -> slot 0
+[sched] running
+[inj] up:CPSPAWN feed 0xf8 at hz_200 16369 (+13301)
+[inj] up:CPSPAWN feed 0x00 at hz_200 16369 (+13301)
+[inj] up:CPSPAWN feed 0x81 at hz_200 16369 (+13301)
+[sched] switch -> slot 2
+[sched] running
+[inj] up:CPSPAWN feed 0xf8 at hz_200 16370 (+13302)
+[inj] up:CPSPAWN feed 0x00 at hz_200 16370 (+13302)
+[inj] up:CPSPAWN feed 0xd0 at hz_200 16370 (+13302)
+[inj] up:CPSPAWN feed 0xf8 at hz_200 16668 (+13600)
+[inj] up:CPSPAWN feed 0x22 at hz_200 16668 (+13600)
+[inj] up:CPSPAWN feed 0x42 at hz_200 16668 (+13600)
+[inj] up:CPSPAWN feed 0xfa at hz_200 16868 (+13800)
+[inj] up:CPSPAWN feed 0x00 at hz_200 16868 (+13800)
+[inj] up:CPSPAWN feed 0x00 at hz_200 16868 (+13800)
+[sched] switch -> slot 0
+[sched] running
+[sched] switch -> slot 2
+[sched] running
+[inj] up:CPSPAWN feed 0xf8 at hz_200 16871 (+13803)
+[inj] up:CPSPAWN feed 0x00 at hz_200 16871 (+13803)
+[inj] up:CPSPAWN feed 0x00 at hz_200 16871 (+13803)
+[sched] switch -> slot 0
+[sched] running
+[inj] up:CPSPAWN feed 0xf8 at hz_200 17768 (+14700)
+[inj] up:CPSPAWN feed 0x00 at hz_200 17768 (+14700)
+[inj] up:CPSPAWN feed 0x00 at hz_200 17768 (+14700)
+[inj] up:CPSPAWN feed 0xf8 at hz_200 17968 (+14900)
+[inj] up:CPSPAWN feed 0x1c at hz_200 17968 (+14900)
+[inj] up:CPSPAWN feed 0xbe at hz_200 17968 (+14900)
+[inj] up:CPSPAWN feed 0xf8 at hz_200 18368 (+15300)
+[inj] up:CPSPAWN feed 0x02 at hz_200 18368 (+15300)
+[inj] up:CPSPAWN feed 0x22 at hz_200 18368 (+15300)
+[inj] up:CPSPAWN feed 0xfa at hz_200 18568 (+15500)
+[inj] up:CPSPAWN feed 0x00 at hz_200 18568 (+15500)
+[inj] up:CPSPAWN feed 0x00 at hz_200 18568 (+15500)
+[sched] switch -> slot 2
+[sched] running
+[sched] switch -> slot 0
+[sched] running
+[inj] up:CPSPAWN feed 0xf8 at hz_200 18571 (+15503)
+[inj] up:CPSPAWN feed 0x00 at hz_200 18571 (+15503)
+[inj] up:CPSPAWN feed 0x00 at hz_200 18571 (+15503)
+[sched] switch -> slot 2
+[sched] running
+[sched] switch -> slot 0
+[sched] running
+[sched] switch -> slot 1
+[sched] running
+[sched] switch -> slot 2
+[sched] running
+[sched] switch -> slot 0
+[sched] running
+[sched] switch -> slot 1
+[sched] running
+[sched] switch -> slot 2
+[sched] running
+[launch] returned (program Pterm'd)
+[shell] sh_ldapp: 'C:\CPSPAWN.NAP' exited with rc=0
+[mm] MEM05 after program: MDs in_use=9 capacity=117 (+0 pages); pages held=2/512 (md=0 recs=1 snap=1 kept=0) peak=2 refused budget=0 heap=0; records=7 snapshot_cap=56 snapshot_short=0; heap used=8224 free=8380384 largest=8380384
+[shell] sh_ldapp: starting desktop NEWDESK (D.s_cmd NEWDESK), sh_nextapp=3, sh_isgem=1
+[launch] EL0: slot 2 entry 0x1a4a000
+[desk] desktop up (1 drives)
+[inj] up:CPSPAWN feed 0xf8 at hz_200 20568 (+17500)
+[inj] up:CPSPAWN feed 0x00 at hz_200 20568 (+17500)
+[inj] up:CPSPAWN feed 0x00 at hz_200 20568 (+17500)
+[inj] up:CPSPAWN feed 0xf8 at hz_200 20768 (+17700)
+[inj] up:CPSPAWN feed 0xc0 at hz_200 20768 (+17700)
+[inj] up:CPSPAWN feed 0xde at hz_200 20768 (+17700)
+[inj] up:CPSPAWN feed 0xf8 at hz_200 21068 (+18000)
+[inj] up:CPSPAWN feed 0x22 at hz_200 21068 (+18000)
+[inj] up:CPSPAWN feed 0x42 at hz_200 21068 (+18000)
+[inj] up:CPSPAWN feed 0xfa at hz_200 21268 (+18200)
+[inj] up:CPSPAWN feed 0x00 at hz_200 21268 (+18200)
+[inj] up:CPSPAWN feed 0x00 at hz_200 21268 (+18200)
+[inj] up:CPSPAWN feed 0xf8 at hz_200 21271 (+18203)
+[inj] up:CPSPAWN feed 0x00 at hz_200 21271 (+18203)
+[inj] up:CPSPAWN feed 0x00 at hz_200 21271 (+18203)
+[sched] switch -> slot 0
+[sched] running
+[sched] switch -> slot 2
+[sched] running
+[inj] up:CPSPAWN feed 0xf8 at hz_200 22168 (+19100)
+[inj] up:CPSPAWN feed 0x00 at hz_200 22168 (+19100)
+[inj] up:CPSPAWN feed 0x00 at hz_200 22168 (+19100)
+[inj] up:CPSPAWN feed 0xf8 at hz_200 22368 (+19300)
+[inj] up:CPSPAWN feed 0xd4 at hz_200 22368 (+19300)
+[inj] up:CPSPAWN feed 0x7f at hz_200 22368 (+19300)
+[sched] switch -> slot 0
+[sched] running
+[inj] up:CPSPAWN feed 0xf8 at hz_200 22369 (+19301)
+[inj] up:CPSPAWN feed 0x00 at hz_200 22369 (+19301)
+[inj] up:CPSPAWN feed 0x6d at hz_200 22369 (+19301)
+[sched] switch -> slot 2
+[sched] running
+[inj] up:CPSPAWN feed 0xfa at hz_200 22568 (+19500)
+[inj] up:CPSPAWN feed 0x00 at hz_200 22568 (+19500)
+[inj] up:CPSPAWN feed 0x00 at hz_200 22568 (+19500)
+[sched] switch -> slot 0
+[sched] running
+[inj] up:CPSPAWN feed 0xf8 at hz_200 22571 (+19503)
+[inj] up:CPSPAWN feed 0x00 at hz_200 22571 (+19503)
+[inj] up:CPSPAWN feed 0x00 at hz_200 22571 (+19503)
+[sched] switch -> slot 2
+[sched] running
+[sched] switch -> slot 0
+[sched] running
+[inj] up:CPSPAWN feed 0xf8 at hz_200 23268 (+20200)
+[inj] up:CPSPAWN feed 0x00 at hz_200 23268 (+20200)
+[inj] up:CPSPAWN feed 0x00 at hz_200 23268 (+20200)

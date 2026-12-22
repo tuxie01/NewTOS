@@ -1,0 +1,28 @@
+300 parkbr
+500 key 1D
+504 key 31
+508 key B1
+512 key 9D
+1400 move 26 9
+1700 move 60 75
+1900 click
+2800 move 300 73
+3000 down
+3100 drag 300 313
+3300 up
+4100 key 1E
+4104 key 9E
+4200 key 1E
+4204 key 9E
+5200 shot k01-typed-panel-on-top
+5400 move 300 150
+5600 click
+6400 key 30
+6404 key B0
+6500 key 30
+6504 key B0
+7500 shot k02-typed-qed-on-top
+7700 move 26 9
+8000 move 60 75
+8200 click
+9100 shot k03-acopen-over-qed

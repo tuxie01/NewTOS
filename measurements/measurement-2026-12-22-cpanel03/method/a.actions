@@ -1,0 +1,57 @@
+100 parkbr
+400 move 38 35
+700 dclick
+1700 move 26 9
+2000 move 60 75
+2200 click
+3100 shot a01-open
+3300 move 300 73
+3500 down
+3600 drag 300 113
+3800 up
+4500 shot a02-moved
+4700 move 200 75
+4900 click
+5600 shot a03-covered
+5800 move 20 300
+6000 click
+6700 shot a04-topped
+6900 move 300 113
+7100 down
+7200 drag 560 113
+7400 up
+8100 shot a05-offscreen
+8300 down
+8400 drag 300 113
+8600 up
+9300 shot a06-back
+9500 move 200 75
+9700 click
+10400 shot a07-cwin-on-top
+10600 move 26 9
+10900 move 60 75
+11100 click
+11800 shot a08-acopen-topped
+12000 move 84 148
+12200 click
+12900 shot a09-topic
+13100 move 16 111
+13300 click
+14000 shot a10-closer
+14200 move 26 9
+14500 move 60 75
+14700 click
+15400 shot a11-reopen
+15600 move 584 465
+15800 click
+16500 shot a12-closebutton
+16700 move 26 9
+17000 move 60 75
+17200 click
+18000 move 26 9
+18300 move 60 59
+18500 click
+19300 shot a13-sysinfo-over-panel
+19500 key 1C
+19504 key 9C
+20300 shot a14-after-sysinfo

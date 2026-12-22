@@ -1,0 +1,133 @@
+CPANEL03 tester run -- Control Panel window with System page, developer commit 240e7d3b1 (branch cpanel03)
+============================================================================================================
+Scope: host tests, build of sdk/cpanel and a QEMU raspi4b mouse drive of the accessory from EmuDESK, TeraDesk, QED
+and around a child program, plus build/boot baseline. Phase test; no accept (not landed).
+Verdict: FAIL. Every item of the ticket's Acceptance PASSES. The additional point of the handover, "text and frames
+uncut and not touching at 640x480", FAILS: two frames of the panel lie directly on the window frame (below).
+
+Machine: Ingo’s Mac mini; macOS 27.3; Claude Code 2.1.354 (Claude Code); host_clang Apple clang version 21.0.0
+(clang-2100.5.3.3)
+Tree under test: detached worktree target-agents/agent-a68405346b364aa2a/wt at 240e7d3b1 (clean, unmodified).
+Injector tree: target-agents/agent-a68405346b364aa2a/inj, same commit + tools/inject-arm.py (scripted IKBD input,
+reset after each build by method/arm.sh, never committed). Every drive kernel is that commit plus the input script;
+CPANEL.NAC and the card files are one build, the same in all drive runs.
+
+COMMANDS (board; outcome)
+ 1. cargo xtask worktree-setup (wt, inj)                                                   OK
+ 2. sdk/{gemlib,libm,compiler-rt,libshare,zview}/build-*.sh (in wt)                        each exit 0
+ 3. sdk/run-host-tests.sh (host)                        39 passed, 0 failed, 0 skipped, cpanel-host included
+    (checks/sdk-host-tests.txt)
+ 4. cargo xtask test (host)                             2658 passed, 0 failed, 7 ignored
+    (docs/STATUS.md baseline 2658/0/7; checks/xtask-test-results.txt)
+ 5. cargo xtask build --board qemu-virt --release / --board rpi4 --release                 OK / OK
+    No Rust file differs from ff2ec3724, clippy not run.
+ 6. make -C sdk/cpanel clean newtos (-Wall -Wextra)     no warning (checks/make-cpanel.txt)
+    make -C sdk/templates/gem-hello; newtos-cc -nap -Os -Wall -Wextra sdk/cpanel/tests/cpspawn.c;
+    sdk/build.sh sdk/examples/sysacc.c                  OK
+ 7. cargo xtask doc-check TASK/CPANEL03.md TASK/CPANEL03-STATUS-UNFINISHED.MD              0 failures
+ 8. boot, unmodified release build, 70 s (method/boot.sh virt | rpi4):
+    qemu-virt "[desk] desktop up (0 drives)", 0 EXC/PANIC (serial/boot-virt.log)
+    raspi4b   "[desk] desktop up (1 drives)", 0 EXC/PANIC (serial/boot-rpi4.log)
+ 9. raspi4b drive, 640x480, mouse and keys by the injector:
+    TRIG=desktop=a    bash method/go.sh a16 EMU.INF 200                                EmuDESK, 16 planes
+    APPEND="serial=on vdiplanes=32" TRIG=desktop=a bash method/go.sh a32 EMU.INF 200   EmuDESK, 32 planes
+    TRIG=desktop=b    bash method/go.sh b EMU.INF 150      program start and end from EmuDESK
+    TRIG=up:QED=q     bash method/go.sh q QED.INF 200      QED
+    TRIG=up:QED=qk    bash method/go.sh qk QED.INF 150     QED, who gets the keys
+    TRIG=up:DESKTOP=t bash method/go.sh t TD.INF 260       TeraDesk, launching QED
+    TRIG=up:CPSPAWN=e bash method/go.sh e SP.INF 200       child program
+    (method/go.sh expects the layout m/ run/ log/ bin/ wt/ inj/ of the scratch directory; method/ is m/ there.)
+    0 EXC/PANIC in every serial log. Screendumps in screendumps/<run>/, all looked at.
+10. fsck_msdos -n on the FAT partition of the four cards the programs wrote to (q, qk, t and the calibration run qc):
+    exit 0 each (checks/fsck.txt). The other cards equal their manifest sha256 after the run.
+
+ACCEPTANCE (ticket)
+ a. Opens from EmuDESK, TeraDesk, QED: PASS (a16/a01, t/t01, q/q01). Desk menu lists "System Info" and
+    "Control Panel" in all three.
+ b. Moved with the mouse: PASS (a16/a02, a05 partly off screen, a06 back; t/t02, t07; q/q02, q07).
+    Topped by a click: PASS (a16/a04, t/t04, q/q04). AC_OPEN while covered tops the one window: PASS (a16/a07, a08;
+    one closer click then leaves none, a10).
+    Closed with the closer: PASS (a16/a10, t/t05, q/q05). With the Close button: PASS (a16/a12, t/t08, q/q08).
+    Reopens at the remembered position: PASS (a16/a11, b/b05, q/q06).
+    Redrawn after being covered: PASS (a16/a03->a04 by the C: window, a06 after off-screen; t/t03->t04;
+    q/q03->q04; e/e02->e03->e04 by the child's window).
+    Topic button "System" clicked: page redrawn, no damage (a16/a09).
+ c. Program start and end: PASS. EmuDESK starts HELLO.NAP with the panel open: window removed (b/b02); HELLO ends:
+    opened again, closed (b/b04-b06). QED quits with the panel open: removed, opened again in EmuDESK (q/q10-q12).
+    TeraDesk starts QED with the panel open: removed (t/t10, t11); opened from QED (t/t12); QED quits: removed, opened
+    again in TeraDesk (t/t13, t14).
+ d. End of a child program: PASS. CPSPAWN.NAP starts HELLO.NAP: child window over the panel, moved, uncovered parts
+    redrawn (e/e02, e03); child ends: panel stays, redrawn (e/e04); moved, AC_OPEN, closed, opened again (e/e05-e08);
+    parent quits with it open: removed; opened again in EmuDESK, closed (e/e09-e11).
+ e. Keys follow the top window (design 4.1 point 5): PASS. "aa" typed with the panel on top does not reach the QED
+    text (qk/k01, k02); "bb" after a click into the text does (k02); AC_OPEN tops the panel again (k03).
+ f. An AES defect found: none.
+ g. cargo xtask test and sdk/run-host-tests.sh green: PASS (steps 3, 4).
+
+HANDOVER POINTS
+ h. One run at vdiplanes=32: PASS (a32, the same sequence and the same result as a16; serial
+    "[vdi] VDI depth: 32 planes").
+ i. System Info still opens beside the panel's menu entry, here over the open panel, and the panel is redrawn after
+    it: PASS (a16/a13, a14; a32 likewise).
+ j. Text and frames uncut at 640x480: PASS (nothing cut while the window is on the screen).
+ k. Frames not touching at 640x480: FAIL.
+    - Help box: its right frame is the last pixel column of the work area and lies directly on the window frame, no
+      gap (a16/a02-moved.png, row 370: x=630 grey, x=631..634 black; above the box x=631 is grey;
+      screendumps/zoom-helpbox-right-edge.png).
+    - Close button: its lower outline is the last pixel row of the work area and merges with the window frame
+      (a16/a02-moved.png: x=550 y=475..478 black, x=300 y=476..478 black;
+      screendumps/zoom-close-bottom-edge.png).
+    Visible in every screendump with the whole panel, at 16 and 32 planes, under all three hosts.
+    Reproduce: TRIG=desktop=a bash method/go.sh a16 EMU.INF 200, look at a02-moved.png.
+    Source of the numbers: the raster of docs/analysis/control-panel-design-2026-12-22.md section 6 (help box
+    x 144, 480 wide, in a work area of 624; buttons at y 333, height 16, 3D edge 2, work height 352). The program
+    follows the approved raster; the developer's receipt names the help box edge, not the Close button.
+
+NOT DRIVEN / COULD NOT VERIFY
+  - The two alerts (screen below 640x400, no free window) and the cursor keys (one page only): not in the Acceptance.
+  - qemu-virt: booted only, it has no C: and so no accessory.
+  - The m68k / ColdFire compile the receipt mentions: not repeated (step CP4).
+  - Method note: the last click of run t (t/t15) was aimed at the old closer position and hit the desktop, so t15
+    still shows the panel. Script error of this run; closing under TeraDesk is shown by t05 and t08.
+REAL-PI4-ONLY (1 item): the panel with a real USB mouse and keyboard on HDMI (design step CP5).
+
+OUT-OF-SCOPE OBSERVATIONS
+  - The Desk menu shows "System Info" without the two leading blanks "Control Panel" has, so the two entries do not
+    line up (a16 menu); sysacc is unchanged by this commit.
+  - docs/api/aes/accessories.md section 9.4 (accessory windows not driven) is outdated by this run (also in the
+    receipt).
+  - CPANEL.NAC carries the absolute path of the build tree (a mintlib source path), so its sha256 differs from the
+    receipt's (dc719723...) for the same source.
+
+IMAGES: method/*.sd.manifest (cards of the drive and boot runs, built by tools/mkcard.sh through method/card.sh).
+optional_missing lines verbatim, one per manifest (a16, a32, b, boot, e, q, qk, t):
+  optional_missing none
+The calibration boots that only located icons and menu entries (cal, cal2, qc, tc, tc2; no verdict rests on them)
+have their manifests in method/ too, each: optional_missing none
+QED, TeraDesk: prebuilt files of the main tree (sdk/apps/*/build), read only. method/TERADESK.INF copied from the
+developer's scratch directory (input data).
+
+GITIGNORED OUTPUTS (under target-agents/agent-a68405346b364aa2a/; wt and inj are its clones; size du -sh, sha256)
+  whole directory: 8.5G   wt: 5.8G   inj: 1.8G
+  bin/kernel8.img  1,6M  2c896952a22302d724a73a255150638f41bdeda286549285e617a9520fb2df31
+  bin/kernel-virt.elf  12M  0c2595b7b8c13c5f02ba3471706af8b446401d5054b8b197e0d34335087cee27
+  bin/a16.img  1,6M  9aa403dd39844af22eeeef73c021f9dee55b581d0dc52318f5c81571c61e8a06
+  bin/a32.img  1,6M  9aa403dd39844af22eeeef73c021f9dee55b581d0dc52318f5c81571c61e8a06
+  bin/b.img  1,6M  f9d551a42d3b616b3efdafedc6d8bbf132897bc467be63fbd359396dbc26cf68
+  bin/q.img  1,6M  97c173cb4d802b65e91880d021ea52817626a2cf53598ce1adbaa95cfccbf006
+  bin/qk.img  1,6M  343f3959576b38b873a03c69012263ba9260b3c5c9e14e90ca9ecd94d77bccc8
+  bin/e.img  1,6M  e1de6fe17d13f1d508b3ce6ba3b691d7441b9187b571c405038d7a9e2d6bedbe
+  bin/t.img  1,6M  673b2acf29c10004ecebe892accfe26dc649e7dd60492ef35eb01494717e2a3b
+  wt/sdk/cpanel/CPANEL.NAC  96K  b4f52dc18d02f484d7415cb7559908d920a65ee3be51f6f84cf05f03be4e8457
+  run/CPSPAWN.NAP  88K  1b60cbec1837e8f93fcb5e198a574d41106fa0a6f0e5403570a75a05539d6071
+  run/SYSACC.NAC  44K  085cc27e652d6ecf8f5b7c038f42ee40ffac78621b02d7e2deadfab626a253b6
+  wt/sdk/templates/gem-hello/HELLO.NAP  92K  ddec77210a22ff25beeb2453655c1d9526a79363f61160ed4beda3b84007413b
+  run/a16.sd  64M  c3b305351b782d313c8abd06eaf9c0129bd08d4122d5af0d30fa06ef673366ac
+  run/a32.sd  64M  c3b305351b782d313c8abd06eaf9c0129bd08d4122d5af0d30fa06ef673366ac
+  run/b.sd  64M  c3b305351b782d313c8abd06eaf9c0129bd08d4122d5af0d30fa06ef673366ac
+  run/boot.sd  64M  c3b305351b782d313c8abd06eaf9c0129bd08d4122d5af0d30fa06ef673366ac
+  run/e.sd  64M  3a060f63d7275862ee6b9e855e48f79e9ce2ffc519e05b57a38d7b8f890bfc01
+  run/q.sd  64M  0451570cb2da84bce71a9610177ad4d41f2da68307f96b4f62fb2965f9b637e1
+  run/qk.sd  64M  0451570cb2da84bce71a9610177ad4d41f2da68307f96b4f62fb2965f9b637e1
+  run/t.sd  64M  31355ce0aeef134c3700d10162d6a581658efd8c8d76a68eb97853f8909b04f3
+  (cards: sha256 after the run; q.sd, qk.sd and t.sd were written to by the programs)

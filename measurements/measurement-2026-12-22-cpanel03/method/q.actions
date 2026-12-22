@@ -1,0 +1,50 @@
+300 parkbr
+500 key 1D
+504 key 31
+508 key B1
+512 key 9D
+1400 move 26 9
+1700 move 60 75
+1900 click
+2800 shot q01-open-over-qed
+3000 move 300 73
+3200 down
+3300 drag 300 313
+3500 up
+4300 shot q02-moved
+4500 move 300 150
+4700 click
+5500 shot q03-qed-on-top
+5700 move 300 450
+5900 click
+6700 shot q04-panel-topped
+6900 move 16 311
+7100 click
+7900 shot q05-closer
+8100 move 26 9
+8400 move 60 75
+8600 click
+9500 shot q06-reopen
+9700 move 300 313
+9900 down
+10000 drag 300 113
+10200 up
+11000 shot q07-moved-up
+11200 move 584 465
+11400 click
+12200 shot q08-closebutton
+12400 move 26 9
+12700 move 60 75
+12900 click
+13800 shot q09-reopen2
+14000 move 80 9
+14400 move 99 267
+14600 click
+16400 shot q10-qed-quit
+16600 move 26 9
+16900 move 60 75
+17100 click
+18000 shot q11-emudesk-open
+18200 move 16 111
+18400 click
+19200 shot q12-emudesk-closed

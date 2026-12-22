@@ -1,0 +1,46 @@
+300 parkbr
+500 move 26 9
+800 move 60 75
+1000 click
+1900 shot e01-open
+2100 move 88 9
+2500 move 90 27
+2700 click
+4800 shot e02-child-over-panel
+5000 move 200 68
+5200 down
+5300 drag 500 300
+5500 up
+6300 shot e03-child-moved
+6500 key 01
+6506 key 81
+7400 key 1C
+7406 key 9C
+9000 shot e04-child-ended
+9200 move 300 73
+9400 down
+9500 drag 300 313
+9700 up
+10500 shot e05-moved-after-child
+10700 move 26 9
+11000 move 60 75
+11200 click
+12000 shot e06-acopen
+12200 move 16 311
+12400 click
+13100 shot e07-closer
+13300 move 26 9
+13600 move 60 75
+13800 click
+14700 shot e08-reopen-after-child
+14900 move 88 9
+15300 move 90 43
+15500 click
+17500 shot e09-parent-ended
+17700 move 26 9
+18000 move 60 75
+18200 click
+19100 shot e10-reopen-desktop
+19300 move 16 311
+19500 click
+20200 shot e11-closed
