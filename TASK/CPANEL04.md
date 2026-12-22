@@ -1,6 +1,6 @@
 # CPANEL04 — Control Panel step 2: settings, help texts, saving; pages Memory and SD card
 
-Status: IMPLEMENTED (2026-12-22) | Priority: P2 | Commit: self | Missing: tester run on QEMU raspi4b (each choice of both pages saved and read back, help texts as screendumps)
+Status: DONE (2026-12-22) | Priority: P2 | Commit: d585aed28 | Receipt: CPANEL04-STATUS-DONE.MD
 
 Type: developer, then tester. After TASK/CPANEL03.md. Source: the approved design `docs/analysis/control-panel-design-2026-12-22.md` of TASK/CPANEL01.md.
 
