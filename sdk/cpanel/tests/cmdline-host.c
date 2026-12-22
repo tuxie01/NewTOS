@@ -1,10 +1,10 @@
 /*
- * sysacc-cmdline-host.c -- SYSINFO02 host test: the boot-argument parse and
- * merge of the System Info accessory (sdk/examples/sysacc-cmdline.h), the
- * very header the accessory includes, compiled for the host.
+ * cmdline-host.c -- host test of the boot-argument parse and merge
+ * (sdk/cpanel/platform/newtos/cmdline.h), the very header the Control Panel
+ * and System Info include, compiled for the host.
  *
  *   cc -O1 -g -fsanitize=address,undefined -Wall -Wextra -Werror \
- *      -o /tmp/t sdk/examples/tests/sysacc-cmdline-host.c && /tmp/t
+ *      -o /tmp/t sdk/cpanel/tests/cmdline-host.c && /tmp/t
  *
  * (sdk/run-host-tests.sh runs exactly this.) The parse cases are the
  * kernel's own bootargs.rs test inputs where they apply; the merge cases are
@@ -15,7 +15,7 @@
 #include <stdio.h>
 #include <string.h>
 
-#include "../sysacc-cmdline.h"
+#include "../platform/newtos/cmdline.h"
 
 static int fails, checks;
 
@@ -266,6 +266,6 @@ int main(void)
     roundtrip("roundtrip 5", "a vdiplanes=32 serial=on b");
     roundtrip("roundtrip 6", "vdiplanes=junk vdiplanes=32 a");
 
-    printf("sysacc-cmdline-host: %d checks, %d failed\n", checks, fails);
+    printf("cmdline-host: %d checks, %d failed\n", checks, fails);
     return fails ? 1 : 0;
 }

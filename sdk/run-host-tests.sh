@@ -352,32 +352,44 @@ report hypview-win-host $rc "$(tail -1 "$WORK/hypview-win-host.log")"
 [ $rc -eq 0 ] || [ $rc -eq 77 ] || sed 's/^/      /' "$WORK/hypview-prepare-host.log"
 report hypview-prepare-host $rc "$(tail -1 "$WORK/hypview-prepare-host.log")"
 
-# sysacc-cmdline-host (SYSINFO02): the System Info accessory's boot-argument
-# logic (sdk/examples/sysacc-cmdline.h, the header sysacc.c includes) -- the
+# cmdline-host (SYSINFO02): the boot-argument logic of the Control Panel and of
+# System Info (sdk/cpanel/platform/newtos/cmdline.h, included by both) -- the
 # parse reads C:\CMDLINE.TXT as kernel/src/bootargs.rs reads the boot
 # arguments; the merge keeps every unmanaged token in order, replaces managed
 # ones in place, drops defaults, keeps CR LF / LF, one line. Pure byte logic.
-SAT="$SDK/examples/tests"
+CPT="$SDK/cpanel"
 if "$CC" -O1 -g -fsanitize=address,undefined -Wall -Wextra -Werror \
-     -o "$WORK/sysacc-cmdline-host" "$SAT/sysacc-cmdline-host.c" > "$WORK/sysacc-cmdline-host.log" 2>&1; then
-  "$WORK/sysacc-cmdline-host" >> "$WORK/sysacc-cmdline-host.log" 2>&1; rc=$?
-  [ $rc -eq 0 ] || sed 's/^/      /' "$WORK/sysacc-cmdline-host.log"
-  report sysacc-cmdline-host $rc
+     -o "$WORK/cmdline-host" "$CPT/tests/cmdline-host.c" > "$WORK/cmdline-host.log" 2>&1; then
+  "$WORK/cmdline-host" >> "$WORK/cmdline-host.log" 2>&1; rc=$?
+  [ $rc -eq 0 ] || sed 's/^/      /' "$WORK/cmdline-host.log"
+  report cmdline-host $rc
 else
-  echo "FAIL  sysacc-cmdline-host (did not build)"; sed 's/^/      /' "$WORK/sysacc-cmdline-host.log"; fail=$((fail+1))
+  echo "FAIL  cmdline-host (did not build)"; sed 's/^/      /' "$WORK/cmdline-host.log"; fail=$((fail+1))
 fi
 
 # cpanel-host (CPANEL03): the Control Panel's object tree (sdk/cpanel/core/
 # draw.c, text.c and every page table) against a fake platform -- a page is
 # listed only if the platform answers one of its lines, unanswered lines and
 # stray gaps leave no hole, every object lies inside its parent and the 632x356
-# work area at 8x16 and scaled at 8x8, no frame touches the window border, the
-# window fits below the menu bar at 640x400, the sibling links close, and the
-# texts keep the page limits.
-CPT="$SDK/cpanel"
+# work area at 8x16 and scaled at 8x8, no frame touches the window border, at
+# least 2 free pixels between a frame and any text or other frame, the window
+# fits below the menu bar at 640x400, the sibling links close, and the
+# texts keep the page limits. Settings (CPANEL04): choosing, undo, saving, a
+# file changed or unreadable behind the panel, a value without a button, the
+# status line, and the save question with every line within 30 characters.
 run_c cpanel-host -D__NEWTOS__ -O1 -g -fsanitize=address,undefined \
   -Wall -Wextra -Werror -Wno-macro-redefined -isystem "$GT" -isystem "$MINT" \
-  "$CPT/tests/cpanel-host.c" "$CPT/core/draw.c" "$CPT/core/text.c" "$CPT"/pages/pg_*.c
+  "$CPT/tests/cpanel-host.c" "$CPT/core/draw.c" "$CPT/core/model.c" \
+  "$CPT/core/text.c" "$CPT"/pages/pg_*.c
+
+# startfile-host (CPANEL04): reading and saving C:\CMDLINE.TXT as the Control
+# Panel does it (sdk/cpanel/platform/newtos/startfile.c) against a small GEMDOS
+# in memory -- foreign tokens and the settings no page shows stay, the backup is
+# the old file, and every step that can fail leaves the old text in place or in
+# the backup and says so in an alert with lines of at most 30 characters.
+run_c startfile-host -D__NEWTOS__ -O1 -g -fsanitize=address,undefined \
+  -Wall -Wextra -Werror -Wno-macro-redefined -isystem "$GT" -isystem "$MINT" \
+  "$CPT/tests/startfile-host.c" "$CPT/core/text.c"
 
 # custom-font-host (ZVIEW01): zView's draw_text() (zview/custom_font.c as the
 # SDK builds it -- the overlay) hands vrt_cpyfm each glyph as host-order WORDs

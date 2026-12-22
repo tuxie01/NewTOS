@@ -9,7 +9,7 @@ Rust file, no kernel change, no new TOS call.
 
 ## Changes
 
-- `sdk/examples/sysacc-cmdline.h`: ninth setting `CL_VDIPLANES` (`cl_defaults`, `cl_managed`, `cl_parse`,
+- `sdk/cpanel/platform/newtos/cmdline.h`: ninth setting `CL_VDIPLANES` (`cl_defaults`, `cl_managed`, `cl_parse`,
   `cl_token`). Read like `vdi_planes` in the kernel: the first `vdiplanes=` token decides, only 16 and 32 are depths,
   anything else keeps 16. 32 writes `vdiplanes=32`; 16 writes no token. Backup and save sequence unchanged.
 - `sdk/examples/sysacc.c`:
@@ -20,7 +20,7 @@ Rust file, no kernel change, no new TOS call.
   - the note reads "Takes effect at the next cold start." (was "Changes take effect after restart.") and moved
     between Save and Cancel; the settings rows are 21 instead of 22 pixels apart. Both are needed so that nine rows
     fit a 640 x 480 screen below the menu bar: the dialog is 449 pixels high (452 before).
-- `sdk/examples/tests/sysacc-cmdline-host.c`: 21 parse inputs (absent, 16, 32, invalid values, duplicates,
+- `sdk/cpanel/tests/cmdline-host.c`: 21 parse inputs (absent, 16, 32, invalid values, duplicates,
   look-alikes), 9 merge cases (32 alone and beside other tokens, 16 again, replacement in place) and 2 round trips.
 
 ## Checks (developer)

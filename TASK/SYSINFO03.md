@@ -16,8 +16,8 @@ sysinfo accessory einbauen").
 - On the Pi the argument stands in `C:\cmdline.txt`; switching it today needs the Mac or a text editor
   (`measurements/measurement-2026-11-19-pitest02-prep/TESTBLATT.md`, part 0).
 - System Info, version 2 (TASK/SYSINFO02.md) already offers the start settings as labelled choices and saves
-  `C:\cmdline.txt` with a backup; its token handling is in `sdk/examples/sysacc-cmdline.h`, the accessory in
-  `sdk/examples/sysacc.c`, the host test in `sdk/examples/tests/sysacc-cmdline-host.c`.
+  `C:\cmdline.txt` with a backup; its token handling is in `sdk/cpanel/platform/newtos/cmdline.h`, the accessory in
+  `sdk/examples/sysacc.c`, the host test in `sdk/cpanel/tests/cmdline-host.c`.
 
 ## Work
 
@@ -38,5 +38,5 @@ sysinfo accessory einbauen").
 ## Settled before the start (lead, 2026-12-22)
 
 - Choosing 16 writes no `vdiplanes` token: SYSINFO02's rule, a setting equal to the kernel default writes no token
-  (`sdk/examples/sysacc-cmdline.h:29@default`), applies here too. "Choose 16 again" in the acceptance therefore means:
+  (`sdk/cpanel/platform/newtos/cmdline.h:29@default`), applies here too. "Choose 16 again" in the acceptance therefore means:
   the token is gone and the other tokens are unchanged.

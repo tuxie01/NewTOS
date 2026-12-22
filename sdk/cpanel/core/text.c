@@ -29,3 +29,11 @@ short cp_size(char *dst, short cap, short j, unsigned long bytes)
     j = cp_num(dst, cap, j, kb >= 1024 ? kb >> 10 : kb);
     return cp_str(dst, cap, j, kb >= 1024 ? " MB" : " KB");
 }
+
+short cp_kib(char *dst, short cap, short j, unsigned long kib)
+{
+    short whole = kib >= 1024 && kib % 1024 == 0;
+
+    j = cp_num(dst, cap, j, whole ? kib / 1024 : kib);
+    return cp_str(dst, cap, j, whole ? " MB" : " KB");
+}

@@ -5,8 +5,8 @@
  * A page is data. The core draws it and asks the platform (platform/plat.h)
  * for the values; a page calls neither the system nor the platform.
  *
- * A page is listed in the topic column if the platform answers at least one
- * of its lines. Tables that hold pointers must not be `const` objects: in a
+ * A page is listed in the topic column if the platform has at least one of its
+ * settings or answers at least one of its lines. Tables that hold pointers must not be `const` objects: in a
  * read-only segment they would need relocations there (-z text).
  */
 #ifndef CPANEL_PAGE_H
@@ -20,6 +20,23 @@
 #define CP_HELP_CHARS  58 /* help box: width of a line        */
 #define CP_HELP_LINES  7  /* help box: number of lines        */
 #define CP_INFO_LINES  9  /* information lines, gaps included */
+#define CP_ALERT_CHARS 30 /* line of an alert                 */
+#define CP_SETTINGS    3  /* settings of one page             */
+#define CP_CHOICES     5  /* choices of one setting           */
+
+/* Settings, the platform's keys (platform/plat.h); also the index of the
+ * setting in the arrays of next-start values. */
+enum {
+    CP_SET_MEMPROT,     /* memory protection: 0 off, 1 on, 2 strict        */
+    CP_SET_ASID,        /* address-space IDs: 0 off, 1 on, 2 test          */
+    CP_SET_SDMODE,      /* SD card mode: 0 fast, 1 compatibility           */
+    CP_SET_BCACHE,      /* block cache, KiB, 0 = off                       */
+    CP_SET_BCACHEPCT,   /* cache share, percent                            */
+    CP_SET_COUNT
+};
+
+/* How a value is written that is none of a setting's choices. */
+enum { CP_UNIT_NONE, CP_UNIT_KIB, CP_UNIT_PERCENT };
 
 /* Information lines, the platform's keys (plat_info). */
 enum {
@@ -28,15 +45,20 @@ enum {
     CP_INFO_AES,        /* AES version                                     */
     CP_INFO_GEMDOS,     /* GEMDOS version                                  */
     CP_INFO_FREE_ST,    /* largest free block of ST-RAM                    */
-    CP_INFO_FREE_ALT    /* largest free block of alternate RAM             */
+    CP_INFO_FREE_ALT,   /* largest free block of alternate RAM             */
+    CP_INFO_ST_RAM,     /* size of the ST-RAM                              */
+    CP_INFO_TT_RAM,     /* size of the TT-RAM                              */
+    CP_INFO_SD_LINES    /* data lines the SD card is driven with           */
 };
 
 typedef struct {               /* one choice setting                    */
-    short id;                  /* the platform's key                    */
+    short id;                  /* CP_SET_...                            */
+    short unit;                /* CP_UNIT_...                           */
     short nchoices;
     const char *label;         /* "Block cache"                         */
     const char *alert_label;   /* short form for the alert, "Cache"     */
     const char *const *choice; /* button texts                          */
+    const char *const *alert_choice; /* short forms, 0 = as `choice`    */
     const long *value;         /* value of each choice                  */
     const char *const *help;   /* at most CP_HELP_LINES lines           */
     short nhelp;
@@ -60,5 +82,7 @@ typedef struct {
 
 /* The pages, in the order of the topic column (pages/pg_*.c). */
 extern cp_page pg_system;
+extern cp_page pg_memory;
+extern cp_page pg_sdcard;
 
 #endif

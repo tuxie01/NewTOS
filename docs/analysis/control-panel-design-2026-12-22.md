@@ -41,7 +41,7 @@ core uses gemlib and plain AES calls, so the same sources build for NewTOS, m68k
 * One *Save* covers all pages: the settings live in one file. A page change keeps unsaved choices.
 * A value in the start file that no button offers (for example a 12 MB cache) leaves the group without a selected
   button, shows the value beside the name, and is written back unchanged unless the user picks another, as today's
-  token logic does (`sdk/examples/sysacc-cmdline.h:354@cl_merge`) [C for the merge, D for the display].
+  token logic does (`sdk/cpanel/platform/newtos/cmdline.h:354@cl_merge`) [C for the merge, D for the display].
 
 ## 4. How the accessory stays open beside a program
 
@@ -178,7 +178,7 @@ short plat_save(const long next[]);           /* 0 = failed, alert shown      */
 | info lines | 2000, 2001, 2003, 2008, 2011-2017, 2019 | none |
 
 The token rules stay those of today, unchanged: a default writes no token, every token the panel does not manage is
-kept in order (`sdk/examples/sysacc-cmdline.h:354@cl_merge`).
+kept in order (`sdk/cpanel/platform/newtos/cmdline.h:354@cl_merge`).
 
 Saving keeps System Info's sequence: merge, backup `C:\CMDLINE.BAK`, write `C:\CMDLINE.NEW`, delete, rename
 (`sdk/examples/sysacc.c:75@Saving`), with its refusal of an unreadable or too large file and one confirming alert.
@@ -400,16 +400,20 @@ One character is one 8x16 cell; the drawing is the window with its title bar. `[
 |---|---|---|---|
 | topic buttons | 8 | 16, then every 32 | 136 x 16 (17 cells) |
 | heading | 160 | 0 | |
-| setting blocks | 160 | 32, then every 48 (label line, button line) | button height 16, 3D edge 2 |
-| help box | 144 | 184 to 312 | 480 wide, 7 lines of 58 characters |
-| status line | 144 | 314 | height 16 |
-| Save, Undo, Close | 144 ... 616 | 333 | height 16, 3D edge 2 |
+| setting blocks | 160 | 24, 72, 120: name line, button line 21 below it | button height 16, 3D edge and outline 3 |
+| information lines | 160 | after the last block (24, 72, 120), every 16; "Data lines in use" on the SD card page 164 | |
+| help box | 144 | 184 to 308 | 480 wide, 7 lines of 58 characters, centred: the first at 190 |
+| status line | 144 | 310 | height 16 |
+| Save, Undo, Close | 144 ... 616 | 333 | height 16, 3D edge and outline 3 |
 
 The character sketches show the arrangement; where they and this raster differ by part of a cell, the raster counts.
 The work area is 632 x 356: 8 pixels stay free right of the help box, and 4 below the 3D edge and outline of the
 button row, so that no frame touches the window border.
 
-The Display page keeps the block at `y` 80 to 128 free for the resolution choice of
+At least 2 pixel rows stay free between every text (descenders and commas use the last row of the 16-pixel cell) and
+every frame, and between frames; `sdk/cpanel/tests/cpanel-host.c` checks it for every page.
+
+The Display page keeps the block at `y` 72 to 120 free for the resolution choice of
 [CPANEL02](../../TASK/CPANEL02.md): the line "Resolution" with the running value is there from the start; its buttons
 and help text are that ticket's.
 
@@ -428,7 +432,7 @@ and help text are that ticket's.
 
 Common: `Now:` before the running value; `not available` for a value the system does not report; buttons `Save`,
 `Undo`, `Close`; window name `Control Panel`. Defaults are those of today's `cl_defaults`
-(`sdk/examples/sysacc-cmdline.h:78@cl_defaults`).
+(`sdk/cpanel/platform/newtos/cmdline.h:78@cl_defaults`).
 
 ### 7.2 Text of the help box before a setting is clicked
 

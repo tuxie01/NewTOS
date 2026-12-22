@@ -1,8 +1,9 @@
 /*
- * sysacc-cmdline.h -- SYSINFO02: the boot-argument logic of the System Info
- * accessory (sdk/examples/sysacc.c), as pure byte logic without libc, so the
- * same code runs in the accessory and in the host test
- * (sdk/examples/tests/sysacc-cmdline-host.c, sdk/run-host-tests.sh).
+ * cmdline.h -- the boot-argument logic of the Control Panel on NewTOS
+ * (startfile.c) and of the System Info accessory (sdk/examples/sysacc.c,
+ * SYSINFO02), as pure byte logic without libc, so the same code runs in the
+ * accessories and in the host test (sdk/cpanel/tests/cmdline-host.c,
+ * sdk/run-host-tests.sh).
  *
  * Two jobs:
  *
@@ -48,8 +49,8 @@
  * (2004's 0/1); input 1 = pointer moves while busy, 0 = input=aes; the VDI depth is
  * its plane count (AES ap_planes, no Ssystem mode).
  */
-#ifndef SYSACC_CMDLINE_H
-#define SYSACC_CMDLINE_H
+#ifndef CPANEL_CMDLINE_H
+#define CPANEL_CMDLINE_H
 
 enum {
     CL_MEMPROT,   /* 0 off, 1 on, 2 strict           */
@@ -394,4 +395,4 @@ static int cl_merge(const char *old, int oldlen, const cl_settings *s,
     return o.over ? -1 : o.n;
 }
 
-#endif /* SYSACC_CMDLINE_H */
+#endif /* CPANEL_CMDLINE_H */

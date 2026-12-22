@@ -72,7 +72,7 @@
  * the same). Then wait for the button to go up and give the mouse back
  * (END_MCTRL).
  *
- * Saving (sysacc-cmdline.h has the token rules, tested on the host):
+ * Saving (sdk/cpanel/platform/newtos/cmdline.h has the token rules, tested on the host):
  *   1. the new text = the old C:\CMDLINE.TXT with every token the accessory
  *      does not manage kept in order, the managed ones replaced or removed,
  *      kernel defaults omitted, one line;
@@ -105,7 +105,7 @@
  */
 #include <newtos.h>
 
-#include "sysacc-cmdline.h"
+#include "../cpanel/platform/newtos/cmdline.h"
 
 /* ------------------------------------------------------------------------- */
 /* GEMDOS: newtos.h ships gemdos0/1/2 only.                                   */
@@ -520,7 +520,7 @@ typedef struct {
     long val[MAX_CHOICES];          /* cl_settings value of each choice */
 } setting_def;
 
-/* Order = CL_* (sysacc-cmdline.h). Not const: a table of pointers in the
+/* Order = CL_* (cmdline.h). Not const: a table of pointers in the
  * read-only segment would need relocations there (-z text). */
 static setting_def defs[CL_COUNT] = {
     { "Memory protection", 3, { "Off", "On", "Strict" }, { 0, 1, 2 } },

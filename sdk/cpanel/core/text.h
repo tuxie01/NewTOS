@@ -10,4 +10,7 @@ short cp_num(char *dst, short cap, short j, unsigned long v);
 /* A size in bytes as "<n> MB" (rounded down), below 1 MB as "<n> KB". */
 short cp_size(char *dst, short cap, short j, unsigned long bytes);
 
+/* A size in KiB without loss: "<n> MB" if it is whole MB, else "<n> KB". */
+short cp_kib(char *dst, short cap, short j, unsigned long kib);
+
 #endif

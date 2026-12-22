@@ -11,12 +11,31 @@
  * such line; dst is then unchanged. */
 short plat_info(short id, char *dst, short cap);
 
-/* The settings half. No page has a setting yet, so the core does not call
- * these and no platform defines them; they arrive with TASK/CPANEL04.md. */
-short plat_setting(short id);                /* 1 = this platform has it     */
-short plat_running(short id, long *value);   /* 0 = not available            */
-short plat_load(long next[], short *status); /* next-start values            */
-short plat_save(const long next[]);          /* 0 = failed, alert shown      */
+/* 1 = this platform has setting `id` (CP_SET_..., core/page.h). */
+short plat_setting(short id);
+
+/* The value of setting `id` the system runs with now. */
+enum {
+    CP_RUN_UNKNOWN, /* the system does not report it, *value unchanged     */
+    CP_RUN_VALUE,   /* in *value                                           */
+    CP_RUN_NONE     /* it has no meaning now (share of a cache that is off) */
+};
+short plat_running(short id, long *value);
+
+/* Read the start file: the values of the next start in next[CP_SET_...].
+ * Returns 1, or 0 when the file could not be read completely: next[] is then
+ * unchanged and nothing can be saved. *status says what was found. */
+enum {
+    CP_FILE_READ,       /* read completely                                 */
+    CP_FILE_MISSING,    /* there is none: the defaults apply               */
+    CP_FILE_UNREADABLE,
+    CP_FILE_TOO_LARGE
+};
+short plat_load(long next[], short *status);
+
+/* Write next[] to the start file, in the state the last plat_load() found it.
+ * 0 = failed: the platform has shown an alert that says which step. */
+short plat_save(const long next[]);
 
 /* The lines every TOS answers with standard calls (std_info.c); the
  * platforms' plat_info() hand over to it. */

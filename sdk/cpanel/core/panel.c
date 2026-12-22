@@ -4,12 +4,16 @@
  * and 4; the accessory contract is docs/api/aes/accessories.md section 4).
  *
  * The window stays open beside the running program. The accessory only ever
- * waits in evnt_multi(); it takes the screen lock to draw and never the mouse.
+ * waits in evnt_multi() (and in the alerts of saving and closing); it takes the
+ * screen lock to draw and never the mouse.
  */
 #include <gem.h>
 #include "draw.h"
+#include "model.h"
 
 #define WIN_KIND (NAME | CLOSER | MOVER)
+
+#define BUTTON_EDGE 3 /* what a 3D button draws around its object */
 
 #define KEY_UP   0x48 /* scan codes, high byte of the key word */
 #define KEY_DOWN 0x50
@@ -18,7 +22,7 @@
 static char menu_title[] = "  Control Panel";
 static char win_title[] = "Control Panel";
 
-static cp_page *pages[] = { &pg_system };
+static cp_page *pages[] = { &pg_system, &pg_memory, &pg_sdcard };
 
 static short ap_id, menu_id;
 static short npages;
@@ -78,6 +82,38 @@ static void redraw_all(void)
     redraw(&work);
 }
 
+static void redraw_part(short part, short index)
+{
+    GRECT work, r;
+
+    place_tree(&work);
+    cp_area(part, index, &r);
+    redraw(&r);
+}
+
+/* A button with the 3D edge around it. */
+static void redraw_button(short obj)
+{
+    GRECT work, r;
+
+    place_tree(&work);
+    r.g_x = (short)(work.g_x + cp_tree[obj].ob_x - BUTTON_EDGE);
+    r.g_y = (short)(work.g_y + cp_tree[obj].ob_y - BUTTON_EDGE);
+    r.g_w = (short)(cp_tree[obj].ob_width + 2 * BUTTON_EDGE);
+    r.g_h = (short)(cp_tree[obj].ob_height + 2 * BUTTON_EDGE);
+    redraw(&r);
+}
+
+/* Other values in the settings: show them. The window may have gone away
+ * while an alert was waiting for its answer. */
+static void settings_changed(void)
+{
+    cp_update();
+    check_window();
+    if (win >= 0)
+        redraw_all();
+}
+
 static void show_page(short n)
 {
     page = n;
@@ -95,6 +131,8 @@ static void open_window(void)
         return;
     }
 
+    if (cp_has_settings())
+        cp_reload();
     cp_build(page);
     wind_get_grect(0, WF_WORKXYWH, &desk);
     work.g_x = desk.g_x;
@@ -136,6 +174,49 @@ static void close_window(void)
     win = -1;
 }
 
+/* The file is read again first: another program may have changed it since the
+ * window was opened, and nothing it wrote may be lost. */
+static void save(void)
+{
+    char question[CP_ALERT_SIZE];
+
+    cp_reload();
+    if (cp_changes() > 0) {
+        cp_save_alert(question, (short)sizeof(question), pages,
+                      (short)(sizeof(pages) / sizeof(pages[0])));
+        if (form_alert(1, question) == 1)
+            cp_save();
+    }
+    settings_changed();
+}
+
+/* The Close button and the closer: ask about unsaved choices. This question is
+ * the confirmation, Save does not ask a second time. */
+static void ask_and_close(void)
+{
+    short answer;
+
+    if (cp_changes() > 0) {
+        answer = form_alert(1, "[2][Save the changes for|the next start?]"
+                               "[Save|Discard|Cancel]");
+        if (answer == 1) {
+            cp_reload();
+            if (!cp_file_ok() || (cp_changes() > 0 && !cp_save())) {
+                settings_changed();
+                return;
+            }
+        } else if (answer == 2) {
+            cp_discard();
+        } else {
+            settings_changed();
+            return;
+        }
+    }
+    check_window();
+    if (win >= 0)
+        close_window();
+}
+
 static void on_message(const short msg[8])
 {
     if (msg[0] == AC_OPEN) {
@@ -167,7 +248,7 @@ static void on_message(const short msg[8])
         win_y = msg[5];
         break;
     case WM_CLOSED:
-        close_window();
+        ask_and_close();
         break;
     }
 }
@@ -175,26 +256,59 @@ static void on_message(const short msg[8])
 static void on_button(short mx, short my)
 {
     GRECT work;
-    short obj, hit, n = 0, unused;
+    short obj, hit, n = 0, choice = 0, unused;
 
     check_window();
     if (win < 0 || wind_find(mx, my) != win)
         return;
     place_tree(&work);
     obj = objc_find(cp_tree, ROOT, MAX_DEPTH, mx, my);
-    hit = obj < 0 ? CP_HIT_NONE : cp_hit(obj, &n);
+    hit = obj < 0 ? CP_HIT_NONE : cp_hit(obj, &n, &choice);
 
-    if (hit == CP_HIT_TOPIC) {
+    switch (hit) {
+    case CP_HIT_TOPIC:
         show_page(n); /* also the current one: its values are read again */
-    } else if (hit == CP_HIT_CLOSE) {
+        break;
+    case CP_HIT_CHOICE:
+        if (cp_file_ok()) {
+            cp_choose(cp_shown(n)->id, cp_shown(n)->value[choice]);
+            cp_update();
+            redraw_part(CP_AREA_SETTING, n);
+            redraw_part(CP_AREA_STATUS, 0);
+        }
+        /* fall through */
+    case CP_HIT_NAME:
+        cp_show_help(n);
+        redraw_part(CP_AREA_HELP, 0);
+        break;
+    case CP_HIT_SAVE:
+        if (!cp_file_ok()) {
+            hit = CP_HIT_NONE;
+            break;
+        }
+        /* fall through */
+    case CP_HIT_UNDO:
+    case CP_HIT_CLOSE:
         cp_tree[obj].ob_state |= OS_SELECTED;
-        redraw_all();
+        redraw_button(obj);
+        break;
     }
     evnt_button(1, 1, 0, &unused, &unused, &unused, &unused);
-    if (hit == CP_HIT_CLOSE) {
-        check_window();
-        if (win >= 0)
-            close_window();
+    if (hit != CP_HIT_SAVE && hit != CP_HIT_UNDO && hit != CP_HIT_CLOSE)
+        return;
+
+    cp_tree[obj].ob_state &= (unsigned short)~OS_SELECTED;
+    check_window();
+    if (win < 0)
+        return;
+    redraw_button(obj);
+    if (hit == CP_HIT_SAVE) {
+        save();
+    } else if (hit == CP_HIT_UNDO) {
+        cp_undo();
+        settings_changed();
+    } else {
+        ask_and_close();
     }
 }
 

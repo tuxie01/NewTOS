@@ -18,7 +18,7 @@ The steps are TASK/CPANEL03.md to TASK/CPANEL07.md.
 
 ## Facts
 
-- `sdk/examples/sysacc.c` and `sdk/examples/sysacc-cmdline.h` show the running state and save nine start settings to
+- `sdk/examples/sysacc.c` and `sdk/cpanel/platform/newtos/cmdline.h` show the running state and save nine start settings to
   `C:\cmdline.txt`. At 640x480 the dialog is full (receipt of SYSINFO03: 449 pixels high).
 - COPS (https://github.com/freemint/cops, archived; GPL 2 or later) manages CPX modules in a main window. It calls
   `wdlg_*` (WDIALOG) and has m68k assembler in `cpx_bind.c`. Its README points to a newer version by the original
