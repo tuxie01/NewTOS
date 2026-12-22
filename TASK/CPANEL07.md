@@ -23,4 +23,4 @@ System Info. In the owner's words:
 - on the resolution: "umgestellt ja und fbench durchlaufen lassen"
 - on 32 planes: "32 läuft auch alles auch das cookie stimmt"
 
-Which resolutions were tried is not stated. The files have not been read back from the card yet.
+The resolution tried was 1280x720 (owner, same day). The files have not been read back from the card yet.
