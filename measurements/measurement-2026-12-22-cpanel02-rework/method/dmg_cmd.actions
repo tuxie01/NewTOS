@@ -1,0 +1,20 @@
+100 parkbr
+1000 nop
+1220 move 26 9
+1520 move 60 59
+1670 click
+2370 nop
+2590 move 70 170
+2680 click
+2930 move 320 472
+3080 shot disp
+3300 move 404 183
+3390 click
+3610 move 456 135
+3700 click
+3920 move 188 423
+4010 click
+4910 move 320 472
+5060 shot after-save
+5960 move 320 472
+6110 shot snap-nowrite

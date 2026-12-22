@@ -1,0 +1,109 @@
+CPANEL02 tester run 2 -- retest of the rework "a short read counts as an unreadable start file" (branch cpanel02,
+commit 93b6f0d2e on 0b7faf57a)
+=====================================================================================================================
+Scope: a short read never leads to a rewritten file, and saving still works. Phase test; no accept (not landed).
+Verdict: PASS (host and QEMU items; the real-Pi item of the ticket stays open for the owner).
+
+Machine: Ingo’s Mac mini; macOS 27.3; Claude Code 2.1.355 (Claude Code); QEMU 11.0.2
+host_clang: Apple clang version 21.0.0 (clang-2100.5.3.3)
+Trees: target-agents/agent-a6aa9d5bbe47bcab1/wt at 93b6f0d2e (unmodified); inj, same commit, scripted input (never
+committed); r2/ holds scripts, cards and logs of this run.
+
+WHAT COUNTS ON FROM measurements/measurement-2026-12-22-cpanel02/ (commit 0b7faf57a)
+ git diff 0b7faf57a 93b6f0d2e: product code is startfile.c read_file only (Fseek to the end after Fread; a difference
+ from the bytes read = unreadable); beside it the host test, run-host-tests.sh, one design cite, ticket and receipt.
+ No Rust, no page, core, text or config.txt change. A healthy file takes the same path as before, so these runs count
+ on and were not repeated: refusals ref_sec/twice/incl/key/big, ro, none, the four layout runs with the free-pixel
+ measurement, TeraDesk, QED, and the tester's matrix.c cases for configtxt.c.
+ Replaced by this run: ref_bad (the damaged card) and the host-only remark on "unreadable".
+
+COMMANDS (board; outcome)
+ 1. make -C sdk/cpanel clean newtos                  OK, no warning
+ 2. sdk/run-host-tests.sh (host)                     41 passed, 0 failed, 0 skipped
+ 3. cargo xtask test (host)                          2658 passed, 0 failed, 7 ignored (baseline 2658/0/7)
+ 4. cargo xtask build --release, qemu-virt and rpi4  OK, OK
+ 5. tools/make-sd-image.sh r2/run/std.sd 64          OK; method/boot.sh virt | rpi4: desktop up on both, MXPROBE
+    PASS and both accessories loaded on raspi4b, 0 EXC/PANIC                                                PASS
+ 6. raspi4b mouse drives (method/go2.sh, drv.sh; cards by tools/mkcard.sh): dmg_cfg, dmg_cmd, cmd, five, both, two,
+    two2, empty. All screendumps taken, 0 EXC/PANIC.
+ 7. method/files.py (checks/files.txt), byte comparison with the cards of the first run (checks/cmp.txt), directory
+    entries of the damaged cards (checks/damaged.txt), fsck_msdos -n (checks/fsck.txt)
+ 8. cargo xtask doc-check --base main on the two design documents, the ticket and the receipt   0 failures
+
+ACCEPTANCE
+ A. CONFIG.TXT damaged (dmg_cfg; start cluster 0xFFF0, method/dmg.py; older CONFIG.BAK and CMDLINE.BAK on the card):
+    PASS. "next: unknown"; alert "C:\CONFIG.TXT cannot be read. Nothing was changed." at the click on 1280x720; after
+    it the whole card image is equal to the one before the run. A following save of the colour depth alone writes
+    CMDLINE.TXT and CMDLINE.BAK (as for every other refusal); CONFIG.TXT keeps cluster fff0 and size 2856, CONFIG.BAK
+    keeps its 32 bytes, status "Saved. The old file is C:\CMDLINE.BAK.".
+ B. CMDLINE.TXT damaged (dmg_cmd; same damage): PASS. "C:\CMDLINE.TXT cannot be read: saving is off."; choices and
+    Save greyed; after clicks on a size, a colour depth and Save the whole card image is equal to the one before.
+ C. Each file alone and both: PASS. cmd: colour depth only -> CMDLINE.TXT "console=tty1 x=y vdiplanes=32", .BAK the old
+    file, CONFIG.TXT shipped, no CONFIG.BAK. five: resolution only. both: both in one save.
+ D. Same bytes as in the first run: PASS. five, both, two, two2: CONFIG.TXT, CONFIG.BAK, CMDLINE.TXT, CMDLINE.BAK of
+    every save and of the final card, 56 comparisons, 0 differences.
+ E. Two saves without a restart (two), then a start at the other size (two2): PASS, covered by D.
+ F. Nothing left behind: PASS. No CONFIG.NEW, CONFIG.OLD or CMDLINE.NEW on any card (checks/files.txt). fsck_msdos -n
+    exit 0 on all cards except the two damaged ones, whose findings are the planted damage and are present before the
+    run too.
+ G. Files of 0 bytes (empty; CONFIG.TXT and CMDLINE.TXT both empty): PASS. Not taken as damage; one save writes
+    CONFIG.TXT "[all] hdmi_group=2 hdmi_mode=85", CMDLINE.TXT "vdiplanes=32", both .BAK with 0 bytes.
+ H. Open point of the first run (stale cite in the design): gone, command 8.
+
+NOT DRIVEN / COULD NOT VERIFY
+  Damage that appears between opening the page and Save, a failing Fseek, a partly read file: host only
+  (test_short_read in the tree's startfile-host.c, command 2). The card damage yields a read of no bytes only.
+
+REAL-PI4-ONLY (4 items, unchanged): the size after a restart with the saved CONFIG.TXT; a second resolution and back;
+what the monitor does with a mode it cannot show; the firmware reading a CONFIG.TXT written by NewTOS.
+
+OUT-OF-SCOPE OBSERVATIONS
+  none
+
+IMAGES: method/*.manifest (tools/mkcard.sh; std: tools/make-sd-image.sh). two2.sd is a clone of two.sd after run two.
+dmg_cfg.sd and dmg_cmd.sd had one directory entry patched after mkcard (*.before = card as booted); empty.sd had
+CMDLINE.TXT replaced by a file of 0 bytes with mcopy. optional_missing lines verbatim, all 8 manifests the same:
+  optional_missing none
+
+GITIGNORED OUTPUTS (under target-agents/agent-a6aa9d5bbe47bcab1/r2/; wt, inj are clones one level up)
+  du -sh: whole directory of the agent 12G, wt 5,8G, inj 1,8G, r2 1,7G. Cards and card copies 64 MiB, kernel8.img
+  1677608 bytes, CPANEL.NAC 142040 bytes.
+  sha256 (cards: after the run):
+  cf3dec67c980e03d9d53ea9100426e12ee776d9a6aa687937fdd35ccedf32616  run/boot.sd
+  c9a86b11c238b42157d00fc71a71f54aa4c33b8dca3afa14a700522d19e2eea0  run/both.sd
+  f7d5402770d5d1114c4d4c84ffa36992226c7b294c7a591ce8f3b1039bb69588  run/cmd.sd
+  f7b8e7a48162d23b10d2d94ab91411772facc74dc079a76e42373c6bfa7581b8  run/dmg_cfg.sd
+  8c24c084eaee8e133406866e25f947cd28346d4dad3f27550e199cab1e08d681  run/dmg_cmd.sd
+  2e9f2deb648c9111a6a8a03133f57bf08b5d6c3764a11be1d8132554c3777e81  run/empty.sd
+  7941f11ba29e5258f595fb6060ac4e02fd8ba9a7f1eaac978ede89e7a61ebd52  run/five.sd
+  cf3dec67c980e03d9d53ea9100426e12ee776d9a6aa687937fdd35ccedf32616  run/std.sd
+  12d3c5cee1d190f3ec63c1c600e5d58c56bad0065da97d5c2e89a39e37ec58a0  run/two.sd
+  abfe805072b08f1c21a81e85fcc8b4da9a2e42ddcd32c79d704880e4f61a01f0  run/two2.sd
+  f9b73ae7c5a777d2df6710ddf7f51c52e67b17aa9b4630d6e5963f14b5a79342  run/dmg_cfg.before
+  8c24c084eaee8e133406866e25f947cd28346d4dad3f27550e199cab1e08d681  run/dmg_cmd.before
+  83867631fb643eb87de6f0584d3d19f9e88d55064dcbcf257b9f4b59b5a0965d  bin/both.img
+  eb48de816df70de5757081f238e0a5947a17bc7c1c0f0d0d4a1282877e9f6e8b  bin/cmd.img
+  31260b8f11313bbb86d4af4e08a5e8cefbfb8c44cb7b3f7b6cf3ab68aa270ad4  bin/dmg_cfg.img
+  8c4d77e31cd6b5c031d20980176fcaca8ae481ae04ca5f084ec9228db54bd749  bin/dmg_cmd.img
+  9692667513bfda13acf73f56b145cd8cccaf8f3b864ffe4d0c302138aff0f93a  bin/empty.img
+  0a3f77b3f3db0d6be618603489f022fc6f7e40266a975f4c84d8aa0224641eaf  bin/five.img
+  342b7e808823c2aa85589a9c09a4a10ddcc980280f78b397a9f97b05dd2b4cdf  bin/kernel8.img
+  7d2632894d7e2d742306cb98f60938a780a6554f0817ade773071de7343b81f3  bin/two.img
+  72af27a9ffb83fc68ac809ff2ce9886787623266f31d58e6faea16baebbf78e5  bin/two2.img
+  0224567258c5a310e2e65218c85c95c243374f49cc1c49caf052950dc1713ea8  bin/kernel-virt.elf
+  b5f0daae738796ca34aeb3f268887cfe1ad8e3c5051962995f98da9b178af20f  wt/sdk/cpanel/CPANEL.NAC
+  c9a86b11c238b42157d00fc71a71f54aa4c33b8dca3afa14a700522d19e2eea0  run/both/snap-after-question.img
+  b690e23d60292e11f55cc9eead4535c1b4f3d572b7d4e81c673193f5a187fb13  run/both/snap-both.img
+  f7d5402770d5d1114c4d4c84ffa36992226c7b294c7a591ce8f3b1039bb69588  run/cmd/snap-cmd.img
+  f9b73ae7c5a777d2df6710ddf7f51c52e67b17aa9b4630d6e5963f14b5a79342  run/dmg_cfg/snap-nowrite.img
+  f7b8e7a48162d23b10d2d94ab91411772facc74dc079a76e42373c6bfa7581b8  run/dmg_cfg/snap-planes.img
+  8c24c084eaee8e133406866e25f947cd28346d4dad3f27550e199cab1e08d681  run/dmg_cmd/snap-nowrite.img
+  2e9f2deb648c9111a6a8a03133f57bf08b5d6c3764a11be1d8132554c3777e81  run/empty/snap-empty.img
+  488337f4f2f8e2bdfa3bb705b27ebb9e416de26db57912d97640cecb0780cbfd  run/five/snap-s1024.img
+  7941f11ba29e5258f595fb6060ac4e02fd8ba9a7f1eaac978ede89e7a61ebd52  run/five/snap-s1080.img
+  c1ab1eed525b88cb524ddade1faac36159654fe0fc7f0cc4c653195abe8e45e8  run/five/snap-s1280x1024.img
+  e21f57f0cd147aefb80284a1471971ca71dba6c3703acf371a7ab97149acc78f  run/five/snap-s640.img
+  06cc74daf5f8aa7a83e2accd915f08a736918146fbdc298fe87128c5bb21f9c7  run/five/snap-s720.img
+  06cc74daf5f8aa7a83e2accd915f08a736918146fbdc298fe87128c5bb21f9c7  run/two/snap-first.img
+  12d3c5cee1d190f3ec63c1c600e5d58c56bad0065da97d5c2e89a39e37ec58a0  run/two/snap-second.img
+  abfe805072b08f1c21a81e85fcc8b4da9a2e42ddcd32c79d704880e4f61a01f0  run/two2/snap-third.img

@@ -1,0 +1,30 @@
+dmg_cfg
+dmg_cfg.before == snap-nowrite (whole image)
+CONFIG   TXT      2856 2026-10-17  12:00 
+CONFIG   BAK        32 2026-10-17  12:00 
+CMDLINE  BAK        18 2026-12-22   0:00 
+NEWDESK  INF       374 2026-10-17  12:00 
+CMDLINE  TXT        31 2026-12-22   0:00 
+run/dmg_cfg.before CMDLINE TXT cluster 0049 size 18
+run/dmg_cfg.before CONFIG  TXT cluster fff0 size 2856
+run/dmg_cfg.before CONFIG  BAK cluster 004e size 32
+run/dmg_cfg.before CMDLINE BAK cluster 004f size 27
+run/dmg_cfg.sd CONFIG  TXT cluster fff0 size 2856
+run/dmg_cfg.sd CONFIG  BAK cluster 004e size 32
+run/dmg_cfg.sd CMDLINE BAK cluster 004f size 18
+run/dmg_cfg.sd CMDLINE TXT cluster 0051 size 31
+dmg_cmd
+dmg_cmd.before == snap-nowrite (whole image)
+CMDLINE  TXT        18 2026-10-17  12:00 
+CONFIG   TXT      2856 2026-10-17  12:00 
+CONFIG   BAK        32 2026-10-17  12:00 
+CMDLINE  BAK        27 2026-10-17  12:00 
+NEWDESK  INF       374 2026-10-17  12:00 
+run/dmg_cmd.before CMDLINE TXT cluster fff0 size 18
+run/dmg_cmd.before CONFIG  TXT cluster 004a size 2856
+run/dmg_cmd.before CONFIG  BAK cluster 004e size 32
+run/dmg_cmd.before CMDLINE BAK cluster 004f size 27
+run/dmg_cmd.sd CMDLINE TXT cluster fff0 size 18
+run/dmg_cmd.sd CONFIG  TXT cluster 004a size 2856
+run/dmg_cmd.sd CONFIG  BAK cluster 004e size 32
+run/dmg_cmd.sd CMDLINE BAK cluster 004f size 27

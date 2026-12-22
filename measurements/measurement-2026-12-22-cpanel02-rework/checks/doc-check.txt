@@ -1,0 +1,3 @@
+    Finished `dev` profile [optimized + debuginfo] target(s) in 0.01s
+     Running `target/debug/xtask doc-check --base main docs/analysis/cpanel02-resolution-design-2026-12-22.md docs/analysis/control-panel-design-2026-12-22.md TASK/CPANEL02.md TASK/CPANEL02-STATUS-UNFINISHED.MD`
+doc-check: 4 files, 166 path cites and 7 ADR cites checked, 0 failures, 0 skipped (reference tree missing); 81 anchored line cites, 0 unanchored line cites into NewTOS code on lines unchanged since main (fixed when touched)

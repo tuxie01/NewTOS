@@ -1,0 +1,32 @@
+100 parkbr
+1000 nop
+1220 move 26 9
+1520 move 60 59
+1670 click
+2370 nop
+2590 move 710 470
+2680 click
+2930 move 1600 1072
+3080 shot first
+3300 move 1044 483
+3390 click
+3640 move 1600 1072
+3790 shot chosen
+4010 move 828 723
+4100 click
+4500 move 1600 1072
+4650 shot first-alert
+4900 key 1C
+4904 key 9C
+5604 move 1600 1072
+5754 shot snap-first
+5974 move 1224 483
+6064 click
+6284 move 828 723
+6374 click
+6774 move 1600 1072
+6924 shot second-alert
+7174 key 1C
+7178 key 9C
+7878 move 1600 1072
+8028 shot snap-second

@@ -1,0 +1,18 @@
+100 parkbr
+1000 nop
+1220 move 26 9
+1520 move 60 59
+1670 click
+2370 nop
+2590 move 70 170
+2680 click
+2900 move 456 135
+2990 click
+3210 move 188 423
+3300 click
+3700 move 320 472
+3850 shot cmd-alert
+4100 key 1C
+4104 key 9C
+4804 move 320 472
+4954 shot snap-cmd
