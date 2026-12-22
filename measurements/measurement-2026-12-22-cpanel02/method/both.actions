@@ -1,0 +1,46 @@
+100 parkbr
+1000 nop
+1220 move 26 9
+1520 move 60 59
+1670 click
+2370 nop
+2590 move 70 170
+2680 click
+2900 move 184 162
+2990 click
+3240 move 320 472
+3390 shot help-res
+3610 move 188 423
+3700 click
+4200 move 320 472
+4350 shot no-change
+4570 move 404 183
+4660 click
+4880 move 456 135
+4970 click
+5220 move 320 472
+5370 shot chosen
+5590 move 188 423
+5680 click
+6080 move 320 472
+6230 shot both-alert
+6480 key 1C
+6484 key 9C
+7184 move 320 472
+7334 shot snap-both
+7554 move 496 183
+7644 click
+7894 move 320 472
+8044 shot unsaved
+8264 move 70 138
+8354 click
+8604 move 320 472
+8754 shot other-page
+8974 move 580 423
+9064 click
+9464 move 320 472
+9614 shot close-question
+9864 key 1C
+9868 key 9C
+10768 move 320 472
+10918 shot snap-after-question

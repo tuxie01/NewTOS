@@ -1,0 +1,26 @@
+ok   refuse [EDID=x] key               key='hdmi_mode'
+ok   refuse [HDMI:0] key               key='hdmi_group'
+ok   refuse [pi400] key                key='hdmi_mode'
+ok   refuse group twice                key='hdmi_group'
+ok   refuse mode twice                 key='hdmi_mode'
+ok   refuse include                    key='include'
+ok   refuse include in [pi3]           key='include'
+ok   refuse hdmi_group:0               key='hdmi_group:0'
+ok   refuse hdmi_mode:0                key='hdmi_mode:0'
+ok   refuse hdmi_safe                  key='hdmi_safe'
+ok   refuse hdmi_cvt                   key='hdmi_cvt'
+ok   refuse hdmi_timings               key='hdmi_timings'
+ok   refuse hdmi_edid_file             key='hdmi_edid_file'
+ok   refuse framebuffer_width          key='framebuffer_width'
+ok   refuse framebuffer_height         key='framebuffer_height'
+ok   refuse max_framebuffer_width      key='max_framebuffer_width'
+ok   refuse max_framebuffer_height     key='max_framebuffer_height'
+ok   refuse overscan_left              key='overscan_left'
+ok   refuse overscan_scale             key='overscan_scale'
+ok   accept comments, commented key, non-ASCII, LF
+ok   accept CR LF kept
+ok   accept [pi1]/[pi2]/[pi3]/[pi5]/[none] ignored, [all] changed
+ok   accept [pi4] changed
+ok   accept keys missing
+ok   accept mode missing, no final newline, CR LF
+25 cases, 0 failed

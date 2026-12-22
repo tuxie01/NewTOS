@@ -1,0 +1,5 @@
+    Finished `dev` profile [optimized + debuginfo] target(s) in 0.00s
+     Running `target/debug/xtask doc-check docs/analysis/cpanel02-resolution-design-2026-12-22.md docs/analysis/control-panel-design-2026-12-22.md TASK/CPANEL02.md TASK/CPANEL02-STATUS-UNFINISHED.MD`
+docs/analysis/cpanel02-resolution-design-2026-12-22.md:109: sdk/cpanel/platform/newtos/startfile.c:249@plat_save: sdk/cpanel/platform/newtos/startfile.c: @plat_save not within ±5 of line 249; nearest occurrence: line 283
+doc-check: 4 files, 163 path cites and 7 ADR cites checked, 1 failures, 0 skipped (reference tree missing); 80 anchored line cites, 0 unanchored line cites into NewTOS code on lines unchanged since HEAD (fixed when touched)
+xtask: doc-check: 1 failures (see above)

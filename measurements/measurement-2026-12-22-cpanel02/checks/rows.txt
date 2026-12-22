@@ -1,0 +1,44 @@
+l640/disp.png frames=17 textpx=5189 frame to work-area edge=4; frame/frame horizontal=5; frame/frame vertical=10; help text to its box=7; label to own button edge=0; text above frame=2; text below frame=4; text right of frame=21
+l640/help-res.png frames=17 textpx=5189 frame to work-area edge=4; frame/frame horizontal=5; frame/frame vertical=10; help text to its box=5; label to own button edge=0; text above frame=2; text below frame=4; text right of frame=21
+l640/sel-1024.png frames=17 textpx=5642 frame to work-area edge=4; frame/frame horizontal=5; frame/frame vertical=10; help text to its box=5; label to own button edge=0; text above frame=2; text below frame=4; text right of frame=21
+l640/sel-720.png frames=17 textpx=5642 frame to work-area edge=4; frame/frame horizontal=5; frame/frame vertical=10; help text to its box=5; label to own button edge=0; text above frame=2; text below frame=4; text right of frame=21
+l640/sel-768.png frames=17 textpx=5642 frame to work-area edge=4; frame/frame horizontal=5; frame/frame vertical=10; help text to its box=5; label to own button edge=0; text above frame=2; text below frame=4; text right of frame=21
+l640/sel-480.png frames=17 textpx=5642 frame to work-area edge=4; frame/frame horizontal=5; frame/frame vertical=10; help text to its box=5; label to own button edge=0; text above frame=2; text below frame=4; text right of frame=21
+l640/sel-1080.png frames=17 textpx=5189 frame to work-area edge=4; frame/frame horizontal=5; frame/frame vertical=10; help text to its box=5; label to own button edge=0; text above frame=2; text below frame=4; text right of frame=21
+l640/help-col.png frames=17 textpx=5189 frame to work-area edge=4; frame/frame horizontal=5; frame/frame vertical=10; help text to its box=5; label to own button edge=0; text above frame=2; text below frame=4; text right of frame=21
+l640p32/disp.png frames=17 textpx=5164 frame to work-area edge=4; frame/frame horizontal=5; frame/frame vertical=10; help text to its box=7; label to own button edge=0; text above frame=2; text below frame=4; text right of frame=21
+l640p32/help-res.png frames=17 textpx=5164 frame to work-area edge=4; frame/frame horizontal=5; frame/frame vertical=10; help text to its box=5; label to own button edge=0; text above frame=2; text below frame=4; text right of frame=21
+l640p32/sel-1024.png frames=17 textpx=5617 frame to work-area edge=4; frame/frame horizontal=5; frame/frame vertical=10; help text to its box=5; label to own button edge=0; text above frame=2; text below frame=4; text right of frame=21
+l640p32/sel-720.png frames=17 textpx=5617 frame to work-area edge=4; frame/frame horizontal=5; frame/frame vertical=10; help text to its box=5; label to own button edge=0; text above frame=2; text below frame=4; text right of frame=21
+l640p32/sel-768.png frames=17 textpx=5617 frame to work-area edge=4; frame/frame horizontal=5; frame/frame vertical=10; help text to its box=5; label to own button edge=0; text above frame=2; text below frame=4; text right of frame=21
+l640p32/sel-480.png frames=17 textpx=5617 frame to work-area edge=4; frame/frame horizontal=5; frame/frame vertical=10; help text to its box=5; label to own button edge=0; text above frame=2; text below frame=4; text right of frame=21
+l640p32/sel-1080.png frames=17 textpx=5164 frame to work-area edge=4; frame/frame horizontal=5; frame/frame vertical=10; help text to its box=5; label to own button edge=0; text above frame=2; text below frame=4; text right of frame=21
+l640p32/help-col.png frames=17 textpx=5164 frame to work-area edge=4; frame/frame horizontal=5; frame/frame vertical=10; help text to its box=5; label to own button edge=0; text above frame=2; text below frame=4; text right of frame=21
+l1920/crop-disp.png frames=17 textpx=5267 frame to work-area edge=4; frame/frame horizontal=5; frame/frame vertical=10; help text to its box=7; label to own button edge=0; text above frame=2; text below frame=4; text right of frame=21
+l1920/crop-help-res.png frames=17 textpx=5267 frame to work-area edge=4; frame/frame horizontal=5; frame/frame vertical=10; help text to its box=5; label to own button edge=0; text above frame=2; text below frame=4; text right of frame=21
+l1920/crop-sel-1024.png frames=17 textpx=5720 frame to work-area edge=4; frame/frame horizontal=5; frame/frame vertical=10; help text to its box=5; label to own button edge=0; text above frame=2; text below frame=4; text right of frame=21
+l1920/crop-sel-720.png frames=17 textpx=5720 frame to work-area edge=4; frame/frame horizontal=5; frame/frame vertical=10; help text to its box=5; label to own button edge=0; text above frame=2; text below frame=4; text right of frame=21
+l1920/crop-sel-768.png frames=17 textpx=5720 frame to work-area edge=4; frame/frame horizontal=5; frame/frame vertical=10; help text to its box=5; label to own button edge=0; text above frame=2; text below frame=4; text right of frame=21
+l1920/crop-sel-480.png frames=17 textpx=5720 frame to work-area edge=4; frame/frame horizontal=5; frame/frame vertical=10; help text to its box=5; label to own button edge=0; text above frame=2; text below frame=4; text right of frame=21
+l1920/crop-sel-1080.png frames=17 textpx=5267 frame to work-area edge=4; frame/frame horizontal=5; frame/frame vertical=10; help text to its box=5; label to own button edge=0; text above frame=2; text below frame=4; text right of frame=21
+l1920/crop-help-col.png frames=17 textpx=5267 frame to work-area edge=4; frame/frame horizontal=5; frame/frame vertical=10; help text to its box=5; label to own button edge=0; text above frame=2; text below frame=4; text right of frame=21
+l1920p32/crop-disp.png frames=17 textpx=5242 frame to work-area edge=4; frame/frame horizontal=5; frame/frame vertical=10; help text to its box=7; label to own button edge=0; text above frame=2; text below frame=4; text right of frame=21
+l1920p32/crop-help-res.png frames=17 textpx=5242 frame to work-area edge=4; frame/frame horizontal=5; frame/frame vertical=10; help text to its box=5; label to own button edge=0; text above frame=2; text below frame=4; text right of frame=21
+l1920p32/crop-sel-1024.png frames=17 textpx=5695 frame to work-area edge=4; frame/frame horizontal=5; frame/frame vertical=10; help text to its box=5; label to own button edge=0; text above frame=2; text below frame=4; text right of frame=21
+l1920p32/crop-sel-720.png frames=17 textpx=5695 frame to work-area edge=4; frame/frame horizontal=5; frame/frame vertical=10; help text to its box=5; label to own button edge=0; text above frame=2; text below frame=4; text right of frame=21
+l1920p32/crop-sel-768.png frames=17 textpx=5695 frame to work-area edge=4; frame/frame horizontal=5; frame/frame vertical=10; help text to its box=5; label to own button edge=0; text above frame=2; text below frame=4; text right of frame=21
+l1920p32/crop-sel-480.png frames=17 textpx=5695 frame to work-area edge=4; frame/frame horizontal=5; frame/frame vertical=10; help text to its box=5; label to own button edge=0; text above frame=2; text below frame=4; text right of frame=21
+l1920p32/crop-sel-1080.png frames=17 textpx=5242 frame to work-area edge=4; frame/frame horizontal=5; frame/frame vertical=10; help text to its box=5; label to own button edge=0; text above frame=2; text below frame=4; text right of frame=21
+l1920p32/crop-help-col.png frames=17 textpx=5242 frame to work-area edge=4; frame/frame horizontal=5; frame/frame vertical=10; help text to its box=5; label to own button edge=0; text above frame=2; text below frame=4; text right of frame=21
+five/snap-s720.png frames=17 textpx=5301 frame to work-area edge=4; frame/frame horizontal=5; frame/frame vertical=10; help text to its box=5; label to own button edge=0; text above frame=2; text below frame=4; text right of frame=21
+five/snap-s1024.png frames=17 textpx=5729 frame to work-area edge=4; frame/frame horizontal=5; frame/frame vertical=10; help text to its box=5; label to own button edge=0; text above frame=2; text below frame=4; text right of frame=21
+five/snap-s1080.png frames=17 textpx=5301 frame to work-area edge=4; frame/frame horizontal=5; frame/frame vertical=10; help text to its box=5; label to own button edge=0; text above frame=2; text below frame=4; text right of frame=21
+SMALLEST:
+  frame to work-area edge: 4  at (145, 412, 230, 433) in l640/disp.png
+  frame/frame horizontal: 5  at ((9, 255, 142, 276), (148, 266, 627, 389)) in l640/disp.png
+  frame/frame vertical: 10  at ((9, 95, 142, 116), (9, 127, 142, 148)) in l640/disp.png
+  help text to its box: 5  at (148, 266, 627, 389) in l640/help-res.png
+  label to own button edge: 0  at (9, 255, 142, 276) in l640/disp.png
+  text above frame: 2  at (237, 121, (161, 124, 350, 145)) in l640/disp.png
+  text below frame: 4  at (149, 394, (148, 266, 627, 389)) in l640/disp.png
+  text right of frame: 21  at (164, 159, (9, 159, 142, 180)) in l640/disp.png

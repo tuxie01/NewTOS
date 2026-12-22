@@ -1,0 +1,21 @@
+# NewTOS SD image manifest v1 -- written by tools/mkcard.sh
+image /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a6aa9d5bbe47bcab1/run/t.sd
+image_sha256 d2bd3ceaac74e4341674a2ebf068dd102745c82a96293d0e4b7be5a159d6a30b
+size_mib 64
+created 2026-12-22T08:57:37Z
+host_clang Apple clang version 21.0.0 (clang-2100.5.3.3)
+host_cflow /opt/homebrew/bin/cflow (GNU cflow) 1.8
+switch n/a
+optional_missing none
+# file <sha256> <bytes> <path on the card> / metadata <path> (macOS, not hashed)
+file e86ba21d399d59e7bfa45a93aa7a722d49ce8b0337d63e5e2d325c6423d91868 142008 C:\ACC\CPANEL.NAC
+file 87339c3e611a7cba759f95db0cc80cca32f4e9e897745da2dd2a883407476017 18 C:\CMDLINE.TXT
+file 62886146d945246fc3dd69c9bc1ef5ba5630bdbf107df4e75b1c101ce6a0b0fa 2856 C:\CONFIG.TXT
+file e930dc29a352caf5cacff03ae5d63500b5a8c36e41477b16c70d365435128e0e 27 C:\KERNEL8.IMG
+file 942bd709539768d203da320d6ce9834708c9a8a10f7cfbb75143b15ff2ac2218 400 C:\NEWDESK.INF
+file 2169828f7759cea700bd028d4ba1a5f717961f895ae8ff579c3bad764e90eb01 26 C:\START4.ELF
+file 15bf0993a29e30d7467747b0de996a047b2dfc1d50567c81ca6941fef72fd569 353312 C:\TD\DESKTOP.NAP
+file f659c896166de17c45111839a556b151c7839f0383a63117905d459520bd30e5 3058 C:\TD\TERADESK.INF
+file ee7de7f37985aba9856ccbe01fb852bec47e6ff9d200644ea3aced15231f6241 63650 C:\TD\cicons.rsc
+file 409f69a09bf1d1d869bdf9e712510413917cc2355b05b3ba937e60366b0b0e08 39278 C:\TD\desktop.rsc
+file 8d4bc8a2b8ca8e6890f318677a0445dd26b476b4cd0bf6ee4fc103a0f4f22e75 13284 C:\TD\icons.rsc

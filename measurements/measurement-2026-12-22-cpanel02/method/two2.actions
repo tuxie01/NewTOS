@@ -1,0 +1,20 @@
+100 parkbr
+1000 nop
+1220 move 26 9
+1520 move 60 59
+1670 click
+2370 nop
+2590 move 70 170
+2680 click
+2930 move 320 472
+3080 shot first
+3300 move 496 183
+3390 click
+3610 move 188 423
+3700 click
+4100 move 320 472
+4250 shot third-alert
+4500 key 1C
+4504 key 9C
+5204 move 320 472
+5354 shot snap-third

@@ -1,0 +1,24 @@
+100 parkbr
+1000 nop
+1220 move 26 9
+1520 move 60 59
+1670 click
+2370 nop
+2590 move 70 170
+2680 click
+2900 move 404 183
+2990 click
+3210 move 456 135
+3300 click
+3520 move 188 423
+3610 click
+4110 move 320 472
+4260 shot alert
+4510 key 1C
+4514 key 9C
+5414 move 320 472
+5564 shot failure
+5814 key 1C
+5818 key 9C
+6518 move 320 472
+6668 shot snap-after

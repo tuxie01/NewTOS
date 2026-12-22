@@ -1,0 +1,153 @@
+CPANEL02 tester run -- Control Panel, choice of the screen resolution (branch cpanel02, commit 0b7faf57a on 8f4e46dac)
+=====================================================================================================================
+Scope: host tests, builds, baseline boots and a QEMU raspi4b mouse drive of the two developer commits. Phase test; no
+accept (not landed). Verdict: PASS (host and QEMU items; the real-Pi item of the ticket stays open for the owner).
+
+Machine: Ingo’s Mac mini; macOS 27.3; Claude Code 2.1.355 (Claude Code); QEMU 11.0.2
+host_clang: Apple clang version 21.0.0 (clang-2100.5.3.3)
+Trees: target-agents/agent-a6aa9d5bbe47bcab1/wt at 0b7faf57a (unmodified); inj, same commit, carries the scripted
+input (tools/inject-arm.py of the tree, reset after each build, never committed).
+
+COMMANDS (board; outcome)
+ 1. cargo xtask worktree-setup (wt, inj)                                             OK
+ 2. method/build.sh, every step exit 0: libc, argvtest, clocktest, setjmp, mxprobe, libm, ldg, gemlib, compiler-rt,
+    libshare, zview, dumpvdi, vdidraw, present, make -C sdk/cpanel clean newtos (no warning, checks/make-cpanel.txt).
+    QED, TeraDesk: the main tree's prebuilt files through worktree-setup's links, not rebuilt.
+ 3. sdk/run-host-tests.sh (host)                 41 passed, 0 failed, 0 skipped
+ 4. cargo xtask test (host)                      2658 passed, 0 failed, 7 ignored (baseline 2658/0/7)
+ 5. cargo xtask build --board qemu-virt --release    OK
+    cargo xtask build --board rpi4 --release         OK      (no Rust file changed, clippy not run)
+ 6. tools/make-sd-image.sh run/std.sd 64         image written, optional_missing none
+ 7. method/boot.sh virt | rpi4 (unmodified release build, 70 s; rpi4 boots a clone of the standard image):
+    qemu-virt "desktop up (0 drives)"; raspi4b MXPROBE PASS, both accessories loaded, "desktop up (1 drives)";
+    0 EXC/PANIC                                                                      PASS
+ 8. raspi4b mouse drives: method/go2.sh (card by tools/mkcard.sh, injector kernel), method/drv.sh, method/runall.sh;
+    TeraDesk and QED by method/go.sh. 18 cards, 0 EXC/PANIC in all, every screendump taken.
+ 9. cc method/matrix.c + configtxt.c of the tree (tester's cases for design 6.2): 25 cases, 0 failed
+    cc method/unreadable.c (tester's cases on the GEMDOS stubs of the tree's startfile-host.c): 120 checks, 0 failed
+10. method/files.py: CONFIG/CMDLINE files of every save and final card, byte for byte (checks/files.txt)
+    method/rows.py over the 640x480 dumps and the 640x480 crop of the 1920x1080 dumps (checks/rows.txt)
+    fsck_msdos -n of the FAT partition of each card (checks/fsck.txt)
+11. cargo xtask doc-check on the two design documents, the ticket and the receipt   1 failure (see below)
+
+Cards: the shipped boot/rpi4/config.txt as CONFIG.TXT, CMDLINE.TXT "console=tty1 x=y" (CR LF), placeholders of the
+tester for START4.ELF and KERNEL8.IMG, unless said otherwise. QEMU does not evaluate config.txt: "Now:" is the size
+QEMU was started with, and a "restart into the new size" is a new QEMU start with that framebuffer size.
+
+ACCEPTANCE
+ A. Host test items of the ticket (only the two values change, backup first, refusals leave the file untouched, the
+    shipped file through all five modes and back): PASS (3, 9).
+ B. All five sizes saved and back to the original, files read back after each (run five, 640x480): PASS.
+    1280x720, 1024x768, 1280x1024, 640x480 each change line 16 only (hdmi_mode 85, 16, 35, 4); 1920x1080 gives the
+    shipped file byte for byte. CONFIG.BAK: shipped file after saves 1 to 4; after save 5 the 640x480 file (the size
+    in the file was the running one). Status lines "The old file is C:\CONFIG.BAK" / "keeps the last size that ran".
+    CMDLINE.TXT untouched and no CMDLINE.BAK.
+ C. Two saves without a restart, then a restart into the new size (runs two, two2): PASS.
+    1920x1080 running: save 1280x720 -> CONFIG.BAK = shipped; save 640x480 -> CONFIG.BAK still shipped.
+    Same card started at 640x480: save 1024x768 -> CONFIG.BAK = the 640x480 file.
+ D. No CONFIG.NEW / CONFIG.OLD (nor CMDLINE.NEW) on any card after any save or failure: PASS (checks/files.txt).
+ E. Refusals in QEMU, alert shown at the click, CONFIG.TXT unchanged byte for byte, no CONFIG.BAK, colour depth still
+    saved: PASS. Files method/ref_*.cfg: key inside [HDMI:1] (ref_sec), hdmi_mode twice (ref_twice), include line
+    (ref_incl), framebuffer_width (ref_key), 4096 bytes (ref_big). Further keys and spellings: command 9.
+    "Unreadable": not produced on a card; host only (command 9, second line, and the tree's startfile-host).
+ F. Read-only CONFIG.TXT (run ro): PASS. "Renaming C:\CONFIG.TXT failed (GEMDOS error -36). C:\CONFIG.TXT is
+    unchanged."; file unchanged, CONFIG.BAK = shipped, CMDLINE.TXT saved, resolution stays "Not saved yet".
+ G. Card without firmware files (run none): PASS. Resolution is a read-only line; all six pages and nine help texts.
+ H. CMDLINE.TXT and CONFIG.TXT in one save (run both): PASS. One alert with "Colours" and "Resolution", both files
+    and both .BAK as expected, status names both backups. Also: help text as in the ticket; Save without a change
+    writes nothing; closing question with an unsaved size, answered with Return (Save), writes CONFIG.TXT.
+ I. Page at 640x480 and 1920x1080, each at 16 and 32 planes (runs l640, l640p32, l1920, l1920p32): PASS, looked at.
+    Selected button follows the choice, "Now:" the running size.
+ J. At least 2 free pixel rows/columns: PASS (checks/rows.txt). Smallest: text above a frame 2, below 4, right of a
+    frame 21; frame to frame 5 horizontal / 10 vertical; frame to work-area edge 4; help text to its box 5. The five
+    size buttons have 6 pixels between frames and 11 or more label margin left and right. "label to own button edge
+    0" is the "&" of "Input & console", AES drawing, as in the CPANEL05 run.
+ K. TeraDesk and QED (runs t, q): PASS. Panel from the Desk menu, pages, help, choices including 1280x720 and 32
+    planes, saved; CONFIG.TXT differs in line 16 only, CONFIG.BAK = shipped, CMDLINE.TXT as expected; reopened.
+ L. fsck_msdos -n: exit 0 on all cards except ref_bad (corrupted on purpose, see below).
+
+OBSERVATIONS (no acceptance item fails on them)
+ - ref_bad: the start cluster of CONFIG.TXT was set to 0xFFF0 on the card by hand. Fread then returned no error and no
+   data; the panel took the file as empty, accepted 1280x720 and wrote a CONFIG.TXT of 32 bytes ([all], hdmi_group=2,
+   hdmi_mode=85, without kernel= and arm_64bit=) and a CONFIG.BAK of 0 bytes. It needs a damaged file system.
+   Reproduce: bash method/go2.sh ref_bad ref, then patch the directory entry (bytes 26-27) and run method/drv.sh
+   ref_bad. EmuTOS behaviour on such a chain was not measured.
+ - doc-check: docs/analysis/cpanel02-resolution-design-2026-12-22.md:109 cites startfile.c:249@plat_save; in 0b7faf57a
+   the function is at line 283 (it was at 249 in 8f4e46dac). checks/doc-check.txt.
+
+NOT DRIVEN / COULD NOT VERIFY
+  An unreadable CONFIG.TXT on a card; the m68k and ColdFire builds; 640x400; write failures other than read-only
+  (host test of the tree).
+
+REAL-PI4-ONLY (4 items): the size after a restart with the saved CONFIG.TXT; a second resolution and back; what the
+monitor does with a mode it cannot show; the firmware reading a CONFIG.TXT written by NewTOS (with a USB mouse).
+
+IMAGES: method/*.sd.manifest (tools/mkcard.sh; std: tools/make-sd-image.sh). two2.sd is a clone of two.sd after run
+two, boot.sd a clone of std.sd. optional_missing lines verbatim, all 18 manifests the same:
+  optional_missing none
+
+GITIGNORED OUTPUTS (under target-agents/agent-a6aa9d5bbe47bcab1/; wt, inj are clones)
+  du -sh: whole directory 10G, wt 5,8G, inj 1,8G. Sizes: cards and card copies 64 MiB, kernel8.img 1677608,
+  kernel-virt.elf 12100192, CPANEL.NAC 142008, injector kernels bin/*.img about 1.6 MB.
+  sha256 (cards: after the run):
+  cc6debf72180052e29b554b6c42aaaed910c6f33472c04903b51ef3b7984f241  run/boot.sd
+  038bd38be8b8bb9b4042fa098626b6b31f6690e0cd26afe6dd7eb01c74403011  run/both.sd
+  5a567b42856a71390f5b9450dbf79af96b2a4bc3a8db36fb4637c7edb304c0cb  run/five.sd
+  89b905048518afd201579b692dbb6ef309e79faade7239bc1b14aeb27827723f  run/l1920.sd
+  89b905048518afd201579b692dbb6ef309e79faade7239bc1b14aeb27827723f  run/l1920p32.sd
+  89b905048518afd201579b692dbb6ef309e79faade7239bc1b14aeb27827723f  run/l640.sd
+  89b905048518afd201579b692dbb6ef309e79faade7239bc1b14aeb27827723f  run/l640p32.sd
+  ebea21e3547ae6287712923e84239400b7685a9e6537028110c1f7a8446a3ac3  run/none.sd
+  2ada31767fbd2db4596a5a8da9796648b8a33ced090899752d73909a8511f3b7  run/q.sd
+  e222264fb651ba4ce9b2986ae5a64c5a173434c7a0d56551b476d1b2978fd93d  run/ref_bad.sd
+  e2b75d9503ab3de3a4b6ba95934659cd8ad11f281cd90055b086f12e47c02631  run/ref_big.sd
+  2ea66888a9e4c445a53993c712e138a29874eb16a9ac884092c0209d87de4584  run/ref_incl.sd
+  f36c8bdddcc42fefdf24f4b3bb3d57965a976cbc921599c0903f9d64a232aba5  run/ref_key.sd
+  265191fa68f212c5101da94d37f91b0e0b7dfc85e9fcfbebbceeed1d837c812c  run/ref_sec.sd
+  c331c3b274a4c8d6868e112fe81e9f08f1430801b09e04eec6e1deae9776d0c1  run/ref_twice.sd
+  5a420b5953db2dcbeaba9e93191902b356e776df4554baa38a43f16d052b5c10  run/ro.sd
+  cc6debf72180052e29b554b6c42aaaed910c6f33472c04903b51ef3b7984f241  run/std.sd
+  4dbb7fafaacb8187091767616aba4428f4d07762136af81a51554234674c9f0b  run/t.sd
+  e6c452db3d0793f8570a314bb893a51853fc7a2a77147cd147b0368e5614a2d2  run/two.sd
+  43badd20e90bbf6040728e168ec7290c00ade839d1f475dc4d5ace73363e4044  run/two2.sd
+  e6c452db3d0793f8570a314bb893a51853fc7a2a77147cd147b0368e5614a2d2  run/two.sd.after-two
+  342b7e808823c2aa85589a9c09a4a10ddcc980280f78b397a9f97b05dd2b4cdf  bin/kernel8.img
+  0224567258c5a310e2e65218c85c95c243374f49cc1c49caf052950dc1713ea8  bin/kernel-virt.elf
+  e86ba21d399d59e7bfa45a93aa7a722d49ce8b0337d63e5e2d325c6423d91868  wt/sdk/cpanel/CPANEL.NAC
+  0a3f77b3f3db0d6be618603489f022fc6f7e40266a975f4c84d8aa0224641eaf  bin/five.img
+  7d2632894d7e2d742306cb98f60938a780a6554f0817ade773071de7343b81f3  bin/two.img
+  72af27a9ffb83fc68ac809ff2ce9886787623266f31d58e6faea16baebbf78e5  bin/two2.img
+  83867631fb643eb87de6f0584d3d19f9e88d55064dcbcf257b9f4b59b5a0965d  bin/both.img
+  cb9b6920429720b1da8ff7c42509b8fc2fb0e405ca7417d3a1de413904b1b224  bin/ro.img
+  8cbcceb4b3ae40ba73b64a1acf77842cff9349ccc4b280ff38dcbfb76da6db5c  bin/none.img
+  033ecf39a6c23fb3c92180888d57730af2f82648a2ce37587276d65f34064bed  bin/t.img
+  3cb3dbc429bb3a7720810f0333706260ddaea86cf43e7b80d3591c541b06a18b  bin/q.img
+  3e34b7cc24401a91aa17193ae147043a8a42ad1aed9d871b260fab0511e4a025  bin/l640.img
+  3e34b7cc24401a91aa17193ae147043a8a42ad1aed9d871b260fab0511e4a025  bin/l640p32.img
+  e88d70f9c1de8427eb3418a4617ff3713718d84e7cbd63ecd316d9e1d80b5253  bin/l1920.img
+  e88d70f9c1de8427eb3418a4617ff3713718d84e7cbd63ecd316d9e1d80b5253  bin/l1920p32.img
+  680d37aa3f8b0dbd874da356b413da02bca9dc2fd120848b779a543685ab0252  bin/ref_sec.img
+  680d37aa3f8b0dbd874da356b413da02bca9dc2fd120848b779a543685ab0252  bin/ref_twice.img
+  680d37aa3f8b0dbd874da356b413da02bca9dc2fd120848b779a543685ab0252  bin/ref_incl.img
+  680d37aa3f8b0dbd874da356b413da02bca9dc2fd120848b779a543685ab0252  bin/ref_key.img
+  680d37aa3f8b0dbd874da356b413da02bca9dc2fd120848b779a543685ab0252  bin/ref_big.img
+  680d37aa3f8b0dbd874da356b413da02bca9dc2fd120848b779a543685ab0252  bin/ref_bad.img
+  038bd38be8b8bb9b4042fa098626b6b31f6690e0cd26afe6dd7eb01c74403011  run/both/snap-after-question.img
+  5cd18a5d66ecfe9b560bb310f8e2e4b95734f989585133eca831d8d94a499e11  run/both/snap-both.img
+  498aea6577326fb2c0b1a0a0488cbd9161178538cb41d33e226d6aed5ea64c37  run/five/snap-s1024.img
+  5a567b42856a71390f5b9450dbf79af96b2a4bc3a8db36fb4637c7edb304c0cb  run/five/snap-s1080.img
+  02e1e4b1803fc1e834efff0401c3799d0b4b25cbb3732f6543f0e381fc154412  run/five/snap-s1280x1024.img
+  7e27c9b78312b68df92a9a2c38b26aecdee1b9781d978be2690a4c789393fb73  run/five/snap-s640.img
+  178b1ac569daadd1ba1559933b5591bca7c3fc314cb4b475e22cc39f88c2a742  run/five/snap-s720.img
+  2ada31767fbd2db4596a5a8da9796648b8a33ced090899752d73909a8511f3b7  run/q/snap-saved.img
+  e222264fb651ba4ce9b2986ae5a64c5a173434c7a0d56551b476d1b2978fd93d  run/ref_bad/snap-planes.img
+  e2b75d9503ab3de3a4b6ba95934659cd8ad11f281cd90055b086f12e47c02631  run/ref_big/snap-planes.img
+  2ea66888a9e4c445a53993c712e138a29874eb16a9ac884092c0209d87de4584  run/ref_incl/snap-planes.img
+  f36c8bdddcc42fefdf24f4b3bb3d57965a976cbc921599c0903f9d64a232aba5  run/ref_key/snap-planes.img
+  265191fa68f212c5101da94d37f91b0e0b7dfc85e9fcfbebbceeed1d837c812c  run/ref_sec/snap-planes.img
+  c331c3b274a4c8d6868e112fe81e9f08f1430801b09e04eec6e1deae9776d0c1  run/ref_twice/snap-planes.img
+  5a420b5953db2dcbeaba9e93191902b356e776df4554baa38a43f16d052b5c10  run/ro/snap-after.img
+  4dbb7fafaacb8187091767616aba4428f4d07762136af81a51554234674c9f0b  run/t/snap-saved.img
+  8a47014825b1850536b885001be076c5491684e48e41dd0966bd59d8d79d7f70  run/two/snap-first.img
+  e6c452db3d0793f8570a314bb893a51853fc7a2a77147cd147b0368e5614a2d2  run/two/snap-second.img
+  43badd20e90bbf6040728e168ec7290c00ade839d1f475dc4d5ace73363e4044  run/two2/snap-third.img

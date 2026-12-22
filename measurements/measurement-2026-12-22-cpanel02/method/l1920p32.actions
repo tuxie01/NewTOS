@@ -1,0 +1,44 @@
+100 parkbr
+1000 nop
+1220 move 26 9
+1520 move 60 59
+1670 click
+2370 nop
+2590 move 710 470
+2680 click
+2930 move 1600 1072
+3080 shot disp
+3300 move 824 462
+3390 click
+3640 move 1600 1072
+3790 shot help-res
+4010 move 948 483
+4100 click
+4350 move 1600 1072
+4500 shot sel-1024
+4720 move 1044 483
+4810 click
+5060 move 1600 1072
+5210 shot sel-720
+5430 move 1136 483
+5520 click
+5770 move 1600 1072
+5920 shot sel-768
+6140 move 1224 483
+6230 click
+6480 move 1600 1072
+6630 shot sel-480
+6850 move 848 483
+6940 click
+7190 move 1600 1072
+7340 shot sel-1080
+7560 move 824 414
+7650 click
+7900 move 1600 1072
+8050 shot help-col
+8270 move 1044 483
+8360 click
+8580 move 828 723
+8670 click
+9170 move 1600 1072
+9320 shot save-alert

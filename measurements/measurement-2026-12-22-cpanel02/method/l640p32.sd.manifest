@@ -1,0 +1,16 @@
+# NewTOS SD image manifest v1 -- written by tools/mkcard.sh
+image /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a6aa9d5bbe47bcab1/run/l640p32.sd
+image_sha256 89b905048518afd201579b692dbb6ef309e79faade7239bc1b14aeb27827723f
+size_mib 64
+created 2026-12-22T08:49:32Z
+host_clang Apple clang version 21.0.0 (clang-2100.5.3.3)
+host_cflow /opt/homebrew/bin/cflow (GNU cflow) 1.8
+switch n/a
+optional_missing none
+# file <sha256> <bytes> <path on the card> / metadata <path> (macOS, not hashed)
+file e86ba21d399d59e7bfa45a93aa7a722d49ce8b0337d63e5e2d325c6423d91868 142008 C:\ACC\CPANEL.NAC
+file 87339c3e611a7cba759f95db0cc80cca32f4e9e897745da2dd2a883407476017 18 C:\CMDLINE.TXT
+file 62886146d945246fc3dd69c9bc1ef5ba5630bdbf107df4e75b1c101ce6a0b0fa 2856 C:\CONFIG.TXT
+file e930dc29a352caf5cacff03ae5d63500b5a8c36e41477b16c70d365435128e0e 27 C:\KERNEL8.IMG
+file c8e06db3ea921eb3717c9dea85283afe4cdb9a7a2b073c31e4586055ccd12055 374 C:\NEWDESK.INF
+file 2169828f7759cea700bd028d4ba1a5f717961f895ae8ff579c3bad764e90eb01 26 C:\START4.ELF

@@ -1,0 +1,79 @@
+100 parkbr
+1000 nop
+1220 move 26 9
+1520 move 60 59
+1670 click
+2370 nop
+2590 move 70 170
+2680 click
+2930 move 320 472
+3080 shot first
+3300 move 404 183
+3390 click
+3640 move 320 472
+3790 shot chosen-s720
+4010 move 188 423
+4100 click
+4500 move 320 472
+4650 shot s720-alert
+4900 key 1C
+4904 key 9C
+5604 move 320 472
+5754 shot snap-s720
+5974 move 496 183
+6064 click
+6314 move 320 472
+6464 shot chosen-s1024
+6684 move 188 423
+6774 click
+7174 move 320 472
+7324 shot s1024-alert
+7574 key 1C
+7578 key 9C
+8278 move 320 472
+8428 shot snap-s1024
+8648 move 308 183
+8738 click
+8988 move 320 472
+9138 shot chosen-s1280x1024
+9358 move 188 423
+9448 click
+9848 move 320 472
+9998 shot s1280x1024-alert
+10248 key 1C
+10252 key 9C
+10952 move 320 472
+11102 shot snap-s1280x1024
+11322 move 584 183
+11412 click
+11662 move 320 472
+11812 shot chosen-s640
+12032 move 188 423
+12122 click
+12522 move 320 472
+12672 shot s640-alert
+12922 key 1C
+12926 key 9C
+13626 move 320 472
+13776 shot snap-s640
+13996 move 208 183
+14086 click
+14336 move 320 472
+14486 shot chosen-s1080
+14706 move 188 423
+14796 click
+15196 move 320 472
+15346 shot s1080-alert
+15596 key 1C
+15600 key 9C
+16300 move 320 472
+16450 shot snap-s1080
+16670 move 580 423
+16760 click
+17260 nop
+17480 move 26 9
+17780 move 60 59
+17930 click
+18630 nop
+18880 move 320 472
+19030 shot reopened

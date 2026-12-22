@@ -1,0 +1,76 @@
+100 parkbr
+1000 nop
+1220 move 26 9
+1520 move 60 59
+1670 click
+2370 nop
+2590 move 70 106
+2680 click
+2930 move 320 472
+3080 shot p-sys
+3300 move 70 138
+3390 click
+3640 move 320 472
+3790 shot p-cpu
+4010 move 70 170
+4100 click
+4350 move 320 472
+4500 shot p-disp
+4720 move 70 202
+4810 click
+5060 move 320 472
+5210 shot p-mem
+5430 move 70 234
+5520 click
+5770 move 320 472
+5920 shot p-sd
+6140 move 70 266
+6230 click
+6480 move 320 472
+6630 shot p-inp
+6850 move 70 138
+6940 click
+7160 move 184 114
+7250 click
+7500 move 320 472
+7650 shot h-help-cpu1
+7870 move 70 170
+7960 click
+8180 move 184 114
+8270 click
+8520 move 320 472
+8670 shot h-help-disp1
+8890 move 70 202
+8980 click
+9200 move 184 114
+9290 click
+9540 move 320 472
+9690 shot h-help-mem1
+9910 move 184 162
+10000 click
+10250 move 320 472
+10400 shot h-help-mem2
+10620 move 70 234
+10710 click
+10930 move 184 114
+11020 click
+11270 move 320 472
+11420 shot h-help-sd1
+11640 move 184 162
+11730 click
+11980 move 320 472
+12130 shot h-help-sd2
+12350 move 184 210
+12440 click
+12690 move 320 472
+12840 shot h-help-sd3
+13060 move 70 266
+13150 click
+13370 move 184 114
+13460 click
+13710 move 320 472
+13860 shot h-help-inp1
+14080 move 184 162
+14170 click
+14420 move 320 472
+14570 shot h-help-inp2

@@ -1,0 +1,198 @@
+=== five five/snap-s720.img
+  root: ACC/ CMDLINE.TXT START4.ELF KERNEL8.IMG NEWDESK.INF CONFIG.BAK CONFIG.TXT
+  CONFIG.TXT: differs only in lines 16 hdmi_mode=82->hdmi_mode=85 (2856 B)
+  CONFIG.BAK: SHIPPED(2856 B)
+  CMDLINE.TXT: 'console=tty1 x=y\r\n'
+  CMDLINE.BAK: None
+=== five five/snap-s1024.img
+  root: ACC/ CMDLINE.TXT CONFIG.TXT START4.ELF KERNEL8.IMG NEWDESK.INF CONFIG.BAK
+  CONFIG.TXT: differs only in lines 16 hdmi_mode=82->hdmi_mode=16 (2856 B)
+  CONFIG.BAK: SHIPPED(2856 B)
+  CMDLINE.TXT: 'console=tty1 x=y\r\n'
+  CMDLINE.BAK: None
+=== five five/snap-s1280x1024.img
+  root: ACC/ CMDLINE.TXT START4.ELF KERNEL8.IMG NEWDESK.INF CONFIG.BAK CONFIG.TXT
+  CONFIG.TXT: differs only in lines 16 hdmi_mode=82->hdmi_mode=35 (2856 B)
+  CONFIG.BAK: SHIPPED(2856 B)
+  CMDLINE.TXT: 'console=tty1 x=y\r\n'
+  CMDLINE.BAK: None
+=== five five/snap-s640.img
+  root: ACC/ CMDLINE.TXT CONFIG.TXT START4.ELF KERNEL8.IMG NEWDESK.INF CONFIG.BAK
+  CONFIG.TXT: differs only in lines 16 hdmi_mode=82->hdmi_mode=4 (2855 B)
+  CONFIG.BAK: SHIPPED(2856 B)
+  CMDLINE.TXT: 'console=tty1 x=y\r\n'
+  CMDLINE.BAK: None
+=== five five/snap-s1080.img
+  root: ACC/ CMDLINE.TXT START4.ELF KERNEL8.IMG NEWDESK.INF CONFIG.BAK CONFIG.TXT
+  CONFIG.TXT: SHIPPED(2856 B)
+  CONFIG.BAK: differs only in lines 16 hdmi_mode=82->hdmi_mode=4 (2855 B)
+  CMDLINE.TXT: 'console=tty1 x=y\r\n'
+  CMDLINE.BAK: None
+=== five five.sd
+  root: ACC/ CMDLINE.TXT START4.ELF KERNEL8.IMG NEWDESK.INF CONFIG.BAK CONFIG.TXT
+  CONFIG.TXT: SHIPPED(2856 B)
+  CONFIG.BAK: differs only in lines 16 hdmi_mode=82->hdmi_mode=4 (2855 B)
+  CMDLINE.TXT: 'console=tty1 x=y\r\n'
+  CMDLINE.BAK: None
+=== both both/snap-both.img
+  root: ACC/ CONFIG.BAK START4.ELF KERNEL8.IMG NEWDESK.INF CMDLINE.BAK CMDLINE.TXT CONFIG.TXT
+  CONFIG.TXT: differs only in lines 16 hdmi_mode=82->hdmi_mode=85 (2856 B)
+  CONFIG.BAK: SHIPPED(2856 B)
+  CMDLINE.TXT: 'console=tty1 x=y vdiplanes=32\r\n'
+  CMDLINE.BAK: 'console=tty1 x=y\r\n'
+=== both both/snap-after-question.img
+  root: ACC/ CONFIG.BAK CONFIG.TXT START4.ELF KERNEL8.IMG NEWDESK.INF CMDLINE.BAK CMDLINE.TXT
+  CONFIG.TXT: differs only in lines 16 hdmi_mode=82->hdmi_mode=16 (2856 B)
+  CONFIG.BAK: SHIPPED(2856 B)
+  CMDLINE.TXT: 'console=tty1 x=y vdiplanes=32\r\n'
+  CMDLINE.BAK: 'console=tty1 x=y\r\n'
+=== both both.sd
+  root: ACC/ CONFIG.BAK CONFIG.TXT START4.ELF KERNEL8.IMG NEWDESK.INF CMDLINE.BAK CMDLINE.TXT
+  CONFIG.TXT: differs only in lines 16 hdmi_mode=82->hdmi_mode=16 (2856 B)
+  CONFIG.BAK: SHIPPED(2856 B)
+  CMDLINE.TXT: 'console=tty1 x=y vdiplanes=32\r\n'
+  CMDLINE.BAK: 'console=tty1 x=y\r\n'
+=== ref_sec ref_sec/snap-planes.img
+  root: ACC/ CONFIG.TXT START4.ELF KERNEL8.IMG NEWDESK.INF CMDLINE.BAK CMDLINE.TXT
+  CONFIG.TXT: ORIGINAL-OF-CARD(2878 B)
+  CONFIG.BAK: absent
+  CMDLINE.TXT: 'console=tty1 x=y vdiplanes=32\r\n'
+  CMDLINE.BAK: 'console=tty1 x=y\r\n'
+=== ref_sec ref_sec.sd
+  root: ACC/ CONFIG.TXT START4.ELF KERNEL8.IMG NEWDESK.INF CMDLINE.BAK CMDLINE.TXT
+  CONFIG.TXT: ORIGINAL-OF-CARD(2878 B)
+  CONFIG.BAK: absent
+  CMDLINE.TXT: 'console=tty1 x=y vdiplanes=32\r\n'
+  CMDLINE.BAK: 'console=tty1 x=y\r\n'
+=== ref_twice ref_twice/snap-planes.img
+  root: ACC/ CONFIG.TXT START4.ELF KERNEL8.IMG NEWDESK.INF CMDLINE.BAK CMDLINE.TXT
+  CONFIG.TXT: ORIGINAL-OF-CARD(2869 B)
+  CONFIG.BAK: absent
+  CMDLINE.TXT: 'console=tty1 x=y vdiplanes=32\r\n'
+  CMDLINE.BAK: 'console=tty1 x=y\r\n'
+=== ref_twice ref_twice.sd
+  root: ACC/ CONFIG.TXT START4.ELF KERNEL8.IMG NEWDESK.INF CMDLINE.BAK CMDLINE.TXT
+  CONFIG.TXT: ORIGINAL-OF-CARD(2869 B)
+  CONFIG.BAK: absent
+  CMDLINE.TXT: 'console=tty1 x=y vdiplanes=32\r\n'
+  CMDLINE.BAK: 'console=tty1 x=y\r\n'
+=== ref_incl ref_incl/snap-planes.img
+  root: ACC/ CONFIG.TXT START4.ELF KERNEL8.IMG NEWDESK.INF CMDLINE.BAK CMDLINE.TXT
+  CONFIG.TXT: ORIGINAL-OF-CARD(2874 B)
+  CONFIG.BAK: absent
+  CMDLINE.TXT: 'console=tty1 x=y vdiplanes=32\r\n'
+  CMDLINE.BAK: 'console=tty1 x=y\r\n'
+=== ref_incl ref_incl.sd
+  root: ACC/ CONFIG.TXT START4.ELF KERNEL8.IMG NEWDESK.INF CMDLINE.BAK CMDLINE.TXT
+  CONFIG.TXT: ORIGINAL-OF-CARD(2874 B)
+  CONFIG.BAK: absent
+  CMDLINE.TXT: 'console=tty1 x=y vdiplanes=32\r\n'
+  CMDLINE.BAK: 'console=tty1 x=y\r\n'
+=== ref_key ref_key/snap-planes.img
+  root: ACC/ CONFIG.TXT START4.ELF KERNEL8.IMG NEWDESK.INF CMDLINE.BAK CMDLINE.TXT
+  CONFIG.TXT: ORIGINAL-OF-CARD(2878 B)
+  CONFIG.BAK: absent
+  CMDLINE.TXT: 'console=tty1 x=y vdiplanes=32\r\n'
+  CMDLINE.BAK: 'console=tty1 x=y\r\n'
+=== ref_key ref_key.sd
+  root: ACC/ CONFIG.TXT START4.ELF KERNEL8.IMG NEWDESK.INF CMDLINE.BAK CMDLINE.TXT
+  CONFIG.TXT: ORIGINAL-OF-CARD(2878 B)
+  CONFIG.BAK: absent
+  CMDLINE.TXT: 'console=tty1 x=y vdiplanes=32\r\n'
+  CMDLINE.BAK: 'console=tty1 x=y\r\n'
+=== ref_big ref_big/snap-planes.img
+  root: ACC/ CONFIG.TXT START4.ELF KERNEL8.IMG NEWDESK.INF CMDLINE.BAK CMDLINE.TXT
+  CONFIG.TXT: ORIGINAL-OF-CARD(4096 B)
+  CONFIG.BAK: absent
+  CMDLINE.TXT: 'console=tty1 x=y vdiplanes=32\r\n'
+  CMDLINE.BAK: 'console=tty1 x=y\r\n'
+=== ref_big ref_big.sd
+  root: ACC/ CONFIG.TXT START4.ELF KERNEL8.IMG NEWDESK.INF CMDLINE.BAK CMDLINE.TXT
+  CONFIG.TXT: ORIGINAL-OF-CARD(4096 B)
+  CONFIG.BAK: absent
+  CMDLINE.TXT: 'console=tty1 x=y vdiplanes=32\r\n'
+  CMDLINE.BAK: 'console=tty1 x=y\r\n'
+=== ref_bad ref_bad/snap-planes.img
+  root: ACC/ CONFIG.BAK START4.ELF KERNEL8.IMG NEWDESK.INF CMDLINE.BAK CMDLINE.TXT CONFIG.TXT
+  CONFIG.TXT: other (32 B vs 2856 B)
+  CONFIG.BAK: other (0 B vs 2856 B)
+  CMDLINE.TXT: 'console=tty1 x=y vdiplanes=32\r\n'
+  CMDLINE.BAK: 'console=tty1 x=y\r\n'
+=== ref_bad ref_bad.sd
+  root: ACC/ CONFIG.BAK START4.ELF KERNEL8.IMG NEWDESK.INF CMDLINE.BAK CMDLINE.TXT CONFIG.TXT
+  CONFIG.TXT: other (32 B vs 2856 B)
+  CONFIG.BAK: other (0 B vs 2856 B)
+  CMDLINE.TXT: 'console=tty1 x=y vdiplanes=32\r\n'
+  CMDLINE.BAK: 'console=tty1 x=y\r\n'
+=== ro ro/snap-after.img
+  root: ACC/ CONFIG.BAK CONFIG.TXT START4.ELF KERNEL8.IMG NEWDESK.INF CMDLINE.BAK CMDLINE.TXT
+  CONFIG.TXT: SHIPPED(2856 B)
+  CONFIG.BAK: SHIPPED(2856 B)
+  CMDLINE.TXT: 'console=tty1 x=y vdiplanes=32\r\n'
+  CMDLINE.BAK: 'console=tty1 x=y\r\n'
+=== ro ro.sd
+  root: ACC/ CONFIG.BAK CONFIG.TXT START4.ELF KERNEL8.IMG NEWDESK.INF CMDLINE.BAK CMDLINE.TXT
+  CONFIG.TXT: SHIPPED(2856 B)
+  CONFIG.BAK: SHIPPED(2856 B)
+  CMDLINE.TXT: 'console=tty1 x=y vdiplanes=32\r\n'
+  CMDLINE.BAK: 'console=tty1 x=y\r\n'
+=== two two/snap-first.img
+  root: ACC/ CMDLINE.TXT START4.ELF KERNEL8.IMG NEWDESK.INF CONFIG.BAK CONFIG.TXT
+  CONFIG.TXT: differs only in lines 16 hdmi_mode=82->hdmi_mode=85 (2856 B)
+  CONFIG.BAK: SHIPPED(2856 B)
+  CMDLINE.TXT: 'console=tty1 x=y\r\n'
+  CMDLINE.BAK: None
+=== two two/snap-second.img
+  root: ACC/ CMDLINE.TXT CONFIG.TXT START4.ELF KERNEL8.IMG NEWDESK.INF CONFIG.BAK
+  CONFIG.TXT: differs only in lines 16 hdmi_mode=82->hdmi_mode=4 (2855 B)
+  CONFIG.BAK: SHIPPED(2856 B)
+  CMDLINE.TXT: 'console=tty1 x=y\r\n'
+  CMDLINE.BAK: None
+=== two two.sd
+  root: ACC/ CMDLINE.TXT CONFIG.TXT START4.ELF KERNEL8.IMG NEWDESK.INF CONFIG.BAK
+  CONFIG.TXT: differs only in lines 16 hdmi_mode=82->hdmi_mode=4 (2855 B)
+  CONFIG.BAK: SHIPPED(2856 B)
+  CMDLINE.TXT: 'console=tty1 x=y\r\n'
+  CMDLINE.BAK: None
+=== two2 two2/snap-third.img
+  root: ACC/ CMDLINE.TXT START4.ELF KERNEL8.IMG NEWDESK.INF CONFIG.BAK CONFIG.TXT
+  CONFIG.TXT: differs only in lines 16 hdmi_mode=82->hdmi_mode=16 (2856 B)
+  CONFIG.BAK: differs only in lines 16 hdmi_mode=82->hdmi_mode=4 (2855 B)
+  CMDLINE.TXT: 'console=tty1 x=y\r\n'
+  CMDLINE.BAK: None
+=== two2 two2.sd
+  root: ACC/ CMDLINE.TXT START4.ELF KERNEL8.IMG NEWDESK.INF CONFIG.BAK CONFIG.TXT
+  CONFIG.TXT: differs only in lines 16 hdmi_mode=82->hdmi_mode=16 (2856 B)
+  CONFIG.BAK: differs only in lines 16 hdmi_mode=82->hdmi_mode=4 (2855 B)
+  CMDLINE.TXT: 'console=tty1 x=y\r\n'
+  CMDLINE.BAK: None
+=== l640 l640.sd
+  root: ACC/ CMDLINE.TXT CONFIG.TXT START4.ELF KERNEL8.IMG NEWDESK.INF
+  CONFIG.TXT: SHIPPED(2856 B)
+  CONFIG.BAK: absent
+  CMDLINE.TXT: 'console=tty1 x=y\r\n'
+  CMDLINE.BAK: None
+=== l640p32 l640p32.sd
+  root: ACC/ CMDLINE.TXT CONFIG.TXT START4.ELF KERNEL8.IMG NEWDESK.INF
+  CONFIG.TXT: SHIPPED(2856 B)
+  CONFIG.BAK: absent
+  CMDLINE.TXT: 'console=tty1 x=y\r\n'
+  CMDLINE.BAK: None
+=== l1920 l1920.sd
+  root: ACC/ CMDLINE.TXT CONFIG.TXT START4.ELF KERNEL8.IMG NEWDESK.INF
+  CONFIG.TXT: SHIPPED(2856 B)
+  CONFIG.BAK: absent
+  CMDLINE.TXT: 'console=tty1 x=y\r\n'
+  CMDLINE.BAK: None
+=== l1920p32 l1920p32.sd
+  root: ACC/ CMDLINE.TXT CONFIG.TXT START4.ELF KERNEL8.IMG NEWDESK.INF
+  CONFIG.TXT: SHIPPED(2856 B)
+  CONFIG.BAK: absent
+  CMDLINE.TXT: 'console=tty1 x=y\r\n'
+  CMDLINE.BAK: None
+=== none none.sd
+  root: ACC/ CMDLINE.TXT NEWDESK.INF
+  CONFIG.TXT: absent
+  CONFIG.BAK: absent
+  CMDLINE.TXT: 'console=tty1 x=y\r\n'
+  CMDLINE.BAK: None
