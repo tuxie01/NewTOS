@@ -1,6 +1,6 @@
 # TOOL79 — AES tables can never compare equal: `ap_private` word order and `ap_planes`
 
-Status: IMPLEMENTED (2026-12-23) | Priority: P2 | Commit: self | Missing: the tester run of the seven AES tables against the pinned oracle
+Status: DONE (2026-12-23) | Priority: P2 | Commit: bd5d1bb13 | Receipt: TOOL79-STATUS-DONE.MD
 
 Type: researcher (comparison rule and the COMPATIBILITY wording), then developer for the descriptor, then tester.
 Source: LEGACY02 part B, finding LEGACY02B-001 (docs/audits/2026-12-21-legacy02-part-b.md). Owner decision
