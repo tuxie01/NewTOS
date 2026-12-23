@@ -367,16 +367,17 @@ else
   echo "FAIL  cmdline-host (did not build)"; sed 's/^/      /' "$WORK/cmdline-host.log"; fail=$((fail+1))
 fi
 
-# cpanel-host (CPANEL03): the Control Panel's object tree (sdk/cpanel/core/
-# draw.c, text.c and every page table) against a fake platform -- a page is
-# listed only if the platform answers one of its lines, unanswered lines and
-# stray gaps leave no hole, every object lies inside its parent and the 632x356
-# work area at 8x16 and scaled at 8x8, no frame touches the window border, at
-# least 2 free pixels between a frame and any text or other frame, the window
-# fits below the menu bar at 640x400, the sibling links close, and the
-# texts keep the page limits. Settings (CPANEL04): choosing, undo, saving, a
-# file changed or unreadable behind the panel, a value without a button, the
-# status line, and the save question with every line within 30 characters.
+# cpanel-host (CPANEL03, look CPANEL09): the items of the Control Panel's window
+# (sdk/cpanel/core/draw.c, text.c and every page table) against a fake platform
+# -- a page is listed only if the platform answers one of its lines, unanswered
+# lines and stray gaps leave no hole, every item lies in the work area and every
+# text in its column, at least 2 free pixels between a frame and any text or
+# other frame, on every page with every help text, the window fits below the
+# menu bar at 640x480 and without settings at 640x400, clicks mean what is drawn
+# there, and the texts keep the page limits. Settings (CPANEL04): choosing,
+# undo, saving, a file changed or unreadable behind the panel, a value without a
+# choice, the status, and the save question with every line within 30
+# characters.
 run_c cpanel-host -D__NEWTOS__ -O1 -g -fsanitize=address,undefined \
   -Wall -Wextra -Werror -Wno-macro-redefined -isystem "$GT" -isystem "$MINT" \
   "$CPT/tests/cpanel-host.c" "$CPT/core/draw.c" "$CPT/core/model.c" \

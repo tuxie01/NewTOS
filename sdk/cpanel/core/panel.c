@@ -14,8 +14,6 @@
 
 #define WIN_KIND (NAME | CLOSER | MOVER)
 
-#define BUTTON_EDGE 3 /* what a 3D button draws around its object */
-
 #define KEY_UP   0x48 /* scan codes, high byte of the key word */
 #define KEY_DOWN 0x50
 
@@ -56,59 +54,35 @@ static void check_window(void)
         win = -1;
 }
 
-/* Put the object tree at the window's work area. */
-static void place_tree(GRECT *work)
-{
-    wind_get_grect(win, WF_WORKXYWH, work);
-    cp_tree[0].ob_x = work->g_x;
-    cp_tree[0].ob_y = work->g_y;
-}
-
 /* Draw the visible parts of the window inside `dirty`. */
 static void redraw(const GRECT *dirty)
 {
     GRECT work, r;
 
     wind_update(BEG_UPDATE);
-    place_tree(&work);
+    wind_get_grect(win, WF_WORKXYWH, &work);
     graf_mouse(M_OFF, 0L);
-    wind_get_grect(win, WF_FIRSTXYWH, &r);
-    while (r.g_w > 0 && r.g_h > 0) {
-        if (rc_intersect(dirty, &r))
-            objc_draw_grect(cp_tree, ROOT, MAX_DEPTH, &r);
-        wind_get_grect(win, WF_NEXTXYWH, &r);
+    if (cp_paint_open()) {
+        wind_get_grect(win, WF_FIRSTXYWH, &r);
+        while (r.g_w > 0 && r.g_h > 0) {
+            if (rc_intersect(dirty, &r))
+                cp_paint(work.g_x, work.g_y, &r);
+            wind_get_grect(win, WF_NEXTXYWH, &r);
+        }
+        cp_paint_close();
     }
     graf_mouse(M_ON, 0L);
     wind_update(END_UPDATE);
-}
-
-static void redraw_all(void)
-{
-    GRECT work;
-
-    wind_get_grect(win, WF_WORKXYWH, &work);
-    redraw(&work);
 }
 
 static void redraw_part(short part, short index)
 {
     GRECT work, r;
 
-    place_tree(&work);
+    wind_get_grect(win, WF_WORKXYWH, &work);
     cp_area(part, index, &r);
-    redraw(&r);
-}
-
-/* A button with the 3D edge around it. */
-static void redraw_button(short obj)
-{
-    GRECT work, r;
-
-    place_tree(&work);
-    r.g_x = (short)(work.g_x + cp_tree[obj].ob_x - BUTTON_EDGE);
-    r.g_y = (short)(work.g_y + cp_tree[obj].ob_y - BUTTON_EDGE);
-    r.g_w = (short)(cp_tree[obj].ob_width + 2 * BUTTON_EDGE);
-    r.g_h = (short)(cp_tree[obj].ob_height + 2 * BUTTON_EDGE);
+    r.g_x = (short)(r.g_x + work.g_x);
+    r.g_y = (short)(r.g_y + work.g_y);
     redraw(&r);
 }
 
@@ -119,19 +93,38 @@ static void settings_changed(void)
     cp_update();
     check_window();
     if (win >= 0)
-        redraw_all();
+        redraw_part(CP_AREA_PAGE, 0);
 }
 
 static void show_page(short n)
 {
+    short before = page;
+
     page = n;
     cp_build(page);
-    redraw_all();
+    if (page != before) {
+        redraw_part(CP_AREA_TOPIC, before);
+        redraw_part(CP_AREA_TOPIC, page);
+    }
+    redraw_part(CP_AREA_PAGE, 0);
+}
+
+/* The window for the present height of the work area; 0 = too large. */
+static short window_fits(const GRECT *desk, GRECT *outer)
+{
+    GRECT work;
+
+    work.g_x = desk->g_x;
+    work.g_y = desk->g_y;
+    work.g_w = cp_scale_x(CP_WORK_W);
+    work.g_h = cp_work_h();
+    wind_calc_grect(WC_BORDER, WIN_KIND, &work, outer);
+    return outer->g_w <= desk->g_w && outer->g_h <= desk->g_h;
 }
 
 static void open_window(void)
 {
-    GRECT desk, work, outer;
+    GRECT desk, outer;
 
     check_window();
     if (win >= 0) {
@@ -141,18 +134,20 @@ static void open_window(void)
 
     if (cp_has_settings())
         cp_reload();
-    cp_build(page);
     wind_get_grect(0, WF_WORKXYWH, &desk);
-    work.g_x = desk.g_x;
-    work.g_y = desk.g_y;
-    work.g_w = (short)cp_tree[0].ob_width;
-    work.g_h = (short)cp_tree[0].ob_height;
-    wind_calc_grect(WC_BORDER, WIN_KIND, &work, &outer);
-    if (outer.g_w > desk.g_w || outer.g_h > desk.g_h) {
-        form_alert(1, "[1][The Control Panel needs|a screen of 640 x 400|"
-                      "or more.][ OK ]");
-        return;
+    cp_set_low(0);
+    if (!window_fits(&desk, &outer)) {
+        cp_set_low(1);
+        if (!window_fits(&desk, &outer)) {
+            form_alert(1, cp_has_settings()
+                              ? "[1][The Control Panel needs|a screen of 640 x 480|"
+                                "or more.][ OK ]"
+                              : "[1][The Control Panel needs|a screen of 640 x 400|"
+                                "or more.][ OK ]");
+            return;
+        }
     }
+    cp_build(page);
     if (!placed) {
         win_x = (short)(desk.g_x + (desk.g_w - outer.g_w) / 2);
         win_y = (short)(desk.g_y + (desk.g_h - outer.g_h) / 2);
@@ -270,14 +265,13 @@ static void on_button(short mx, short my)
 {
     GRECT work;
     const char *refusal = 0;
-    short obj, hit, n = 0, choice = 0, unused;
+    short hit, n = 0, choice = 0, unused;
 
     check_window();
     if (win < 0 || wind_find(mx, my) != win)
         return;
-    place_tree(&work);
-    obj = objc_find(cp_tree, ROOT, MAX_DEPTH, mx, my);
-    hit = obj < 0 ? CP_HIT_NONE : cp_hit(obj, &n, &choice);
+    wind_get_grect(win, WF_WORKXYWH, &work);
+    hit = cp_hit((short)(mx - work.g_x), (short)(my - work.g_y), &n, &choice);
 
     switch (hit) {
     case CP_HIT_TOPIC:
@@ -288,8 +282,9 @@ static void on_button(short mx, short my)
             refusal = plat_refusal(cp_shown(n)->id);
         if (cp_file_ok() && !refusal) {
             cp_choose(cp_shown(n)->id, cp_shown(n)->value[choice]);
-            cp_update();
+            cp_show_help(n);
             redraw_part(CP_AREA_SETTING, n);
+            redraw_part(CP_AREA_DETAIL, 0);
             redraw_part(CP_AREA_STATUS, 0);
         }
         /* fall through */
@@ -305,8 +300,8 @@ static void on_button(short mx, short my)
         /* fall through */
     case CP_HIT_UNDO:
     case CP_HIT_CLOSE:
-        cp_tree[obj].ob_state |= OS_SELECTED;
-        redraw_button(obj);
+        cp_press(hit);
+        redraw_part(CP_AREA_BUTTON, hit);
         break;
     }
     evnt_button(1, 1, 0, &unused, &unused, &unused, &unused);
@@ -315,11 +310,11 @@ static void on_button(short mx, short my)
     if (hit != CP_HIT_SAVE && hit != CP_HIT_UNDO && hit != CP_HIT_CLOSE)
         return;
 
-    cp_tree[obj].ob_state &= (unsigned short)~OS_SELECTED;
+    cp_press(CP_HIT_NONE);
     check_window();
     if (win < 0)
         return;
-    redraw_button(obj);
+    redraw_part(CP_AREA_BUTTON, hit);
     if (hit == CP_HIT_SAVE) {
         save();
     } else if (hit == CP_HIT_UNDO) {

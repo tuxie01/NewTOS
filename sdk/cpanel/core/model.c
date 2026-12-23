@@ -93,24 +93,35 @@ short cp_save(void)
     return ok;
 }
 
-const char *cp_status(short with_settings)
+const char *cp_status(void)
+{
+    if (cp_changes() > 0)
+        return "Not saved yet.";
+    return cp_file_ok() && note != NOTE_NONE ? "Saved." : "";
+}
+
+const char *cp_status_detail(short with_settings)
 {
     if (file_status == CP_FILE_UNREADABLE)
         return "C:\\CMDLINE.TXT cannot be read: saving is off.";
     if (file_status == CP_FILE_TOO_LARGE)
         return "C:\\CMDLINE.TXT is 4 KB or larger: saving is off.";
     if (cp_changes() > 0)
-        return "Not saved yet. Takes effect at the next cold start.";
-    if (note == NOTE_BACKUP)
-        return "Saved. The old file is C:\\CMDLINE.BAK.";
-    if (note == NOTE_BACKUP_SCREEN)
-        return "Saved. The old file is C:\\CONFIG.BAK.";
-    if (note == NOTE_BACKUP_KEPT)
-        return "Saved. C:\\CONFIG.BAK keeps the last size that ran.";
-    if (note == NOTE_BACKUP_BOTH)
-        return "Saved. Old files: C:\\CMDLINE.BAK and C:\\CONFIG.BAK.";
-    if (note == NOTE_SAVED)
-        return "Saved.";
+        return "Takes effect at the next cold start.";
+    switch (note) {
+    case NOTE_BACKUP:
+        return "The old file is C:\\CMDLINE.BAK.";
+    case NOTE_BACKUP_SCREEN:
+        return "The old file is C:\\CONFIG.BAK.";
+    case NOTE_BACKUP_KEPT:
+        return "C:\\CONFIG.BAK keeps the last size that ran.";
+    case NOTE_BACKUP_BOTH:
+        return "Old files: C:\\CMDLINE.BAK and C:\\CONFIG.BAK.";
+    case NOTE_SAVED:
+        return "";
+    case NOTE_NONE:
+        break;
+    }
     if (file_status == CP_FILE_MISSING)
         return "No C:\\CMDLINE.TXT yet: the defaults apply.";
     return with_settings ? "Takes effect at the next cold start." : "";

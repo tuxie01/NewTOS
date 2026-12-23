@@ -29,15 +29,18 @@ core uses gemlib and plain AES calls, so the same sources build for NewTOS, m68k
 ## 3. Window form and behaviour [D]
 
 * Name in the Desk menu: `  Control Panel`. File: `CPANEL.NAC` (NewTOS), `CPANEL.ACC` (Atari).
-* Window parts: name, closer, mover. Work area **632 x 356 pixels** with the 8x16 font (79 cells wide, 22 rows and 4 pixels).
-  With these parts NewTOS adds 1 pixel left, right and bottom and 23 on top
-  (`tos-api/src/aes/window.rs:2364@borders`, `tos-types/src/aes.rs:286@ADJ3DSTD`) [C], so the window is 634 x 380.
-  It fits 640x480 below the 19-pixel menu bar (`tos-api/src/aes/graf.rs:697@gl_hchar`), and also 640x400: 381 lines are free there.
-  Below 640x400 the accessory answers `AC_OPEN` with an alert and opens nothing.
+* Window parts: name, closer, mover. Work area **630 x 399 pixels** with the 8x16 font (look of
+  [CPANEL09](../../TASK/CPANEL09.md), measures in section 6). With these parts NewTOS adds 1 pixel left, right and bottom and 23 on top
+  (`tos-api/src/aes/window.rs:2364@borders`, `tos-types/src/aes.rs:286@ADJ3DSTD`) [C], so the window is 632 x 423.
+  It fits 640x480 below the 19-pixel menu bar (`tos-api/src/aes/graf.rs:697@gl_hchar`).
+* Without settings (Atari) the work area is 630 x 381, and 630 x 356 where that does not fit: 640x400 has 381 lines free.
+  On a smaller screen the accessory answers `AC_OPEN` with an alert and opens nothing.
 * All positions are computed in cells from `graf_handle`, the outer rectangle with `wind_calc`, the position is
   centred below the menu bar on the first opening and remembered (in memory only) after a move.
-* Topic column: six buttons of 16 cells. Page: 58 to 60 cells wide. Help box: 7 lines of 58 characters.
-* Look: the AES 3D style as System Info has it (`sdk/examples/sysacc.c:91@dialog`).
+* List of 172 pixels on the left, page of 457 on the right. Help box: at most 10 lines of 52 characters.
+* Look (CPANEL09): the approved picture `docs/analysis/cpanel09-look-2026-12-22/display.png`, painted by the panel itself with the VDI
+  (`sdk/cpanel/core/paint.c:1@paint`), no AES objects. Colours on a screen with direct colour (more than 8 planes), black and white on
+  every other one: there the palette belongs to all programs.
 * One *Save* covers all pages: the settings live in one file. A page change keeps unsaved choices.
 * A value in the start file that no button offers (for example a 12 MB cache) leaves the group without a selected
   button, shows the value beside the name, and is written back unchanged unless the user picks another, as today's
@@ -119,7 +122,7 @@ sdk/cpanel/
 A page is mostly data; the core draws it, so all pages look alike and a later loadable page needs few entry points.
 
 ```c
-#define CP_PAGE_ABI 1
+#define CP_PAGE_ABI 2          /* 2 since CPANEL09: the icon            */
 
 typedef struct {               /* one choice setting                    */
     short id;                  /* CP_SET_..., the platform's key        */
@@ -139,7 +142,9 @@ typedef struct {               /* one read-only line                    */
 
 typedef struct {
     short abi, size;           /* CP_PAGE_ABI, sizeof(cp_page)          */
-    const char *title;         /* topic button and heading              */
+    const char *title;         /* name in the list and heading          */
+    const cp_shape *icon;      /* rectangles, CPANEL09                  */
+    short nicon;
     const char *const *intro;  short nintro;
     const cp_setting *settings; short nsettings;
     const cp_info *infos;       short ninfos;
@@ -207,6 +212,9 @@ text (section 7.2) is added by the core: `Nothing on this page can be changed.` 
   (read with `-print-multi-lib` in this run).
 
 ## 6. Page sketches, 640x480
+
+The sketches are the approved arrangement of CPANEL01 and show which setting, line and text is on which page. **Since CPANEL09 the
+look is the picture named in section 3, and the measures are those of the table at the end of this section.**
 
 One character is one 8x16 cell; the drawing is the window with its title bar. `[*..*]` is the selected button,
 `[>..]` the current topic. `<..>` stands for a value read at run time.
@@ -399,27 +407,30 @@ One character is one 8x16 cell; the drawing is the window with its title bar. `[
 
 ### Pixel raster of the work area [D]
 
+Relative to the work area, 8x16 font (`sdk/cpanel/core/draw.c:14@draw`). H is its height: 399 with settings, else 381 or 356.
+
 | Element | x | y | size |
 |---|---|---|---|
-| topic buttons | 8 | 16, then every 32 | 128 x 16 (16 cells; 136 would overlap the help box from the sixth topic on, CPANEL05) |
-| heading | 160 | 0 | |
-| setting blocks | 160 | 24, 72, 120: name line, button line 21 below it | button height 16, 3D edge and outline 3 |
-| information lines | 160 | after the last block (24, 72, 120), every 16; "Data lines in use" on the SD card page 164 | |
-| help box | 144 | 184 to 308 | 480 wide, 7 lines of 58 characters, centred: the first at 190 |
-| status line | 144 | 310 | height 16 |
-| Save, Undo, Close | 144 ... 616 | 333 | height 16, 3D edge and outline 3 |
+| list rows | 0 | 0, then every 58 | 172 x 57, a separator line below each |
+| in a row: icon, name | 8, 47 | 14, 20 | icon 32 x 28 |
+| line between list and page | 172 | 0 to H | 1 |
+| heading, its line | 185 | 4, 26 | line to x 617 |
+| setting blocks | 185 | 34, 82; with three settings 34, 78, 122 | name line, bar 18 below it |
+| bar of choices | 185 | | 22 high; a choice is its text and 18 wide, neighbours share a line |
+| values, "Now ..." | 417 | as their label | one that is too long there ends at 617 |
+| information lines | 185 | 46 below the last name (three settings: 44), without settings 34 | every 16 |
+| help box | 185 | 6 below the last line, at least 158 | 433 wide; title 3, text 20 below the top, 6 free below the text |
+| status detail | 185 | H - 51 | only with settings |
+| line above the footer | 172 | H - 33 | 1 |
+| status | 185 | H - 24 | at most 24 characters |
+| Save, Undo, Close | 378, 462, 546 | H - 27 | 72 x 22; the frame of Save is 2 wide |
 
-The character sketches show the arrangement; where they and this raster differ by part of a cell, the raster counts.
-The work area is 632 x 356: 8 pixels stay free right of the help box, and 4 below the 3D edge and outline of the
-button row, so that no frame touches the window border.
+The picture is 381 high. The 18 pixels more with settings are the line of the status detail (section 9).
 
-At least 2 pixel rows stay free between every text (descenders and commas use the last row of the 16-pixel cell) and
-every frame, and between frames; `sdk/cpanel/tests/cpanel-host.c` checks it for every page.
+At least 2 pixels stay free between every text (its whole cell) and every frame, and between frames;
+`sdk/cpanel/tests/cpanel-host.c:132@geometry` checks it for every page with every help text. Inside Save it is 1 at the cell and more at the letters.
 
-A choice button is 3 characters wider than its text, and the next one begins 16 pixels after it. A line that would
-pass the right edge of the help box (x 624) that way gets 2 characters and 12 pixels instead; only the resolution does.
-
-The Display page shows the resolution choice of [CPANEL02](../../TASK/CPANEL02.md) as its second block, `y` 72. Without
+The Display page shows the resolution choice of [CPANEL02](../../TASK/CPANEL02.md) as its second block, `y` 82. Without
 `CONFIG.TXT`, `START4.ELF` and `KERNEL8.IMG` on C: the resolution is an information line there. The labels, the help
 text and the alerts are that ticket's.
 
@@ -436,7 +447,7 @@ text and the alerts are that ticket's.
 | SD card | SD card mode: Fast (multi-block), Compatibility. Block cache: Off, 8 MB, 16 MB, 32 MB, 64 MB. Cache share: 5 %, 10 %, 25 %, 50 % | Data lines in use (`1-bit`/`4-bit`) |
 | Input & console | Mouse while busy: On, Off. Serial console: On, Off | Keyboard: US (built-in), German (built-in), KEYBOARD.KBD, Changed by program |
 
-Common: `Now:` before the running value; `not available` for a value the system does not report; buttons `Save`,
+Common: `Now` before the running value; `not available` for a value the system does not report; buttons `Save`,
 `Undo`, `Close`; window name `Control Panel`. Defaults are those of today's `cl_defaults`
 (`sdk/cpanel/platform/newtos/cmdline.h:78@cl_defaults`).
 
@@ -486,7 +497,7 @@ Click a setting's name to read what it does.
 
 ### 7.3 Explanations of the settings
 
-Each text is at most 7 lines of 58 characters. Under each: what backs its statements. **[I]** marks a sentence that is
+The wording. Since CPANEL09 the lines are wrapped at 52 characters, at most 10 of them, in `sdk/cpanel/pages/pg_*.c`. Under each: what backs its statements. **[I]** marks a sentence that is
 advice or deduction and not read from code.
 
 #### CPU clock
@@ -644,7 +655,7 @@ design needs COPS's GPL text. (COPS's source headers say GPL 2 or later; NewTOS 
 | Window position remembered between openings | `cops.c`, `close_main_window`, lines 1653-1659 | section 3, in memory only |
 | Module interface as a table of entry points plus a table of services the manager hands in | `cpx.h`, `CPXINFO` and `struct xcpb` | the idea behind section 5.2; our page is data instead, which is smaller |
 | No `evnt_multi` with a zero timer while a window is open | newer version, `HISTORY.TXT`, 2026-11-04 | the panel waits without a timer (E9) |
-| Check at `AC_OPEN` that the AES is good enough and say so | newer version, `COPS.C`, `case AC_OPEN` | the alert for a screen below 640x400 |
+| Check at `AC_OPEN` that the AES is good enough and say so | newer version, `COPS.C`, `case AC_OPEN` | the alert for a screen that is too small |
 
 Not taken: loading CPX modules (m68k code), WDIALOG (`cops.c`, `cpx_open_window`, falls back to plain windows without
 it, and the newer version has replacements under construction), the context switching in `cpx_bind.c` and its
@@ -652,20 +663,20 @@ assembler, the `COPS.inf` file, the icon window with drag and rubber band.
 
 ## 9. Status line and alerts [D]
 
-Status line (one line of the window):
+The status stands in the footer, left of Save; what belongs to it in the line above the footer (one text until CPANEL09):
 
-| Case | Text |
-|---|---|
-| normal | `Takes effect at the next cold start.` |
-| choices differ from the file | `Not saved yet. Takes effect at the next cold start.` |
-| just saved, a file existed | `Saved. The old file is C:\CMDLINE.BAK.` |
-| just saved, only the resolution (CPANEL02) | `Saved. The old file is C:\CONFIG.BAK.` |
-| just saved, the resolution and another setting | `Saved. Old files: C:\CMDLINE.BAK and C:\CONFIG.BAK.` |
-| just saved, `CONFIG.BAK` not replaced | `Saved. C:\CONFIG.BAK keeps the last size that ran.` |
-| just saved, no file before | `Saved.` |
-| no start file | `No C:\CMDLINE.TXT yet: the defaults apply.` |
-| file unreadable | `C:\CMDLINE.TXT cannot be read: saving is off.` |
-| file 4 KB or larger | `C:\CMDLINE.TXT is 4 KB or larger: saving is off.` |
+| State | Footer | Line above it |
+|---|---|---|
+| normal | | `Takes effect at the next cold start.` |
+| choices differ from the file | `Not saved yet.` | `Takes effect at the next cold start.` |
+| just saved, a file existed | `Saved.` | `The old file is C:\CMDLINE.BAK.` |
+| just saved, only the resolution (CPANEL02) | `Saved.` | `The old file is C:\CONFIG.BAK.` |
+| just saved, the resolution and another setting | `Saved.` | `Old files: C:\CMDLINE.BAK and C:\CONFIG.BAK.` |
+| just saved, `CONFIG.BAK` not replaced | `Saved.` | `C:\CONFIG.BAK keeps the last size that ran.` |
+| just saved, no file before | `Saved.` | |
+| no start file | | `No C:\CMDLINE.TXT yet: the defaults apply.` |
+| file unreadable | | `C:\CMDLINE.TXT cannot be read: saving is off.` |
+| file 4 KB or larger | | `C:\CMDLINE.TXT is 4 KB or larger: saving is off.` |
 
 Alerts (`|` separates lines):
 
@@ -673,7 +684,8 @@ Alerts (`|` separates lines):
 |---|---|
 | Save | `[2][For the next start:\|<name>: <choice>\|...][Save\|Cancel]`, as today: up to four changes each on a line; with five or more, three and `... and <n> more` |
 | Close or closer with unsaved choices | `[2][Save the changes for\|the next start?][Save\|Discard\|Cancel]` |
-| screen below 640x400 | `[1][The Control Panel needs\|a screen of 640 x 400\|or more.][ OK ]` |
+| screen below 640x480 with settings | the next one with `640 x 480` |
+| screen below 640x400 without | `[1][The Control Panel needs\|a screen of 640 x 400\|or more.][ OK ]` |
 | write failed | `[3][<step> failed\|(GEMDOS error <n>).\|<what is unchanged>][ OK ]`, the steps and hints as `sdk/examples/sysacc.c:1091@fail_alert`, rewrapped to 30 characters |
 
 Short names for the Save alert (each line stays within 30 characters): `Protection`, `Address IDs` (Test), `SD card`,

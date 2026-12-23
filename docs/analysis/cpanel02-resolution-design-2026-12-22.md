@@ -56,7 +56,7 @@ Effects, from the code:
 * AES and VDI coordinates are 16-bit (`tos-api/src/aes/gsxif.rs:349@dim`); all entries fit.
 * Fonts: 8x16 from 400 lines on, so all five look alike (`tos-api/src/vdi/font.rs:349@font_set_default`). The one
   width special case is below 640 (`tos-api/src/aes/window.rs:146@adj_wbox`).
-* **Minimum:** the Control Panel needs 640x400 (`sdk/cpanel/core/panel.c:126@open_window`); 640x480 is the smallest
+* **Minimum:** the Control Panel with settings needs 640x480 (`sdk/cpanel/core/panel.c:125@open_window`); 640x480 is the smallest
   entry.
 * Desktop: saved windows that lie outside are pulled in (`programs/desktop/src/main.rs:3028@x_save`, as EmuTOS
   `desk/deskmain.c:1468-1485`); desktop icons are moved to the last column or row of the smaller grid
@@ -168,11 +168,11 @@ should word it without a number.
 
 ## 7. The page and its texts
 
-Display page, in the block reserved for this ticket (`sdk/cpanel/pages/pg_display.c:54@infos`): label "Resolution",
-"Now: 1920 x 1080", five buttons (five is the core's limit, `sdk/cpanel/core/page.h:25@CP_CHOICES`). The read-only line
+Display page, in the block reserved for this ticket (`sdk/cpanel/pages/pg_display.c:68@infos`): label "Resolution",
+"Now: 1920 x 1080", five buttons (five is the core's limit, `sdk/cpanel/core/page.h:27@CP_CHOICES`). The read-only line
 "Resolution" and the two gaps go away.
 
-Help box (7 lines of at most 58, `sdk/cpanel/core/page.h:20@CP_HELP_CHARS`):
+Help box (drafted as 7 lines of at most 58; since CPANEL09 wrapped at 52, `sdk/cpanel/core/page.h:22@CP_HELP_CHARS`):
 
 ```text
 How many dots the screen shows. With fewer dots, text and

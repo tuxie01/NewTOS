@@ -8,7 +8,7 @@
 #
 # The same core and pages for all of them; only the platform files differ.
 
-COMMON = core/panel.c core/draw.c core/model.c core/text.c \
+COMMON = core/panel.c core/draw.c core/paint.c core/model.c core/text.c \
          pages/pg_system.c pages/pg_cpu.c pages/pg_display.c \
          pages/pg_memory.c pages/pg_sdcard.c pages/pg_input.c \
          platform/std_info.c

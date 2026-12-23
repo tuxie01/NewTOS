@@ -858,7 +858,7 @@ of starting a second, unreachable copy.
 * **The `NUM_ACCS` budget across a `menu_register` from a non-accessory.** Any
   AES client may call `menu_register` and take a slot, exactly as in EmuTOS.
 * ~~**Accessory windows.**~~ This batch did not drive one. The Control Panel
-  (`sdk/cpanel/core/panel.c:131@open_window`), which replaced `sysacc.c` on the
+  (`sdk/cpanel/core/panel.c:125@open_window`), which replaced `sysacc.c` on the
   standard image (TASK/CPANEL05), is an accessory with a real window beside the
   running program; driven with the mouse in
   `measurements/measurement-2026-12-22-cpanel03-retest/RUNINFO.TXT`.

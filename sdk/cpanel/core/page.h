@@ -1,24 +1,26 @@
 /*
  * page.h -- the Control Panel's page interface (docs/analysis/
- * control-panel-design-2026-12-22.md section 5.2).
+ * control-panel-design-2026-12-22.md section 5.2,
+ * the look: docs/analysis/cpanel09-look-2026-12-22/).
  *
  * A page is data. The core draws it and asks the platform (platform/plat.h)
  * for the values; a page calls neither the system nor the platform.
  *
- * A page is listed in the topic column if the platform has at least one of its
- * settings or answers at least one of its lines. Tables that hold pointers must not be `const` objects: in a
- * read-only segment they would need relocations there (-z text).
+ * A page is listed on the left if the platform has at least one of its settings
+ * or answers at least one of its lines. Tables that hold pointers must not be
+ * `const` objects: in a read-only segment they would need relocations there
+ * (-z text).
  */
 #ifndef CPANEL_PAGE_H
 #define CPANEL_PAGE_H
 
-#define CP_PAGE_ABI 1
+#define CP_PAGE_ABI 2
 
 /* Limits of the page area, in characters and lines (design section 6). */
 #define CP_LABEL_CHARS 22 /* label column, gap included       */
-#define CP_VALUE_CHARS 35 /* value column                     */
-#define CP_HELP_CHARS  58 /* help box: width of a line        */
-#define CP_HELP_LINES  7  /* help box: number of lines        */
+#define CP_VALUE_CHARS 35 /* value beside a label             */
+#define CP_HELP_CHARS  52 /* help box: width of a line        */
+#define CP_HELP_LINES  10 /* help box: number of lines        */
 #define CP_INFO_LINES  9  /* information lines, gaps included */
 #define CP_ALERT_CHARS 30 /* line of an alert                 */
 #define CP_SETTINGS    3  /* settings of one page             */
@@ -74,6 +76,32 @@ enum {
                          * depth is not a setting                          */
 };
 
+/* Colours. Ink and paper change places in the active row of the list. A screen
+ * without direct colour shows everything in black and white. */
+enum {
+    CP_NONE,
+    CP_INK, CP_PAPER, CP_BLACK, CP_WHITE,
+    CP_NAVY,        /* what is chosen, and the heading */
+    CP_GREY,        /* values and the status           */
+    CP_RULE,        /* separators of the list          */
+    CP_PALE,        /* ground of the help box ...      */
+    CP_PALE_FRAME,  /* ... and its frame               */
+    CP_RED, CP_BRIGHT_RED, CP_ORANGE, CP_YELLOW, CP_GOLD,
+    CP_GREEN, CP_BRIGHT_GREEN, CP_BLUE, CP_LIGHT_BLUE,
+    CP_COLOURS
+};
+
+/* One rectangle of an icon, later ones over earlier ones. An icon is
+ * CP_ICON_W x CP_ICON_H pixels. */
+#define CP_ICON_W 32
+#define CP_ICON_H 28
+typedef struct {
+    unsigned char x, y, w, h;
+    unsigned char line;        /* its 1-pixel frame, CP_NONE = none     */
+    unsigned char fill;
+    unsigned char mono;        /* its fill in black and white           */
+} cp_shape;
+
 typedef struct {               /* one choice setting                    */
     short id;                  /* CP_SET_...                            */
     short unit;                /* CP_UNIT_...                           */
@@ -94,7 +122,9 @@ typedef struct {               /* one read-only line                    */
 
 typedef struct {
     short abi, size;           /* CP_PAGE_ABI, sizeof(cp_page)          */
-    const char *title;         /* topic button and heading              */
+    const char *title;         /* name in the list and heading          */
+    const cp_shape *icon;
+    short nicon;
     const char *const *intro;  /* help box text of the page; the core adds
                                 * a line: CP_HINT_... in core/draw.h    */
     short nintro;
@@ -104,7 +134,7 @@ typedef struct {
     short ninfos;
 } cp_page;
 
-/* The pages, in the order of the topic column (pages/pg_*.c). */
+/* The pages, in the order of the list (pages/pg_*.c). */
 extern cp_page pg_system;
 extern cp_page pg_cpu;
 extern cp_page pg_display;

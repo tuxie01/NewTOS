@@ -493,7 +493,7 @@ static void test_short_read(void)
             fail_step = step[k];
             cp_reload();
             CHECK(!cp_file_ok() && cp_changes() == 0);
-            CHECK(same(cp_status(1), "C:\\CMDLINE.TXT cannot be read: saving is off."));
+            CHECK(same(cp_status_detail(1), "C:\\CMDLINE.TXT cannot be read: saving is off."));
             CHECK(njournal == 0 && open_files == 0);
             CHECK(holds(CFG, CONFIG_OLD) && holds(CFG_BAK, "an older backup"));
             CHECK(holds(TXT, OLD) && holds(BAK, "an older backup"));

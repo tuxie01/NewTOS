@@ -34,8 +34,10 @@ void cp_undo(void);
 /* Write the choices to the start file. 0 = failed, the user has been told. */
 short cp_save(void);
 
-/* The status line. A page without settings shows no line in the normal case. */
-const char *cp_status(short with_settings);
+/* The status in two parts, in the user's words "Not saved yet." or "Saved.", and
+ * what belongs to it. A page without settings has none in the normal case. */
+const char *cp_status(void);
+const char *cp_status_detail(short with_settings);
 
 /* `value` as text: the choice's name, else the number with its unit. */
 short cp_value_text(char *dst, short cap, short j, const cp_setting *s, long value);
