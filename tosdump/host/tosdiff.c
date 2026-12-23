@@ -13,11 +13,12 @@
  *        tosdiff CASES.TSV A.BIN B.BIN
  *
  * exit: 0 = accepted / no differences, 1 = differences found (a value
- *       difference, an address cell that is not < 0x80000000, an MFDB
+ *       difference, an address cell that is not < 0x80000000, a device
+ *       cell that is no plane count or changes within a dump, an MFDB
  *       pointer cell the call changed -- the kept check -- or, in a call
  *       area, a return value that fails its case's retclass), 2 = refused.
  *
- * --selfcheck applies every relational rule (address check, kept check,
+ * --selfcheck applies every relational rule (address, device, kept check,
  * the per-side retclasses and layout field classes) to one oracle
  * reference alone.  A comparison
  * rule is only valid if the oracle passes it: a violation there is a bug
@@ -587,6 +588,58 @@ static void addr_check_summary(const struct td_dump *d,
 	       d->label, d->h.version, d->h.ptr_width,
 	       word_order_name(d->h.word_order), ac->checked, ac->violations,
 	       (unsigned long)TD_ADDR_LIMIT);
+}
+
+/*
+ * The device check, per dump: a field of class device (record.h) is never
+ * compared between the two dumps.  On each side alone its WORD must be a
+ * plane count and the same in every record.  Its own verdict, like the
+ * address check; it needs no word order, so it runs on a format 2 dump too.
+ */
+struct device_check {
+	const struct td_field *field;       /* the area's device field, or NULL */
+	uint16_t               first;       /* its value in the first record     */
+	unsigned long          checked;
+	unsigned long          violations;
+};
+
+static void device_check_side(const struct td_dump *d, const uint8_t *rec,
+                              const struct td_field *f,
+                              struct device_check *dc, int label_w,
+                              const struct td_casefile *cf, uint16_t case_id,
+                              uint16_t opcode, int *printed)
+{
+	uint16_t v = td_load_be16(rec + f->off);
+	char name[48];
+
+	if (dc->checked++ == 0) {
+		dc->field = f;
+		dc->first = v;
+	}
+	if (td_device_ok(v) && v == dc->first)
+		return;
+	dc->violations++;
+	print_case_header(cf, case_id, opcode, printed);
+	snprintf(name, sizeof name, "%s[%u]", f->name, (unsigned)f->first);
+	printf("    %-24s DEVICE %-*s = ", name, label_w, d->label);
+	print_value(f, v);
+	if (!td_device_ok(v))
+		printf(", not 1, 2, 4, 8, 16 or 32\n");
+	else
+		printf(", but %u in the first record\n", (unsigned)dc->first);
+}
+
+static void device_check_summary(const struct td_dump *d,
+                                 const struct device_check *dc)
+{
+	if (dc->checked == 0)
+		return;   /* the area has no device field */
+	printf("device cell %s[%u] (ap_planes), %s: %u", dc->field->name,
+	       (unsigned)dc->field->first, d->label, (unsigned)dc->first);
+	if (dc->violations)
+		printf(" in the first record; %lu of %lu records fail the check",
+		       dc->violations, dc->checked);
+	printf("\n");
 }
 
 /*
@@ -1176,6 +1229,7 @@ static int cmd_compare(const char *cases_path, const char *a_path,
 	const struct td_field *fields;
 	const char *why = NULL;
 	struct addr_check acheck_a, acheck_b;
+	struct device_check dcheck_a, dcheck_b;
 	struct kept_field kept[KEPT_MAX];
 	struct kept_check kcheck_a[KEPT_MAX], kcheck_b[KEPT_MAX];
 	unsigned long kept_changed = 0;
@@ -1184,6 +1238,8 @@ static int cmd_compare(const char *cases_path, const char *a_path,
 
 	memset(&acheck_a, 0, sizeof acheck_a);
 	memset(&acheck_b, 0, sizeof acheck_b);
+	memset(&dcheck_a, 0, sizeof dcheck_a);
+	memset(&dcheck_b, 0, sizeof dcheck_b);
 	memset(kcheck_a, 0, sizeof kcheck_a);
 	memset(kcheck_b, 0, sizeof kcheck_b);
 
@@ -1337,7 +1393,7 @@ static int cmd_compare(const char *cases_path, const char *a_path,
 
 		for (fi = 0; fields[fi].name; fi++) {
 			const struct td_field *f = &fields[fi];
-			uint16_t idx;
+			uint16_t idx, cells;
 
 			if (is_call_area(a.h.area) && f->off == TD_CALL_OFF_RET)
 				continue;   /* judged above */
@@ -1367,6 +1423,46 @@ static int cmd_compare(const char *cases_path, const char *a_path,
 					                &printed_header);
 				continue;
 			}
+
+			/* Field class device: the machine's own parameter, never
+			 * compared between the dumps; each side checked alone. */
+			if (f->compare == TD_FIELD_DEVICE) {
+				device_check_side(&a, ra, f, &dcheck_a, label_w, &cf,
+				                  case_id, record_opcode(&a, rec),
+				                  &printed_header);
+				if (!single)
+					device_check_side(&b, rb, f, &dcheck_b, label_w,
+					                  &cf, case_id,
+					                  record_opcode(&a, rec),
+					                  &printed_header);
+				continue;
+			}
+
+			/* A LONG value field: LONG by LONG, each side put together
+			 * by its own word order.  Without one (format 2) there are
+			 * no cells and the WORDs are compared below. */
+			cells = td_long_cell_count(f, &a.h);
+			for (idx = 0; idx < cells; idx++) {
+				uint32_t va = (uint32_t)td_addr_cell_value(ra, f,
+				                                           &a.h, idx);
+				uint32_t vb = (uint32_t)td_addr_cell_value(rb, f,
+				                                           &b.h, idx);
+				unsigned w0 = (unsigned)f->first + idx * 2u;
+				char name[48];
+
+				if (va == vb)
+					continue;
+				print_case_header(&cf, case_id, record_opcode(&a, rec),
+				                  &printed_header);
+				value_differs = 1;
+				snprintf(name, sizeof name, "%s[%u..%u]", f->name, w0,
+				         w0 + 1u);
+				printf("    %-24s%-*s = 0x%08lX   %-*s = 0x%08lX\n", name,
+				       label_w, a.label, (unsigned long)va, label_w,
+				       b.label, (unsigned long)vb);
+			}
+			if (cells)
+				continue;
 
 			for (idx = 0; idx < f->count; idx++) {
 				uint32_t va = field_get(ra, f, idx);
@@ -1409,26 +1505,32 @@ static int cmd_compare(const char *cases_path, const char *a_path,
 		/* B is A: no value can differ, so every flagged case is a
 		 * relational rule the oracle fails */
 		addr_check_summary(&a, &acheck_a);
+		device_check_summary(&a, &dcheck_a);
 		kept_check_summary(&a, kept, nkept, kcheck_a);
 		for (ki = 0; ki < nkept; ki++)
 			kept_changed += kcheck_a[ki].changed;
-		if (differing || acheck_a.violations || kept_changed)
+		if (differing || acheck_a.violations || dcheck_a.violations ||
+		    kept_changed)
 			printf("\nself-check, %s: the oracle fails a rule -- %u "
-			       "case(s) by retclass, %lu address cell(s), %lu kept "
-			       "cell(s); a bug in the rule or the case table (route: "
+			       "case(s) by retclass, %lu address cell(s), %lu device "
+			       "cell(s), %lu kept cell(s); a bug in the rule or the case table (route: "
 			       "Researcher), not a NewTOS finding\n", a.label,
-			       differing, acheck_a.violations, kept_changed);
+			       differing, acheck_a.violations, dcheck_a.violations,
+			       kept_changed);
 		else
 			printf("\nself-check, %s: the oracle passes every relational "
 			       "rule (%u cases)\n", a.label, a.h.record_count);
 		dump_free(&a);
 		dump_free(&b);
-		return (differing || acheck_a.violations || kept_changed) ? 1 : 0;
+		return (differing || acheck_a.violations || dcheck_a.violations ||
+		        kept_changed) ? 1 : 0;
 	}
 
 	printf("\n%u of %u cases differ\n", differing, a.h.record_count);
 	addr_check_summary(&a, &acheck_a);
 	addr_check_summary(&b, &acheck_b);
+	device_check_summary(&a, &dcheck_a);
+	device_check_summary(&b, &dcheck_b);
 	kept_check_summary(&a, kept, nkept, kcheck_a);
 	kept_check_summary(&b, kept, nkept, kcheck_b);
 	for (ki = 0; ki < nkept; ki++)
@@ -1436,7 +1538,8 @@ static int cmd_compare(const char *cases_path, const char *a_path,
 	dump_free(&a);
 	dump_free(&b);
 	return (differing || acheck_a.violations || acheck_b.violations ||
-	        kept_changed) ? 1 : 0;
+	        dcheck_a.violations || dcheck_b.violations || kept_changed)
+	       ? 1 : 0;
 
 refuse:
 	dump_free(&a);

@@ -543,7 +543,14 @@ const struct td_field td_vdi_fields[] = {
 };
 
 /*
- * global is split in three because two of its words are an address:
+ * global is split by the comparison rule of its fields
+ * (docs/TOS-REFERENCE-DUMPER.md section 3, "The AESGLOBAL cells"; the
+ * EmuTOS cites are in docs/COMPATIBILITY.md, "A LONG inside AESGLOBAL, and
+ * ap_planes").  The LONG and pointer fields ap_private (3..4), ap_ptree
+ * (5..6), ap_rscmem (7..8) and ap_4resv (13..14) are one 32-bit store each,
+ * so their two WORDs lie in the machine's own order: value class, compared
+ * as LONGs.  ap_planes (10) is the machine's plane count: class device.
+ *
  * global[11..12] is ap_3resv, which EmuTOS sets to the address of its own
  * AES global area, `pglobal->ap_3resv = (LONG)&D` (aes/gemsuper.c:98,
  * aes/gemrslib.h:25).  Field class address.  Measured: the same EmuTOS 1.4
@@ -556,9 +563,12 @@ const struct td_field td_vdi_fields[] = {
 const struct td_field td_aes_fields[] = {
 	{ "d0",       TD_AES_OFF_RET + 2,     1,                2, 1, TD_FIELD_VALUE,    TD_ADDR_CELL_NONE, 0 },
 	{ "contrl",   TD_AES_OFF_CONTRL,      TD_AES_CONTRL_N,  2, 1, TD_FIELD_VALUE,    TD_ADDR_CELL_NONE, 0 },
-	{ "global",   TD_AES_OFF_GLOBAL,      11,               2, 1, TD_FIELD_VALUE,    TD_ADDR_CELL_NONE, 0 },
+	{ "global",   TD_AES_OFF_GLOBAL,      3,                2, 1, TD_FIELD_VALUE,    TD_ADDR_CELL_NONE, 0 },
+	{ "global",   TD_AES_OFF_GLOBAL + 6,  6,                2, 1, TD_FIELD_VALUE,    TD_ADDR_CELL_LONG, 3 },
+	{ "global",   TD_AES_OFF_GLOBAL + 18, 1,                2, 1, TD_FIELD_VALUE,    TD_ADDR_CELL_NONE, 9 },
+	{ "global",   TD_AES_OFF_GLOBAL + 20, 1,                2, 1, TD_FIELD_DEVICE,   TD_ADDR_CELL_NONE, 10 },
 	{ "global",   TD_AES_OFF_GLOBAL + 22, 2,                2, 1, TD_FIELD_ADDRESS,  TD_ADDR_CELL_LONG, 11 },
-	{ "global",   TD_AES_OFF_GLOBAL + 26, 2,                2, 1, TD_FIELD_VALUE,    TD_ADDR_CELL_NONE, 13 },
+	{ "global",   TD_AES_OFF_GLOBAL + 26, 2,                2, 1, TD_FIELD_VALUE,    TD_ADDR_CELL_LONG, 13 },
 	{ "int_in",   TD_AES_OFF_INTIN,       TD_AES_INTIN_N,   2, 1, TD_FIELD_VALUE,    TD_ADDR_CELL_NONE, 0 },
 	{ "int_out",  TD_AES_OFF_INTOUT,      TD_AES_INTOUT_N,  2, 1, TD_FIELD_VALUE,    TD_ADDR_CELL_NONE, 0 },
 	{ "addr_in",  TD_AES_OFF_ADDRIN,      TD_AES_ADDRIN_N,  4, 0, TD_FIELD_VALUE,    TD_ADDR_CELL_NONE, 0 },
@@ -651,7 +661,7 @@ const struct td_field *td_area_fields(uint16_t area)
 }
 
 /* ------------------------------------------------------------------ */
-/* Address cells (field class address, record.h)                       */
+/* Address, LONG value and device cells (record.h)                     */
 /* ------------------------------------------------------------------ */
 
 uint16_t td_addr_cell_words(const struct td_field *f, const struct td_header *h)
@@ -693,6 +703,19 @@ uint64_t td_addr_cell_value(const uint8_t *rec, const struct td_field *f,
 int td_addr_ok(uint64_t v)
 {
 	return v < (uint64_t)TD_ADDR_LIMIT;
+}
+
+uint16_t td_long_cell_count(const struct td_field *f, const struct td_header *h)
+{
+	if (f->compare != TD_FIELD_VALUE || f->addr_cell != TD_ADDR_CELL_LONG ||
+	    !td_header_states_ptr(h))
+		return 0;
+	return (uint16_t)(f->count / 2);
+}
+
+int td_device_ok(uint16_t v)
+{
+	return v == 1 || v == 2 || v == 4 || v == 8 || v == 16 || v == 32;
 }
 
 const char *td_ptr_ram_violation(uint64_t v)

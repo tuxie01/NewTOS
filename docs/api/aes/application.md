@@ -1205,5 +1205,4 @@ returns are pid / 0 / 1 / -1 only.
 
 - `ap_planes` at 32 planes: no EmuTOS path exists above 16; the value is ADR-038's (inferred from the cited derivation chain, not measured).
 - The file-side `num_planes` of resources is the file's depth and is not changed (ADR-038 point 10).
-- The `tosdiff` descriptor does not yet apply the `AESGLOBAL` comparison rule (TASK/TOOL79.md, developer step).
 

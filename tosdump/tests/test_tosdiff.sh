@@ -374,6 +374,110 @@ else
 	fails=$((fails + 1))
 fi
 
+# --- the AESGLOBAL cells: LONG values and the device class (TOOL79) -----
+#
+# Two copies of the stub AES dump, shaped as the two machines write it: an
+# m68k one (pointer 4, high WORD first, 4 planes) and an AArch64 one (pointer
+# 8, low WORD first, 16 planes), ap_private 0x1143 on both.  global[i] of
+# record r is at file offset 32 + 120 r + 14 + 2 i.
+poke() {   # poke <file> <offset> <octal escapes>
+	printf "$3" | dd of="$1" bs=1 seek="$2" conv=notrunc status=none
+}
+gat() {    # gat <record> <index>: the file offset of global[index]
+	echo $((32 + 120 * $1 + 14 + 2 * $2))
+}
+differs() {   # differs <name> <n of 3 cases> <pattern>: $TMP/<name>.bin against the m68k copy
+	"$TOSDIFF" "$AESTSV" "$TMP/g-m68k.bin" "$TMP/$1.bin" >"$TMP/$1.out" 2>&1
+	check "AESGLOBAL: $1 is reported" 1 $?
+	grep_out "AESGLOBAL: $1, the count" "$TMP/$1.out" "^$2 of 3 cases differ"
+	grep_out "AESGLOBAL: $1, the cell" "$TMP/$1.out" "$3"
+}
+if [ -f "$AESBIN" ] && [ -f "$AESTSV" ]; then
+	cp "$AESBIN" "$TMP/g-m68k.bin"
+	cp "$AESBIN" "$TMP/g-a64.bin"
+	poke "$TMP/g-m68k.bin" 20 '\000\004\000\001'
+	poke "$TMP/g-a64.bin"  20 '\000\010\000\002'
+	for r in 0 1 2; do
+		poke "$TMP/g-m68k.bin" "$(gat $r 3)"  '\000\000\021\103'
+		poke "$TMP/g-a64.bin"  "$(gat $r 3)"  '\021\103\000\000'
+		poke "$TMP/g-m68k.bin" "$(gat $r 10)" '\000\004'
+		poke "$TMP/g-a64.bin"  "$(gat $r 10)" '\000\020'
+		poke "$TMP/g-m68k.bin" "$(gat $r 13)" '\000\000\156\021'
+		poke "$TMP/g-a64.bin"  "$(gat $r 13)" '\156\021\000\000'
+	done
+
+	"$TOSDIFF" "$AESTSV" "$TMP/g-m68k.bin" "$TMP/g-a64.bin" >"$TMP/g.out" 2>&1
+	check "AESGLOBAL: equal LONGs and two plane counts are EQUAL" 0 $?
+	grep_out "AESGLOBAL: no case differs" "$TMP/g.out" "^0 of 3 cases differ"
+	grep_out "AESGLOBAL: the oracle's planes are named" "$TMP/g.out" \
+	    "^device cell global\[10\] (ap_planes), g-m68k.bin: 4$"
+	grep_out "AESGLOBAL: the other side's planes are named" "$TMP/g.out" \
+	    "^device cell global\[10\] (ap_planes), g-a64.bin: 16$"
+
+	# the same WORDs under the wrong word order: every case
+	cp "$TMP/g-a64.bin" "$TMP/g-order.bin"
+	poke "$TMP/g-order.bin" 22 '\000\001'
+	differs g-order 3 "global\[3..4\] .*= 0x00001143 .*= 0x11430000"
+	# one record's two WORDs swapped, the header right
+	cp "$TMP/g-a64.bin" "$TMP/g-swap.bin"
+	poke "$TMP/g-swap.bin" "$(gat 1 3)" '\000\000\021\103'
+	differs g-swap 1 "global\[3..4\] .*= 0x00001143 .*= 0x11430000"
+	# another ap_private, in either half
+	cp "$TMP/g-a64.bin" "$TMP/g-low.bin"
+	poke "$TMP/g-low.bin" "$(gat 1 3)" '\021\104'
+	differs g-low 1 "global\[3..4\] .*= 0x00001143 .*= 0x00001144"
+	cp "$TMP/g-a64.bin" "$TMP/g-high.bin"
+	poke "$TMP/g-high.bin" "$(gat 1 4)" '\000\001'
+	differs g-high 1 "global\[3..4\] .*= 0x00001143 .*= 0x00011143"
+	# the neighbours: each is still compared, under its own index
+	for at in 2 5 7 9 13; do
+		cp "$TMP/g-a64.bin" "$TMP/g-n$at.bin"
+		poke "$TMP/g-n$at.bin" "$(gat 1 $at)" '\001\002'
+		case $at in
+		2|9) differs "g-n$at" 1 "global\[$at\] .*= 0x0102 (258)" ;;
+		*)   differs "g-n$at" 1 "global\[$at..$((at + 1))\] .*= 0x00000102" ;;
+		esac
+	done
+
+	# the device cell: its own verdict, on either side, no value difference
+	cp "$TMP/g-a64.bin" "$TMP/g-dev3.bin"
+	for r in 0 1 2; do
+		poke "$TMP/g-dev3.bin" "$(gat $r 10)" '\000\003'
+	done
+	differs g-dev3 0 \
+	    "global\[10\] *DEVICE g-dev3.bin *= 0x0003 (3), not 1, 2, 4, 8, 16 or 32"
+	grep_out "AESGLOBAL: no plane count, all records counted" \
+	    "$TMP/g-dev3.out" "g-dev3.bin: 3 in the first record; 3 of 3 records fail"
+	cp "$TMP/g-a64.bin" "$TMP/g-devch.bin"
+	poke "$TMP/g-devch.bin" "$(gat 2 10)" '\000\040'
+	differs g-devch 0 \
+	    "global\[10\] *DEVICE g-devch.bin *= 0x0020 (32), but 16 in the first record"
+	"$TOSDIFF" "$AESTSV" "$TMP/g-devch.bin" "$TMP/g-m68k.bin" >"$TMP/gda.out" 2>&1
+	check "AESGLOBAL: a device violation on the first side" 1 $?
+	"$TOSDIFF" --selfcheck "$AESTSV" "$TMP/g-devch.bin" >"$TMP/gds.out" 2>&1
+	check "AESGLOBAL: the self-check runs the device check" 1 $?
+	grep_out "AESGLOBAL: the self-check counts it" "$TMP/gds.out" "1 device cell(s)"
+
+	# format 2 states no word order: the pairs are compared WORD by WORD,
+	# the device cell is still not compared
+	for n in m68k a64; do
+		cp "$TMP/g-$n.bin" "$TMP/g2-$n.bin"
+		poke "$TMP/g2-$n.bin" 4  '\000\002'
+		poke "$TMP/g2-$n.bin" 20 '\000\000\000\000'
+	done
+	"$TOSDIFF" "$AESTSV" "$TMP/g2-m68k.bin" "$TMP/g2-a64.bin" >"$TMP/g2.out" 2>&1
+	check "AESGLOBAL: format 2 pairs are compared WORD by WORD" 1 $?
+	grep_out "AESGLOBAL: format 2 names the WORD" "$TMP/g2.out" \
+	    "global\[3\] .*= 0x0000 (0) .*= 0x1143 (4419)"
+	if grep -q "global\[3\.\.4\]\|global\[10\] .*= .*= " "$TMP/g2.out"; then
+		echo "  FAIL format 2: a LONG was guessed or the planes were compared"
+		fails=$((fails + 1))
+	fi
+else
+	echo "  FAIL stub AES dump missing: $AESBIN / $AESTSV"
+	fails=$((fails + 1))
+fi
+
 # --- the call area: retclass and capture (task T7) ---------------------
 #
 # The stub BIOS dump and its table come from test_runner_call earlier in the

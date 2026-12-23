@@ -310,7 +310,7 @@ static struct td_header hdr_of(uint16_t version, uint16_t ptr_width,
  */
 static void test_addr_cells(void)
 {
-	const struct td_field *ap3 = &td_aes_fields[3];      /* global[11..12] */
+	const struct td_field *ap3 = &td_aes_fields[6];      /* global[11..12] */
 	const struct td_field *mfdb = &td_raster_fields[2];  /* contrl[7..14]  */
 	struct td_header m68k = hdr_of(3, 4, TD_WORD_ORDER_MSW_FIRST);
 	struct td_header a64  = hdr_of(3, 8, TD_WORD_ORDER_LSW_FIRST);
@@ -420,6 +420,54 @@ static void test_addr_cells(void)
 	/* a value field has no address cell, whatever the header says */
 	TD_CHECK_EQ(td_addr_cell_count(&td_aes_fields[2], &m68k), 0);
 	TD_CHECK_EQ(td_addr_cell_count(&td_raster_fields[1], &a64), 0);
+	TD_CHECK_EQ(td_addr_cell_count(&td_aes_fields[3], &m68k), 0);
+	/* and an address field no LONG value cell */
+	TD_CHECK_EQ(td_long_cell_count(ap3, &m68k), 0);
+}
+
+/*
+ * The LONG value cells of the AESGLOBAL and the device property (TOOL79).
+ * ap_private as recorded: 0x0000,0x1143 on the oracle, 0x1143,0x0000 on
+ * NewTOS (LEGACY02B-001).
+ */
+static void test_long_and_device_cells(void)
+{
+	const struct td_field *l = &td_aes_fields[3];        /* global[3..8] */
+	struct td_header m68k = hdr_of(3, 4, TD_WORD_ORDER_MSW_FIRST);
+	struct td_header a64  = hdr_of(3, 8, TD_WORD_ORDER_LSW_FIRST);
+	struct td_header v2   = hdr_of(2, 0, TD_WORD_ORDER_UNKNOWN);
+	static const uint16_t emutos[6] = { 0x0000, 0x1143, 1, 2, 3, 4 };
+	static const uint16_t newtos[6] = { 0x1143, 0x0000, 2, 1, 4, 3 };
+	uint8_t e[TD_AES_RECORD_SIZE], n[TD_AES_RECORD_SIZE];
+	unsigned v, good = 0;
+	uint16_t i;
+
+	printf("LONG value cells and the device property\n");
+
+	TD_CHECK_EQ(td_long_cell_count(l, &m68k), 3);
+	TD_CHECK_EQ(td_long_cell_count(l, &a64), 3);
+	/* format 2 states no word order: compared WORD by WORD */
+	TD_CHECK_EQ(td_long_cell_count(l, &v2), 0);
+	/* a plain WORD field and the device field have none */
+	TD_CHECK_EQ(td_long_cell_count(&td_aes_fields[2], &a64), 0);
+	TD_CHECK_EQ(td_long_cell_count(&td_aes_fields[5], &a64), 0);
+
+	memset(e, 0, sizeof e);
+	memset(n, 0, sizeof n);
+	put_words(e, l, 0, emutos, 6);
+	put_words(n, l, 0, newtos, 6);
+	TD_CHECK_EQ(td_addr_cell_value(e, l, &m68k, 0), 0x00001143uL);
+	for (i = 0; i < 3; i++)
+		TD_CHECK_EQ(td_addr_cell_value(e, l, &m68k, i),
+		            td_addr_cell_value(n, l, &a64, i));
+	/* the same WORDs under the wrong order are another LONG */
+	TD_CHECK_EQ(td_addr_cell_value(e, l, &a64, 0), 0x11430000uL);
+
+	for (v = 0; v <= 0xFFFFu; v++)
+		good += td_device_ok((uint16_t)v) ? 1 : 0;
+	TD_CHECK_EQ(good, 6);
+	TD_CHECK(td_device_ok(1) && td_device_ok(2) && td_device_ok(4) &&
+	         td_device_ok(8) && td_device_ok(16) && td_device_ok(32));
 }
 
 static void test_poison(void)
@@ -620,8 +668,9 @@ static void test_field_tables(void)
 	TD_CHECK(f != NULL);
 	for (n = 0; f && f[n].name; n++)
 		;
-	/* d0, contrl, global[0..10], global[11..12], global[13..14], int_in,
-	 * int_out, addr_in, addr_out.
+	/* d0, contrl, global in six pieces, int_in, int_out, addr_in,
+	 * addr_out.  The pieces are the rows of "The AESGLOBAL cells"
+	 * (docs/TOS-REFERENCE-DUMPER.md section 3).
 	 *
 	 * global[11..12] is ap_3resv, which EmuTOS fills with the address of
 	 * its own AES global area (aes/gemsuper.c:98): field class address.
@@ -630,25 +679,41 @@ static void test_field_tables(void)
 	 * (measurements/measurement-2026-10-26-oracle/RUNINFO.TXT). It is
 	 * split off so the rest of global keeps being compared, and keeps its
 	 * own index in a report. */
-	TD_CHECK_EQ(n, 9);
+	TD_CHECK_EQ(n, 12);
 	TD_CHECK(f && strcmp(f[0].name, "d0") == 0);
 	TD_CHECK(f && f[0].off == TD_AES_OFF_RET + 2);
 	TD_CHECK(f && f[0].width == 2);
-	TD_CHECK(f && strcmp(f[2].name, "global") == 0);
-	TD_CHECK(f && f[2].off == TD_AES_OFF_GLOBAL);
-	TD_CHECK(f && f[2].count == 11 && f[2].first == 0);
-	TD_CHECK(f && f[2].compare == TD_FIELD_VALUE);
-	TD_CHECK(f && strcmp(f[3].name, "global") == 0);
-	TD_CHECK(f && f[3].off == TD_AES_OFF_GLOBAL + 22);
-	TD_CHECK(f && f[3].count == 2 && f[3].first == 11);
-	TD_CHECK(f && f[3].compare == TD_FIELD_ADDRESS);
-	TD_CHECK(f && f[3].addr_cell == TD_ADDR_CELL_LONG);
-	TD_CHECK(f && strcmp(f[4].name, "global") == 0);
-	TD_CHECK(f && f[4].off == TD_AES_OFF_GLOBAL + 26);
-	TD_CHECK(f && f[4].count == 2 && f[4].first == 13);
-	TD_CHECK(f && f[4].compare == TD_FIELD_VALUE);
-	/* the three pieces cover global[0..14] exactly */
-	TD_CHECK(f && f[2].count + f[3].count + f[4].count == TD_AES_GLOBAL_N);
+	{
+		static const struct {
+			uint16_t first, count;
+			uint8_t  compare, cell;
+		} piece[6] = {
+			{ 0,  3, TD_FIELD_VALUE,   TD_ADDR_CELL_NONE },
+			{ 3,  6, TD_FIELD_VALUE,   TD_ADDR_CELL_LONG },
+			{ 9,  1, TD_FIELD_VALUE,   TD_ADDR_CELL_NONE },
+			{ 10, 1, TD_FIELD_DEVICE,  TD_ADDR_CELL_NONE },
+			{ 11, 2, TD_FIELD_ADDRESS, TD_ADDR_CELL_LONG },
+			{ 13, 2, TD_FIELD_VALUE,   TD_ADDR_CELL_LONG },
+		};
+		uint16_t next = 0;
+		int k;
+
+		for (k = 0; f && k < 6; k++) {
+			const struct td_field *g = &f[2 + k];
+
+			TD_CHECK(strcmp(g->name, "global") == 0);
+			TD_CHECK_EQ(g->first, piece[k].first);
+			TD_CHECK_EQ(g->count, piece[k].count);
+			TD_CHECK_EQ(g->compare, piece[k].compare);
+			TD_CHECK_EQ(g->addr_cell, piece[k].cell);
+			TD_CHECK_EQ(g->width, 2);
+			TD_CHECK_EQ(g->off, TD_AES_OFF_GLOBAL + 2 * g->first);
+			/* the pieces cover global[0..14] without a gap */
+			TD_CHECK_EQ(g->first, next);
+			next = (uint16_t)(g->first + g->count);
+		}
+		TD_CHECK_EQ(next, TD_AES_GLOBAL_N);
+	}
 
 	f = td_area_fields(TD_AREA_GEMDOS);
 	TD_CHECK(f != NULL);
@@ -706,17 +771,16 @@ static void test_field_tables(void)
 		TD_CHECK(w && w[12].off == TD_RAST32_OFF_BUF_B);
 	}
 
-	/* every other field is compared by value; the AES has exactly one
-	 * address field (ap_3resv, above) */
+	/* every other field is compared by value, WORD by WORD */
 	for (n = 0; td_vdi_fields[n].name; n++) {
 		TD_CHECK_EQ(td_vdi_fields[n].compare, TD_FIELD_VALUE);
 		TD_CHECK_EQ(td_vdi_fields[n].addr_cell, TD_ADDR_CELL_NONE);
 	}
 	for (n = 0; td_aes_fields[n].name; n++) {
-		TD_CHECK_EQ(td_aes_fields[n].compare,
-		            n == 3 ? TD_FIELD_ADDRESS : TD_FIELD_VALUE);
-		TD_CHECK_EQ(td_aes_fields[n].addr_cell,
-		            n == 3 ? TD_ADDR_CELL_LONG : TD_ADDR_CELL_NONE);
+		if (strcmp(td_aes_fields[n].name, "global") == 0)
+			continue;
+		TD_CHECK_EQ(td_aes_fields[n].compare, TD_FIELD_VALUE);
+		TD_CHECK_EQ(td_aes_fields[n].addr_cell, TD_ADDR_CELL_NONE);
 	}
 	for (n = 0; td_call_fields[n].name; n++) {
 		TD_CHECK_EQ(td_call_fields[n].compare, TD_FIELD_VALUE);
@@ -892,5 +956,6 @@ int main(void)
 	test_raster32_record();
 	test_field_tables();
 	test_addr_cells();
+	test_long_and_device_cells();
 	return TD_TEST_RESULT();
 }

@@ -159,11 +159,14 @@ descriptors (4 cells per record), every other byte equal
 (`measurements/measurement-2026-10-26-raster-v3/RUNINFO.TXT`). The frozen
 `EMUTOS14-*`, `TOS306-*` and the existing `NEWTOS-*` dumps stay format 2.
 
-#### Field classes: value and address
+#### Field classes: value, address and device
 
 Every field descriptor (`td_*_fields`, `tosdump/core/record.c`) carries a class.
 
-- **value** — compared element by element between the two dumps.
+- **value** — compared element by element between the two dumps; a `LONG`
+  value cell as one `LONG` ("The AESGLOBAL cells" below).
+- **device** — a parameter of the machine's own device (`ap_planes`), never
+  compared between the two dumps; the rule is in "The AESGLOBAL cells" below.
 - **address** — an address the target chose itself, which cannot be equal
   across two machines or two builds by construction: `ap_3resv`
   (`global[11..12]`, EmuTOS `pglobal->ap_3resv = (LONG)&D`,
@@ -179,8 +182,8 @@ Every field descriptor (`td_*_fields`, `tosdump/core/record.c`) carries a class.
   (`address check, <dump>: format 3, pointer N bytes, ...; K address cells
   checked, V not < 0x80000000`); it is **not** a value difference and does not
   count towards "N of M cases differ". `tosdiff` exits 1 when there is a value
-  difference, an address violation or a kept violation (below), 0 only when
-  there is none of them.
+  difference, an address violation, a device violation or a kept violation
+  (below), 0 only when there is none of them.
 
   What a cell is comes from the descriptor (`addr_cell`) and the header: a
   **LONG** cell is two WORDs on every target (`ap_3resv` — the AESGLOBAL keeps
@@ -211,9 +214,9 @@ Every field descriptor (`td_*_fields`, `tosdump/core/record.c`) carries a class.
 
 #### The AESGLOBAL cells: `LONG` values and the device class (TOOL79)
 
-**Decided 2026-12-22, not built**: the descriptor (`tosdump/core/record.c:556@td_aes_fields`)
-still compares `global[0..10]` and `global[13..14]` WORD by WORD. The rules
-behind it, with their EmuTOS cites, are in `docs/COMPATIBILITY.md`, "A `LONG`
+Decided 2026-12-22, built 2026-12-23 (`tosdump/core/record.c:563@td_aes_fields`,
+`tosdump/host/tosdiff.c:606@device_check_side`). The rules behind it, with their
+EmuTOS cites, are in `docs/COMPATIBILITY.md`, "A `LONG`
 inside `AESGLOBAL`, and `ap_planes`". This is a property of the field, the same
 for every case, never a per-case exception. The record bytes and the format
 version do not change, and the references are not re-recorded.
@@ -229,10 +232,10 @@ version do not change, and the references are not re-recorded.
 
 - **`LONG` value cell.** Each dump's two WORDs are put together by that dump's
   own header word order, as `td_addr_cell_value` does for an address cell
-  (`tosdump/core/record.c:677@td_addr_cell_value`): order 1, `global[n]` is the
+  (`tosdump/core/record.c:687@td_addr_cell_value`): order 1, `global[n]` is the
   high half; order 2, `global[n]` is the low half. The two 32-bit results are
   compared; a difference is an ordinary value difference, printed as one cell
-  `global[n..n+1]` with both `LONG`s. A format 2 dump states no word order:
+  `global[n..n+1]` with both `LONG`s in hex. A format 2 dump states no word order:
   its pairs are compared WORD by WORD as before.
 - **`ap_ptree`, `ap_rscmem`** are zero in every current AES table (none issues
   `rsrc_load`, opcode 110). `rsrc_load` makes them addresses: a table that adds
@@ -716,7 +719,7 @@ and makes `tosdiff` exit 1, like a value difference of `args`, `capture` or
 
 A comparison rule is only valid if the oracle passes it (user decision
 2026-10-27). `tosdiff --selfcheck CASES.TSV ORACLE.BIN` applies every
-relational rule — the address check, the kept check and the per-side
+relational rule — the address check, the device check, the kept check and the per-side
 retclasses (`NONZERO`, `HANDLE`, `PTR_RAM`) — to the oracle reference alone
 and exits 1 if one fails. Such a failure is a bug in the rule or the case
 table, routed to the Researcher, **never a NewTOS finding**.
@@ -1339,7 +1342,7 @@ zero-extended value. The new class:
 of `_sysvars-contract.md` section 8): a counter that stands passes
 "nondecreasing", and the two `Vsync` calls between the reads wait at least one
 whole frame, in which `_frclock` and `_vbclock` count one frame and `_hz_200`
-at least three ticks (`monotone_check`, `tosdump/host/tosdiff.c:1021@monotone_check`). The
+at least three ticks (`monotone_check`, `tosdump/host/tosdiff.c:1074@monotone_check`). The
 case header names the cell (`case 75  peek $4BA:4  _hz_200 …`). The self-check
 (above) applies `NONZERO`, `PTR_RAM` and `MONOTONE` to the oracle alone, so
 such a class must hold on every profile the table is measured on.
@@ -1471,12 +1474,12 @@ that true **[D]**:
 | 6 | `tosdump/core/runner_rast.c:132@run_readback` (`:137@pre_intout`: `buf_b[r*32 + col] = pre_intout[1]`) | stores `INTOUT[1]` only; the comment (`:112-118`) says the word is the 16-bit screen word | wide: store `INTOUT[0]` and `INTOUT[1]` (high word, low word, ADR-038 point 7) |
 | 7 | `tosdump/core/tosdump.h:277@TD_RAST_BUF_WORDS` (512) and `:283@TD_RAST_RECORD_SIZE` (3696), offsets `:290-299` | two buffers of 512 WORDs, record 3696 bytes | a second constant set for the wide record: buffers of 1024 WORDs, record **5744** bytes, `BUF_A` at 1636, `BUF_B` at 3684, reserved at 5732 [calc]; the 16-plane constants stay |
 | 8 | `tosdump/core/record.h:116@buf_a` (`struct td_raster_arrays`) | `int16_t buf_a[512]`, `buf_b[512]` | a wide frame type with 1024-word buffers, or a union sized for the larger; `td_rast_fill` (`tosdump/core/runner_rast.c:236@td_rast_fill`) already takes the word count |
-| 9 | `tosdump/core/record.c:489@buf_a` (`td_raster_record_write`), `:569@buf_a` (`td_raster_fields`), `:110@td_area_record_size`, `:122@td_area_name`, `:574@td_area_fields` | area 6 only | a wide writer, a wide field table (`buf_a`/`buf_b` 1024 WORDs), area 7 in the three switches |
+| 9 | `tosdump/core/record.c:489@buf_a` (`td_raster_record_write`), `:579@buf_a` (`td_raster_fields`), `:110@td_area_record_size`, `:122@td_area_name`, `:584@td_area_fields` | area 6 only | a wide writer, a wide field table (`buf_a`/`buf_b` 1024 WORDs), area 7 in the three switches |
 | 10 | `tosdump/core/dumprast.c:37@records` (static `TD_RAST_MAX_CASES * TD_RAST_RECORD_SIZE`) and `:139@bytes`, `td_dump_write(... TD_AREA_RASTER ...)` | one record size | size for the larger (64 x 5744 = 367 616 bytes against 236 544 [calc]); area and record size chosen by the table's wide flag |
 | 11 | `tosdump/core/tosdump.h:247@RGB565` (comment "NewTOS stores every memory MFDB as one 16-bit RGB565 word") and `tosdump/core/cases.h:563@Sixteen` (guard 3 and the `CONF_WITH_VDI_16BIT` plane limit) | text | text only: say "at the 16-plane setting" |
-| 12 | `tosdump/host/tosdiff.c:617@kept_pairs`, `:736@is_call_area` (area switches), `tosdump/host/casecheck.c`, `tosdump/host/layoutcheck.c`, `tosdump/Makefile` | areas 1-6 | area 7: the `contrl_mfdb` kept pair, the layout check of the wide record, the host case check accepting a wide table |
+| 12 | `tosdump/host/tosdiff.c:670@kept_pairs`, `:789@is_call_area` (area switches), `tosdump/host/casecheck.c`, `tosdump/host/layoutcheck.c`, `tosdump/Makefile` | areas 1-6 | area 7: the `contrl_mfdb` kept pair, the layout check of the wide record, the host case check accepting a wide table |
 | 13 | `tools/xtask/src/tosdump.rs:105@Dumper` (`DUMPRAST.NAP`, area `"RASTER"`) | one raster area name | the output file name and the reference matching must carry the wide area; **to be read by the developer**: not read beyond the dumper table in this gate |
-| 14 | tests: `tosdump/tests/test_cases_rast.c:139@REJECT`, `:305@screen`, `:370@GEOMETRY` (the 17-plane refusals), `tosdump/tests/test_runner_rast.c:27@TD_RAST_BUF_WORDS`, `tosdump/tests/test_record.c:753@TD_RAST_OFF_BUF_A` | pin the 16 cap and 512 buffers | keep them (non-wide stays) and add the wide counterparts: `!screen ...,32` accepted, `...,17` and `...,33` still refused, bound at 1024, readback pairs, record offsets |
+| 14 | tests: `tosdump/tests/test_cases_rast.c:139@REJECT`, `:305@screen`, `:370@GEOMETRY` (the 17-plane refusals), `tosdump/tests/test_runner_rast.c:27@TD_RAST_BUF_WORDS`, `tosdump/tests/test_record.c:817@TD_RAST_OFF_BUF_A` | pin the 16 cap and 512 buffers | keep them (non-wide stays) and add the wide counterparts: `!screen ...,32` accepted, `...,17` and `...,33` still refused, bound at 1024, readback pairs, record offsets |
 | 15 | probes: `tosdump/probes/icprobe.c:199@fd_nplanes`, `tosdump/probes/vdprobe.c:164@fd_nplanes`, `tosdump/probes/wkprobe.c:189@fd_nplanes` | `grab()` copies the screen into a 16-plane memory MFDB | section A.3 (icprobe is named by the ticket; vdprobe and wkprobe have the identical `grab`, `uint16_t rbuf`, and stay 16-plane until someone asks) |
 | 16 | `tosdump/core/scrninfo.c` (`SCRNINFO.NAP`) | already reads the 32-plane device form (comment `:220` "largest device form is 32 planes") | nothing; it ran at both depths in V66 |
 
@@ -1596,7 +1599,7 @@ the gate states it. Receipt: `TASK/V69-STATUS-UNFINISHED.MD`.
 - **Change-set rows.** 1-11 and 13-15 as listed. Row 12: `tosdiff` knows area 7 (field table, kept pair, `casefile` columns) and
   prints a NewTOS-contract line for it; `tosdump/host/casecheck.c` names a wide table; `tosdump/host/layoutcheck.c` is unchanged
   (it binds the `!layout` lines of the call tables to `docs/api/structures/`, no record layout), the wide record's layout is
-  pinned by `test_raster32_record` (`tosdump/tests/test_record.c:812@test_raster32_record`); `tosdump/host/mkrusttests.c` keeps
+  pinned by `test_raster32_record` (`tosdump/tests/test_record.c:876@test_raster32_record`); `tosdump/host/mkrusttests.c` keeps
   refusing every area but 4, 5, 6 (it emits tests from oracle dumps, and no oracle writes area 7).
 - **Where "NewTOS contract" is written.** (a) the first comment line of both wide tables; (b) DUMPRAST's log line `table declares
   a 32-plane screen: NewTOS contract (ADR-038), no oracle; area VDI-RASTER32, record 5744 bytes`; (c) the baseline prefix
@@ -1767,6 +1770,5 @@ comparison is clean.
 
 ## Open points
 
-- Not built: the `LONG` value cells and the device class of "The AESGLOBAL cells" (TASK/TOOL79.md, developer step).
 - Design choice, not from EmuTOS: the plane-count set {1, 2, 4, 8, 16, 32} and the one-value-per-dump check of the device cell.
 

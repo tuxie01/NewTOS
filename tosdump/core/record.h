@@ -225,16 +225,31 @@ void td_raster32_record_write(uint8_t *rec, uint16_t case_id, uint16_t opcode,
  * dump's pointer width and word order, which only a format 3 header states;
  * on a format 2 dump it is reported as not checkable.
  *
+ * TD_FIELD_DEVICE   a parameter of the machine's own device, not a value the
+ *                   API fixes.  Today: ap_planes (global[10]), the plane
+ *                   count the machine's own VDI reports
+ *                   (docs/COMPATIBILITY.md, "A LONG inside AESGLOBAL, and
+ *                   ap_planes").  Never compared between the two dumps.
+ *                   Each side alone, in any format: the WORD is a plane
+ *                   count (td_device_ok) and is the same in every record of
+ *                   the dump.  A violation is its own verdict.
+ *
  * This is NOT a per-case exception mechanism (spec section 6 forbids one):
  * it is a property of the field, the same for every case, and the data
  * still lands in the dump.
  */
 #define TD_FIELD_ADDRESS  0
 #define TD_FIELD_VALUE    1
+#define TD_FIELD_DEVICE   2
 
 /*
- * What one address cell of a TD_FIELD_ADDRESS field is, the `addr_cell`
- * member.  TD_ADDR_CELL_NONE for every value field.
+ * What one cell of a field wider than its elements is, the `addr_cell`
+ * member.  Every TD_FIELD_ADDRESS field has one.  A TD_FIELD_VALUE field is
+ * TD_ADDR_CELL_NONE (compared element by element) or TD_ADDR_CELL_LONG: a
+ * LONG the target wrote with one 32-bit store, whose two WORDs therefore lie
+ * in the machine's own order.  Such a field is compared LONG by LONG, each
+ * side put together by its own header's word order (the AESGLOBAL's
+ * ap_private, ap_ptree, ap_rscmem, ap_4resv).
  *
  * TD_ADDR_CELL_LONG  a LONG by the structure's own layout: two WORDs on
  *                    every target.  ap_3resv -- the AESGLOBAL is 15 WORDs
@@ -302,7 +317,7 @@ struct td_field {
 	uint8_t     width;  /* element width in bytes: 2 or 4         */
 	uint8_t     is_signed;
 	uint8_t     compare;  /* field class, TD_FIELD_* above          */
-	uint8_t     addr_cell; /* TD_ADDR_CELL_*, address class only    */
+	uint8_t     addr_cell; /* TD_ADDR_CELL_* above                  */
 	/* Index of the first element in the array the field is part of, for
 	 * a field that is one slice of a longer array (global[11..12]): a
 	 * report then says global[11], not global[0]. */
@@ -321,12 +336,20 @@ struct td_field {
  * td_addr_cell_value  cell n of the record `rec`, put together from its
  *                     WORDs in the header's word order.
  * td_addr_ok          the relational property: below TD_ADDR_LIMIT.
+ * td_long_cell_count  how many LONG cells a VALUE field has; 0 when it is
+ *                     compared element by element: no LONG field, or a header
+ *                     that states no word order (format 2).  The cells are
+ *                     read with td_addr_cell_value.
+ * td_device_ok        the per-side property of a device cell: a plane count,
+ *                     1, 2, 4, 8, 16 or 32.
  */
 uint16_t td_addr_cell_count(const struct td_field *f, const struct td_header *h);
 uint16_t td_addr_cell_words(const struct td_field *f, const struct td_header *h);
 uint64_t td_addr_cell_value(const uint8_t *rec, const struct td_field *f,
                             const struct td_header *h, uint16_t n);
 int      td_addr_ok(uint64_t v);
+uint16_t td_long_cell_count(const struct td_field *f, const struct td_header *h);
+int      td_device_ok(uint16_t v);
 
 /* NULL-name-terminated tables. */
 extern const struct td_field td_vdi_fields[];
