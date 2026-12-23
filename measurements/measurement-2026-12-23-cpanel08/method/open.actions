@@ -1,0 +1,42 @@
+100 parkbr
+1000 nop
+1200 move 320 472
+1330 shot desktop
+1550 move 26 9
+1850 move 40 27
+2150 shot deskmenu
+2450 move 60 59
+2600 click
+3500 nop
+3700 move 320 472
+3830 shot open
+4030 move 91 89
+4110 click
+4210 nop
+4410 move 320 472
+4540 shot sys
+4740 move 91 147
+4820 click
+4920 nop
+5120 move 320 472
+5250 shot cpu
+5450 move 91 205
+5530 click
+5630 nop
+5830 move 320 472
+5960 shot disp
+6160 move 91 263
+6240 click
+6340 nop
+6540 move 320 472
+6670 shot mem
+6870 move 91 321
+6950 click
+7050 nop
+7250 move 320 472
+7380 shot sd
+7580 move 91 379
+7660 click
+7760 nop
+7960 move 320 472
+8090 shot inp

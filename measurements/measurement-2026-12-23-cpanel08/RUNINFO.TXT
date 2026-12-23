@@ -1,0 +1,90 @@
+CPANEL08 tester run -- the release package ships the Control Panel (branch cpanel08, commit fc0ba7f4e)
+=====================================================================================================
+Scope: a trial package built from fc0ba7f4e compared with the published 0.7.2, its Control Panel booted and
+opened in QEMU raspi4b, and the receipt's proposed wording checked. Phase test; no accept (not landed).
+Verdict: PASS. No ZIP was published, tagged or uploaded; the trial ZIP is not a release.
+
+Machine: Ingo’s Mac mini; macOS 27.3; Claude Code 2.1.355; QEMU 11.0.2
+host_clang Apple clang version 21.0.0 (clang-2100.5.3.3)
+
+TREES (all under target-agents/agent-ae11410b64f1e324f/, 5.1 GB)
+  clone/  2.0 GB  git clone, detached at fc0ba7f4e; sdk/apps/{coremark,hypview,qed,teradesk} without their
+                  build/ and Applications/doomgeneric COPIED; references/emutos a link (read only).
+                  The packager ran here. SDK libraries built from nothing.
+  inj/    2.1 GB  second clone at fc0ba7f4e; temporary scripted mouse (tools/inject-arm.py), never committed
+  pkg/     37 MB  packager output
+
+COMMANDS (board; outcome)
+ 1. gh release download v0.7.2 -p NewTOS-0.7.2.zip
+      sha256 06142b32ff8ab70d10a8f676ffb1b7ced58e19d49f175fbb872845e79da6e90b (as in the receipt)
+ 2. in clone: NAMES_REMOVED="KARTE/ACC/SYSACC.NAC" NAMES_ADDED="KARTE/ACC/CPANEL.NAC" \
+      tools/release/package-release.sh 0.7.2 ../pkg ../dl/NewTOS-0.7.2.zip        (rpi4) exit 0, 10 PASS
+ 3. same call without the two variables, work dir ../pkg-neg                      exit 1, "FAIL name list", 9 PASS
+ 4. unzip -Z1 | sort of both ZIPs, diff; diff -rq of the unpacked trees           checks/
+ 5. method/card.sh (tools/mkcard.sh; the whole KARTE/ tree, optionally + 0.7.2's SYSACC.NAC)
+ 6. raspi4b, packed kernel8.img unmodified, -append serial=on, 60 s: C:\ACC\CPANEL.NAC loaded,
+      "[desk] desktop up (1 drives)", 0 EXC/PANIC                                 PASS
+ 7. method/probecard.sh (package card + AUTO\MXPROBE.NCP, built with sdk/libc/build-libc.sh), same kernel:
+      "MXPROBE: PASS", CPANEL.NAC loaded, desktop up, 0 EXC/PANIC                  PASS
+ 8. cargo xtask build --board qemu-virt (OK; warnings tos-api 64, kernel 93, as rpi4 in pkg);
+      cargo xtask run --board qemu-virt --headless, 75 s: desktop up (0 drives), 0 EXC/PANIC   PASS
+ 9. method/act.py, gen.py; inject-arm.py + release build with crash-walk; method/drive.sh open|both,
+      method/update.sh (raspi4b, injector kernel, packed CPANEL.NAC): all shots taken, 0 EXC/PANIC
+
+No Rust file in the diff (git diff be29c315a fc0ba7f4e: the packager and three TASK files): clippy and
+cargo xtask test not run.
+
+ACCEPTANCE
+ A. The package holds ACC/CPANEL.NAC and no SYSACC.NAC: PASS. KARTE/ACC holds CPANEL.NAC only.
+ B. File list differs from 0.7.2 in nothing else: PASS. 70 entries each, one line differs
+    (checks/zip-list.diff). Same names with other contents: kernel8.img, config.txt (one comment line,
+    checks/config-txt.diff) and the programs (checks/content.diff); their cause was not examined.
+ C. Packager checks pass with the name lists and fail without them: PASS (checks/CHECKS*.TXT).
+ D. The packed Control Panel opens: PASS. Desk menu has one accessory entry "Control Panel"
+    (screendumps/open-deskmenu.png); window and all six pages looked at (open-*.png). The kernel for the
+    clicks is an injector build of the same commit, not the packed one (raspi4b has no input); the packed
+    kernel loaded the accessory in steps 6 and 7.
+ E. Wording of the receipt against the running code:
+    - File names ACC\SYSACC.NAC, ACC\CPANEL.NAC, config.txt, CONFIG.BAK, CMDLINE.TXT: true.
+    - "if the old file stays, both appear in the Desk menu": true (both-deskmenu.png: System Info and
+      Control Panel; both loaded).
+    - Update sets the resolution back to 1920x1080, CMDLINE.TXT stays: true. method/update.sh: panel
+      saves 32 planes + 1280x720 (config.txt hdmi_mode=85, CMDLINE.TXT "vdiplanes=32"), the trial KARTE/
+      is copied over the same card with mcopy, then config.txt has hdmi_mode=82, CMDLINE.TXT is unchanged,
+      the Display page marks 1920x1080 and 32 planes (back-back.png). fsck_msdos -n: exit 0.
+      "Now 16-plane" on that page is expected: QEMU takes the boot arguments from -append, not the card.
+    - CONFIG.BAK as the way back: after the save it holds hdmi_group=2, hdmi_mode=82, the size before.
+    - Six page names, the five resolutions, 16/32 planes, "takes effect at the next cold start": as shown.
+    - Only one comment differs between the two config.txt: true (checks/config-txt.diff).
+
+IMAGES (manifests in method/; each optional_missing line verbatim)
+  pkg.sd.manifest    "optional_missing none"
+  both.sd.manifest   "optional_missing none"
+  probe.sd.manifest  "optional_missing none"
+  upd.sd = clone of pkg.sd, written by the panel and by mcopy; sha256 after the run below.
+
+GITIGNORED OUTPUTS (relative to target-agents/agent-ae11410b64f1e324f/; size; sha256)
+  pkg/NewTOS-0.7.2.zip  6,4M  7f91241d2700f816dac377389eb4a1aa230c3758ba5463a66f14171919b43c05
+  dl/NewTOS-0.7.2.zip  6,3M  06142b32ff8ab70d10a8f676ffb1b7ced58e19d49f175fbb872845e79da6e90b
+  cmp/new/NewTOS-0.7.2/KARTE/kernel8.img  1,6M  95a20715a1964e49f4916aef126e97a6430339f3334e59fbc61c41946e498713
+  cmp/new/NewTOS-0.7.2/KARTE/ACC/CPANEL.NAC  148K  2c753f19b8b8cc2ca53ff91801d17c37e70cb482e497807f78da222872350876
+  clone/sdk/libc/build/MXPROBE.NCP  88K  a34f32bfaf1ecdf52fd79b17a93dee8e6dbc5bc05620002fa5ea62cd12aac757
+  bin/inj-open.img  1,6M  72c2e13a0ee8e4cf8b6e859058ed2f3f859c6e69ee3aed077bcb96e1fadf0f3a
+  bin/inj-both.img  1,6M  6bc6d5947fe059d07df0592897eb3fcbf3a22895850aaff724660bbf3d8d85f2
+  bin/inj-save.img  1,6M  d1c89c5d07e6f58a8433388f62c02e9cc7715ff5817ff97b1b61e5502dad75af
+  bin/inj-back.img  1,6M  cbf4af2105e866ef27bc07bc93ac7b1b6eb26d2a16b9d9a0ef7fe31439ffad49
+  run/pkg.sd  64M  31577ff4f25d209d89ba4e55d2613222fc4d54e1f665ce804dc17b189f65c5f8
+  run/both.sd  64M  498fe6fee2f109e4d06a3d478f00a6f813764459f12afe38a3cf08c9cfa7c0b7
+  run/probe.sd  64M  21ac35baea2f472eed4a87d95f57f3bfb75b1d0adc6cd4d201a9c01c283756fb
+  run/upd.sd  64M  7b849a5589537149bb774e7ac88e81131fa66e4e43940d4acbb480d83c165840
+
+COULD NOT VERIFY / real Pi 4 only
+  - That the firmware actually applies config.txt's resolution (QEMU ignores config.txt and the card's
+    CMDLINE.TXT). Nothing in this ticket changes that path.
+
+OPEN (for the lead, not a failure of this commit)
+  - The wording is only in the receipt; it still has to go into docs/release/v<next>/.
+
+Out-of-scope observations
+  - The proposed update paragraph does not say that copying the ZIP also replaces NEWDESK.INF,
+    TERADESK.INF and KEYBOARD.KBD (the user's saved desktop and keyboard layout); the ZIP holds all three.

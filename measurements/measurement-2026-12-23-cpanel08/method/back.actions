@@ -1,0 +1,11 @@
+100 parkbr
+1000 nop
+1220 move 26 9
+1520 move 60 59
+1670 click
+2570 nop
+2770 move 91 205
+2850 click
+2950 nop
+3150 move 320 472
+3280 shot back

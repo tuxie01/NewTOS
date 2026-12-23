@@ -1,0 +1,56 @@
+path	sha256	bytes	source
+NewTOS-0.7.2/KARTE/start4.elf	77260733037721d20209325b01b1fbc167f0bef387c18888b07bd57e06e7ce26	2303680	previous release NewTOS-0.7.2 (no source in this repository): Raspberry Pi firmware
+NewTOS-0.7.2/KARTE/fixup4.dat	80fde48a87ec7ee94e150680b754db53e9800887694e58299c65630c952b5fd9	5498	previous release NewTOS-0.7.2 (no source in this repository): Raspberry Pi firmware
+NewTOS-0.7.2/KARTE/bcm2711-rpi-4-b.dtb	75761b73c284e26623e4d1624bff13e67bce2ae620880efd81d6571a3739fcfb	56407	previous release NewTOS-0.7.2 (no source in this repository): Raspberry Pi firmware
+NewTOS-0.7.2/LICENCE.broadcom	c7283ff51f863d93a275c66e3b4cb08021a5dd4d8c1e7acc47d872fbe52d3d6b	1594	previous release NewTOS-0.7.2 (no source in this repository): Raspberry Pi firmware licence
+NewTOS-0.7.2/KARTE/config.txt	62886146d945246fc3dd69c9bc1ef5ba5630bdbf107df4e75b1c101ce6a0b0fa	2856	repo fc0ba7f4 boot/rpi4/config.txt
+NewTOS-0.7.2/KARTE/kernel8.img	95a20715a1964e49f4916aef126e97a6430339f3334e59fbc61c41946e498713	1714472	repo fc0ba7f4 cargo xtask build --board rpi4 --release --features crash-walk
+NewTOS-0.7.2/KARTE/NEWDESK.INF	8ae4d27dcddf45ae364344f25014d5856523b3be482fc7c31732c4a045a0e9dc	675	previous release NewTOS-0.7.2 (no source in this repository): tester desktop configuration
+NewTOS-0.7.2/KARTE/TERADESK.INF	f659c896166de17c45111839a556b151c7839f0383a63117905d459520bd30e5	3058	repo fc0ba7f4 tools/make-sd-image.sh (TERADESK.INF heredoc)
+NewTOS-0.7.2/KARTE/KEYBOARD.KBD	697066cb49277ab5cf98375d04bc9e9b76cbf4a679c04cdc23b4e46dafbde799	409	repo fc0ba7f4 keyboards/german.kbd (= tools/mkkbd.py de)
+NewTOS-0.7.2/KARTE/GEMSYS/RSC/GEM.RSC	2d1b1b22e9779c151160063115d1e204ad2059d0cd56668d94597b3eca94f4de	5047	repo fc0ba7f4 tos-api/src/aes/gem_fsel.nrsc (= tools/mkrsc.py convert references/emutos/aes/gem.rsc)
+NewTOS-0.7.2/KARTE/GEMSYS/RSC/qed.rsc	30ac6bf24a28ce2c95fab6a7c663bf29f40de9ad9ee1dd6b80ec36c146264a79	41378	repo fc0ba7f4 sdk/apps/build-qed.sh
+NewTOS-0.7.2/KARTE/ACC/CPANEL.NAC	2c753f19b8b8cc2ca53ff91801d17c37e70cb482e497807f78da222872350876	151280	repo fc0ba7f4 make -C sdk/cpanel
+NewTOS-0.7.2/KARTE/APPS/DOOM/DOOM.NAP	d934b658aca1aa0b40a973b07097f17cc86e09b5688e798a167d48a27835e55b	790944	repo fc0ba7f4 sdk/apps/build-doom.sh
+NewTOS-0.7.2/KARTE/APPS/DOOM/DOOM.NTP	d934b658aca1aa0b40a973b07097f17cc86e09b5688e798a167d48a27835e55b	790944	repo fc0ba7f4 sdk/apps/build-doom.sh (same program as DOOM.NAP, .NTP = asks for parameters)
+NewTOS-0.7.2/KARTE/APPS/DOOM/DOOM1.WAD	1d7d43be501e67d927e415e0b8f3e29c3bf33075e859721816f652a526cac771	4196020	previous release NewTOS-0.7.2 (no source in this repository): id Software shareware WAD
+NewTOS-0.7.2/KARTE/APPS/ZVIEW/ZVIEW.NAP	47f49052cbdb6903a884e7dd620f0732643437d941718deaf9ef5e183509169f	522640	repo fc0ba7f4 sdk/zview/build-zview.sh
+NewTOS-0.7.2/KARTE/APPS/ZVIEW/ZVIEW.RSC	7252fc16fb320c6a8dc778f1a226c5ce7d2763b351a0fb1c4f63c193b09a635b	21606	repo fc0ba7f4 sdk/zview/build-zview.sh
+NewTOS-0.7.2/KARTE/APPS/ZVIEW/ZVIEW.INF	dbc32da47a6516d52a0803f98c2fd163c44d09edc145d17bc4851c04e3ed7d72	328	previous release NewTOS-0.7.2 (no source in this repository): zView settings
+NewTOS-0.7.2/KARTE/APPS/ZVIEW/ZVIEW.HYP	90a11ec9d36f2fe2b88a2477a65bd61f13210a768fee0110dd402cc35385f14a	247856	repo fc0ba7f4 sdk/zview/z-tools-04805b7.tar.xz zview/_dist/doc/zView.hyp
+NewTOS-0.7.2/KARTE/APPS/QED/QED.NAP	376c55d683f3100f29873fcf00e49e884834c58a03e0a80c1cb8086baeaa45b5	544408	repo fc0ba7f4 sdk/apps/build-qed.sh
+NewTOS-0.7.2/KARTE/APPS/QED/qed.rsc	30ac6bf24a28ce2c95fab6a7c663bf29f40de9ad9ee1dd6b80ec36c146264a79	41378	repo fc0ba7f4 sdk/apps/build-qed.sh
+NewTOS-0.7.2/KARTE/APPS/QED/CONFIG.TXT	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	0	previous release NewTOS-0.7.2 (no source in this repository): empty file
+NewTOS-0.7.2/KARTE/APPS/QED/QED.HYP	dab1d3cbcb34379ff600bde885c68dfd53fc61e3db6005eddb5eb56c517e0d82	43102	previous release NewTOS-0.7.2 (no source in this repository): QED hypertext (FreeMiNT 1.19 distribution)
+NewTOS-0.7.2/KARTE/APPS/COREMARK/CORE.NCP	5e02b0c694e6800b2a9cfd74d12d139a89884f1047fef5844c4e590246130f2b	158272	repo fc0ba7f4 sdk/apps/build-coremark.sh
+NewTOS-0.7.2/KARTE/APPS/COREMARK/COREVAL.NCP	9a41aea453ad2d4df7aafc755a669dd08ee2b81e560beffaf659ea5e13c8e87c	158272	repo fc0ba7f4 sdk/apps/build-coremark.sh
+NewTOS-0.7.2/KARTE/APPS/TERADESK/DESKTOP.NAP	e7d99d56cc0f1a194990b75f162393031dfecc50ff4352f49f97fce843d04f89	353360	repo fc0ba7f4 sdk/apps/build-teradesk.sh
+NewTOS-0.7.2/KARTE/APPS/TERADESK/desktop.rsc	409f69a09bf1d1d869bdf9e712510413917cc2355b05b3ba937e60366b0b0e08	39278	repo fc0ba7f4 sdk/apps/build-teradesk.sh
+NewTOS-0.7.2/KARTE/APPS/TERADESK/icons.rsc	8d4bc8a2b8ca8e6890f318677a0445dd26b476b4cd0bf6ee4fc103a0f4f22e75	13284	repo fc0ba7f4 sdk/apps/build-teradesk.sh
+NewTOS-0.7.2/KARTE/APPS/TERADESK/cicons.rsc	ee7de7f37985aba9856ccbe01fb852bec47e6ff9d200644ea3aced15231f6241	63650	repo fc0ba7f4 sdk/apps/build-teradesk.sh
+NewTOS-0.7.2/KARTE/APPS/TERADESK/TERADESK.INF	f659c896166de17c45111839a556b151c7839f0383a63117905d459520bd30e5	3058	repo fc0ba7f4 tools/make-sd-image.sh (TERADESK.INF heredoc)
+NewTOS-0.7.2/KARTE/APPS/TERADESK/TERADESK.HYP	5fbd9faef249466af04d08ec5c763d1a34560d7a949adb848f938c33c855ab62	77176	previous release NewTOS-0.7.2 (no source in this repository): TeraDesk hypertext (FreeMiNT 1.19 distribution)
+NewTOS-0.7.2/KARTE/APPS/HYPVIEW/HYP_VIEW.NAP	b50e68727c256d31aed65d0f64430df31a837c9712925a6bbd51e7d52148a170	280608	repo fc0ba7f4 sdk/apps/build-hypview.sh
+NewTOS-0.7.2/KARTE/APPS/HYPVIEW/hyp_view.rsc	1d1186e81a951c56f819ff4e19c1305d3a7e46f7557545275bdba25f7b847c60	27747	repo fc0ba7f4 sdk/apps/build-hypview.sh
+NewTOS-0.7.2/KARTE/APPS/ZVIEW/CODECS/BMP.NLD	645f0dfdb72ab37a6f5ab9bfdf7064508452be33ae84a3ce347ca96109536489	91048	repo fc0ba7f4 sdk/zview/build-zview.sh
+NewTOS-0.7.2/KARTE/APPS/ZVIEW/CODECS/DEGAS.NLD	c3f6c69476f3e4300925cb7cd4b677b35568583ae588234e2c9c2711f391039c	90920	repo fc0ba7f4 sdk/zview/build-zview.sh
+NewTOS-0.7.2/KARTE/APPS/ZVIEW/CODECS/EUREKA.NLD	8215fc295c32fd777308b82871ec1d479e80eb4a4f5827e83f57239b2c9fcea6	91064	repo fc0ba7f4 sdk/zview/build-zview.sh
+NewTOS-0.7.2/KARTE/APPS/ZVIEW/CODECS/GIF.NLD	70a0565451fb03cdb9ffd7ec1e27e91c5e866b56aeb1e73653e3b58857269171	105144	repo fc0ba7f4 sdk/zview/build-zview.sh
+NewTOS-0.7.2/KARTE/APPS/ZVIEW/CODECS/GODPAINT.NLD	fbc1345dade4efa63643c31b70dcee9288c1cb9dfcfcea01b92a7b84d3e145cd	89584	repo fc0ba7f4 sdk/zview/build-zview.sh
+NewTOS-0.7.2/KARTE/APPS/ZVIEW/CODECS/IMG.NLD	f52cf8567b2d12ca4d3036b90002b5e31990a628c5cc1b7bc38e957de3ed90d3	94712	repo fc0ba7f4 sdk/zview/build-zview.sh
+NewTOS-0.7.2/KARTE/APPS/ZVIEW/CODECS/JPG.NLD	e290dd22723f6d9474780e626306a374c6cefaa19d44314a103b3b5475aed26f	715224	repo fc0ba7f4 sdk/zview/build-zview.sh
+NewTOS-0.7.2/KARTE/APPS/ZVIEW/CODECS/NEO.NLD	80b6aba9bc7fc12df034f42731f36764dda1feecd5fa4025456e4c1af546289f	89696	repo fc0ba7f4 sdk/zview/build-zview.sh
+NewTOS-0.7.2/KARTE/APPS/ZVIEW/CODECS/PNG.NLD	a3d3efd9405f2285d1b19d0d0a550b15e92d52b06b84343caf3f1f03399a9e7d	408512	repo fc0ba7f4 sdk/zview/build-zview.sh
+NewTOS-0.7.2/KARTE/APPS/ZVIEW/CODECS/TGA.NLD	cb2fa69085478a138abfa87ecae5b2fd0b9f9ff7023152b1fd862310c80151b9	90344	repo fc0ba7f4 sdk/zview/build-zview.sh
+NewTOS-0.7.2/KARTE/APPS/ZVIEW/ICONS/FILE.GOD	f1cc3a809aa25195ae486d56422d3772ab411574447e85667905f10a637561f3	2054	repo fc0ba7f4 sdk/zview/build-zview.sh
+NewTOS-0.7.2/KARTE/APPS/ZVIEW/ICONS/FOLDER.GOD	bda81600aedc7e5376f8ce4e5ced208a0e2e91853ba2aaea6209e17d8176e813	2054	repo fc0ba7f4 sdk/zview/build-zview.sh
+NewTOS-0.7.2/KARTE/APPS/ZVIEW/ICONS/IMAGE.GOD	cc139b6a3e35e1c895766534c06432f265d9ffe383b89b24d75c1b20a7ef0ca9	2054	repo fc0ba7f4 sdk/zview/build-zview.sh
+NewTOS-0.7.2/KARTE/APPS/ZVIEW/ICONS/PDF.GOD	de7c636f2a14193d1abbcf47a5b1b79acaecb371d549a44a25691e5017cc9a47	2054	repo fc0ba7f4 sdk/zview/build-zview.sh
+NewTOS-0.7.2/KARTE/APPS/ZVIEW/ICONS/PRG.GOD	71594ffeadf23678c68ec05e9767091522e95c3317d91d5ae9b889760f931f34	2054	repo fc0ba7f4 sdk/zview/build-zview.sh
+NewTOS-0.7.2/KARTE/APPS/ZVIEW/ICONS/SMALL.GOD	75dd26b3c7403a8e4f1c964901a9d83c69c636848c5010b8952e385c2ef6c5d1	14342	repo fc0ba7f4 sdk/zview/build-zview.sh
+NewTOS-0.7.2/README.TXT	86e30d0ce9a477c0c43504b6052c9c22fc217d1891e985f2c287e2083fa75f21	9458	repo fc0ba7f4 docs/release/v0.7.2/README.TXT
+NewTOS-0.7.2/LIESMICH.TXT	f7d0bdbe2b54e84d7401be3734935952689f2989b288382bb2b0045857d5db66	10260	repo fc0ba7f4 docs/release/v0.7.2/LIESMICH.TXT
+NewTOS-0.7.2/TESTING.TXT	79e535675ed9731e1915d9074c442dd1b2f0b085d4c6160dc2e6ac7bac672175	2126	repo fc0ba7f4 docs/release/v0.7.2/TESTING.TXT
+NewTOS-0.7.2/TESTANLEITUNG.TXT	794444fe5f67b6e242ba0c62bf47cebc4cdb69bff70273680661f1a095fadb46	2380	repo fc0ba7f4 docs/release/v0.7.2/TESTANLEITUNG.TXT
+NewTOS-0.7.2/FEEDBACK.TXT	ef673842ae4c65b95cec73f4119e37cbab9c98abf9f79e4d2ff20c9237d911b6	1039	repo fc0ba7f4 docs/release/v0.7.2/FEEDBACK.TXT
+NewTOS-0.7.2/FEEDBACK-EN.TXT	86397601def0b65da744ad0488f0ede3fe9d1404fd74829fc7d828b2721ff143	970	repo fc0ba7f4 docs/release/v0.7.2/FEEDBACK-EN.TXT

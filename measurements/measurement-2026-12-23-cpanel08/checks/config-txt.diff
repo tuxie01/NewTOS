@@ -1,0 +1,4 @@
+13c13
+< # (DMT 1080p60 = group 2 / mode 82). hotplug forces output even with no
+---
+> # (a DMT mode; the Control Panel can change it). hotplug forces output even with no

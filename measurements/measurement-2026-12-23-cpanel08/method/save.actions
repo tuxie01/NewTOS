@@ -1,0 +1,27 @@
+100 parkbr
+1000 nop
+1220 move 26 9
+1520 move 60 59
+1670 click
+2570 nop
+2770 move 91 205
+2850 click
+2950 nop
+3150 move 455 124
+3230 click
+3330 nop
+3530 move 408 172
+3610 click
+3710 nop
+3910 move 320 472
+4040 shot chosen
+4240 move 419 444
+4320 click
+4420 nop
+4770 move 320 472
+4900 shot alert
+5150 key 1C
+5154 key 9C
+6054 nop
+6254 move 320 472
+6384 shot saved

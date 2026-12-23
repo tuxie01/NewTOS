@@ -1,0 +1,40 @@
+--- before-save
+::/ACC/
+::/config.txt
+::/ACC/CPANEL.NAC
+::/APPS/QED/CONFIG.TXT
+CONFIG.TXT:
+hdmi_group=2
+hdmi_mode=82
+CMDLINE.TXT: mtype: File "::/CMDLINE.TXT" not found
+shots done 3 of 3
+rc=0
+exc=0
+--- after-save
+::/ACC/
+::/CMDLINE.TXT
+::/CONFIG.BAK
+::/CONFIG.TXT
+::/ACC/CPANEL.NAC
+::/APPS/QED/CONFIG.TXT
+CONFIG.TXT:
+hdmi_group=2
+hdmi_mode=85
+CMDLINE.TXT: vdiplanes=32
+--- after-update
+::/ACC/
+::/config.txt
+::/CMDLINE.TXT
+::/CONFIG.BAK
+::/ACC/CPANEL.NAC
+::/APPS/QED/CONFIG.TXT
+CONFIG.TXT:
+hdmi_group=2
+hdmi_mode=82
+CMDLINE.TXT: vdiplanes=32
+shots done 1 of 1
+rc=0
+exc=0
+** Phase 2 - Checking Directories
+** Phase 3 - Checking for Orphan Clusters
+Warning: 63 files, 51042 KiB free (25521 clusters)

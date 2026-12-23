@@ -1,0 +1,5 @@
+100 parkbr
+1000 nop
+1220 move 26 9
+1520 move 40 27
+1820 shot deskmenu
