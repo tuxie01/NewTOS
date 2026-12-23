@@ -143,7 +143,10 @@ step kernel cargo xtask build --board rpi4 --release --features "$KERNEL_FEATURE
 KIMG="$ROOT/target/aarch64-unknown-none-softfloat/release/kernel8.img"
 fresh "$KIMG"; cp -X "$KIMG" "$B/kernel8.img"
 
-step sysacc sdk/build.sh sdk/examples/sysacc.c "$B/SYSACC.NAC"; fresh "$B/SYSACC.NAC"
+# make knows no stale library, so the two it links are ensured here; -B because
+# an up-to-date CPANEL.NAC of an earlier build would not be rebuilt.
+step cpanel bash -c '. sdk/lib-stale.sh && lib_ensure gemlib && lib_ensure compiler-rt && make -B -C sdk/cpanel newtos'
+CP="$ROOT/sdk/cpanel"; fresh "$CP/CPANEL.NAC"
 step zview sdk/zview/build-zview.sh
 ZV="$ROOT/sdk/zview/build/dist/ZVIEW"; fresh "$ZV/ZVIEW.NAP" "$ZV/ZVIEW.RSC" "$ZV"/CODECS/*.NLD "$ZV"/ICONS/*.GOD
 step qed sdk/apps/build-qed.sh
@@ -190,7 +193,7 @@ KARTE/TERADESK.INF|$B/TERADESK.INF|$R tools/make-sd-image.sh (TERADESK.INF hered
 KARTE/KEYBOARD.KBD|$ROOT/keyboards/german.kbd|$R keyboards/german.kbd (= tools/mkkbd.py de)
 KARTE/GEMSYS/RSC/GEM.RSC|$ROOT/tos-api/src/aes/gem_fsel.nrsc|$R tos-api/src/aes/gem_fsel.nrsc (= tools/mkrsc.py convert references/emutos/aes/gem.rsc)
 KARTE/GEMSYS/RSC/qed.rsc|$QD/qed.rsc|$R sdk/apps/build-qed.sh
-KARTE/ACC/SYSACC.NAC|$B/SYSACC.NAC|$R sdk/build.sh sdk/examples/sysacc.c
+KARTE/ACC/CPANEL.NAC|$CP/CPANEL.NAC|$R make -C sdk/cpanel
 KARTE/APPS/DOOM/DOOM.NAP|$B/DOOM.NAP|$R sdk/apps/build-doom.sh
 KARTE/APPS/DOOM/DOOM.NTP|$B/DOOM.NAP|$R sdk/apps/build-doom.sh (same program as DOOM.NAP, .NTP = asks for parameters)
 KARTE/APPS/DOOM/DOOM1.WAD|$PREV/KARTE/APPS/DOOM/DOOM1.WAD|$P: id Software shareware WAD

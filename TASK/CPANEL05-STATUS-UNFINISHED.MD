@@ -80,4 +80,4 @@ the Control Panel, and `CPANEL.NAC` replaces `SYSACC.NAC` on the standard image.
 
 ## Out-of-scope observations
 
-- `tools/release/package-release.sh:193@SYSACC` still builds and packs `SYSACC.NAC`: the next release would ship System Info, not the Control Panel.
+- `tools/release/package-release.sh` still builds and packs `SYSACC.NAC`: the next release would ship System Info, not the Control Panel. (Changed since by TASK/CPANEL08.md.)

@@ -1,14 +1,14 @@
 # CPANEL08 — The release package ships the Control Panel instead of System Info
 
-Status: OPEN (2026-12-22) | Priority: P3
+Status: IMPLEMENTED (2026-12-23) | Priority: P3 | Commit: self | Missing: tester run of the packager; the wording goes into the texts of the next release once the lead creates their directory
 
 Type: developer, then tester. After TASK/CPANEL07.md, before the next release. Follows from the owner decision of
 2026-12-22 that the Control Panel replaces System Info; found by the developer of TASK/CPANEL05.md.
 
 ## Facts
 
-- `tools/release/package-release.sh:146@sysacc` builds System Info and `tools/release/package-release.sh:193@SYSACC`
-  packs it into the ACC folder of the card tree.
+- Until this ticket `tools/release/package-release.sh` built System Info and packed it into the ACC folder of the card
+  tree (now `tools/release/package-release.sh:148@cpanel` and `tools/release/package-release.sh:196@CPANEL`).
 - The package texts of the last release name it (`docs/release/v0.7.2/README.TXT:100`,
   `docs/release/v0.7.2/LIESMICH.TXT:103`); texts of published releases are not changed.
 
