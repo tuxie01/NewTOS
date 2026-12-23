@@ -1,0 +1,4 @@
+    Finished `dev` profile [optimized + debuginfo] target(s) in 0.00s
+     Running `target/debug/xtask accept CPANEL07 --commit 5726ea521 --result PASS --note measurements/measurement-2026-12-22-cpanel07 --agent agent-a21336adb59d5cf88`
+xtask: accept: line 3 of TASK/CPANEL07.md is OPEN, not IMPLEMENTED
+exit 1

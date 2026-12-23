@@ -1,0 +1,35 @@
+== sha256 and size
+0cfe1bd1876ca8e4bb9058fb12f99118c098b5b65ebedb1fc70fe5f7f5ed3e58  card-before/CMDLINE.BAK
+23b760bfdc2304df9cea62a5f2e9702b50376f77d7395052a08520d4e8fdf7bc  card-before/CMDLINE.TXT
+eafa3a8e9ec952dc9e9995843aa1f8d6df3d3a198970833928c18e395dd6b62d  card-before/config.txt
+133b8618789f2529a024bce3df6c3387172fee148c10baa9688d00cd1fc8f0ca  card-before/NEWDESK.INF
+01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b  card-after/CMDLINE.BAK
+9d9a2101a548fdfe61d80370a0490210713ce72c50f5fdb9c5f46403e6c03c07  card-after/CMDLINE.TXT
+eafa3a8e9ec952dc9e9995843aa1f8d6df3d3a198970833928c18e395dd6b62d  card-after/CONFIG.BAK
+838df58a0646ea378eb0993a72f06968d076a0be824e828dc448d1a488b5e11c  card-after/CONFIG.TXT
+133b8618789f2529a024bce3df6c3387172fee148c10baa9688d00cd1fc8f0ca  card-after/NEWDESK.INF
+      13 card-before/CMDLINE.BAK
+      16 card-before/CMDLINE.TXT
+    3348 card-before/config.txt
+     875 card-before/NEWDESK.INF
+       1 card-after/CMDLINE.BAK
+      13 card-after/CMDLINE.TXT
+    3348 card-after/CONFIG.BAK
+    3348 card-after/CONFIG.TXT
+     875 card-after/NEWDESK.INF
+   11837 total
+== start-argument files, hex
+card-before/CMDLINE.BAK: 766469706c616e65733d31360a
+card-before/CMDLINE.TXT: 637075636c6b3d6669726d776172650a
+card-after/CMDLINE.BAK: 0a
+card-after/CMDLINE.TXT: 766469706c616e65733d33320a
+== config.txt before vs CONFIG.BAK after
+identical
+== config.txt before vs CONFIG.TXT after (cmp -l: offset, old octal, new octal)
+   702  62  65
+16c16
+< hdmi_mode=82
+---
+> hdmi_mode=85
+== NEWDESK.INF
+identical

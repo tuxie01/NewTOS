@@ -1,0 +1,86 @@
+CPANEL07 tester run -- evaluation of the owner's real-Pi run of 2026-12-22 (Control Panel) and of the files read back
+====================================================================================================================
+Scope: judge the Acceptance items of TASK/CPANEL07.md, TASK/CPANEL02.md and TASK/SYSINFO03.md from the owner's report,
+the card files and the earlier tester runs. No new QEMU or Pi run, no build, no boot. Evaluated 2026-12-23.
+Verdict: PARTIAL -- no ticket is accepted. Each of the three has at least one item without evidence.
+
+Machine: Ingo's Mac mini; macOS 27.3; Claude Code 2.1.355; tester agent-a21336adb59d5cf88
+host_clang: Apple clang version 21.0.0 (clang-2100.5.3.3)
+
+WHAT RAN ON THE PI (from the owner's report in TASK/CPANEL07.md; not read from the card by this run)
+ Panel CPANEL.NAC b5f0daae738796ca34aeb3f268887cfe1ad8e3c5051962995f98da9b178af20f (tested on 93b6f0d2e, landed in
+ 5726ea521; the same sha as measurements/measurement-2026-12-22-cpanel02-rework and the lead's copy of the file).
+ Kernel 4991649e8ac8892252a58b84468443cfbded45f1dd32274b29feda6169f5053b (b78fa68db). In C:\ACC beside System Info; the
+ report does not give the sha of the SYSACC.NAC on the card.
+ Owner: "das control panel funktioniert wunderbar aber das design sieht nicht toll aus"; on the resolution "umgestellt
+ ja und fbench durchlaufen lassen"; on 32 planes "32 laeuft auch alles auch das cookie stimmt" (ticket spells it with
+ the umlaut); the resolution tried was 1280x720.
+
+CARD FILES (copied by the lead with cp -X; kept here in method/card-before and method/card-after)
+ sh method/compare.sh > checks/compare.txt
+ - config.txt before = CONFIG.BAK after, byte for byte (3348 B, eafa3a8e...).
+ - CONFIG.TXT after differs from it in one byte: line 16, hdmi_mode=82 -> 85 (1280x720). Still so when the card was read.
+ - CMDLINE.TXT: "cpuclk=firmware" -> "vdiplanes=32" (LF).
+ - CMDLINE.BAK: "vdiplanes=16" -> a single line feed. So the last save replaced a CMDLINE.TXT without any token, and the
+   cpuclk token had gone in an earlier save (both follow the rule "kernel default writes no token"). Inference from the
+   bytes; which choices the owner clicked is not recorded.
+ - NEWDESK.INF unchanged.
+ - No file shows the way back to 1920x1080 or to 16 planes. None says which accessory wrote CMDLINE.TXT.
+
+EARLIER RUNS USED
+ measurements/measurement-2026-12-22-cpanel02/RUNINFO.TXT         PASS host and QEMU (0b7faf57a)
+ measurements/measurement-2026-12-22-cpanel02-rework/RUNINFO.TXT  PASS retest (93b6f0d2e)
+ measurements/measurement-2026-12-22-sysinfo03/RUNINFO.TXT        every item but the Pi one PASS (9cdcead11)
+ measurements/measurement-2026-12-22-cpanel05/RUNINFO.TXT         panel pages and saving in QEMU; System Info <-> panel
+
+JUDGEMENT
+
+CPANEL02 (target 5726ea521) -- stays IMPLEMENTED
+ 1 host test                               covered: cpanel02 and cpanel02-rework runs
+ 2 QEMU raspi4b, save, read back, two sizes covered: cpanel02 and cpanel02-rework runs
+ 3 real Pi: "switch to a second resolution and back; note what the monitor does with a mode it cannot show"
+     switch to a second resolution         covered: owner (1280x720) + CONFIG.TXT/CONFIG.BAK; the firmware read a
+                                           CONFIG.TXT written by NewTOS, as far as the owner's "umgestellt ja" says
+     and back                              NOT COVERED: the card still says hdmi_mode=85; the owner has not said he did it
+     a mode the monitor cannot show        NOT COVERED: not tried, nothing noted
+
+SYSINFO03 (target dd16c7b32) -- stays IMPLEMENTED
+ host test, QEMU 32/16 and dialog, cargo/SDK/doc-check   covered: sysinfo03 run
+ real Pi: "the owner switches the depth from the accessory and the next cold start uses it"
+     depth 32 saved and used by a later start            covered: CMDLINE.TXT "vdiplanes=32" + owner "32 laeuft"
+     from the accessory (System Info, the ticket's)      NOT COVERED: the report is about the Control Panel, which was on
+                                                         the card beside System Info; neither the owner nor a file says
+                                                         which one switched. The two share the token code
+                                                         (sdk/examples/sysacc.c includes the panel's cmdline.h), not the
+                                                         dialog or the save code. System Info still ships in the release
+                                                         package (tools/release/package-release.sh, SYSACC.NAC).
+     Closes with: the owner's word that System Info was used (or a use of it), or an owner decision that the Control Panel
+     counts for this item. Either one needs no new QEMU run.
+
+CPANEL07 (target 5726ea521) -- stays OPEN
+ "The owner opens the panel, reads each page, changes a setting and finds it after the next cold start."
+     opens the panel                       covered: owner report
+     reads each page                       NOT STATED: "funktioniert wunderbar" does not name the pages
+     changes a setting, finds it later     covered: 32 planes and 1280x720 in the files, both reported running
+ cargo xtask accept CPANEL07 --commit 5726ea521 --result PASS ... was tried: refused, nothing written
+ (checks/accept-cpanel07.txt: "line 3 of TASK/CPANEL07.md is OPEN, not IMPLEMENTED"). The command was not worked around.
+ From tools/xtask/src/tickets.rs, not run: it would also refuse an IMPLEMENTED line without a developer receipt, and
+ CPANEL07 has no developer. The closing route is the lead's (owner decision, set-status).
+
+COMMANDS (host only)
+ sh method/compare.sh                                                                  OK (checks/compare.txt)
+ cargo xtask accept CPANEL07 ... (main tree, nothing staged)                           refused, exit 1
+ cargo xtask accept for CPANEL02 and SYSINFO03                                         not run (items not covered)
+
+DROVE / NOT VERIFIED: drove nothing. The Pi behaviour rests on the owner's word; only the card files were checked.
+
+REAL-PI4-ONLY, still open (4 items): back to 1920x1080 by the panel and a restart; a mode the monitor cannot show;
+ the depth switched from System Info (or the decision above); the owner's word on the pages of the panel.
+
+OUT-OF-SCOPE OBSERVATIONS
+ none
+
+IMAGES: none booted or built by this run, so no manifest and no optional_missing line.
+GITIGNORED OUTPUTS cited: target-agents/lead-cpanel-pi/ (du -sh 456K; the lead's copy, not this run's), its CPANEL.NAC
+ sha256 b5f0daae738796ca34aeb3f268887cfe1ad8e3c5051962995f98da9b178af20f. The card files it holds are copied into
+ method/. This run made no clone and wrote nothing under target-agents/agent-a21336adb59d5cf88/.
