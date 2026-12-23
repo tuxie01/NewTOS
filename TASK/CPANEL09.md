@@ -1,6 +1,6 @@
 # CPANEL09 — Control Panel: the new look, a list with icons on the left, white pages on the right
 
-Status: IMPLEMENTED (2026-12-22) | Priority: P2 | Commit: self | Missing: tester run; the owner looks at it on the real Pi 4
+Status: DONE (2026-12-23) | Priority: P2 | Commit: acb68454d | Receipt: CPANEL09-STATUS-DONE.MD
 
 Type: developer, then tester. After TASK/CPANEL06.md is landed (same files). Owner request 2026-12-22: the panel works
 very well on the real Pi, but does not look good.
