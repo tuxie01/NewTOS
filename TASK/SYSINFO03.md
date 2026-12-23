@@ -1,6 +1,6 @@
 # SYSINFO03 — System Info: choose the VDI depth (`vdiplanes`) among the start settings
 
-Status: IMPLEMENTED (2026-12-22) | Priority: P2 | Commit: self | Missing: tester run in QEMU raspi4b (select 32, save, select 16, save), real Pi 4 (owner switches the depth, next cold start uses it)
+Status: DONE (2026-12-23) | Priority: P2 | Commit: dd16c7b32 | Receipt: SYSINFO03-STATUS-DONE.MD
 
 Type: developer, then tester. Owner decision 2026-11-19.
 
