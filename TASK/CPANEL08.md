@@ -20,3 +20,10 @@ Type: developer, then tester. After TASK/CPANEL07.md, before the next release. F
 ## Acceptance
 
 - A package built from `main` holds `CPANEL.NAC`, no `SYSACC.NAC`; the packager's own checks pass.
+
+## Still open (lead, 2026-12-23)
+
+Work item 1 is landed and tested (`measurements/measurement-2026-12-23-cpanel08/RUNINFO.TXT`). Work item 2 waits for the
+owner's version number: then the wording of the receipt goes into the README and LIESMICH of that release, with one
+addition from the tester: copying the whole ZIP also replaces `NEWDESK.INF`, `TERADESK.INF` and `KEYBOARD.KBD` (saved
+desktop, keyboard layout). The ticket is accepted after that.
