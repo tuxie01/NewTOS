@@ -1,0 +1,29 @@
+wait 28
+home
+go 40 8
+wait .5
+go 40 56
+shot 01-menu
+click
+wait 3
+shot 02-system
+go 80 152
+click
+wait 1
+shot 03-display
+go 200 56
+drag 216 88
+wait 2
+shot 04-moved
+go 216 88
+drag 200 56
+wait 2
+shot 05-moved-back
+go 80 96
+click
+wait 1
+shot 06-system
+go 584 432
+click
+wait 3
+shot 07-closed

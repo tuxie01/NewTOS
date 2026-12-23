@@ -1,0 +1,117 @@
+#### rounds
+== rounds-old/snap-r1.img | rounds-new/snap-r1.img  fsck 0 0
+   CONFIG.TXT   SAME (2856, '5be328f24aa0244b') 
+   CONFIG.BAK   SAME (2856, '62886146d945246f') 
+   CMDLINE.TXT  SAME (127, '62da05af08b19f8c') 'console=tty1 x=y memprot=strict asid=on emmc=compat cpuclk=firmware bcache=8192 bcachepct=25 input=aes serial=on vdiplanes=32\r\n'
+   CMDLINE.BAK  SAME (18, '87339c3e611a7cba') 'console=tty1 x=y\r\n'
+== rounds-old/snap-r2.img | rounds-new/snap-r2.img  fsck 0 0
+   CONFIG.TXT   SAME (2855, 'c4687ea9ecc02d18') 
+   CONFIG.BAK   SAME (2856, '62886146d945246f') 
+   CMDLINE.TXT  SAME (123, '4092ac8769ac058e') 'console=tty1 x=y memprot=off asid=tiny emmc=compat cpuclk=firmware bcache=0 bcachepct=50 input=aes serial=on vdiplanes=32\r\n'
+   CMDLINE.BAK  SAME (127, '62da05af08b19f8c') 'console=tty1 x=y memprot=strict asid=on emmc=compat cpuclk=firmware bcache=8192 bcachepct=25 input=aes serial=on vdiplanes=32\r\n'
+== rounds-old/snap-r3.img | rounds-new/snap-r3.img  fsck 0 0
+   CONFIG.TXT   SAME (2856, '62886146d945246f') 
+   CONFIG.BAK   SAME (2855, 'c4687ea9ecc02d18') 
+   CMDLINE.TXT  SAME (18, '87339c3e611a7cba') 'console=tty1 x=y\r\n'
+   CMDLINE.BAK  SAME (123, '4092ac8769ac058e') 'console=tty1 x=y memprot=off asid=tiny emmc=compat cpuclk=firmware bcache=0 bcachepct=50 input=aes serial=on vdiplanes=32\r\n'
+== rounds-old.sd | rounds-new.sd  fsck 0 0
+   CONFIG.TXT   SAME (2856, '62886146d945246f') 
+   CONFIG.BAK   SAME (2855, 'c4687ea9ecc02d18') 
+   CMDLINE.TXT  SAME (18, '87339c3e611a7cba') 'console=tty1 x=y\r\n'
+   CMDLINE.BAK  SAME (123, '4092ac8769ac058e') 'console=tty1 x=y memprot=off asid=tiny emmc=compat cpuclk=firmware bcache=0 bcachepct=50 input=aes serial=on vdiplanes=32\r\n'
+different 0
+#### beh
+== beh-old/snap-cancel.img | beh-new/snap-cancel.img  fsck 0 0
+   CONFIG.TXT   SAME (2856, '62886146d945246f') 
+   CMDLINE.TXT  SAME (18, '87339c3e611a7cba') 'console=tty1 x=y\r\n'
+== beh-old/snap-closer-save.img | beh-new/snap-closer-save.img  fsck 0 0
+   CONFIG.TXT   SAME (2856, '62886146d945246f') 
+   CMDLINE.TXT  SAME (34, '6be54e5d1ed5d8d6') 'console=tty1 x=y cpuclk=firmware\r\n'
+   CMDLINE.BAK  SAME (18, '87339c3e611a7cba') 'console=tty1 x=y\r\n'
+== beh-old.sd | beh-new.sd  fsck 0 0
+   CONFIG.TXT   SAME (2856, '62886146d945246f') 
+   CMDLINE.TXT  SAME (34, '6be54e5d1ed5d8d6') 'console=tty1 x=y cpuclk=firmware\r\n'
+   CMDLINE.BAK  SAME (18, '87339c3e611a7cba') 'console=tty1 x=y\r\n'
+different 0
+#### ref-include
+== ref-include-old/snap-after.img | ref-include-new/snap-after.img  fsck 0 0
+   CONFIG.TXT   SAME (2874, 'f9e6965ee664b1e0') 
+   CMDLINE.TXT  SAME (31, 'dd0b0dd68d486de0') 'console=tty1 x=y vdiplanes=32\r\n'
+   CMDLINE.BAK  SAME (18, '87339c3e611a7cba') 'console=tty1 x=y\r\n'
+== ref-include-old.sd | ref-include-new.sd  fsck 0 0
+   CONFIG.TXT   SAME (2874, 'f9e6965ee664b1e0') 
+   CMDLINE.TXT  SAME (31, 'dd0b0dd68d486de0') 'console=tty1 x=y vdiplanes=32\r\n'
+   CMDLINE.BAK  SAME (18, '87339c3e611a7cba') 'console=tty1 x=y\r\n'
+different 0
+#### ref-key
+== ref-key-old/snap-after.img | ref-key-new/snap-after.img  fsck 0 0
+   CONFIG.TXT   SAME (2882, '7b60b6377aa5159f') 
+   CMDLINE.TXT  SAME (31, 'dd0b0dd68d486de0') 'console=tty1 x=y vdiplanes=32\r\n'
+   CMDLINE.BAK  SAME (18, '87339c3e611a7cba') 'console=tty1 x=y\r\n'
+== ref-key-old.sd | ref-key-new.sd  fsck 0 0
+   CONFIG.TXT   SAME (2882, '7b60b6377aa5159f') 
+   CMDLINE.TXT  SAME (31, 'dd0b0dd68d486de0') 'console=tty1 x=y vdiplanes=32\r\n'
+   CMDLINE.BAK  SAME (18, '87339c3e611a7cba') 'console=tty1 x=y\r\n'
+different 0
+#### ref-ctrl
+== ref-ctrl-old/snap-after.img | ref-ctrl-new/snap-after.img  fsck 0 0
+   CONFIG.TXT   SAME (2862, '945fd31f8cb852eb') 
+   CMDLINE.TXT  SAME (31, 'dd0b0dd68d486de0') 'console=tty1 x=y vdiplanes=32\r\n'
+   CMDLINE.BAK  SAME (18, '87339c3e611a7cba') 'console=tty1 x=y\r\n'
+== ref-ctrl-old.sd | ref-ctrl-new.sd  fsck 0 0
+   CONFIG.TXT   SAME (2862, '945fd31f8cb852eb') 
+   CMDLINE.TXT  SAME (31, 'dd0b0dd68d486de0') 'console=tty1 x=y vdiplanes=32\r\n'
+   CMDLINE.BAK  SAME (18, '87339c3e611a7cba') 'console=tty1 x=y\r\n'
+different 0
+#### ref-filter
+== ref-filter-old/snap-after.img | ref-filter-new/snap-after.img  fsck 0 0
+   CONFIG.TXT   SAME (2880, 'c3d5b6e6803a3a06') 
+   CMDLINE.TXT  SAME (31, 'dd0b0dd68d486de0') 'console=tty1 x=y vdiplanes=32\r\n'
+   CMDLINE.BAK  SAME (18, '87339c3e611a7cba') 'console=tty1 x=y\r\n'
+== ref-filter-old.sd | ref-filter-new.sd  fsck 0 0
+   CONFIG.TXT   SAME (2880, 'c3d5b6e6803a3a06') 
+   CMDLINE.TXT  SAME (31, 'dd0b0dd68d486de0') 'console=tty1 x=y vdiplanes=32\r\n'
+   CMDLINE.BAK  SAME (18, '87339c3e611a7cba') 'console=tty1 x=y\r\n'
+different 0
+#### ref-twice
+== ref-twice-old/snap-after.img | ref-twice-new/snap-after.img  fsck 0 0
+   CONFIG.TXT   SAME (2875, 'f2f5943aa3bac09c') 
+   CMDLINE.TXT  SAME (31, 'dd0b0dd68d486de0') 'console=tty1 x=y vdiplanes=32\r\n'
+   CMDLINE.BAK  SAME (18, '87339c3e611a7cba') 'console=tty1 x=y\r\n'
+== ref-twice-old.sd | ref-twice-new.sd  fsck 0 0
+   CONFIG.TXT   SAME (2875, 'f2f5943aa3bac09c') 
+   CMDLINE.TXT  SAME (31, 'dd0b0dd68d486de0') 'console=tty1 x=y vdiplanes=32\r\n'
+   CMDLINE.BAK  SAME (18, '87339c3e611a7cba') 'console=tty1 x=y\r\n'
+different 0
+#### ref-big
+== ref-big-old/snap-after.img | ref-big-new/snap-after.img  fsck 0 0
+   CONFIG.TXT   SAME (4716, '33caad9dec537b4e') 
+   CMDLINE.TXT  SAME (31, 'dd0b0dd68d486de0') 'console=tty1 x=y vdiplanes=32\r\n'
+   CMDLINE.BAK  SAME (18, '87339c3e611a7cba') 'console=tty1 x=y\r\n'
+== ref-big-old.sd | ref-big-new.sd  fsck 0 0
+   CONFIG.TXT   SAME (4716, '33caad9dec537b4e') 
+   CMDLINE.TXT  SAME (31, 'dd0b0dd68d486de0') 'console=tty1 x=y vdiplanes=32\r\n'
+   CMDLINE.BAK  SAME (18, '87339c3e611a7cba') 'console=tty1 x=y\r\n'
+different 0
+#### ref-bigcmd
+== ref-bigcmd-old/snap-after.img | ref-bigcmd-new/snap-after.img  fsck 0 0
+   CONFIG.TXT   SAME (2856, '62886146d945246f') 
+   CMDLINE.TXT  SAME (4218, '906126307e29542f') 'console=tty1 x=y z...\n'
+== ref-bigcmd-old.sd | ref-bigcmd-new.sd  fsck 0 0
+   CONFIG.TXT   SAME (2856, '62886146d945246f') 
+   CMDLINE.TXT  SAME (4218, '906126307e29542f') 'console=tty1 x=y z...\n'
+different 0
+#### ref-dmg
+== ref-dmg-old/snap-after.img | ref-dmg-new/snap-after.img  fsck 206 206
+   CONFIG.TXT   SAME (2856, '62886146d945246f') 
+== ref-dmg-old.sd | ref-dmg-new.sd  fsck 206 206
+   CONFIG.TXT   SAME (2856, '62886146d945246f') 
+different 0
+#### ref-none
+== ref-none-old/snap-after.img | ref-none-new/snap-after.img  fsck 0 0
+   CMDLINE.TXT  SAME (31, 'dd0b0dd68d486de0') 'console=tty1 x=y vdiplanes=32\r\n'
+   CMDLINE.BAK  SAME (18, '87339c3e611a7cba') 'console=tty1 x=y\r\n'
+== ref-none-old.sd | ref-none-new.sd  fsck 0 0
+   CMDLINE.TXT  SAME (31, 'dd0b0dd68d486de0') 'console=tty1 x=y vdiplanes=32\r\n'
+   CMDLINE.BAK  SAME (18, '87339c3e611a7cba') 'console=tty1 x=y\r\n'
+different 0

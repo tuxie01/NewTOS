@@ -1,0 +1,79 @@
+wait 22
+home
+dbg m $ff8400-$ff85ff
+dbg m $ff8240-$ff825f
+shot 00-desktop
+go 40 8
+wait .5
+go 40 56
+shot 01-menu
+click
+wait 2
+shot 02-system
+dbg m $ff8400-$ff85ff
+dbg m $ff8240-$ff825f
+go 80 152
+click
+shot 03-display
+key 0x48
+shot 04-key-up
+key 0x50
+shot 05-key-down
+key 0x50
+shot 06-key-down-at-end
+go 200 56
+drag 216 88
+wait 1
+shot 07-moved
+go 216 88
+drag 200 56
+wait 1
+shot 08-moved-back
+go 200 56
+drag 520 312
+wait 1
+shot 09-off-right
+go 520 312
+drag 200 56
+wait 1
+shot 10-back
+go 192 40
+dclick
+wait 2
+shot 11-covered
+go 16 440
+click
+wait 1
+shot 12-topped
+go 16 56
+click
+wait 2
+shot 13-closed
+go 40 8
+wait .5
+go 40 56
+click
+wait 2
+shot 14-reopened
+go 80 96
+click
+go 80 152
+click
+go 80 96
+click
+go 80 152
+click
+go 80 96
+click
+go 80 152
+click
+wait 1
+shot 15-after-many
+dbg m $ff8400-$ff85ff
+dbg m $ff8240-$ff825f
+go 584 432
+click
+wait 2
+shot 16-closed-button
+dbg m $ff8400-$ff85ff
+dbg m $ff8240-$ff825f

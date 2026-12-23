@@ -1,0 +1,17 @@
+system.intro           words   8/  8 lines 1->1 longest 50 SAME
+cpu.intro              words   6/  6 lines 1->1 longest 39 SAME
+cpu.clock_help         words  52/ 52 lines 7->8 longest 51 SAME
+display.intro          words  10/ 10 lines 1->2 longest 51 SAME
+display.planes_help    words  62/ 62 lines 7->9 longest 51 SAME
+display.size_help      words  48/ 48 lines 7->7 longest 48 SAME
+memory.intro           words  10/ 10 lines 1->1 longest 47 SAME
+memory.memprot_help    words  61/ 61 lines 7->9 longest 51 SAME
+memory.asid_help       words  53/ 53 lines 6->8 longest 52 SAME
+sdcard.intro           words   9/  9 lines 1->1 longest 44 SAME
+sdcard.sdmode_help     words  51/ 51 lines 7->8 longest 51 SAME
+sdcard.bcache_help     words  55/ 55 lines 7->7 longest 52 SAME
+sdcard.pct_help        words  55/ 55 lines 7->8 longest 52 SAME
+input.intro            words   6/  6 lines 1->1 longest 36 SAME
+input.mouse_help       words  52/ 52 lines 6->10 longest 51 SAME
+input.serial_help      words  54/ 54 lines 6->8 longest 52 SAME
+arrays 16 different 0

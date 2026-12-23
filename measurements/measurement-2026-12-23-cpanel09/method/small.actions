@@ -1,0 +1,8 @@
+100 parkbr
+1000 nop
+1220 move 26 9
+1520 move 60 59
+1670 click
+2370 nop
+2770 move 320 392
+2900 shot small

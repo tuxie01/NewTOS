@@ -1,0 +1,28 @@
+pages16/part.png
+  list                     differing  11356  max channel 4
+  heading                  differing    377  max channel 4
+  colour depth name+bar    differing   3233  max channel 165
+  resolution name+bar      differing   1678  max channel 165
+  footer rule+buttons      differing      0  max channel 0
+  status text              differing      0  max channel 0
+pages32/part.png
+  list                     differing      0  max channel 0
+  heading                  differing      0  max channel 0
+  colour depth name+bar    differing    411  max channel 165
+  resolution name+bar      differing    422  max channel 165
+  footer rule+buttons      differing      0  max channel 0
+  status text              differing      0  max channel 0
+big16/part.png
+  list                     differing  11356  max channel 4
+  heading                  differing    377  max channel 4
+  colour depth name+bar    differing   3233  max channel 165
+  resolution name+bar      differing   1256  max channel 4
+  footer rule+buttons      differing      0  max channel 0
+  status text              differing      0  max channel 0
+big32/part.png
+  list                     differing      0  max channel 0
+  heading                  differing      0  max channel 0
+  colour depth name+bar    differing    411  max channel 165
+  resolution name+bar      differing      0  max channel 0
+  footer rule+buttons      differing      0  max channel 0
+  status text              differing      0  max channel 0

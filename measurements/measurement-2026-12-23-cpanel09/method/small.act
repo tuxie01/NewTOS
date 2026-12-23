@@ -1,0 +1,20 @@
+wait 45
+home
+go 40 0
+wait 1
+go 40 32
+shot 01-menu
+click
+wait 4
+shot 02-alert
+key 0x1c
+wait 3
+shot 03-after
+go 40 0
+wait 1
+go 40 32
+click
+wait 4
+shot 04-alert-again
+key 0x1c
+wait 2

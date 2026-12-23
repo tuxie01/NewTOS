@@ -1,0 +1,149 @@
+100 parkbr
+1000 nop
+1220 move 26 9
+1520 move 60 59
+1670 click
+2370 nop
+2570 move 320 472
+2700 shot open
+2900 key 50
+2904 key D0
+3104 nop
+3304 move 320 472
+3434 shot k-down1
+3634 key 50
+3638 key D0
+3838 nop
+4038 key 50
+4042 key D0
+4242 nop
+4442 key 50
+4446 key D0
+4646 nop
+4846 key 50
+4850 key D0
+5050 nop
+5250 key 50
+5254 key D0
+5454 nop
+5654 key 50
+5658 key D0
+5858 nop
+6058 move 320 472
+6188 shot k-bottom
+6388 key 48
+6392 key C8
+6592 nop
+6792 move 320 472
+6922 shot k-up1
+7122 key 48
+7126 key C8
+7326 nop
+7526 key 48
+7530 key C8
+7730 nop
+7930 key 48
+7934 key C8
+8134 nop
+8334 key 48
+8338 key C8
+8538 nop
+8738 key 48
+8742 key C8
+8942 nop
+9142 key 48
+9146 key C8
+9346 nop
+9546 move 320 472
+9676 shot k-top
+9876 move 91 263
+9956 click
+10056 nop
+10256 move 247 172
+10336 click
+10436 nop
+10636 move 419 444
+10716 click
+10816 nop
+11166 move 320 472
+11296 shot save-alert
+11496 move 359 268
+11576 click
+11676 nop
+12076 move 320 472
+12206 shot snap-cancel
+12406 move 14 51
+12486 click
+12586 nop
+12936 move 320 472
+13066 shot q-closer
+13266 move 408 268
+13346 click
+13446 nop
+13746 move 320 472
+13876 shot q-cancelled
+14076 move 587 444
+14156 click
+14256 nop
+14606 move 320 472
+14736 shot q-button
+14936 move 320 268
+15016 click
+15116 nop
+15516 move 320 472
+15646 shot discarded
+15866 move 26 9
+16166 move 60 59
+16316 click
+17016 nop
+17216 move 91 263
+17296 click
+17396 nop
+17596 move 320 472
+17726 shot after-discard
+17926 move 332 172
+18006 click
+18106 nop
+18306 move 320 472
+18436 shot chosen
+18636 move 503 444
+18716 click
+18816 nop
+19016 move 320 472
+19146 shot undone
+19346 move 91 147
+19426 click
+19526 nop
+19726 move 419 124
+19806 click
+19906 nop
+20106 move 14 51
+20186 click
+20286 nop
+20636 move 320 472
+20766 shot q-save
+21016 key 1C
+21020 key 9C
+21420 nop
+22120 move 320 472
+22250 shot snap-closer-save
+22470 move 26 9
+22770 move 60 59
+22920 click
+23620 nop
+23820 move 91 147
+23900 click
+24000 nop
+24200 move 320 472
+24330 shot after-save
+24530 move 587 444
+24610 click
+24710 nop
+25010 move 320 472
+25140 shot closed-no-question
+25360 move 26 9
+25660 move 60 59
+25810 click
+26510 nop
+26710 move 320 472
+26840 shot reopened

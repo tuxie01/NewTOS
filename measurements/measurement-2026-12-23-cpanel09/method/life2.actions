@@ -1,0 +1,78 @@
+100 parkbr
+1000 nop
+1220 move 26 9
+1520 move 60 59
+1670 click
+2370 nop
+2570 move 91 205
+2650 click
+2750 nop
+2950 move 320 472
+3080 shot open
+3300 move 200 50
+3390 down
+3510 drag 620 50
+3630 up
+3930 nop
+4130 move 320 472
+4260 shot off-right
+4460 key 50
+4464 key D0
+4664 nop
+4864 move 320 472
+4994 shot off-down
+5194 key 48
+5198 key C8
+5398 nop
+5598 move 320 472
+5728 shot off-up
+5928 move 524 124
+6008 click
+6108 nop
+6308 move 320 472
+6438 shot off-click
+6658 move 620 50
+6748 down
+6868 drag 200 50
+6988 up
+7288 nop
+7488 move 320 472
+7618 shot back
+7818 move 30 26
+7908 dclick
+8508 nop
+8708 move 320 472
+8838 shot covered
+9038 move 20 440
+9118 click
+9218 nop
+9418 move 320 472
+9548 shot topped
+9748 move 14 51
+9828 click
+9928 nop
+10128 move 320 472
+10258 shot closed-closer
+10478 move 26 9
+10778 move 60 59
+10928 click
+11628 nop
+11828 move 320 472
+11958 shot reopened1
+12158 move 587 444
+12238 click
+12338 nop
+12538 move 320 472
+12668 shot closed-button
+12888 move 26 9
+13188 move 60 59
+13338 click
+14038 nop
+14238 move 320 472
+14368 shot reopened2
+14568 move 300 300
+14648 click
+14748 nop
+14948 nop
+15148 move 320 472
+15278 shot dummy

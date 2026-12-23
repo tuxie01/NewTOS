@@ -1,0 +1,144 @@
+CPANEL09 tester run -- Control Panel, the new look (branch cpanel09, commit 948332efc against ee92ce6cf)
+==========================================================================================================
+Scope: the new look of the accessory, and that behaviour and saved files are unchanged. Phase test; no
+accept (the branch is not landed).
+Verdict: PASS for every item of the ticket's Acceptance except the owner's look at the real Pi 4, which
+is not a test item here. ColdFire is a build check only. Flicker is not judged (see "Flicker").
+
+Interruption: the run was started 2026-12-22 and stopped by the coordinator (token limit) before the
+first build; it was resumed 2026-12-23. At resumption no QEMU, Hatari or build process was left, the
+log/, bin/ and run/ directories were empty, so no image of the first attempt exists or is used.
+
+Machine: Ingo’s Mac mini; macOS 27.3; Claude Code 2.1.355 (Claude Code); QEMU 11.0.2
+host_clang Apple clang version 21.0.0 (clang-2100.5.3.3); m68k-atari-mint-gcc (MiNT 20230908) 7.5.0
+Hatari 2.6.1, pinned: ROM sha256 323c87bbff65096e54a8dc00b474f6924a950ebf25cc9513bd53d495a2d2750c,
+tools/oracle/hatari.cfg sha256 c8f4998aa139115d97dbb3d14a07e1cc05e8bc848350ff841ecfb9d038f8ae46;
+references/emutos on 1a7484ab, read only.
+
+Trees: wt/ = detached worktree at 948332efc (builds, unmodified). inj/ = second worktree at 948332efc,
+temporary only: tools/inject-arm.py (scripted mouse) plus method/probe.py (one serial line per
+v_opnvwk and v_clsvwk). Old accessory = sdk/cpanel of ee92ce6cf built in base/ against the same SDK.
+
+COMMANDS (board; outcome)
+ 1. method/build.sh in wt: SDK libraries, make -C sdk/cpanel clean newtos m68k m5475     OK, 0 warnings
+ 2. sdk/run-host-tests.sh (host)                              41 passed, 0 failed, 0 skipped
+ 3. cargo xtask test (host)                                   2658 passed, 0 failed, 7 ignored (baseline 2658/0/7)
+ 4. cargo xtask build --release, qemu-virt and rpi4           OK, OK (no Rust file in the diff; clippy not run)
+ 5. tools/make-sd-image.sh run/std.sd 64; method/boot.sh rpi4 | virt (unmodified release kernels)
+      raspi4b: MXPROBE PASS, CPANEL.NAC loaded, "[desk] desktop up (1 drives)", 0 EXC/PANIC/FAIL   PASS
+      qemu-virt: "[desk] desktop up (0 drives)", 0 EXC/PANIC/FAIL                                  PASS
+ 6. NewTOS, raspi4b, scripted mouse: method/act.py, armall.sh, all1.sh .. all6.sh, drv.sh
+      all runs rc=0, every screendump taken, 0 EXC/PANIC in all serial logs
+ 7. Hatari: method/run-hat.sh (tt once more after a corrected click point); command lines in
+    method/cmdline-{tt,tc,mono,stmed}.txt
+ 8. cargo xtask doc-check --base ee92ce6cf on the ticket, receipt, design docs, accessories.md  0 failures
+      (in wt; 5 files, 348 path cites, 9 ADR cites)
+
+ACCEPTANCE
+ A. Six pages at 640x480 and 1920x1080, 16 and 32 planes, beside the approved picture: PASS.
+    screendumps/pages16, pages32, big16, big32 (six pages, ten explanations each, looked at).
+    checks/beside-picture.txt (method/cmp.py, page Display, 1280x720 chosen, colour-depth explanation):
+      32 planes: list, heading, names, both bars, footer and status text: no pixel differs (footer and
+        status 18 rows lower). The other differences: the value "Now 16-plane high colour" and the
+        running size; "Screen memory" and therefore the help box; the full explanation text.
+      16 planes: list and heading differ by at most 4 of 255 per channel (5-bit colours).
+    These are the lead's points 1 to 3.
+    Nothing cut; 2 free pixels: method/gap.py, checks/gaps.txt: 2912 bands inside and around choice bars,
+    buttons, help box and footer rule on 65 screendumps, none holds text.
+ B. m68k build on ST high (640x400, 1 plane, 68000), TT (640x480, 16 colours) and Falcon true colour:
+    readable, black and white on the two palette screens, coloured on the Falcon: PASS
+    (screendumps/hatari-mono, hatari-tt, hatari-tc). ST medium (640x200): the 640 x 400 alert.
+    No palette entry changed on TT: PASS. Hatari debugger dumps of $FF8400-$FF85FF and $FF8240-$FF825F
+    before the panel was opened, after it was open, after many page changes, moves, cover and top, and
+    after it was closed: all four equal (serial/hatari-tt.log).
+ C. No leftovers: PASS. Screendumps after partial repaints equal those after a full repaint:
+    covered and topped (pages16/32 part.png = full-disp.png); moved partly off the right edge with
+    cursor keys and a click there, moved back, covered, topped, closed, reopened (life2: back = topped =
+    reopened1 = reopened2 = pages16/p-cpu.png); TeraDesk (unsaved = moved-back = again).
+    On TT the screens after move, top and reopen differ from the first one only where the mouse
+    pointer stands. Flicker: not judged, see below.
+ D. Every setting chosen, saved, read back, files the same bytes as before: PASS.
+    Ten settings (CPU clock, colour depth, resolution, memory protection, address-space IDs, SD card
+    mode, block cache, cache share, mouse while busy, serial console), three saves (all non-default;
+    other values through the closing question; all back to the defaults), the same operations with
+    the old and the new accessory (screendumps/rounds-old, rounds-new).
+    checks/files-old-vs-new.txt: CONFIG.TXT, CONFIG.BAK, CMDLINE.TXT, CMDLINE.BAK of every snapshot and
+    final card byte-equal; no .NEW or .OLD left; fsck_msdos -n 0 (except the deliberately damaged
+    cards, see E, 206 for old and new alike). CONFIG.TXT differs from the start file in hdmi_mode only.
+    Read back: the cards after save 1 and save 2 booted again with the new accessory show every saved
+    choice (screendumps/back-r1, back-r2).
+    Not every choice value was saved: 16 MB, 64 MB, 10 %, 1280x1024, 1024x768 were chosen and replaced
+    or undone before a save (their tokens: host test cpanel-host only).
+ E. Behaviour unchanged: PASS (old and new, same operations).
+    Refusals of CONFIG.TXT: include, hdmi_cvt, control character, hdmi_mode in an unknown filter,
+    hdmi_mode twice, 4 KB or larger: the same alert, CONFIG.TXT unchanged, other settings still saved
+    (screendumps/ref-*). CMDLINE.TXT 4 KB or larger and unreadable (method/dmg.py damages the start
+    cluster on the run's own image): choices and Save grey, status text, nothing written. Without
+    CONFIG.TXT the resolution is an information line. Alerts, Save/Cancel, closing question
+    Save/Discard/Cancel by button and closer, Undo, Close without changes, cursor keys up/down to both
+    ends, page remembered on reopening (screendumps/beh-old, beh-new, rounds-*).
+    Unsaved choice across a program's start and end: QED running, choice made, QED quits, panel opened
+    in the desktop: still chosen, "Not saved yet."; then QED started from the desktop with that unsaved
+    choice and quit again: still there (screendumps/qed-old, qed-new; same for both).
+    TeraDesk and QED beside the panel: PASS. QED's window over the panel, panel topped, QED topped.
+    TeraDesk: opened from its Desk menu, moved partly off the screen, its C: window over the panel,
+    panel topped, moved back (screendumps/tera, new accessory only). No program was started from
+    TeraDesk.
+ F. Every explanation word for word as before apart from line breaks: PASS. checks/texts.txt
+    (method/texts.py on the page sources): 16 arrays, 0 different; longest line 52.
+ G. No VDI workstation left open: PASS. checks/vwk.txt: in every log of a panel session in the desktop
+    every open has its close (up to 216 pairs), highest handle 2, at most one open at once. QED runs:
+    all closed at the end, highest handle 6 and peak 5 with old and new alike. TeraDesk: the one handle
+    open at the end is TeraDesk's own (opened once at its start; the program is still running).
+    Measured on NewTOS only; on m68k not measured (same core code).
+ H. The owner's look at the real Pi 4: NOT DONE (owner).
+
+LEAD'S POINTS 1 to 5 (confirmed, no FAIL), seen: window 18 pixels higher with settings; full "Now" text;
+"Screen memory" stays; NewTOS 640x400 shows the alert "640 x 480" (screendumps/small); TT and ST black
+and white. For the record: at 640x400 on NewTOS the accessory of ee92ce6cf did open its window
+(screendumps/small-old), the new one does not.
+
+FLICKER (from the code, the verdict is the owner's; screendumps cannot show it)
+ Nothing is drawn off screen. Each redraw (core/panel.c redraw, core/paint.c cp_paint) opens a virtual
+ workstation, hides the mouse and paints, in list order, every item that touches the clipped area. Item
+ 0 is a white box over the whole work area (core/draw.c cp_update), so the area being repainted is
+ first cleared to white and then drawn again:
+   page change: the old and the new row of the list (each white, then row, icon, name), then the whole
+     right part (white, then heading, settings, lines, help box, footer);
+   click on a choice: the setting's name and bar, the status detail line, the status text and the help
+     box, each cleared and drawn, one redraw (and workstation) each;
+   button press and release: the button; window redraw: every visible rectangle.
+ Painted twice or more besides that: the active row (white, then navy), icons (rectangles on top of each
+ other), bold text (drawn twice, one pixel apart).
+
+NOT DRIVEN / COULD NOT VERIFY
+  Flicker on a monitor. The m5475 file (no ColdFire). A real Atari or Atari TOS ROM. A screen with a
+  font cell other than 8x16 in QEMU/Hatari (host test only). Hatari: no save path (no settings there).
+
+REAL-PI4-ONLY
+  1. The owner's look at the new design.  2. Flicker on a monitor while pages, choices and the window
+  change.
+
+OUT-OF-SCOPE OBSERVATIONS
+  docs/analysis/ORACLE.md section 1 names the cross compiler "MiNT 20240501"; the installed one reports
+  "MiNT 20230908" (also in the CPANEL06 run).
+  In the old accessory the greyed-out choice buttons show no text at all (light effect in 16-bit
+  colour); the new one shows grey text.
+
+SCRIPT NOTES (first attempts, not cited)
+ The first probe did not compile (kprintln path), so no kernel was built from it. In the first QED run a
+ double-click hit C:\CLIPBRD instead of C:\QED, in the first TeraDesk and Hatari TT runs a double-click
+ hit floppy A; the cited screendumps are of the corrected runs. In rounds-new r2-closed.png the Desk
+ menu is already open: the snapshot copy delayed the screendump past the next step (the window is gone).
+
+IMAGES: method/*.manifest (tools/mkcard.sh; std: tools/make-sd-image.sh). 34 manifests, all with the line
+(verbatim)
+  optional_missing none
+method/dmg.py changed one root entry of the two ref-dmg cards after they were built. QED and TeraDesk:
+the main tree's prebuilt files through worktree-setup's links, not rebuilt (their sha256 are in the
+qed-*/tera manifests). CPANEL.NAC here differs in sha256 from the developer's (same size 151280; it
+embeds the build tree's path); CPANEL.ACC m68k and m5475 equal the receipt's.
+
+GITIGNORED OUTPUTS (under target-agents/agent-a7bc6787c75976a65/; wt and inj are worktrees at 948332efc)
+  du -sh: whole directory 12G, wt 5,8G, inj 1,8G, run 4,1G, hat 1,8M.
+  sha256 of the accessories, kernels and cards (cards after their run): checks/outputs.sha256.

@@ -1,0 +1,36 @@
+100 parkbr
+1000 nop
+1220 move 26 9
+1520 move 60 59
+1670 click
+2370 nop
+2570 move 70 170
+2650 click
+2750 nop
+2950 move 320 472
+3080 shot open
+3280 move 404 183
+3360 click
+3460 nop
+3810 move 320 472
+3940 shot res-click
+4190 key 1C
+4194 key 9C
+4594 nop
+4794 move 320 472
+4924 shot res-after
+5124 move 455 135
+5204 click
+5304 nop
+5654 move 320 472
+5784 shot planes-click
+5984 move 188 423
+6064 click
+6164 nop
+6514 move 320 472
+6644 shot save-click
+6894 key 1C
+6898 key 9C
+7298 nop
+7998 move 320 472
+8128 shot snap-after

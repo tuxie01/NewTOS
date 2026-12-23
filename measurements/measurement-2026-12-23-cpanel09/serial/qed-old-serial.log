@@ -1,0 +1,1206 @@
+RB2
+NewTOS booting on rpi4
+[serial] output on: boot arguments contain `serial=on`
+Phase 02 reached.
+[mm] DTB at 0x0000000000000100
+[mm] firmware: ARM memory bank 0: 0x0000000000000000 + 1006632960 bytes (960 MiB)
+[mm] firmware: VC memory: 0x000000003c000000 + 67108864 bytes (64 MiB)
+[mm] device tree: no usable /memory node (blob invalid or absent)
+[clock] ARM 700 -> 700 MHz (max 700, measured ?, SoC 25.0 C)
+[mm] memory map:
+[mm]   DRAM  : 0x0000000000000000..0x000000003c000000 (1006632960 bytes) — source: firmware
+[mm]   kernel: 0x0000000000080000..0x00000000003c7000 (3436544 bytes)
+[mm]   ST-RAM: 0x0000000000400000..0x0000000000e00000 (10485760 bytes)
+[mm]   TT-RAM: 0x0000000001000000..0x0000000039800000 (947912704 bytes)
+[mm]   OSrsvd: 0x0000000039800000..0x000000003c000000 (41943040 bytes)
+[mm]     bcach: 0x0000000039800000..0x000000003b800000 (33554432 bytes)
+[mm]     heap: 0x000000003b800000..0x000000003c000000 (8388608 bytes)
+[mm]   MMIO 00: 0x00000000fd500000..0x00000000fd510000
+[mm]   MMIO 01: 0x00000000fe000000..0x00000000ff000000
+[mm]   MMIO 02: 0x00000000ff800000..0x0000000100000000
+[mm] MMU reinstalled (high-half via TTBR1, TTBR0 deferred to Phase 06).
+[mm] frames ST-RAM: total=2560 used=0 free=2560 (10485760 B free)
+[mm] frames TT-RAM: total=231424 used=0 free=231424 (947912704 B free)
+[mm] alloc ST-RAM frame -> 0x0000000000400000
+[mm] alloc TT-RAM frame -> 0x0000000001000000
+[mm] heap after init: total=8388608 used=0 free=8388608 largest=8388608 blocks=1
+[mm] heap smoke OK
+[mm] heap after smoke: total=8388608 used=0 free=8388608 largest=8388608 blocks=1
+[fb] VideoCore display geometry detected: 640x480
+[fb] alpha mode = 2
+[fb] 640x480 pitch 2560 virtual height 960 -> 2 screen page(s), 2400 KiB
+[fb] VideoCore fb up: 640x480 stride 640px
+[mm] MEM05 per-process block limit: 8192 allocated blocks (default)
+[mm] MEM05 MD supply: 117 MDs static, grows by 117 MDs per 4096-byte page from the kernel heap; page budget 512 pages (2048 KiB) for MDs + block records + snapshot + F_KEEP flags
+[mm] memory protection ON: table arena 0x01000000+2415 tables
+[mm] BDOS pools: ST-RAM 0x00400000+10485760 TT-RAM 0x0196f000+938020864
+[mm] user address space: pools mapped VA = PA (453 shared L3 tables, 4-KiB pages, rights per process)
+[mm] BDOS ST-RAM after init: total=10485760 free=10485760 used=0 largest_free=10485760 (free_mds=1 alloc_mds=0)
+[mm] BDOS TT-RAM after init: total=938020864 free=938020864 used=0 largest_free=938020864 (free_mds=1 alloc_mds=0)
+[mm] MEM05 after init: MDs in_use=2 capacity=117 (+0 pages); pages held=0/512 (md=0 recs=0 snap=0 kept=0) peak=0 refused budget=0 heap=0; records=0 snapshot_cap=0 snapshot_short=0; heap used=0 free=8388608 largest=8388608
+[clock] no RTC: clock starts at the build date 2026-12-23 00:00:00 (Gettime 0x5d970000, os_dosdate 0x5d97)
+[sound] no PWM clock (firmware: set clock state Some(1), no measured rate) — no sound backend, _SND absent
+[input] keyboard/mouse pump: AES waits and console reads; pointer motion also from the 200 Hz tick while a program runs (input=aes switches that off)
+[bcache] FS09 block read cache: 32768 KiB at 0x39800000 (asked 32768 KiB, default), 61680 sectors of 512 B, linear-read share 5 % (default), write-through
+[emmc] SD card on controller @ 0xffff0000fe300000
+[emmc] M1 SLOTISR_VER=0x24020000 (SDHCI spec 0x02) CAPABILITIES=0x052134b4 (base 52 MHz)
+[emmc] M1 CONTROL0=0x00000f02 CONTROL1=0x000e0207 div=2 -> SDCLK ~13000000 Hz
+[emmc] M1 mailbox clock rate: EMMC(1)=50000000 Hz EMMC2(12)=700000000 Hz
+[emmc] FS08 mode: multi-block (CMD18/CMD25 + Auto CMD12) — bus 4-bit (ACMD6 ok, SCR SD_BUS_WIDTHS=0x5), CONTROL0[1] Data Transfer Width=1
+[emmc] M1 during identification: 2 error(s), 0 timeout(s), 2 recovery(ies) CTO=2
+[pcie] RC not present (no response at RC_BASE); USB disabled
+[vwk] o 2
+[vwk] c 2
+[proc] stand-in PDs: initial_basepage 0x0020a000, AES PD 0x0020a100, accdesk 0x0020a300, EmuCON 0x0020a400 (read-only to all)
+[acc] loaded C:\ACC\CPANEL.NAC into slot 0 (entry 0x1971000)
+[acc] 1 file(s) found, 1 process(es) started
+[aes] gsx_malloc: screen buffer pa=0x0198f000 len=614400 (kernel-owned, WF_SCREEN)
+[sched] switch -> slot 0
+[sched] running
+[sched] switch -> kernel client
+[sched] switch -> slot 0
+[sched] running
+[sched] switch -> kernel client
+[sched] switch -> slot 0
+[sched] running
+[sched] switch -> kernel client
+[sched] switch -> slot 0
+[sched] running
+[sched] switch -> kernel client
+[sched] switch -> slot 0
+[sched] running
+[sched] switch -> kernel client
+[acc] all accessories have issued their message wait
+[shell] sh_ldapp: starting C:\QED\QED.NAP, sh_nextapp=2, sh_isgem=1
+[launch] EL0: slot 1 entry 0x1a38000
+[vwk] o 2
+[vwk] o 3
+[vwk] o 4
+[vwk] o 5
+[vwk] o 6
+[vwk] c 6
+[inj] up:QED armed at hz_200 3105 (slot Some(1) name QED)
+[sched] switch -> slot 0
+[sched] running
+[inj] up:QED feed 0xf8 at hz_200 3205 (+100)
+[inj] up:QED feed 0x7f at hz_200 3205 (+100)
+[inj] up:QED feed 0x7f at hz_200 3205 (+100)
+[sched] switch -> slot 1
+[sched] running
+[inj] up:QED feed 0xf8 at hz_200 3206 (+101)
+[inj] up:QED feed 0x7f at hz_200 3206 (+101)
+[inj] up:QED feed 0x7f at hz_200 3206 (+101)
+[sched] switch -> slot 0
+[sched] running
+[inj] up:QED feed 0xf8 at hz_200 3207 (+102)
+[inj] up:QED feed 0x7f at hz_200 3207 (+102)
+[inj] up:QED feed 0x7f at hz_200 3207 (+102)
+[sched] switch -> slot 1
+[sched] running
+[inj] up:QED feed 0xf8 at hz_200 3209 (+104)
+[inj] up:QED feed 0x7f at hz_200 3209 (+104)
+[inj] up:QED feed 0x7f at hz_200 3209 (+104)
+[inj] up:QED feed 0xf8 at hz_200 3209 (+104)
+[inj] up:QED feed 0x7f at hz_200 3209 (+104)
+[inj] up:QED feed 0x7f at hz_200 3209 (+104)
+[inj] up:QED feed 0xf8 at hz_200 3211 (+106)
+[inj] up:QED feed 0x7f at hz_200 3211 (+106)
+[inj] up:QED feed 0x7f at hz_200 3211 (+106)
+[inj] up:QED feed 0xf8 at hz_200 3211 (+106)
+[inj] up:QED feed 0x7f at hz_200 3211 (+106)
+[inj] up:QED feed 0x7f at hz_200 3211 (+106)
+[inj] up:QED feed 0xf8 at hz_200 3212 (+107)
+[inj] up:QED feed 0x7f at hz_200 3212 (+107)
+[inj] up:QED feed 0x7f at hz_200 3212 (+107)
+[inj] up:QED feed 0xf8 at hz_200 3213 (+108)
+[inj] up:QED feed 0x7f at hz_200 3213 (+108)
+[inj] up:QED feed 0x7f at hz_200 3213 (+108)
+[inj] up:QED feed 0xf8 at hz_200 3214 (+109)
+[inj] up:QED feed 0x7f at hz_200 3214 (+109)
+[inj] up:QED feed 0x7f at hz_200 3214 (+109)
+[inj] up:QED feed 0xf8 at hz_200 3215 (+110)
+[inj] up:QED feed 0x7f at hz_200 3215 (+110)
+[inj] up:QED feed 0x7f at hz_200 3215 (+110)
+[inj] up:QED feed 0xf8 at hz_200 3216 (+111)
+[inj] up:QED feed 0x7f at hz_200 3216 (+111)
+[inj] up:QED feed 0x7f at hz_200 3216 (+111)
+[inj] up:QED feed 0xf8 at hz_200 3217 (+112)
+[inj] up:QED feed 0x7f at hz_200 3217 (+112)
+[inj] up:QED feed 0x7f at hz_200 3217 (+112)
+[inj] up:QED feed 0xf8 at hz_200 3218 (+113)
+[inj] up:QED feed 0x7f at hz_200 3218 (+113)
+[inj] up:QED feed 0x7f at hz_200 3218 (+113)
+[inj] up:QED feed 0xf8 at hz_200 3219 (+114)
+[inj] up:QED feed 0x7f at hz_200 3219 (+114)
+[inj] up:QED feed 0x7f at hz_200 3219 (+114)
+[inj] up:QED feed 0xf8 at hz_200 3220 (+115)
+[inj] up:QED feed 0x7f at hz_200 3220 (+115)
+[inj] up:QED feed 0x7f at hz_200 3220 (+115)
+[inj] up:QED feed 0xf8 at hz_200 3221 (+116)
+[inj] up:QED feed 0x7f at hz_200 3221 (+116)
+[inj] up:QED feed 0x7f at hz_200 3221 (+116)
+[inj] up:QED feed 0xf8 at hz_200 3223 (+118)
+[inj] up:QED feed 0x7f at hz_200 3223 (+118)
+[inj] up:QED feed 0x7f at hz_200 3223 (+118)
+[inj] up:QED feed 0xf8 at hz_200 3223 (+118)
+[inj] up:QED feed 0x7f at hz_200 3223 (+118)
+[inj] up:QED feed 0x7f at hz_200 3223 (+118)
+[inj] up:QED feed 0xf8 at hz_200 3224 (+119)
+[inj] up:QED feed 0x7f at hz_200 3224 (+119)
+[inj] up:QED feed 0x7f at hz_200 3224 (+119)
+[inj] up:QED feed 0xf8 at hz_200 4105 (+1000)
+[inj] up:QED feed 0x00 at hz_200 4105 (+1000)
+[inj] up:QED feed 0x00 at hz_200 4105 (+1000)
+[inj] up:QED feed 0xf8 at hz_200 4705 (+1600)
+[inj] up:QED feed 0x81 at hz_200 4705 (+1600)
+[inj] up:QED feed 0xf9 at hz_200 4705 (+1600)
+[inj] up:QED feed 0xf8 at hz_200 4706 (+1601)
+[inj] up:QED feed 0x81 at hz_200 4706 (+1601)
+[inj] up:QED feed 0x00 at hz_200 4706 (+1601)
+[sched] switch -> slot 0
+[sched] running
+[inj] up:QED feed 0xf8 at hz_200 4707 (+1602)
+[inj] up:QED feed 0xbf at hz_200 4707 (+1602)
+[inj] up:QED feed 0x00 at hz_200 4707 (+1602)
+[sched] switch -> slot 1
+[sched] running
+[inj] up:QED feed 0xf8 at hz_200 4835 (+1730)
+[inj] up:QED feed 0x00 at hz_200 4835 (+1730)
+[inj] up:QED feed 0x00 at hz_200 4835 (+1730)
+[inj] up:QED feed 0xf8 at hz_200 5055 (+1950)
+[inj] up:QED feed 0x81 at hz_200 5055 (+1950)
+[inj] up:QED feed 0x81 at hz_200 5055 (+1950)
+[sched] switch -> slot 0
+[sched] running
+[inj] up:QED feed 0xf8 at hz_200 5056 (+1951)
+[inj] up:QED feed 0x81 at hz_200 5056 (+1951)
+[inj] up:QED feed 0x81 at hz_200 5056 (+1951)
+[sched] switch -> slot 1
+[sched] running
+[inj] up:QED feed 0xf8 at hz_200 5057 (+1952)
+[inj] up:QED feed 0xd8 at hz_200 5057 (+1952)
+[inj] up:QED feed 0x81 at hz_200 5057 (+1952)
+[sched] switch -> slot 0
+[sched] running
+[inj] up:QED feed 0xf8 at hz_200 5058 (+1953)
+[inj] up:QED feed 0x00 at hz_200 5058 (+1953)
+[inj] up:QED feed 0xae at hz_200 5058 (+1953)
+[inj] up:QED feed 0xf8 at hz_200 5355 (+2250)
+[inj] up:QED feed 0x22 at hz_200 5355 (+2250)
+[inj] up:QED feed 0x32 at hz_200 5355 (+2250)
+[inj] up:QED feed 0xfa at hz_200 5506 (+2401)
+[inj] up:QED feed 0x00 at hz_200 5506 (+2401)
+[inj] up:QED feed 0x00 at hz_200 5506 (+2401)
+[inj] up:QED feed 0xf8 at hz_200 5508 (+2403)
+[inj] up:QED feed 0x00 at hz_200 5508 (+2403)
+[inj] up:QED feed 0x00 at hz_200 5508 (+2403)
+[sched] switch -> slot 1
+[sched] running
+[sched] switch -> slot 0
+[sched] running
+[sched] switch -> slot 1
+[sched] running
+[inj] up:QED feed 0xf8 at hz_200 6205 (+3100)
+[inj] up:QED feed 0x00 at hz_200 6205 (+3100)
+[inj] up:QED feed 0x00 at hz_200 6205 (+3100)
+[inj] up:QED feed 0xf8 at hz_200 6405 (+3300)
+[inj] up:QED feed 0x7f at hz_200 6405 (+3300)
+[inj] up:QED feed 0x7f at hz_200 6405 (+3300)
+[sched] switch -> slot 0
+[sched] running
+[inj] up:QED feed 0xf8 at hz_200 6406 (+3301)
+[inj] up:QED feed 0x7f at hz_200 6406 (+3301)
+[inj] up:QED feed 0x7f at hz_200 6406 (+3301)
+[sched] switch -> slot 1
+[sched] running
+[inj] up:QED feed 0xf8 at hz_200 6407 (+3302)
+[inj] up:QED feed 0x06 at hz_200 6407 (+3302)
+[inj] up:QED feed 0x7f at hz_200 6407 (+3302)
+[sched] switch -> slot 0
+[sched] running
+[inj] up:QED feed 0xf8 at hz_200 6408 (+3303)
+[inj] up:QED feed 0x00 at hz_200 6408 (+3303)
+[inj] up:QED feed 0x20 at hz_200 6408 (+3303)
+[sched] switch -> slot 1
+[sched] running
+[inj] up:QED feed 0xf8 at hz_200 6535 (+3430)
+[inj] up:QED feed 0x00 at hz_200 6535 (+3430)
+[inj] up:QED feed 0x00 at hz_200 6535 (+3430)
+[inj] up:QED feed 0xf8 at hz_200 6735 (+3630)
+[inj] up:QED feed 0x81 at hz_200 6735 (+3630)
+[inj] up:QED feed 0x81 at hz_200 6735 (+3630)
+[sched] switch -> slot 0
+[sched] running
+[inj] up:QED feed 0xf8 at hz_200 6736 (+3631)
+[inj] up:QED feed 0x85 at hz_200 6736 (+3631)
+[inj] up:QED feed 0x81 at hz_200 6736 (+3631)
+[sched] switch -> slot 1
+[sched] running
+[inj] up:QED feed 0xf8 at hz_200 6737 (+3632)
+[inj] up:QED feed 0x00 at hz_200 6737 (+3632)
+[inj] up:QED feed 0xf0 at hz_200 6737 (+3632)
+[sched] switch -> slot 0
+[sched] running
+[inj] up:QED feed 0xfa at hz_200 6815 (+3710)
+[inj] up:QED feed 0x00 at hz_200 6815 (+3710)
+[inj] up:QED feed 0x00 at hz_200 6815 (+3710)
+[sched] switch -> slot 1
+[sched] running
+[inj] up:QED feed 0xf8 at hz_200 6818 (+3713)
+[inj] up:QED feed 0x00 at hz_200 6818 (+3713)
+[inj] up:QED feed 0x00 at hz_200 6818 (+3713)
+[sched] switch -> slot 0
+[sched] running
+[sched] switch -> slot 1
+[sched] running
+[sched] switch -> slot 0
+[sched] running
+[inj] up:QED feed 0xf8 at hz_200 6915 (+3810)
+[inj] up:QED feed 0x00 at hz_200 6915 (+3810)
+[inj] up:QED feed 0x00 at hz_200 6915 (+3810)
+[inj] up:QED feed 0xf8 at hz_200 7115 (+4010)
+[inj] up:QED feed 0x7f at hz_200 7115 (+4010)
+[inj] up:QED feed 0xed at hz_200 7115 (+4010)
+[sched] switch -> slot 1
+[sched] running
+[inj] up:QED feed 0xf8 at hz_200 7116 (+4011)
+[inj] up:QED feed 0x32 at hz_200 7116 (+4011)
+[inj] up:QED feed 0x00 at hz_200 7116 (+4011)
+[sched] switch -> slot 0
+[sched] running
+[inj] up:QED feed 0xfa at hz_200 7195 (+4090)
+[inj] up:QED feed 0x00 at hz_200 7195 (+4090)
+[inj] up:QED feed 0x00 at hz_200 7195 (+4090)
+[sched] switch -> slot 1
+[sched] running
+[inj] up:QED feed 0xf8 at hz_200 7199 (+4094)
+[inj] up:QED feed 0x00 at hz_200 7199 (+4094)
+[inj] up:QED feed 0x00 at hz_200 7199 (+4094)
+[sched] switch -> slot 0
+[sched] running
+[sched] switch -> slot 1
+[sched] running
+[sched] switch -> slot 0
+[sched] running
+[inj] up:QED feed 0xf8 at hz_200 7296 (+4191)
+[inj] up:QED feed 0x00 at hz_200 7296 (+4191)
+[inj] up:QED feed 0x00 at hz_200 7296 (+4191)
+[inj] up:QED feed 0xf8 at hz_200 7495 (+4390)
+[inj] up:QED feed 0x49 at hz_200 7495 (+4390)
+[inj] up:QED feed 0x7f at hz_200 7495 (+4390)
+[sched] switch -> slot 1
+[sched] running
+[inj] up:QED feed 0xf8 at hz_200 7496 (+4391)
+[inj] up:QED feed 0x00 at hz_200 7496 (+4391)
+[inj] up:QED feed 0x7f at hz_200 7496 (+4391)
+[sched] switch -> slot 0
+[sched] running
+[inj] up:QED feed 0xf8 at hz_200 7497 (+4392)
+[inj] up:QED feed 0x00 at hz_200 7497 (+4392)
+[inj] up:QED feed 0x23 at hz_200 7497 (+4392)
+[sched] switch -> slot 1
+[sched] running
+[inj] up:QED feed 0xf8 at hz_200 7625 (+4520)
+[inj] up:QED feed 0x00 at hz_200 7625 (+4520)
+[inj] up:QED feed 0x00 at hz_200 7625 (+4520)
+[inj] up:QED feed 0xf8 at hz_200 7845 (+4740)
+[inj] up:QED feed 0x81 at hz_200 7845 (+4740)
+[inj] up:QED feed 0x81 at hz_200 7845 (+4740)
+[sched] switch -> slot 0
+[sched] running
+[inj] up:QED feed 0xf8 at hz_200 7846 (+4741)
+[inj] up:QED feed 0xad at hz_200 7846 (+4741)
+[inj] up:QED feed 0x81 at hz_200 7846 (+4741)
+[sched] switch -> slot 1
+[sched] running
+[inj] up:QED feed 0xf8 at hz_200 7847 (+4742)
+[inj] up:QED feed 0x00 at hz_200 7847 (+4742)
+[inj] up:QED feed 0x81 at hz_200 7847 (+4742)
+[sched] switch -> slot 0
+[sched] running
+[inj] up:QED feed 0xf8 at hz_200 7848 (+4743)
+[inj] up:QED feed 0x00 at hz_200 7848 (+4743)
+[inj] up:QED feed 0xae at hz_200 7848 (+4743)
+[inj] up:QED feed 0xf8 at hz_200 8145 (+5040)
+[inj] up:QED feed 0x00 at hz_200 8145 (+5040)
+[inj] up:QED feed 0x12 at hz_200 8145 (+5040)
+[inj] up:QED feed 0xfa at hz_200 8295 (+5190)
+[inj] up:QED feed 0x00 at hz_200 8295 (+5190)
+[inj] up:QED feed 0x00 at hz_200 8295 (+5190)
+[inj] up:QED feed 0xf8 at hz_200 8298 (+5193)
+[inj] up:QED feed 0x00 at hz_200 8298 (+5193)
+[inj] up:QED feed 0x00 at hz_200 8298 (+5193)
+[sched] switch -> slot 1
+[sched] running
+[sched] switch -> slot 0
+[sched] running
+[sched] switch -> slot 1
+[sched] running
+[inj] up:QED feed 0xf8 at hz_200 9195 (+6090)
+[inj] up:QED feed 0x00 at hz_200 9195 (+6090)
+[inj] up:QED feed 0x00 at hz_200 9195 (+6090)
+[inj] up:QED feed 0xf8 at hz_200 9395 (+6290)
+[inj] up:QED feed 0x7f at hz_200 9395 (+6290)
+[inj] up:QED feed 0x7f at hz_200 9395 (+6290)
+[sched] switch -> slot 0
+[sched] running
+[inj] up:QED feed 0xf8 at hz_200 9397 (+6292)
+[inj] up:QED feed 0x53 at hz_200 9397 (+6292)
+[inj] up:QED feed 0x7f at hz_200 9397 (+6292)
+[inj] up:QED feed 0xf8 at hz_200 9397 (+6292)
+[inj] up:QED feed 0x00 at hz_200 9397 (+6292)
+[inj] up:QED feed 0x7f at hz_200 9397 (+6292)
+[sched] switch -> slot 1
+[sched] running
+[inj] up:QED feed 0xf8 at hz_200 9398 (+6293)
+[inj] up:QED feed 0x00 at hz_200 9398 (+6293)
+[inj] up:QED feed 0x40 at hz_200 9398 (+6293)
+[sched] switch -> slot 0
+[sched] running
+[sched] switch -> slot 1
+[sched] running
+[inj] up:QED feed 0xf8 at hz_200 9525 (+6420)
+[inj] up:QED feed 0x00 at hz_200 9525 (+6420)
+[inj] up:QED feed 0x00 at hz_200 9525 (+6420)
+[inj] up:QED feed 0xf8 at hz_200 9725 (+6620)
+[inj] up:QED feed 0x81 at hz_200 9725 (+6620)
+[inj] up:QED feed 0xde at hz_200 9725 (+6620)
+[sched] switch -> slot 0
+[sched] running
+[inj] up:QED feed 0xf8 at hz_200 9726 (+6621)
+[inj] up:QED feed 0x81 at hz_200 9726 (+6621)
+[inj] up:QED feed 0x00 at hz_200 9726 (+6621)
+[sched] switch -> slot 1
+[sched] running
+[inj] up:QED feed 0xf8 at hz_200 9728 (+6623)
+[inj] up:QED feed 0xd2 at hz_200 9728 (+6623)
+[inj] up:QED feed 0x00 at hz_200 9728 (+6623)
+[sched] switch -> slot 0
+[sched] running
+[sched] switch -> slot 1
+[sched] running
+[inj] up:QED feed 0xfa at hz_200 9806 (+6701)
+[inj] up:QED feed 0x00 at hz_200 9806 (+6701)
+[inj] up:QED feed 0x00 at hz_200 9806 (+6701)
+[sched] switch -> slot 0
+[sched] running
+[inj] up:QED feed 0xf8 at hz_200 9808 (+6703)
+[inj] up:QED feed 0x00 at hz_200 9808 (+6703)
+[inj] up:QED feed 0x00 at hz_200 9808 (+6703)
+[sched] switch -> slot 1
+[sched] running
+[sched] switch -> slot 0
+[sched] running
+[sched] switch -> slot 1
+[sched] running
+[sched] switch -> slot 0
+[sched] running
+[sched] switch -> slot 1
+[sched] running
+[sched] switch -> slot 0
+[sched] running
+[sched] switch -> slot 1
+[sched] running
+[sched] switch -> slot 0
+[sched] running
+[sched] switch -> slot 1
+[sched] running
+[sched] switch -> slot 0
+[sched] running
+[sched] switch -> slot 1
+[sched] running
+[sched] switch -> slot 0
+[sched] running
+[inj] up:QED feed 0xf8 at hz_200 9905 (+6800)
+[inj] up:QED feed 0x00 at hz_200 9905 (+6800)
+[inj] up:QED feed 0x00 at hz_200 9905 (+6800)
+[sched] switch -> slot 1
+[sched] running
+[inj] up:QED feed 0xf8 at hz_200 10105 (+7000)
+[inj] up:QED feed 0x7f at hz_200 10105 (+7000)
+[inj] up:QED feed 0x22 at hz_200 10105 (+7000)
+[sched] switch -> slot 0
+[sched] running
+[inj] up:QED feed 0xf8 at hz_200 10107 (+7002)
+[inj] up:QED feed 0x7f at hz_200 10107 (+7002)
+[inj] up:QED feed 0x00 at hz_200 10107 (+7002)
+[inj] up:QED feed 0xf8 at hz_200 10107 (+7002)
+[inj] up:QED feed 0x2e at hz_200 10107 (+7002)
+[inj] up:QED feed 0x00 at hz_200 10107 (+7002)
+[sched] switch -> slot 1
+[sched] running
+[inj] up:QED feed 0xf8 at hz_200 10235 (+7130)
+[inj] up:QED feed 0x00 at hz_200 10235 (+7130)
+[inj] up:QED feed 0x00 at hz_200 10235 (+7130)
+[inj] up:QED feed 0xf8 at hz_200 10436 (+7331)
+[inj] up:QED feed 0x00 at hz_200 10436 (+7331)
+[inj] up:QED feed 0x81 at hz_200 10436 (+7331)
+[inj] up:QED feed 0xf8 at hz_200 10436 (+7331)
+[inj] up:QED feed 0x00 at hz_200 10436 (+7331)
+[inj] up:QED feed 0x81 at hz_200 10436 (+7331)
+[sched] switch -> slot 0
+[sched] running
+[inj] up:QED feed 0xf8 at hz_200 10437 (+7332)
+[inj] up:QED feed 0x00 at hz_200 10437 (+7332)
+[inj] up:QED feed 0x81 at hz_200 10437 (+7332)
+[sched] switch -> slot 1
+[sched] running
+[inj] up:QED feed 0xf8 at hz_200 10438 (+7333)
+[inj] up:QED feed 0x00 at hz_200 10438 (+7333)
+[inj] up:QED feed 0xc3 at hz_200 10438 (+7333)
+[sched] switch -> slot 0
+[sched] running
+[sched] switch -> slot 1
+[sched] running
+[inj] up:QED feed 0xfa at hz_200 10515 (+7410)
+[inj] up:QED feed 0x00 at hz_200 10515 (+7410)
+[inj] up:QED feed 0x00 at hz_200 10515 (+7410)
+[sched] switch -> slot 0
+[sched] running
+[inj] up:QED feed 0xf8 at hz_200 10518 (+7413)
+[inj] up:QED feed 0x00 at hz_200 10518 (+7413)
+[inj] up:QED feed 0x00 at hz_200 10518 (+7413)
+[sched] switch -> slot 1
+[sched] running
+[sched] switch -> slot 0
+[sched] running
+[sched] switch -> slot 1
+[sched] running
+[sched] switch -> slot 0
+[sched] running
+[sched] switch -> slot 1
+[sched] running
+[sched] switch -> slot 0
+[sched] running
+[sched] switch -> slot 1
+[sched] running
+[inj] up:QED feed 0xf8 at hz_200 10615 (+7510)
+[inj] up:QED feed 0x00 at hz_200 10615 (+7510)
+[inj] up:QED feed 0x00 at hz_200 10615 (+7510)
+[inj] up:QED feed 0xf8 at hz_200 10815 (+7710)
+[inj] up:QED feed 0x00 at hz_200 10815 (+7710)
+[inj] up:QED feed 0x7f at hz_200 10815 (+7710)
+[sched] switch -> slot 0
+[sched] running
+[inj] up:QED feed 0xf8 at hz_200 10816 (+7711)
+[inj] up:QED feed 0x00 at hz_200 10816 (+7711)
+[inj] up:QED feed 0x7f at hz_200 10816 (+7711)
+[sched] switch -> slot 1
+[sched] running
+[inj] up:QED feed 0xf8 at hz_200 10817 (+7712)
+[inj] up:QED feed 0x00 at hz_200 10817 (+7712)
+[inj] up:QED feed 0x7f at hz_200 10817 (+7712)
+[sched] switch -> slot 0
+[sched] running
+[inj] up:QED feed 0xf8 at hz_200 10818 (+7713)
+[inj] up:QED feed 0x00 at hz_200 10818 (+7713)
+[inj] up:QED feed 0x3d at hz_200 10818 (+7713)
+[sched] switch -> slot 1
+[sched] running
+[inj] up:QED feed 0xf8 at hz_200 10945 (+7840)
+[inj] up:QED feed 0x00 at hz_200 10945 (+7840)
+[inj] up:QED feed 0x00 at hz_200 10945 (+7840)
+[inj] up:QED feed 0x1d at hz_200 11246 (+8141)
+[inj] up:QED feed 0x10 at hz_200 11255 (+8150)
+[sched] switch -> slot 0
+[sched] running
+[sched] switch -> slot 1
+[sched] running
+[sched] switch -> slot 0
+[sched] running
+[sched] switch -> slot 1
+[sched] running
+[sched] switch -> slot 0
+[sched] running
+[sched] switch -> slot 1
+[sched] running
+[sched] switch -> slot 0
+[sched] running
+[sched] switch -> slot 1
+[sched] running
+[sched] switch -> slot 0
+[sched] running
+[sched] switch -> slot 1
+[sched] running
+[sched] switch -> slot 0
+[sched] running
+[sched] switch -> slot 1
+[sched] running
+[sched] switch -> slot 0
+[sched] running
+[sched] switch -> slot 1
+[sched] running
+[sched] switch -> slot 0
+[sched] running
+[sched] switch -> slot 1
+[sched] running
+[sched] switch -> slot 0
+[sched] running
+[sched] switch -> slot 1
+[sched] running
+[sched] switch -> slot 0
+[sched] running
+[sched] switch -> slot 1
+[sched] running
+[sched] switch -> slot 0
+[sched] running
+[sched] switch -> slot 1
+[sched] running
+[vwk] c 4
+[vwk] c 5
+[vwk] c 2
+[vwk] c 3
+[sched] switch -> slot 0
+[sched] running
+[sched] switch -> slot 1
+[sched] running
+[sched] switch -> slot 0
+[sched] running
+[sched] switch -> slot 1
+[sched] running
+[launch] returned (program Pterm'd)
+[shell] sh_ldapp: 'C:\QED\QED.NAP' exited with rc=0
+[mm] MEM05 after program: MDs in_use=6 capacity=117 (+0 pages); pages held=2/512 (md=0 recs=1 snap=1 kept=0) peak=2 refused budget=0 heap=0; records=4 snapshot_cap=56 snapshot_short=0; heap used=8224 free=8380384 largest=8380384
+[shell] sh_ldapp: starting desktop NEWDESK (D.s_cmd NEWDESK), sh_nextapp=3, sh_isgem=1
+[launch] EL0: slot 1 entry 0x1a38000
+[inj] up:QED feed 0x90 at hz_200 11292 (+8187)
+[inj] up:QED feed 0x9d at hz_200 11292 (+8187)
+[desk] desktop up (1 drives)
+[inj] up:QED feed 0xf8 at hz_200 12775 (+9670)
+[inj] up:QED feed 0x00 at hz_200 12775 (+9670)
+[inj] up:QED feed 0x00 at hz_200 12775 (+9670)
+[inj] up:QED feed 0xf8 at hz_200 13105 (+10000)
+[inj] up:QED feed 0x00 at hz_200 13105 (+10000)
+[inj] up:QED feed 0x00 at hz_200 13105 (+10000)
+[inj] up:QED feed 0xf8 at hz_200 13327 (+10222)
+[inj] up:QED feed 0x81 at hz_200 13327 (+10222)
+[inj] up:QED feed 0x81 at hz_200 13327 (+10222)
+[inj] up:QED feed 0xf8 at hz_200 13327 (+10222)
+[inj] up:QED feed 0x81 at hz_200 13327 (+10222)
+[inj] up:QED feed 0x81 at hz_200 13327 (+10222)
+[inj] up:QED feed 0xf8 at hz_200 13327 (+10222)
+[inj] up:QED feed 0xd8 at hz_200 13327 (+10222)
+[inj] up:QED feed 0x81 at hz_200 13327 (+10222)
+[sched] switch -> slot 0
+[sched] running
+[inj] up:QED feed 0xf8 at hz_200 13328 (+10223)
+[inj] up:QED feed 0x00 at hz_200 13328 (+10223)
+[inj] up:QED feed 0xae at hz_200 13328 (+10223)
+[inj] up:QED feed 0xf8 at hz_200 13625 (+10520)
+[inj] up:QED feed 0x22 at hz_200 13625 (+10520)
+[inj] up:QED feed 0x32 at hz_200 13625 (+10520)
+[inj] up:QED feed 0xfa at hz_200 13775 (+10670)
+[inj] up:QED feed 0x00 at hz_200 13775 (+10670)
+[inj] up:QED feed 0x00 at hz_200 13775 (+10670)
+[inj] up:QED feed 0xf8 at hz_200 13778 (+10673)
+[inj] up:QED feed 0x00 at hz_200 13778 (+10673)
+[inj] up:QED feed 0x00 at hz_200 13778 (+10673)
+[sched] switch -> slot 1
+[sched] running
+[sched] switch -> slot 0
+[sched] running
+[sched] switch -> slot 1
+[sched] running
+[inj] up:QED feed 0xf8 at hz_200 14475 (+11370)
+[inj] up:QED feed 0x00 at hz_200 14475 (+11370)
+[inj] up:QED feed 0x00 at hz_200 14475 (+11370)
+[inj] up:QED feed 0xf8 at hz_200 14675 (+11570)
+[inj] up:QED feed 0x7f at hz_200 14675 (+11570)
+[inj] up:QED feed 0x7f at hz_200 14675 (+11570)
+[sched] switch -> slot 0
+[sched] running
+[inj] up:QED feed 0xf8 at hz_200 14676 (+11571)
+[inj] up:QED feed 0x7f at hz_200 14676 (+11571)
+[inj] up:QED feed 0x7f at hz_200 14676 (+11571)
+[sched] switch -> slot 1
+[sched] running
+[inj] up:QED feed 0xf8 at hz_200 14677 (+11572)
+[inj] up:QED feed 0x06 at hz_200 14677 (+11572)
+[inj] up:QED feed 0x7f at hz_200 14677 (+11572)
+[sched] switch -> slot 0
+[sched] running
+[inj] up:QED feed 0xf8 at hz_200 14678 (+11573)
+[inj] up:QED feed 0x00 at hz_200 14678 (+11573)
+[inj] up:QED feed 0x20 at hz_200 14678 (+11573)
+[sched] switch -> slot 1
+[sched] running
+[inj] up:QED feed 0xf8 at hz_200 14805 (+11700)
+[inj] up:QED feed 0x00 at hz_200 14805 (+11700)
+[inj] up:QED feed 0x00 at hz_200 14805 (+11700)
+[inj] up:QED feed 0xf8 at hz_200 15005 (+11900)
+[inj] up:QED feed 0x81 at hz_200 15005 (+11900)
+[inj] up:QED feed 0x81 at hz_200 15005 (+11900)
+[sched] switch -> slot 0
+[sched] running
+[inj] up:QED feed 0xf8 at hz_200 15006 (+11901)
+[inj] up:QED feed 0x81 at hz_200 15006 (+11901)
+[inj] up:QED feed 0x81 at hz_200 15006 (+11901)
+[sched] switch -> slot 1
+[sched] running
+[inj] up:QED feed 0xf8 at hz_200 15007 (+11902)
+[inj] up:QED feed 0xdc at hz_200 15007 (+11902)
+[inj] up:QED feed 0x81 at hz_200 15007 (+11902)
+[sched] switch -> slot 0
+[sched] running
+[inj] up:QED feed 0xf8 at hz_200 15008 (+11903)
+[inj] up:QED feed 0x00 at hz_200 15008 (+11903)
+[inj] up:QED feed 0xbf at hz_200 15008 (+11903)
+[sched] switch -> slot 1
+[sched] running
+[inj] up:QED feed 0xfa at hz_200 15095 (+11990)
+[inj] up:QED feed 0x00 at hz_200 15095 (+11990)
+[inj] up:QED feed 0x00 at hz_200 15095 (+11990)
+[sched] switch -> slot 0
+[sched] running
+[inj] up:QED feed 0xf8 at hz_200 15098 (+11993)
+[inj] up:QED feed 0x00 at hz_200 15098 (+11993)
+[inj] up:QED feed 0x00 at hz_200 15098 (+11993)
+[sched] switch -> slot 1
+[sched] running
+[inj] up:QED feed 0xfa at hz_200 15105 (+12000)
+[inj] up:QED feed 0x00 at hz_200 15105 (+12000)
+[inj] up:QED feed 0x00 at hz_200 15105 (+12000)
+[sched] switch -> slot 0
+[sched] running
+[inj] up:QED feed 0xf8 at hz_200 15108 (+12003)
+[inj] up:QED feed 0x00 at hz_200 15108 (+12003)
+[inj] up:QED feed 0x00 at hz_200 15108 (+12003)
+[sched] switch -> slot 1
+[sched] running
+[sched] switch -> slot 0
+[sched] running
+[sched] switch -> slot 1
+[sched] running
+[inj] up:QED feed 0xf8 at hz_200 15996 (+12891)
+[inj] up:QED feed 0x00 at hz_200 15996 (+12891)
+[inj] up:QED feed 0x00 at hz_200 15996 (+12891)
+[inj] up:QED feed 0xf8 at hz_200 16195 (+13090)
+[inj] up:QED feed 0x7f at hz_200 16195 (+13090)
+[inj] up:QED feed 0x7f at hz_200 16195 (+13090)
+[sched] switch -> slot 0
+[sched] running
+[inj] up:QED feed 0xf8 at hz_200 16196 (+13091)
+[inj] up:QED feed 0x7f at hz_200 16196 (+13091)
+[inj] up:QED feed 0x7f at hz_200 16196 (+13091)
+[sched] switch -> slot 1
+[sched] running
+[inj] up:QED feed 0xf8 at hz_200 16197 (+13092)
+[inj] up:QED feed 0x24 at hz_200 16197 (+13092)
+[inj] up:QED feed 0x7f at hz_200 16197 (+13092)
+[sched] switch -> slot 0
+[sched] running
+[inj] up:QED feed 0xf8 at hz_200 16198 (+13093)
+[inj] up:QED feed 0x00 at hz_200 16198 (+13093)
+[inj] up:QED feed 0x41 at hz_200 16198 (+13093)
+[sched] switch -> slot 1
+[sched] running
+[inj] up:QED feed 0xf8 at hz_200 16325 (+13220)
+[inj] up:QED feed 0x00 at hz_200 16325 (+13220)
+[inj] up:QED feed 0x00 at hz_200 16325 (+13220)
+[inj] up:QED feed 0xf8 at hz_200 16525 (+13420)
+[inj] up:QED feed 0x81 at hz_200 16525 (+13420)
+[inj] up:QED feed 0x81 at hz_200 16525 (+13420)
+[sched] switch -> slot 0
+[sched] running
+[inj] up:QED feed 0xf8 at hz_200 16526 (+13421)
+[inj] up:QED feed 0x99 at hz_200 16526 (+13421)
+[inj] up:QED feed 0x81 at hz_200 16526 (+13421)
+[sched] switch -> slot 1
+[sched] running
+[inj] up:QED feed 0xf8 at hz_200 16527 (+13422)
+[inj] up:QED feed 0x00 at hz_200 16527 (+13422)
+[inj] up:QED feed 0xaa at hz_200 16527 (+13422)
+[sched] switch -> slot 0
+[sched] running
+[inj] up:QED feed 0xfa at hz_200 16615 (+13510)
+[inj] up:QED feed 0x00 at hz_200 16615 (+13510)
+[inj] up:QED feed 0x00 at hz_200 16615 (+13510)
+[sched] switch -> slot 1
+[sched] running
+[inj] up:QED feed 0xf8 at hz_200 16619 (+13514)
+[inj] up:QED feed 0x00 at hz_200 16619 (+13514)
+[inj] up:QED feed 0x00 at hz_200 16619 (+13514)
+[sched] switch -> slot 0
+[sched] running
+[inj] up:QED feed 0xfa at hz_200 16625 (+13520)
+[inj] up:QED feed 0x00 at hz_200 16625 (+13520)
+[inj] up:QED feed 0x00 at hz_200 16625 (+13520)
+[sched] switch -> slot 1
+[sched] running
+[inj] up:QED feed 0xf8 at hz_200 16628 (+13523)
+[inj] up:QED feed 0x00 at hz_200 16628 (+13523)
+[inj] up:QED feed 0x00 at hz_200 16628 (+13523)
+[sched] switch -> slot 0
+[sched] running
+[sched] switch -> slot 1
+[sched] running
+[inj] up:QED feed 0xf8 at hz_200 17515 (+14410)
+[inj] up:QED feed 0x00 at hz_200 17515 (+14410)
+[inj] up:QED feed 0x00 at hz_200 17515 (+14410)
+[inj] up:QED feed 0xf8 at hz_200 17715 (+14610)
+[inj] up:QED feed 0x7f at hz_200 17715 (+14610)
+[inj] up:QED feed 0x7f at hz_200 17715 (+14610)
+[sched] switch -> slot 0
+[sched] running
+[inj] up:QED feed 0xf8 at hz_200 17716 (+14611)
+[inj] up:QED feed 0x67 at hz_200 17716 (+14611)
+[inj] up:QED feed 0x7f at hz_200 17716 (+14611)
+[sched] switch -> slot 1
+[sched] running
+[inj] up:QED feed 0xf8 at hz_200 17717 (+14612)
+[inj] up:QED feed 0x00 at hz_200 17717 (+14612)
+[inj] up:QED feed 0x56 at hz_200 17717 (+14612)
+[sched] switch -> slot 0
+[sched] running
+[inj] up:QED feed 0xf8 at hz_200 17845 (+14740)
+[inj] up:QED feed 0x00 at hz_200 17845 (+14740)
+[inj] up:QED feed 0x00 at hz_200 17845 (+14740)
+[inj] up:QED feed 0xf8 at hz_200 18045 (+14940)
+[inj] up:QED feed 0x81 at hz_200 18045 (+14940)
+[inj] up:QED feed 0x81 at hz_200 18045 (+14940)
+[sched] switch -> slot 1
+[sched] running
+[inj] up:QED feed 0xf8 at hz_200 18046 (+14941)
+[inj] up:QED feed 0x99 at hz_200 18046 (+14941)
+[inj] up:QED feed 0x81 at hz_200 18046 (+14941)
+[sched] switch -> slot 0
+[sched] running
+[inj] up:QED feed 0xf8 at hz_200 18047 (+14942)
+[inj] up:QED feed 0x00 at hz_200 18047 (+14942)
+[inj] up:QED feed 0x86 at hz_200 18047 (+14942)
+[sched] switch -> slot 1
+[sched] running
+[inj] up:QED feed 0xfa at hz_200 18136 (+15031)
+[inj] up:QED feed 0x00 at hz_200 18136 (+15031)
+[inj] up:QED feed 0x00 at hz_200 18136 (+15031)
+[sched] switch -> slot 0
+[sched] running
+[inj] up:QED feed 0xf8 at hz_200 18138 (+15033)
+[inj] up:QED feed 0x00 at hz_200 18138 (+15033)
+[inj] up:QED feed 0x00 at hz_200 18138 (+15033)
+[sched] switch -> slot 1
+[sched] running
+[inj] up:QED feed 0xfa at hz_200 18145 (+15040)
+[inj] up:QED feed 0x00 at hz_200 18145 (+15040)
+[inj] up:QED feed 0x00 at hz_200 18145 (+15040)
+[sched] switch -> slot 0
+[sched] running
+[inj] up:QED feed 0xf8 at hz_200 18148 (+15043)
+[inj] up:QED feed 0x00 at hz_200 18148 (+15043)
+[inj] up:QED feed 0x00 at hz_200 18148 (+15043)
+[sched] switch -> slot 1
+[sched] running
+[sched] switch -> slot 0
+[sched] running
+[sched] switch -> slot 1
+[sched] running
+[sched] switch -> slot 0
+[sched] running
+[sched] switch -> slot 1
+[sched] running
+[launch] returned (program Pterm'd)
+[shell] sh_ldapp: desktop NEWDESK (D.s_cmd NEWDESK) exited with rc=0
+[shell] sh_ldapp: starting C:\QED\QED.NAP, sh_nextapp=0, sh_isgem=1
+[launch] EL0: slot 1 entry 0x1a38000
+[sched] switch -> slot 0
+[sched] running
+[sched] switch -> slot 1
+[sched] running
+[vwk] o 2
+[vwk] o 3
+[vwk] o 4
+[vwk] o 5
+[vwk] o 6
+[vwk] c 6
+[inj] up:QED feed 0xf8 at hz_200 20635 (+17530)
+[inj] up:QED feed 0x00 at hz_200 20635 (+17530)
+[inj] up:QED feed 0x00 at hz_200 20635 (+17530)
+[inj] up:QED feed 0xf8 at hz_200 20835 (+17730)
+[inj] up:QED feed 0x7f at hz_200 20835 (+17730)
+[inj] up:QED feed 0x7f at hz_200 20835 (+17730)
+[sched] switch -> slot 0
+[sched] running
+[inj] up:QED feed 0xf8 at hz_200 20836 (+17731)
+[inj] up:QED feed 0x67 at hz_200 20836 (+17731)
+[inj] up:QED feed 0x7f at hz_200 20836 (+17731)
+[sched] switch -> slot 1
+[sched] running
+[inj] up:QED feed 0xf8 at hz_200 20837 (+17732)
+[inj] up:QED feed 0x00 at hz_200 20837 (+17732)
+[inj] up:QED feed 0x7a at hz_200 20837 (+17732)
+[sched] switch -> slot 0
+[sched] running
+[inj] up:QED feed 0xf8 at hz_200 20965 (+17860)
+[inj] up:QED feed 0x00 at hz_200 20965 (+17860)
+[inj] up:QED feed 0x00 at hz_200 20965 (+17860)
+[inj] up:QED feed 0xf8 at hz_200 21185 (+18080)
+[inj] up:QED feed 0x81 at hz_200 21185 (+18080)
+[inj] up:QED feed 0x81 at hz_200 21185 (+18080)
+[sched] switch -> slot 1
+[sched] running
+[inj] up:QED feed 0xf8 at hz_200 21186 (+18081)
+[inj] up:QED feed 0x81 at hz_200 21186 (+18081)
+[inj] up:QED feed 0x81 at hz_200 21186 (+18081)
+[sched] switch -> slot 0
+[sched] running
+[inj] up:QED feed 0xf8 at hz_200 21187 (+18082)
+[inj] up:QED feed 0xd8 at hz_200 21187 (+18082)
+[inj] up:QED feed 0x81 at hz_200 21187 (+18082)
+[sched] switch -> slot 1
+[sched] running
+[inj] up:QED feed 0xf8 at hz_200 21188 (+18083)
+[inj] up:QED feed 0x00 at hz_200 21188 (+18083)
+[inj] up:QED feed 0xae at hz_200 21188 (+18083)
+[inj] up:QED feed 0xf8 at hz_200 21485 (+18380)
+[inj] up:QED feed 0x22 at hz_200 21485 (+18380)
+[inj] up:QED feed 0x32 at hz_200 21485 (+18380)
+[inj] up:QED feed 0xfa at hz_200 21636 (+18531)
+[inj] up:QED feed 0x00 at hz_200 21636 (+18531)
+[inj] up:QED feed 0x00 at hz_200 21636 (+18531)
+[inj] up:QED feed 0xf8 at hz_200 21638 (+18533)
+[inj] up:QED feed 0x00 at hz_200 21638 (+18533)
+[inj] up:QED feed 0x00 at hz_200 21638 (+18533)
+[sched] switch -> slot 0
+[sched] running
+[sched] switch -> slot 1
+[sched] running
+[inj] up:QED feed 0xf8 at hz_200 22335 (+19230)
+[inj] up:QED feed 0x00 at hz_200 22335 (+19230)
+[inj] up:QED feed 0x00 at hz_200 22335 (+19230)
+[inj] up:QED feed 0xf8 at hz_200 22535 (+19430)
+[inj] up:QED feed 0x7f at hz_200 22535 (+19430)
+[inj] up:QED feed 0x7f at hz_200 22535 (+19430)
+[sched] switch -> slot 0
+[sched] running
+[inj] up:QED feed 0xf8 at hz_200 22536 (+19431)
+[inj] up:QED feed 0x7f at hz_200 22536 (+19431)
+[inj] up:QED feed 0x7f at hz_200 22536 (+19431)
+[sched] switch -> slot 1
+[sched] running
+[inj] up:QED feed 0xf8 at hz_200 22537 (+19432)
+[inj] up:QED feed 0x06 at hz_200 22537 (+19432)
+[inj] up:QED feed 0x7f at hz_200 22537 (+19432)
+[sched] switch -> slot 0
+[sched] running
+[inj] up:QED feed 0xf8 at hz_200 22538 (+19433)
+[inj] up:QED feed 0x00 at hz_200 22538 (+19433)
+[inj] up:QED feed 0x20 at hz_200 22538 (+19433)
+[sched] switch -> slot 1
+[sched] running
+[inj] up:QED feed 0xf8 at hz_200 22665 (+19560)
+[inj] up:QED feed 0x00 at hz_200 22665 (+19560)
+[inj] up:QED feed 0x00 at hz_200 22665 (+19560)
+[inj] up:QED feed 0xf8 at hz_200 22885 (+19780)
+[inj] up:QED feed 0x81 at hz_200 22885 (+19780)
+[inj] up:QED feed 0x81 at hz_200 22885 (+19780)
+[sched] switch -> slot 0
+[sched] running
+[inj] up:QED feed 0xf8 at hz_200 22886 (+19781)
+[inj] up:QED feed 0xad at hz_200 22886 (+19781)
+[inj] up:QED feed 0x81 at hz_200 22886 (+19781)
+[sched] switch -> slot 1
+[sched] running
+[inj] up:QED feed 0xf8 at hz_200 22887 (+19782)
+[inj] up:QED feed 0x00 at hz_200 22887 (+19782)
+[inj] up:QED feed 0x81 at hz_200 22887 (+19782)
+[sched] switch -> slot 0
+[sched] running
+[inj] up:QED feed 0xf8 at hz_200 22888 (+19783)
+[inj] up:QED feed 0x00 at hz_200 22888 (+19783)
+[inj] up:QED feed 0xae at hz_200 22888 (+19783)
+[inj] up:QED feed 0xf8 at hz_200 23185 (+20080)
+[inj] up:QED feed 0x00 at hz_200 23185 (+20080)
+[inj] up:QED feed 0x12 at hz_200 23185 (+20080)
+[inj] up:QED feed 0xfa at hz_200 23335 (+20230)
+[inj] up:QED feed 0x00 at hz_200 23335 (+20230)
+[inj] up:QED feed 0x00 at hz_200 23335 (+20230)
+[inj] up:QED feed 0xf8 at hz_200 23338 (+20233)
+[inj] up:QED feed 0x00 at hz_200 23338 (+20233)
+[inj] up:QED feed 0x00 at hz_200 23338 (+20233)
+[sched] switch -> slot 1
+[sched] running
+[sched] switch -> slot 0
+[sched] running
+[sched] switch -> slot 1
+[sched] running
+[sched] switch -> slot 0
+[sched] running
+[sched] switch -> slot 1
+[sched] running
+[sched] switch -> slot 0
+[sched] running
+[sched] switch -> slot 1
+[sched] running
+[sched] switch -> slot 0
+[sched] running
+[sched] switch -> slot 1
+[sched] running
+[sched] switch -> slot 0
+[sched] running
+[sched] switch -> slot 1
+[sched] running
+[sched] switch -> slot 0
+[sched] running
+[sched] switch -> slot 1
+[sched] running
+[inj] up:QED feed 0xf8 at hz_200 24235 (+21130)
+[inj] up:QED feed 0x00 at hz_200 24235 (+21130)
+[inj] up:QED feed 0x00 at hz_200 24235 (+21130)
+[inj] up:QED feed 0xf8 at hz_200 24435 (+21330)
+[inj] up:QED feed 0x7f at hz_200 24435 (+21330)
+[inj] up:QED feed 0x03 at hz_200 24435 (+21330)
+[sched] switch -> slot 0
+[sched] running
+[inj] up:QED feed 0xf8 at hz_200 24436 (+21331)
+[inj] up:QED feed 0x53 at hz_200 24436 (+21331)
+[inj] up:QED feed 0x00 at hz_200 24436 (+21331)
+[sched] switch -> slot 1
+[sched] running
+[inj] up:QED feed 0xfa at hz_200 24515 (+21410)
+[inj] up:QED feed 0x00 at hz_200 24515 (+21410)
+[inj] up:QED feed 0x00 at hz_200 24515 (+21410)
+[sched] switch -> slot 0
+[sched] running
+[inj] up:QED feed 0xf8 at hz_200 24518 (+21413)
+[inj] up:QED feed 0x00 at hz_200 24518 (+21413)
+[inj] up:QED feed 0x00 at hz_200 24518 (+21413)
+[sched] switch -> slot 1
+[sched] running
+[inj] up:QED feed 0xf8 at hz_200 24615 (+21510)
+[inj] up:QED feed 0x00 at hz_200 24615 (+21510)
+[inj] up:QED feed 0x00 at hz_200 24615 (+21510)
+[inj] up:QED feed 0x1d at hz_200 24915 (+21810)
+[inj] up:QED feed 0x10 at hz_200 24925 (+21820)
+[sched] switch -> slot 0
+[sched] running
+[sched] switch -> slot 1
+[sched] running
+[sched] switch -> slot 0
+[sched] running
+[sched] switch -> slot 1
+[sched] running
+[sched] switch -> slot 0
+[sched] running
+[sched] switch -> slot 1
+[sched] running
+[sched] switch -> slot 0
+[sched] running
+[sched] switch -> slot 1
+[sched] running
+[sched] switch -> slot 0
+[sched] running
+[sched] switch -> slot 1
+[sched] running
+[sched] switch -> slot 0
+[sched] running
+[sched] switch -> slot 1
+[sched] running
+[sched] switch -> slot 0
+[sched] running
+[sched] switch -> slot 1
+[sched] running
+[sched] switch -> slot 0
+[sched] running
+[sched] switch -> slot 1
+[sched] running
+[sched] switch -> slot 0
+[sched] running
+[sched] switch -> slot 1
+[sched] running
+[sched] switch -> slot 0
+[sched] running
+[sched] switch -> slot 1
+[sched] running
+[sched] switch -> slot 0
+[sched] running
+[sched] switch -> slot 1
+[sched] running
+[sched] switch -> slot 0
+[sched] running
+[sched] switch -> slot 1
+[sched] running
+[vwk] c 4
+[vwk] c 5
+[vwk] c 2
+[vwk] c 3
+[sched] switch -> slot 0
+[sched] running
+[sched] switch -> slot 1
+[sched] running
+[launch] returned (program Pterm'd)
+[shell] sh_ldapp: 'C:\QED\QED.NAP' exited with rc=0
+[mm] MEM05 after program: MDs in_use=6 capacity=117 (+0 pages); pages held=2/512 (md=0 recs=1 snap=1 kept=0) peak=2 refused budget=0 heap=0; records=4 snapshot_cap=56 snapshot_short=0; heap used=8224 free=8380384 largest=8380384
+[shell] sh_ldapp: starting desktop NEWDESK (D.s_cmd NEWDESK), sh_nextapp=3, sh_isgem=1
+[launch] EL0: slot 1 entry 0x1a38000
+[inj] up:QED feed 0x90 at hz_200 24939 (+21834)
+[sched] switch -> slot 0
+[sched] running
+[sched] switch -> slot 1
+[sched] running
+[inj] up:QED feed 0x9d at hz_200 24968 (+21863)
+[desk] desktop up (1 drives)
+[inj] up:QED feed 0xf8 at hz_200 26445 (+23340)
+[inj] up:QED feed 0x00 at hz_200 26445 (+23340)
+[inj] up:QED feed 0x00 at hz_200 26445 (+23340)
+[inj] up:QED feed 0xf8 at hz_200 26645 (+23540)
+[inj] up:QED feed 0x00 at hz_200 26645 (+23540)
+[inj] up:QED feed 0x7f at hz_200 26645 (+23540)
+[sched] switch -> slot 0
+[sched] running
+[inj] up:QED feed 0xf8 at hz_200 26646 (+23541)
+[inj] up:QED feed 0x00 at hz_200 26646 (+23541)
+[inj] up:QED feed 0x7f at hz_200 26646 (+23541)
+[sched] switch -> slot 1
+[sched] running
+[inj] up:QED feed 0xf8 at hz_200 26647 (+23542)
+[inj] up:QED feed 0x00 at hz_200 26647 (+23542)
+[inj] up:QED feed 0x7f at hz_200 26647 (+23542)
+[sched] switch -> slot 0
+[sched] running
+[inj] up:QED feed 0xf8 at hz_200 26648 (+23543)
+[inj] up:QED feed 0x00 at hz_200 26648 (+23543)
+[inj] up:QED feed 0x3d at hz_200 26648 (+23543)
+[sched] switch -> slot 1
+[sched] running
+[inj] up:QED feed 0xf8 at hz_200 26775 (+23670)
+[inj] up:QED feed 0x00 at hz_200 26775 (+23670)
+[inj] up:QED feed 0x00 at hz_200 26775 (+23670)
+[inj] up:QED feed 0xf8 at hz_200 26995 (+23890)
+[inj] up:QED feed 0x81 at hz_200 26995 (+23890)
+[inj] up:QED feed 0x81 at hz_200 26995 (+23890)
+[sched] switch -> slot 0
+[sched] running
+[inj] up:QED feed 0xf8 at hz_200 26996 (+23891)
+[inj] up:QED feed 0x81 at hz_200 26996 (+23891)
+[inj] up:QED feed 0x81 at hz_200 26996 (+23891)
+[sched] switch -> slot 1
+[sched] running
+[inj] up:QED feed 0xf8 at hz_200 26997 (+23892)
+[inj] up:QED feed 0xd8 at hz_200 26997 (+23892)
+[inj] up:QED feed 0x81 at hz_200 26997 (+23892)
+[sched] switch -> slot 0
+[sched] running
+[inj] up:QED feed 0xf8 at hz_200 26998 (+23893)
+[inj] up:QED feed 0x00 at hz_200 26998 (+23893)
+[inj] up:QED feed 0xae at hz_200 26998 (+23893)
+[inj] up:QED feed 0xf8 at hz_200 27295 (+24190)
+[inj] up:QED feed 0x22 at hz_200 27295 (+24190)
+[inj] up:QED feed 0x32 at hz_200 27295 (+24190)
+[inj] up:QED feed 0xfa at hz_200 27445 (+24340)
+[inj] up:QED feed 0x00 at hz_200 27445 (+24340)
+[inj] up:QED feed 0x00 at hz_200 27445 (+24340)
+[inj] up:QED feed 0xf8 at hz_200 27448 (+24343)
+[inj] up:QED feed 0x00 at hz_200 27448 (+24343)
+[inj] up:QED feed 0x00 at hz_200 27448 (+24343)
+[sched] switch -> slot 1
+[sched] running
+[sched] switch -> slot 0
+[sched] running
+[sched] switch -> slot 1
+[sched] running
+[inj] up:QED feed 0xf8 at hz_200 28145 (+25040)
+[inj] up:QED feed 0x00 at hz_200 28145 (+25040)
+[inj] up:QED feed 0x00 at hz_200 28145 (+25040)
+[inj] up:QED feed 0xf8 at hz_200 28345 (+25240)
+[inj] up:QED feed 0x7f at hz_200 28345 (+25240)
+[inj] up:QED feed 0x7f at hz_200 28345 (+25240)
+[sched] switch -> slot 0
+[sched] running
+[inj] up:QED feed 0xf8 at hz_200 28346 (+25241)
+[inj] up:QED feed 0x7f at hz_200 28346 (+25241)
+[inj] up:QED feed 0x7f at hz_200 28346 (+25241)
+[sched] switch -> slot 1
+[sched] running
+[inj] up:QED feed 0xf8 at hz_200 28347 (+25242)
+[inj] up:QED feed 0x06 at hz_200 28347 (+25242)
+[inj] up:QED feed 0x7f at hz_200 28347 (+25242)
+[sched] switch -> slot 0
+[sched] running
+[inj] up:QED feed 0xf8 at hz_200 28348 (+25243)
+[inj] up:QED feed 0x00 at hz_200 28348 (+25243)
+[inj] up:QED feed 0x20 at hz_200 28348 (+25243)
+[sched] switch -> slot 1
+[sched] running
+[inj] up:QED feed 0xf8 at hz_200 28475 (+25370)
+[inj] up:QED feed 0x00 at hz_200 28475 (+25370)
+[inj] up:QED feed 0x00 at hz_200 28475 (+25370)
+[inj] up:QED feed 0xf8 at hz_200 28675 (+25570)
+[inj] up:QED feed 0x7f at hz_200 28675 (+25570)
+[inj] up:QED feed 0xcf at hz_200 28675 (+25570)
+[sched] switch -> slot 0
+[sched] running
+[inj] up:QED feed 0xf8 at hz_200 28676 (+25571)
+[inj] up:QED feed 0x7f at hz_200 28676 (+25571)
+[inj] up:QED feed 0x00 at hz_200 28676 (+25571)
+[sched] switch -> slot 1
+[sched] running
+[inj] up:QED feed 0xf8 at hz_200 28677 (+25572)
+[inj] up:QED feed 0x06 at hz_200 28677 (+25572)
+[inj] up:QED feed 0x00 at hz_200 28677 (+25572)
+[sched] switch -> slot 0
+[sched] running
+[inj] up:QED feed 0xfa at hz_200 28755 (+25650)
+[inj] up:QED feed 0x00 at hz_200 28755 (+25650)
+[inj] up:QED feed 0x00 at hz_200 28755 (+25650)
+[sched] switch -> slot 1
+[sched] running
+[inj] up:QED feed 0xf8 at hz_200 28758 (+25653)
+[inj] up:QED feed 0x00 at hz_200 28758 (+25653)
+[inj] up:QED feed 0x00 at hz_200 28758 (+25653)
+[sched] switch -> slot 0
+[sched] running
+[sched] switch -> slot 1
+[sched] running
+[sched] switch -> slot 0
+[sched] running
+[inj] up:QED feed 0xf8 at hz_200 28855 (+25750)
+[inj] up:QED feed 0x00 at hz_200 28855 (+25750)
+[inj] up:QED feed 0x00 at hz_200 28855 (+25750)
+[inj] up:QED feed 0xf8 at hz_200 29205 (+26100)
+[inj] up:QED feed 0x81 at hz_200 29205 (+26100)
+[inj] up:QED feed 0x31 at hz_200 29205 (+26100)
+[inj] up:QED feed 0xf8 at hz_200 29206 (+26101)
+[inj] up:QED feed 0x81 at hz_200 29206 (+26101)
+[inj] up:QED feed 0x00 at hz_200 29206 (+26101)
+[inj] up:QED feed 0xf8 at hz_200 29207 (+26102)
+[inj] up:QED feed 0xfa at hz_200 29207 (+26102)
+[inj] up:QED feed 0x00 at hz_200 29207 (+26102)
+[inj] up:QED feed 0xf8 at hz_200 29335 (+26230)
+[inj] up:QED feed 0x00 at hz_200 29335 (+26230)
+[inj] up:QED feed 0x00 at hz_200 29335 (+26230)
+[inj] up:QED feed 0xf8 at hz_200 29535 (+26430)
+[inj] up:QED feed 0x00 at hz_200 29535 (+26430)
+[inj] up:QED feed 0x81 at hz_200 29535 (+26430)
+[inj] up:QED feed 0xf8 at hz_200 29536 (+26431)
+[inj] up:QED feed 0x00 at hz_200 29536 (+26431)
+[inj] up:QED feed 0xb3 at hz_200 29536 (+26431)
+[inj] up:QED feed 0xfa at hz_200 29615 (+26510)
+[inj] up:QED feed 0x00 at hz_200 29615 (+26510)
+[inj] up:QED feed 0x00 at hz_200 29615 (+26510)
+[inj] up:QED feed 0xf8 at hz_200 29618 (+26513)
+[inj] up:QED feed 0x00 at hz_200 29618 (+26513)
+[inj] up:QED feed 0x00 at hz_200 29618 (+26513)
+[sched] switch -> slot 1
+[sched] running
+[sched] switch -> slot 0
+[sched] running
+[sched] switch -> slot 1
+[sched] running
+[sched] switch -> slot 0
+[sched] running
+[inj] up:QED feed 0xf8 at hz_200 29715 (+26610)
+[inj] up:QED feed 0x00 at hz_200 29715 (+26610)
+[inj] up:QED feed 0x00 at hz_200 29715 (+26610)
+[inj] up:QED feed 0xf8 at hz_200 30115 (+27010)
+[inj] up:QED feed 0x00 at hz_200 30115 (+27010)
+[inj] up:QED feed 0x7f at hz_200 30115 (+27010)
+[sched] switch -> slot 1
+[sched] running
+[inj] up:QED feed 0xf8 at hz_200 30116 (+27011)
+[inj] up:QED feed 0x00 at hz_200 30116 (+27011)
+[inj] up:QED feed 0x4d at hz_200 30116 (+27011)
+[sched] switch -> slot 0
+[sched] running
+[inj] up:QED feed 0xf8 at hz_200 30245 (+27140)
+[inj] up:QED feed 0x00 at hz_200 30245 (+27140)
+[inj] up:QED feed 0x00 at hz_200 30245 (+27140)

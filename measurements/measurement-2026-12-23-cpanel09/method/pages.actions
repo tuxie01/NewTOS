@@ -1,0 +1,180 @@
+100 parkbr
+1000 nop
+1220 move 26 9
+1520 move 60 59
+1670 click
+2370 nop
+2570 move 91 89
+2650 click
+2750 nop
+2950 move 320 472
+3080 shot p-sys
+3280 move 91 147
+3360 click
+3460 nop
+3660 move 320 472
+3790 shot p-cpu
+3990 move 91 205
+4070 click
+4170 nop
+4370 move 320 472
+4500 shot p-disp
+4700 move 91 263
+4780 click
+4880 nop
+5080 move 320 472
+5210 shot p-mem
+5410 move 91 321
+5490 click
+5590 nop
+5790 move 320 472
+5920 shot p-sd
+6120 move 91 379
+6200 click
+6300 nop
+6500 move 320 472
+6630 shot p-inp
+6830 move 91 147
+6910 click
+7010 nop
+7210 move 220 103
+7290 click
+7390 nop
+7590 move 320 472
+7720 shot help-cpu1
+7920 move 91 205
+8000 click
+8100 nop
+8300 move 220 103
+8380 click
+8480 nop
+8680 move 320 472
+8810 shot help-disp1
+9010 move 220 151
+9090 click
+9190 nop
+9390 move 320 472
+9520 shot help-disp2
+9720 move 91 263
+9800 click
+9900 nop
+10100 move 220 103
+10180 click
+10280 nop
+10480 move 320 472
+10610 shot help-mem1
+10810 move 220 151
+10890 click
+10990 nop
+11190 move 320 472
+11320 shot help-mem2
+11520 move 91 321
+11600 click
+11700 nop
+11900 move 220 103
+11980 click
+12080 nop
+12280 move 320 472
+12410 shot help-sd1
+12610 move 220 147
+12690 click
+12790 nop
+12990 move 320 472
+13120 shot help-sd2
+13320 move 220 191
+13400 click
+13500 nop
+13700 move 320 472
+13830 shot help-sd3
+14030 move 91 379
+14110 click
+14210 nop
+14410 move 220 103
+14490 click
+14590 nop
+14790 move 320 472
+14920 shot help-inp1
+15120 move 220 151
+15200 click
+15300 nop
+15500 move 320 472
+15630 shot help-inp2
+15830 move 91 205
+15910 click
+16010 nop
+16210 move 408 172
+16290 click
+16390 nop
+16590 move 455 124
+16670 click
+16770 nop
+16970 move 278 124
+17050 click
+17150 nop
+17350 move 220 103
+17430 click
+17530 nop
+17730 move 320 472
+17860 shot part
+18060 move 30 26
+18150 dclick
+18750 nop
+18950 move 320 472
+19080 shot covered-disp
+19280 move 30 420
+19360 click
+19460 nop
+19660 move 320 472
+19790 shot full-disp
+19990 move 503 444
+20070 click
+20170 nop
+20370 move 320 472
+20500 shot undone
+20700 move 91 263
+20780 click
+20880 nop
+21080 move 332 172
+21160 click
+21260 nop
+21460 move 247 172
+21540 click
+21640 nop
+21840 move 220 151
+21920 click
+22020 nop
+22220 move 296 124
+22300 click
+22400 nop
+22600 move 320 472
+22730 shot part-mem
+22930 move 91 379
+23010 click
+23110 nop
+23310 move 206 172
+23390 click
+23490 nop
+23690 move 243 172
+23770 click
+23870 nop
+24070 move 206 172
+24150 click
+24250 nop
+24450 move 320 472
+24580 shot part-inp
+24780 move 503 444
+24860 click
+24960 nop
+25160 move 320 472
+25290 shot undone-inp
+25490 move 91 89
+25570 click
+25670 nop
+25870 move 91 321
+25950 click
+26050 nop
+26250 move 91 205
+26330 click
+26430 nop
+26630 move 320 472
+26760 shot after-many

@@ -1,0 +1,261 @@
+100 parkbr
+1000 nop
+1220 move 26 9
+1520 move 60 59
+1670 click
+2370 nop
+2570 move 70 106
+2650 click
+2750 nop
+2950 move 320 472
+3080 shot p-sys
+3280 move 70 138
+3360 click
+3460 nop
+3660 move 320 472
+3790 shot p-cpu
+3990 move 70 170
+4070 click
+4170 nop
+4370 move 320 472
+4500 shot p-disp
+4700 move 70 202
+4780 click
+4880 nop
+5080 move 320 472
+5210 shot p-mem
+5410 move 70 234
+5490 click
+5590 nop
+5790 move 320 472
+5920 shot p-sd
+6120 move 70 266
+6200 click
+6300 nop
+6500 move 320 472
+6630 shot p-inp
+6830 move 70 138
+6910 click
+7010 nop
+7210 move 419 135
+7290 click
+7390 nop
+7590 move 320 472
+7720 shot r1-cpu
+7920 move 70 170
+8000 click
+8100 nop
+8300 move 455 135
+8380 click
+8480 nop
+8680 move 404 183
+8760 click
+8860 nop
+9060 move 320 472
+9190 shot r1-disp
+9390 move 70 202
+9470 click
+9570 nop
+9770 move 319 135
+9850 click
+9950 nop
+10150 move 247 183
+10230 click
+10330 nop
+10530 move 320 472
+10660 shot r1-mem
+10860 move 70 234
+10940 click
+11040 nop
+11240 move 411 135
+11320 click
+11420 nop
+11620 move 255 183
+11700 click
+11800 nop
+12000 move 327 231
+12080 click
+12180 nop
+12380 move 320 472
+12510 shot r1-sd
+12710 move 70 266
+12790 click
+12890 nop
+13090 move 243 135
+13170 click
+13270 nop
+13470 move 183 183
+13550 click
+13650 nop
+13850 move 320 472
+13980 shot r1-inp
+14180 move 188 423
+14260 click
+14360 nop
+14710 move 320 472
+14840 shot r1-alert
+15090 key 1C
+15094 key 9C
+15494 nop
+16194 move 320 472
+16324 shot snap-r1
+16524 move 320 472
+16654 shot r1-saved
+16854 move 70 234
+16934 click
+17034 nop
+17234 move 491 183
+17314 click
+17414 nop
+17614 move 331 183
+17694 click
+17794 nop
+17994 move 70 170
+18074 click
+18174 nop
+18374 move 308 183
+18454 click
+18554 nop
+18754 move 496 183
+18834 click
+18934 nop
+19134 move 70 234
+19214 click
+19314 nop
+19514 move 255 231
+19594 click
+19694 nop
+19894 move 320 472
+20024 shot r2-unsaved
+20224 move 283 423
+20304 click
+20404 nop
+20604 move 320 472
+20734 shot r2-undone
+20934 move 70 202
+21014 click
+21114 nop
+21314 move 187 135
+21394 click
+21494 nop
+21694 move 355 183
+21774 click
+21874 nop
+22074 move 70 234
+22154 click
+22254 nop
+22454 move 187 183
+22534 click
+22634 nop
+22834 move 399 231
+22914 click
+23014 nop
+23214 move 70 170
+23294 click
+23394 nop
+23594 move 584 183
+23674 click
+23774 nop
+23974 move 580 423
+24054 click
+24154 nop
+24504 move 320 472
+24634 shot r2-question
+24884 key 1C
+24888 key 9C
+25288 nop
+25988 move 320 472
+26118 shot snap-r2
+26318 move 320 472
+26448 shot r2-closed
+26668 move 26 9
+26968 move 60 59
+27118 click
+27818 nop
+28018 move 70 106
+28098 click
+28198 nop
+28398 move 320 472
+28528 shot r2-sys
+28728 move 70 138
+28808 click
+28908 nop
+29108 move 320 472
+29238 shot r2-cpu
+29438 move 70 170
+29518 click
+29618 nop
+29818 move 320 472
+29948 shot r2-disp
+30148 move 70 202
+30228 click
+30328 nop
+30528 move 320 472
+30658 shot r2-mem
+30858 move 70 234
+30938 click
+31038 nop
+31238 move 320 472
+31368 shot r2-sd
+31568 move 70 266
+31648 click
+31748 nop
+31948 move 320 472
+32078 shot r2-inp
+32278 move 70 138
+32358 click
+32458 nop
+32658 move 239 135
+32738 click
+32838 nop
+33038 move 70 170
+33118 click
+33218 nop
+33418 move 255 135
+33498 click
+33598 nop
+33798 move 208 183
+33878 click
+33978 nop
+34178 move 70 202
+34258 click
+34358 nop
+34558 move 247 135
+34638 click
+34738 nop
+34938 move 187 183
+35018 click
+35118 nop
+35318 move 70 234
+35398 click
+35498 nop
+35698 move 247 135
+35778 click
+35878 nop
+36078 move 411 183
+36158 click
+36258 nop
+36458 move 187 231
+36538 click
+36638 nop
+36838 move 70 266
+36918 click
+37018 nop
+37218 move 183 135
+37298 click
+37398 nop
+37598 move 243 183
+37678 click
+37778 nop
+37978 move 188 423
+38058 click
+38158 nop
+38508 move 320 472
+38638 shot r3-alert
+38888 key 1C
+38892 key 9C
+39292 nop
+39992 move 320 472
+40122 shot snap-r3
+40322 move 320 472
+40452 shot r3-saved

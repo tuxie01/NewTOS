@@ -1,0 +1,98 @@
+100 parkbr
+1000 nop
+1600 move 320 472
+1730 shot qed
+1950 move 26 9
+2250 move 60 59
+2400 click
+3100 nop
+3300 move 320 472
+3430 shot over-qed
+3630 move 70 202
+3710 click
+3810 nop
+4010 move 247 183
+4090 click
+4190 nop
+4390 move 320 472
+4520 shot unsaved-in-qed
+4740 move 110 9
+5040 move 110 27
+5190 click
+6090 nop
+6290 move 320 472
+6420 shot qed-window
+6620 move 20 438
+6700 click
+6800 nop
+7000 move 320 472
+7130 shot panel-topped
+7330 move 320 30
+7410 click
+7510 nop
+7710 move 320 472
+7840 shot qed-topped
+8140 key 1D
+8150 key 10
+8160 key 90
+8170 key 9D
+9670 nop
+9870 move 320 472
+10000 shot after-quit
+10220 move 26 9
+10520 move 60 59
+10670 click
+11370 nop
+11570 move 320 472
+11700 shot reopened-desktop
+11900 move 30 26
+11990 dclick
+12890 nop
+13090 move 320 472
+13220 shot c-window
+13420 move 90 132
+13510 dclick
+14410 nop
+14610 move 320 472
+14740 shot qed-folder
+14940 move 90 96
+15030 dclick
+17530 nop
+17730 move 320 472
+17860 shot qed-started
+18080 move 26 9
+18380 move 60 59
+18530 click
+19230 nop
+19430 move 320 472
+19560 shot second-qed-panel
+19780 move 110 9
+20080 move 110 27
+20230 click
+21130 nop
+21330 move 320 30
+21410 click
+21510 nop
+21810 key 1D
+21820 key 10
+21830 key 90
+21840 key 9D
+23340 nop
+23540 move 320 472
+23670 shot second-quit
+23890 move 26 9
+24190 move 60 59
+24340 click
+25040 nop
+25240 move 320 472
+25370 shot second-reopened
+25570 move 580 423
+25650 click
+25750 nop
+26100 move 320 472
+26230 shot question
+26430 move 320 268
+26510 click
+26610 nop
+27010 move 320 472
+27140 shot discarded

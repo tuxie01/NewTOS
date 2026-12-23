@@ -1,0 +1,47 @@
+100 parkbr
+1000 nop
+1900 move 320 472
+2030 shot tera
+2250 move 26 9
+2550 move 60 59
+2700 click
+3400 nop
+3600 move 320 472
+3730 shot over-tera
+3930 move 91 263
+4010 click
+4110 nop
+4310 move 247 172
+4390 click
+4490 nop
+4690 move 320 472
+4820 shot unsaved
+5040 move 200 50
+5130 down
+5250 drag 520 50
+5370 up
+5670 nop
+5870 move 320 472
+6000 shot off-right
+6200 move 196 50
+6290 dclick
+7190 nop
+7390 move 320 472
+7520 shot tera-window
+7720 move 622 440
+7800 click
+7900 nop
+8100 move 320 472
+8230 shot panel-topped
+8450 move 520 50
+8540 down
+8660 drag 200 50
+8780 up
+9080 nop
+9280 move 320 472
+9410 shot moved-back
+9610 move 196 50
+9700 dclick
+10600 nop
+10800 move 320 472
+10930 shot again
