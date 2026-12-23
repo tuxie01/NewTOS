@@ -1,0 +1,123 @@
+TOOL79 -- tester run (phase test), 2026-12-23. RESULT: PASS
+Commit tested: a48a00829bed49265447bd9a3f261e9132baf881 (branch tool79, not landed; main at 3f4dcea02).
+Scope: tosdiff compares the LONG fields of AESGLOBAL by each dump's word order and checks ap_planes per side as a
+device parameter; all seven AES tables rerun on NewTOS against the committed pinned-oracle references.
+
+Machine: Ingo's Mac mini, macOS 27.3, Claude Code 2.1.355, cargo 1.97.0-nightly (eb94155a9 2026-04-09)
+host_clang (manifest): Apple clang version 21.0.0 (clang-2100.5.3.3)
+Tree: target-agents/agent-a4c79ba89fe4960a8/wt (detached at a48a00829, cargo xtask worktree-setup; git status clean
+after all runs), 6,1 GB. libc.a was built there by the project script; nothing written into the main tree's SDK output.
+EmuTOS checkouts and Hatari configuration untouched; no committed reference changed (git diff 3f4dcea02..a48a00829
+contains no .rs file and nothing under tosdump/reference or tosdump/cases).
+
+COMMANDS AND OUTCOMES (run in the tree above)
+ 1 make -C tosdump/host test                      exit 0, all sections ok, self-check 56 pinned references  (host/)
+ 2 cargo xtask test                               2658 passed / 0 failed / 7 ignored (= STATUS baseline)    (host/)
+ 3 cargo xtask build --board qemu-virt | rpi4     OK | OK; 64 tos-api + 93 kernel warnings on both. Clippy not
+                                                  run: no Rust file changed.
+ 4 make -C tosdump dumpaes-m68k | dumpaes-newtos  both built and linked, -Werror, 0 undefined symbols (NewTOS)
+ 5 method/oracle-dumpaes.sh (Hatari, profile tt)  the m68k DUMPAES.PRG of this commit: 7/7 tables 0 differences
+                                                  against the committed references, ap_planes 4            (oracle/)
+ 6 method/newtos-aes.sh (QEMU raspi4b, serial=on) 8 runs complete (seven tables, r1 again at vdiplanes=32)  (runs/)
+ 7 python3 -I method/negative.py <tosdiff> aes-r1.tsv EMUTOS-1a7484ab-AES.BIN <NewTOS r1> <out>
+                                                  15 of 15 as expected                                     (negative/)
+ 8 method/newtos-other.sh (QEMU raspi4b)          BIOS, XBIOS, GEMDOS, VDI runs complete                    (runs/)
+ 9 method/old-vs-new.sh (tosdiff of 3f4dcea02 against tosdiff of a48a00829, same dumps)                     (oldnew/)
+10 timeout 60 cargo xtask run --board qemu-virt --headless   desktop up, no panic/exception line; ended by the
+                                                  timeout (exit 124)                  (serial/boot-qemu-virt-default.txt)
+11 cargo xtask doc-check docs/COMPATIBILITY.md docs/TOS-REFERENCE-DUMPER.md docs/api/aes/application.md
+                                                  15 failures, all "missing" SDK sources not present in a fresh
+                                                  worktree; all 13 distinct files exist in the main tree
+Serial logs of the 12 raspi4b runs and the qemu-virt boot: 0 lines matching panic / unhandled / exception.
+
+THE SEVEN TABLES (NewTOS against EMUTOS-1a7484ab-AES*.BIN; "before" = old comparator on the same new dumps)
+  table     cases  before  now   exit
+  r1           95      95    0      0
+  r1 (32pl)    95      95    0      0   ap_planes NewTOS 32
+  r2wind       78      78    0      0
+  r2brlist     15      15    4      1
+  r3           39      39    7      1
+  m05           5       5    0      0
+  m06          19      19    1      1
+  m07          20      20    0      0
+Device lines: oracle 4; NewTOS 16 (32 at vdiplanes=32). The only cells the new comparator no longer reports are
+global[3], global[4] and global[10] of every case.
+
+EVERY CELL STILL DIFFERING (oracle -> NewTOS), 12 cases
+  r2brlist 127, 133, 144          int_out[1] 0x001F -> 0, int_out[2] 0x003F -> 0     A27
+  r2brlist 204                    int_out[2] 0x0013 -> 0                             A27
+  r3 261                          int_out[1] 0x001F -> 0, int_out[2] 0x003F -> 0     A27
+  r3 280, 481, 494, 574, 588      int_out[1] 0x001F -> 0, int_out[2] 0x00F2 -> 0     A27
+  r3 400                          int_out[1] 0x001F -> 0, int_out[2] 0x0118 -> 0     A27
+  m06 119                         int_out[0] 0 -> 1                                  M06
+A27: words EmuTOS' handler does not write, NewTOS delivers 0 (docs/DEVIATIONS.md, sanctioned).
+M06: set ACTBUTCOL to colour 20; aes-m06-sysvar.tsv declares the difference in advance (ws_ncolors 16 on the TT,
+256 on NewTOS; TASK/M06-STATUS-DONE.MD). M06 is PARKED; no DEVIATIONS row of its own.
+
+NEGATIVE TESTS (copies of the r1 dumps, one record patched unless stated; each reports exactly 1 of 95 cases)
+  unchanged pair: 0 of 95, exit 0
+  ap_private wrong, low half (0x1144) and high half (0x00011143): global[3..4], exit 1
+  the two WORDs swapped against the header's order, NewTOS side and oracle side: 0x11430000, exit 1
+  NewTOS header word order flipped: 95 of 95, exit 1
+  neighbours global[2], [5..6], [9], [13..14], int_out[0]: each named, exit 1
+  ap_planes 3 (NewTOS side, oracle side), ap_planes changing within a dump: DEVICE, 0 of 95 value cases, exit 1
+  ap_planes 8 in every record: exit 0 (a device value is not compared)
+
+OTHER AREAS: verdicts equal before and after, comparator output byte-identical on the same fresh NewTOS dumps
+  BIOS    bios-r1          33 of 147 cases differ, exit 1
+  XBIOS   xbios-system-r1   9 of  43, exit 1
+  GEMDOS  gemdos-mc-paths  19 of  49, exit 1 (--disk)
+  VDI     vdi-r2            4 of 120, exit 1
+
+ACCEPTANCE
+  Seven tables compare with the remaining cells named one by one; a table without other difference reports EQUAL
+    PASS -- r1, r2wind, m05, m07: 0 differences, exit 0; 12 remaining cases listed above (A27, M06)
+  docs/COMPATIBILITY.md states the AESGLOBAL LONG rule with its EmuTOS cite
+    PASS -- section "A LONG inside AESGLOBAL, and ap_planes" (on main and on the branch); cites read at the pin:
+    aes/gemsuper.c:96-98 (plain assignment), aes/gemrslib.h:19-26 (LONG members)
+
+COULD NOT VERIFY / REAL PI 4: nothing in this change needs a Pi (host tool). Format 2 behaviour is covered by the
+host tests only, not by a separate run.
+
+OUT-OF-SCOPE OBSERVATIONS
+  - cargo xtask worktree-setup does not provide the unpacked SDK sources, so doc-check fails on those cites in a
+    fresh worktree.
+
+MANIFESTS of the booted images (copies in runs/*/); optional_missing lines verbatim:
+  runs/AES-m05/card.img.manifest: optional_missing none
+  runs/AES-m06/card.img.manifest: optional_missing none
+  runs/AES-m07/card.img.manifest: optional_missing none
+  runs/AES-r1-vdiplanes32/card.img.manifest: optional_missing none
+  runs/AES-r1/card.img.manifest: optional_missing none
+  runs/AES-r2brlist/card.img.manifest: optional_missing none
+  runs/AES-r2wind/card.img.manifest: optional_missing none
+  runs/AES-r3/card.img.manifest: optional_missing none
+  runs/BIOS/card.img.manifest: optional_missing none
+  runs/GEMDOS/card.img.manifest: optional_missing none
+  runs/GEMDOS/test.img.manifest: optional_missing none
+  runs/VDI/card.img.manifest: optional_missing none
+  runs/XBIOS/card.img.manifest: optional_missing none
+
+GITIGNORED OUTPUTS CITED (path, size, sha256). Card images were deleted by xtask; their sha256 are in runs/*/tosdump-run.txt.
+  runs/AES-m05/AES.BIN  4,0K  f9420c89a3505d0faa902d46e7a686497b7036d4ef3a19b778d66bf9e2d8eb18
+  runs/AES-m06/AES.BIN  4,0K  e5181a700a80007ca3e7dc8e6ad75cd398935a18cbb3b25b95e046b352116297
+  runs/AES-m07/AES.BIN  4,0K  a01f1a52deb21b9dd98de7d045dffb64d285482205d901c3e1d7f2e88221fa34
+  runs/AES-r1-vdiplanes32/AES.BIN  12K  e9d34f4d493e8d9c1bb7397ca351553ab7090854a02e79a9d452db8302747488
+  runs/AES-r1/AES.BIN  12K  de8ceac47eb9de22e738741d0106dd0f5dda2d073a89a06b74295a377fd20d59
+  runs/AES-r2brlist/AES.BIN  4,0K  116dcfb77c9938885d2cb4d57f562158627c6281ca7159168735094f907f4b67
+  runs/AES-r2wind/AES.BIN  12K  199ccf1bd0429ee57d4b0eb3341caff2081f5a43333395bb6fb1028ed01d0232
+  runs/AES-r3/AES.BIN  8,0K  6298e433e805291b61af5f90b7b198b508d91bc33d1572ada16f826c64ac1169
+  runs/BIOS/BIOS.BIN  48K  2edbb69000803c12ec633341988f475fee81e990cb1170e6281bf338856a2ccf
+  runs/GEMDOS/BIOS.BIN  16K  f190a4969d137a8fc96eefcc8de8290b8329b2dade3432301ec1bf6ca74a9c64
+  runs/VDI/VDI.BIN  188K  8d8874d3eb6d0a466eecbda0278ddbbaf333513663dd276072306fa3b2d87f0f
+  runs/XBIOS/BIOS.BIN  16K  4ee7af57a2ff2c8dd33f9c04a17adf5830bc6e79eb7f0bd71c0fcecd2fa272f5
+  oracle/m05.BIN  4,0K  9a82a5c9b3496919c4fd4fd624eff28608a3ae7fdd023648ae86c1d13a0ea6b9
+  oracle/m06.BIN  4,0K  57cfbc477cb4788b47403feb3e9b00f33036757f6ceb37d0638d4c9799916a28
+  oracle/m07.BIN  4,0K  ecea026b2c9dc62e7fa2539363b50fb3a50f2efcca1323c976361f28e8af5470
+  oracle/r1.BIN  12K  a4118ea783fbdb6bfc6b53dc666e83d21526c4238af0b1f75c15addff702d666
+  oracle/r2brlist.BIN  4,0K  8fdae91aac10150ff52f9d51b9ced55b12ecf5d36237af0bf0f00385b68f3926
+  oracle/r2wind.BIN  12K  c94ceb1f11984e490e45e9dbf2c667eafe93d4e663f53dac7002296eaeb667e9
+  oracle/r3.BIN  8,0K  613f6d84994f3fe5be9e72b4886afd1a255d4cf4a1dc5a2b5a2bb94f0f06e7d3
+  target-agents/agent-a4c79ba89fe4960a8/wt/tosdump/build/DUMPAES.NAP  252K  92cc77fb8dfbf56744e7fcff201650d575e90a3bb52a89a1b09aa7a2aa967478
+  target-agents/agent-a4c79ba89fe4960a8/wt/tosdump/build/DUMPAES.PRG  228K  98903bb4b11157027823da3c56e85c6ac50c28ca818e39f633a60b7522b942ac
+  target-agents/agent-a4c79ba89fe4960a8/wt/target/aarch64-unknown-none-softfloat/release/kernel8.img  1,6M  3ac0ffb89c821e84900f09c3960dd039e1f8426aa8f548fd4c0f08a935acc2cc

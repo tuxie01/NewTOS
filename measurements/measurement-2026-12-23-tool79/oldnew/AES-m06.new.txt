@@ -1,0 +1,10 @@
+EMUTOS-1a7484ab-AES-m06.BIN vs AES.BIN -- area AES, 19 cases from aes-m06-sysvar.tsv
+
+case 119  opcode 48  set ACTBUTCOL to colour 20: inside 256, outside 16 -- the decla
+    int_out[0]             EMUTOS-1a7484ab-AES-m06.BIN = 0x0000 (0)   AES.BIN                     = 0x0001 (1)
+
+1 of 19 cases differ
+address check, EMUTOS-1a7484ab-AES-m06.BIN: format 3, pointer 4 bytes, most significant word first; 19 address cells checked, 0 not < 0x80000000
+address check, AES.BIN: format 3, pointer 8 bytes, least significant word first; 19 address cells checked, 0 not < 0x80000000
+device cell global[10] (ap_planes), EMUTOS-1a7484ab-AES-m06.BIN: 4
+device cell global[10] (ap_planes), AES.BIN: 16

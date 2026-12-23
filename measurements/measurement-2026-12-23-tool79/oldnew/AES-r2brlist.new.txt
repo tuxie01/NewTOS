@@ -1,0 +1,22 @@
+EMUTOS-1a7484ab-AES-r2brlist.BIN vs AES.BIN -- area AES, 15 cases from aes-r2b-rlist.tsv
+
+case 127  opcode 104  WF_NEXTXYWH at the end: g_w/g_h are 0, g_x/g_y are NOT written
+    int_out[1]             EMUTOS-1a7484ab-AES-r2brlist.BIN = 0x001F (31)   AES.BIN                          = 0x0000 (0)
+    int_out[2]             EMUTOS-1a7484ab-AES-r2brlist.BIN = 0x003F (63)   AES.BIN                          = 0x0000 (0)
+
+case 133  opcode 104  WF_NEXTXYWH past the end: po is NULL, the loop is not entered a
+    int_out[1]             EMUTOS-1a7484ab-AES-r2brlist.BIN = 0x001F (31)   AES.BIN                          = 0x0000 (0)
+    int_out[2]             EMUTOS-1a7484ab-AES-r2brlist.BIN = 0x003F (63)   AES.BIN                          = 0x0000 (0)
+
+case 144  opcode 104  WF_FIRSTXYWH of a created, unopened window: empty list
+    int_out[1]             EMUTOS-1a7484ab-AES-r2brlist.BIN = 0x001F (31)   AES.BIN                          = 0x0000 (0)
+    int_out[2]             EMUTOS-1a7484ab-AES-r2brlist.BIN = 0x003F (63)   AES.BIN                          = 0x0000 (0)
+
+case 204  opcode 104  WF_NEXTXYWH on the desktop at the end
+    int_out[2]             EMUTOS-1a7484ab-AES-r2brlist.BIN = 0x0013 (19)   AES.BIN                          = 0x0000 (0)
+
+4 of 15 cases differ
+address check, EMUTOS-1a7484ab-AES-r2brlist.BIN: format 3, pointer 4 bytes, most significant word first; 15 address cells checked, 0 not < 0x80000000
+address check, AES.BIN: format 3, pointer 8 bytes, least significant word first; 15 address cells checked, 0 not < 0x80000000
+device cell global[10] (ap_planes), EMUTOS-1a7484ab-AES-r2brlist.BIN: 4
+device cell global[10] (ap_planes), AES.BIN: 16

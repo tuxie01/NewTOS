@@ -1,0 +1,30 @@
+EMUTOS-1a7484ab-AES-m05.BIN vs AES.BIN -- area AES, 5 cases from aes-m05-addrin.tsv
+
+case 88  opcode 77  graf_handle, an ordinary case in the new form
+    global[3]              EMUTOS-1a7484ab-AES-m05.BIN = 0x0000 (0)   AES.BIN                     = 0x1143 (4419)
+    global[4]              EMUTOS-1a7484ab-AES-m05.BIN = 0x1143 (4419)   AES.BIN                     = 0x0000 (0)
+    global[10]              EMUTOS-1a7484ab-AES-m05.BIN = 0x0004 (4)   AES.BIN                     = 0x0010 (16)
+
+case 93  opcode 13  appl_find "ABCDEFGH": no process has that name
+    global[3]              EMUTOS-1a7484ab-AES-m05.BIN = 0x0000 (0)   AES.BIN                     = 0x1143 (4419)
+    global[4]              EMUTOS-1a7484ab-AES-m05.BIN = 0x1143 (4419)   AES.BIN                     = 0x0000 (0)
+    global[10]              EMUTOS-1a7484ab-AES-m05.BIN = 0x0004 (4)   AES.BIN                     = 0x0010 (16)
+
+case 94  opcode 13  appl_find "HIJKLMNO": likewise
+    global[3]              EMUTOS-1a7484ab-AES-m05.BIN = 0x0000 (0)   AES.BIN                     = 0x1143 (4419)
+    global[4]              EMUTOS-1a7484ab-AES-m05.BIN = 0x1143 (4419)   AES.BIN                     = 0x0000 (0)
+    global[10]              EMUTOS-1a7484ab-AES-m05.BIN = 0x0004 (4)   AES.BIN                     = 0x0010 (16)
+
+case 102  opcode 104  wind_get WF_NAME into buffer 0
+    global[3]              EMUTOS-1a7484ab-AES-m05.BIN = 0x0000 (0)   AES.BIN                     = 0x1143 (4419)
+    global[4]              EMUTOS-1a7484ab-AES-m05.BIN = 0x1143 (4419)   AES.BIN                     = 0x0000 (0)
+    global[10]              EMUTOS-1a7484ab-AES-m05.BIN = 0x0004 (4)   AES.BIN                     = 0x0010 (16)
+
+case 109  opcode 104  wind_get WF_NAME with no title set
+    global[3]              EMUTOS-1a7484ab-AES-m05.BIN = 0x0000 (0)   AES.BIN                     = 0x1143 (4419)
+    global[4]              EMUTOS-1a7484ab-AES-m05.BIN = 0x1143 (4419)   AES.BIN                     = 0x0000 (0)
+    global[10]              EMUTOS-1a7484ab-AES-m05.BIN = 0x0004 (4)   AES.BIN                     = 0x0010 (16)
+
+5 of 5 cases differ
+address check, EMUTOS-1a7484ab-AES-m05.BIN: format 3, pointer 4 bytes, most significant word first; 5 address cells checked, 0 not < 0x80000000
+address check, AES.BIN: format 3, pointer 8 bytes, least significant word first; 5 address cells checked, 0 not < 0x80000000

@@ -1,0 +1,36 @@
+command   cargo xtask tosdump aes tosdump/cases/aes-r1.tsv --out /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a4c79ba89fe4960a8/newtos/AES-r1-vdiplanes32 --reference tosdump/reference/EMUTOS-1a7484ab-AES.BIN --bootargs vdiplanes=32 --scratch /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a4c79ba89fe4960a8/scratch/r1-32
+cwd       /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a4c79ba89fe4960a8/wt
+tree      /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a4c79ba89fe4960a8/wt (measured: kernel, dumper)
+harness   /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a4c79ba89fe4960a8/wt (instruments: mkcard, mktestdisk, tosdiff, biostrace-check)
+commit    a48a00829bed49265447bd9a3f261e9132baf881
+dirty     0 path(s) in git status --porcelain
+harness commit a48a00829bed49265447bd9a3f261e9132baf881
+features  (none)
+bootargs  serial=on vdiplanes=32 (--bootargs vdiplanes=32 after the fixed serial=on: NOT the default boot)
+setting   vdiplanes=32: the 32-plane setting has no oracle (ADR-038 point 13); every comparison with an oracle dump below is informational
+table     /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a4c79ba89fe4960a8/wt/tosdump/cases/aes-r1.tsv sha256 f7e6c72b7ba45a6e97fd8b3d9cddf625afdc4b6997a4f2610ae3ff39c2a90f39
+table     names the unit token u:0: no; a program path x:<path>: no
+profile   none (no disk round): no DISKUNIT.TXT, no PROGEXT.TXT (the table needs neither)
+target/   own (7 artifact dep-info files checked before the build)
+building  kernel (cargo xtask build --board rpi4 --release) in the measured tree …
+target/   own (7 artifact dep-info files checked after the build)
+kernel8.img /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a4c79ba89fe4960a8/wt/target/aarch64-unknown-none-softfloat/release/kernel8.img
+kernel8.img sha256 3ac0ffb89c821e84900f09c3960dd039e1f8426aa8f548fd4c0f08a935acc2cc
+kernel ELF  sha256 ed024e4f6cd9022005a7f4432e5c8e3426b2ff0a72f2c8adfcf5d2742264eee7 (/Volumes/Daten/Development/PiRusTOS/target-agents/agent-a4c79ba89fe4960a8/wt/target/aarch64-unknown-none-softfloat/release/kernel)
+building  DUMPAES.NAP (tosdump/build-dumpaes-newtos.sh) in the measured tree …
+dumper build id a48a
+DUMPAES.NAP sha256 92cc77fb8dfbf56744e7fcff201650d575e90a3bb52a89a1b09aa7a2aa967478
+card.img.manifest: image_sha256 3080e7b9678912cb62685a766de93866b913988e76e001687f285cd05b90fad5
+card.img.manifest: optional_missing none
+card      /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a4c79ba89fe4960a8/scratch/r1-32/tosdump-28765/card.img sha256 3080e7b9678912cb62685a766de93866b913988e76e001687f285cd05b90fad5 (booted as an APFS clone)
+qemu      raspi4b, -append serial=on vdiplanes=32, time limit 480 s
+run       ended normally after 19 s: desktop up after DUMPAES.NAP, rc=0
+card after the run sha256 dd7318ba9d038d43560f1656e9014749adef1ea9bc819b92fad9382ee9c01913
+AES.BIN 11432 bytes, sha256 e9d34f4d493e8d9c1bb7397ca351553ab7090854a02e79a9d452db8302747488
+AES.LOG 299 bytes, sha256 cdcb6a5c6896e6019392a0cdbe7b74b4ef337579d882f744124843297f55cd80
+tosdiff   /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a4c79ba89fe4960a8/wt/tosdump/host/build/tosdiff sha256 e4231d9ce79642f0729606f7b6fd0686bf006861aa858c5ad89e28f3cddc13c7
+tosdiff --validate: exit 0 AES.BIN: area AES, 95 records of 120 bytes, build a48a, case CRC 33C13C8F
+tosdiff EMUTOS-1a7484ab-AES.BIN vs NEWTOS.BIN: exit 0, 0 of 95 cases differ [INFORMATIONAL: run at vdiplanes=32, NewTOS contract (ADR-038); the reference is an oracle dump and the oracle has no 32-plane setting -- not an oracle comparison]
+contract check (NewTOS contract, ADR-038; tosdump/host/contract32-check.py): exit 3, contract32-check: /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a4c79ba89fe4960a8/wt/tosdump/cases/aes-r1.tsv has no NewTOS-contract values here (neither a wide raster table nor a VDI table of VDI_CONTRACT_TABLES): not checked
+total     29 s
+result    run complete (differences above are findings, not failures)

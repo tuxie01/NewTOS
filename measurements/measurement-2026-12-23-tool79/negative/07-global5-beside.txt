@@ -1,0 +1,10 @@
+A-07.BIN vs B-07.BIN -- area AES, 95 cases from aes-r1.tsv
+
+case 72  opcode 108  wind_calc WC_WORK INFO: the second title band
+    global[5..6]            A-07.BIN = 0x00000000   B-07.BIN = 0x00000007
+
+1 of 95 cases differ
+address check, A-07.BIN: format 3, pointer 4 bytes, most significant word first; 95 address cells checked, 0 not < 0x80000000
+address check, B-07.BIN: format 3, pointer 8 bytes, least significant word first; 95 address cells checked, 0 not < 0x80000000
+device cell global[10] (ap_planes), A-07.BIN: 4
+device cell global[10] (ap_planes), B-07.BIN: 16

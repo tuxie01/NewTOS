@@ -1,0 +1,7 @@
+r1 aes-r1 AES
+r2wind aes-r2-wind AES-r2wind
+r2brlist aes-r2b-rlist AES-r2brlist
+r3 aes-r3-wind-state AES-r3
+m05 aes-m05-addrin AES-m05
+m06 aes-m06-sysvar AES-m06
+m07 aes-m07-parameter AES-m07

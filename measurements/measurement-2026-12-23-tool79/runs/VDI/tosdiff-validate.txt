@@ -1,0 +1,4 @@
+VDI.BIN: area VDI, 120 records of 1592 bytes, build a48a, case CRC A0706A6D
+VDI.BIN: format 3, pointer 8 bytes, least significant word first
+VDI.BIN: matches vdi-r2.tsv (120 cases)
+VDI.BIN: accepted

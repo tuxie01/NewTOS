@@ -1,0 +1,6 @@
+    Finished `dev` profile [optimized + debuginfo] target(s) in 0.01s
+    Finished `release` profile [optimized] target(s) in 0.82s
+    Finished `release` profile [optimized] target(s) in 3.36s
+warning: `tos-api` (lib) generated 64 warnings
+warning: `kernel` (lib) generated 93 warnings
+    Finished `dev` profile [optimized + debuginfo] target(s) in 5.94s

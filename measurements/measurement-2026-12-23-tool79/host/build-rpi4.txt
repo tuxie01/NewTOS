@@ -1,0 +1,8 @@
+    Finished `dev` profile [optimized + debuginfo] target(s) in 0.01s
+    Finished `release` profile [optimized] target(s) in 0.44s
+    Finished `release` profile [optimized] target(s) in 2.74s
+warning: `tos-api` (lib) generated 64 warnings
+warning: `kernel` (lib) generated 93 warnings
+    Finished `dev` profile [optimized + debuginfo] target(s) in 2.13s
+xtask: objcopy → /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a4c79ba89fe4960a8/wt/target/aarch64-unknown-none-softfloat/debug/kernel8.img
+xtask: kernel8.img for the card: /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a4c79ba89fe4960a8/wt/target/aarch64-unknown-none-softfloat/debug/kernel8.img

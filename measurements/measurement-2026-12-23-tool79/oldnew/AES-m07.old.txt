@@ -1,0 +1,105 @@
+EMUTOS-1a7484ab-AES-m07.BIN vs AES.BIN -- area AES, 20 cases from aes-m07-parameter.tsv
+
+case 63  opcode 25  MU_TIMER alone, tmcount 0: the quick check timer, nothing else 
+    global[3]              EMUTOS-1a7484ab-AES-m07.BIN = 0x0000 (0)   AES.BIN                     = 0x1143 (4419)
+    global[4]              EMUTOS-1a7484ab-AES-m07.BIN = 0x1143 (4419)   AES.BIN                     = 0x0000 (0)
+    global[10]              EMUTOS-1a7484ab-AES-m07.BIN = 0x0004 (4)   AES.BIN                     = 0x0010 (16)
+
+case 64  opcode 25  MU_KEYBD|MU_TIMER: the keyboard quick check runs first and find
+    global[3]              EMUTOS-1a7484ab-AES-m07.BIN = 0x0000 (0)   AES.BIN                     = 0x1143 (4419)
+    global[4]              EMUTOS-1a7484ab-AES-m07.BIN = 0x1143 (4419)   AES.BIN                     = 0x0000 (0)
+    global[10]              EMUTOS-1a7484ab-AES-m07.BIN = 0x0004 (4)   AES.BIN                     = 0x0010 (16)
+
+case 65  opcode 25  MU_BUTTON|MU_TIMER, clicks/mask/state all 0
+    global[3]              EMUTOS-1a7484ab-AES-m07.BIN = 0x0000 (0)   AES.BIN                     = 0x1143 (4419)
+    global[4]              EMUTOS-1a7484ab-AES-m07.BIN = 0x1143 (4419)   AES.BIN                     = 0x0000 (0)
+    global[10]              EMUTOS-1a7484ab-AES-m07.BIN = 0x0004 (4)   AES.BIN                     = 0x0010 (16)
+
+case 66  opcode 25  MU_M1|MU_TIMER, MOBLK 1 all zero: in_mrect on a degenerate rect
+    global[3]              EMUTOS-1a7484ab-AES-m07.BIN = 0x0000 (0)   AES.BIN                     = 0x1143 (4419)
+    global[4]              EMUTOS-1a7484ab-AES-m07.BIN = 0x1143 (4419)   AES.BIN                     = 0x0000 (0)
+    global[10]              EMUTOS-1a7484ab-AES-m07.BIN = 0x0004 (4)   AES.BIN                     = 0x0010 (16)
+
+case 67  opcode 25  MU_M2|MU_TIMER, MOBLK 2 all zero
+    global[3]              EMUTOS-1a7484ab-AES-m07.BIN = 0x0000 (0)   AES.BIN                     = 0x1143 (4419)
+    global[4]              EMUTOS-1a7484ab-AES-m07.BIN = 0x1143 (4419)   AES.BIN                     = 0x0000 (0)
+    global[10]              EMUTOS-1a7484ab-AES-m07.BIN = 0x0004 (4)   AES.BIN                     = 0x0010 (16)
+
+case 68  opcode 25  MU_M1 with m_out 0 over the whole screen: the mouse is already 
+    global[3]              EMUTOS-1a7484ab-AES-m07.BIN = 0x0000 (0)   AES.BIN                     = 0x1143 (4419)
+    global[4]              EMUTOS-1a7484ab-AES-m07.BIN = 0x1143 (4419)   AES.BIN                     = 0x0000 (0)
+    global[10]              EMUTOS-1a7484ab-AES-m07.BIN = 0x0004 (4)   AES.BIN                     = 0x0010 (16)
+
+case 69  opcode 25  MU_MESAG|MU_TIMER with a planted MME_PBUFF: ev_mesag would writ
+    global[3]              EMUTOS-1a7484ab-AES-m07.BIN = 0x0000 (0)   AES.BIN                     = 0x1143 (4419)
+    global[4]              EMUTOS-1a7484ab-AES-m07.BIN = 0x1143 (4419)   AES.BIN                     = 0x0000 (0)
+    global[10]              EMUTOS-1a7484ab-AES-m07.BIN = 0x0004 (4)   AES.BIN                     = 0x0010 (16)
+
+case 70  opcode 25  every MU_TOSVALID bit at once, buffer planted for the MU_MESAG 
+    global[3]              EMUTOS-1a7484ab-AES-m07.BIN = 0x0000 (0)   AES.BIN                     = 0x1143 (4419)
+    global[4]              EMUTOS-1a7484ab-AES-m07.BIN = 0x1143 (4419)   AES.BIN                     = 0x0000 (0)
+    global[10]              EMUTOS-1a7484ab-AES-m07.BIN = 0x0004 (4)   AES.BIN                     = 0x0010 (16)
+
+case 71  opcode 25  flags 0x8020: MU_TIMER plus a bit outside MU_TOSVALID, which ge
+    global[3]              EMUTOS-1a7484ab-AES-m07.BIN = 0x0000 (0)   AES.BIN                     = 0x1143 (4419)
+    global[4]              EMUTOS-1a7484ab-AES-m07.BIN = 0x1143 (4419)   AES.BIN                     = 0x0000 (0)
+    global[10]              EMUTOS-1a7484ab-AES-m07.BIN = 0x0004 (4)   AES.BIN                     = 0x0010 (16)
+
+case 72  opcode 25  OUT_LEN 1: only RET_CODE is delivered, ev_rets' four stay behin
+    global[3]              EMUTOS-1a7484ab-AES-m07.BIN = 0x0000 (0)   AES.BIN                     = 0x1143 (4419)
+    global[4]              EMUTOS-1a7484ab-AES-m07.BIN = 0x1143 (4419)   AES.BIN                     = 0x0000 (0)
+    global[10]              EMUTOS-1a7484ab-AES-m07.BIN = 0x0004 (4)   AES.BIN                     = 0x0010 (16)
+
+case 73  opcode 25  OUT_LEN 0: xif skips the copy-back entirely, so not even the fi
+    global[3]              EMUTOS-1a7484ab-AES-m07.BIN = 0x0000 (0)   AES.BIN                     = 0x1143 (4419)
+    global[4]              EMUTOS-1a7484ab-AES-m07.BIN = 0x1143 (4419)   AES.BIN                     = 0x0000 (0)
+    global[10]              EMUTOS-1a7484ab-AES-m07.BIN = 0x0004 (4)   AES.BIN                     = 0x0010 (16)
+
+case 74  opcode 25  AIN_LEN 3 with nothing planted: three poisoned slots handed ove
+    global[3]              EMUTOS-1a7484ab-AES-m07.BIN = 0x0000 (0)   AES.BIN                     = 0x1143 (4419)
+    global[4]              EMUTOS-1a7484ab-AES-m07.BIN = 0x1143 (4419)   AES.BIN                     = 0x0000 (0)
+    global[10]              EMUTOS-1a7484ab-AES-m07.BIN = 0x0004 (4)   AES.BIN                     = 0x0010 (16)
+
+case 80  opcode 53  n = 64, the first value past the arm
+    global[3]              EMUTOS-1a7484ab-AES-m07.BIN = 0x0000 (0)   AES.BIN                     = 0x1143 (4419)
+    global[4]              EMUTOS-1a7484ab-AES-m07.BIN = 0x1143 (4419)   AES.BIN                     = 0x0000 (0)
+    global[10]              EMUTOS-1a7484ab-AES-m07.BIN = 0x0004 (4)   AES.BIN                     = 0x0010 (16)
+
+case 81  opcode 53  n = 65
+    global[3]              EMUTOS-1a7484ab-AES-m07.BIN = 0x0000 (0)   AES.BIN                     = 0x1143 (4419)
+    global[4]              EMUTOS-1a7484ab-AES-m07.BIN = 0x1143 (4419)   AES.BIN                     = 0x0000 (0)
+    global[10]              EMUTOS-1a7484ab-AES-m07.BIN = 0x0004 (4)   AES.BIN                     = 0x0010 (16)
+
+case 82  opcode 53  n = 100, well past it
+    global[3]              EMUTOS-1a7484ab-AES-m07.BIN = 0x0000 (0)   AES.BIN                     = 0x1143 (4419)
+    global[4]              EMUTOS-1a7484ab-AES-m07.BIN = 0x1143 (4419)   AES.BIN                     = 0x0000 (0)
+    global[10]              EMUTOS-1a7484ab-AES-m07.BIN = 0x0004 (4)   AES.BIN                     = 0x0010 (16)
+
+case 83  opcode 53  n = 1000
+    global[3]              EMUTOS-1a7484ab-AES-m07.BIN = 0x0000 (0)   AES.BIN                     = 0x1143 (4419)
+    global[4]              EMUTOS-1a7484ab-AES-m07.BIN = 0x1143 (4419)   AES.BIN                     = 0x0000 (0)
+    global[10]              EMUTOS-1a7484ab-AES-m07.BIN = 0x0004 (4)   AES.BIN                     = 0x0010 (16)
+
+case 84  opcode 53  n = 32767, the largest WORD
+    global[3]              EMUTOS-1a7484ab-AES-m07.BIN = 0x0000 (0)   AES.BIN                     = 0x1143 (4419)
+    global[4]              EMUTOS-1a7484ab-AES-m07.BIN = 0x1143 (4419)   AES.BIN                     = 0x0000 (0)
+    global[10]              EMUTOS-1a7484ab-AES-m07.BIN = 0x0004 (4)   AES.BIN                     = 0x0010 (16)
+
+case 85  opcode 53  IN_LEN 2 with one value stated: the second WORD stays poisoned 
+    global[3]              EMUTOS-1a7484ab-AES-m07.BIN = 0x0000 (0)   AES.BIN                     = 0x1143 (4419)
+    global[4]              EMUTOS-1a7484ab-AES-m07.BIN = 0x1143 (4419)   AES.BIN                     = 0x0000 (0)
+    global[10]              EMUTOS-1a7484ab-AES-m07.BIN = 0x0004 (4)   AES.BIN                     = 0x0010 (16)
+
+case 86  opcode 53  OUT_LEN 0: the FALSE is computed and never delivered
+    global[3]              EMUTOS-1a7484ab-AES-m07.BIN = 0x0000 (0)   AES.BIN                     = 0x1143 (4419)
+    global[4]              EMUTOS-1a7484ab-AES-m07.BIN = 0x1143 (4419)   AES.BIN                     = 0x0000 (0)
+    global[10]              EMUTOS-1a7484ab-AES-m07.BIN = 0x0004 (4)   AES.BIN                     = 0x0010 (16)
+
+case 87  opcode 53  AIN_LEN 1, nothing planted: form_error takes no address, so the
+    global[3]              EMUTOS-1a7484ab-AES-m07.BIN = 0x0000 (0)   AES.BIN                     = 0x1143 (4419)
+    global[4]              EMUTOS-1a7484ab-AES-m07.BIN = 0x1143 (4419)   AES.BIN                     = 0x0000 (0)
+    global[10]              EMUTOS-1a7484ab-AES-m07.BIN = 0x0004 (4)   AES.BIN                     = 0x0010 (16)
+
+20 of 20 cases differ
+address check, EMUTOS-1a7484ab-AES-m07.BIN: format 3, pointer 4 bytes, most significant word first; 20 address cells checked, 0 not < 0x80000000
+address check, AES.BIN: format 3, pointer 8 bytes, least significant word first; 20 address cells checked, 0 not < 0x80000000

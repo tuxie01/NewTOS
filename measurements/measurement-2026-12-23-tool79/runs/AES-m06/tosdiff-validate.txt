@@ -1,0 +1,4 @@
+AES.BIN: area AES, 19 records of 120 bytes, build a48a, case CRC 458748F2
+AES.BIN: format 3, pointer 8 bytes, least significant word first
+AES.BIN: matches aes-m06-sysvar.tsv (19 cases)
+AES.BIN: accepted

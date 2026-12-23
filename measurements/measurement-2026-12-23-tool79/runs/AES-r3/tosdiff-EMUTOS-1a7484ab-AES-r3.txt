@@ -1,0 +1,35 @@
+EMUTOS-1a7484ab-AES-r3.BIN vs NEWTOS.BIN -- area AES, 39 cases from aes-r3-wind-state.tsv
+
+case 261  opcode 104  mirror: window 2 is at its own end, so a piece here is 1's
+    int_out[1]             EMUTOS-1a7484ab-AES-r3.BIN = 0x001F (31)   NEWTOS.BIN                 = 0x0000 (0)
+    int_out[2]             EMUTOS-1a7484ab-AES-r3.BIN = 0x003F (63)   NEWTOS.BIN                 = 0x0000 (0)
+
+case 280  opcode 104  how long window 1's list is: the end, or a fifth piece
+    int_out[1]             EMUTOS-1a7484ab-AES-r3.BIN = 0x001F (31)   NEWTOS.BIN                 = 0x0000 (0)
+    int_out[2]             EMUTOS-1a7484ab-AES-r3.BIN = 0x00F2 (242)   NEWTOS.BIN                 = 0x0000 (0)
+
+case 400  opcode 104  the P1 end one call later: two words; x and y have no soll
+    int_out[1]             EMUTOS-1a7484ab-AES-r3.BIN = 0x001F (31)   NEWTOS.BIN                 = 0x0000 (0)
+    int_out[2]             EMUTOS-1a7484ab-AES-r3.BIN = 0x0118 (280)   NEWTOS.BIN                 = 0x0000 (0)
+
+case 481  opcode 104  group I, piece 5, or the end if the list is shorter
+    int_out[1]             EMUTOS-1a7484ab-AES-r3.BIN = 0x001F (31)   NEWTOS.BIN                 = 0x0000 (0)
+    int_out[2]             EMUTOS-1a7484ab-AES-r3.BIN = 0x00F2 (242)   NEWTOS.BIN                 = 0x0000 (0)
+
+case 494  opcode 104  group I, piece 6, or the end if the list is shorter
+    int_out[1]             EMUTOS-1a7484ab-AES-r3.BIN = 0x001F (31)   NEWTOS.BIN                 = 0x0000 (0)
+    int_out[2]             EMUTOS-1a7484ab-AES-r3.BIN = 0x00F2 (242)   NEWTOS.BIN                 = 0x0000 (0)
+
+case 574  opcode 104  group II, piece 6, or the end: only the opening order differs
+    int_out[1]             EMUTOS-1a7484ab-AES-r3.BIN = 0x001F (31)   NEWTOS.BIN                 = 0x0000 (0)
+    int_out[2]             EMUTOS-1a7484ab-AES-r3.BIN = 0x00F2 (242)   NEWTOS.BIN                 = 0x0000 (0)
+
+case 588  opcode 104  group II, piece 7, or the end: only the opening order differs
+    int_out[1]             EMUTOS-1a7484ab-AES-r3.BIN = 0x001F (31)   NEWTOS.BIN                 = 0x0000 (0)
+    int_out[2]             EMUTOS-1a7484ab-AES-r3.BIN = 0x00F2 (242)   NEWTOS.BIN                 = 0x0000 (0)
+
+7 of 39 cases differ
+address check, EMUTOS-1a7484ab-AES-r3.BIN: format 3, pointer 4 bytes, most significant word first; 39 address cells checked, 0 not < 0x80000000
+address check, NEWTOS.BIN: format 3, pointer 8 bytes, least significant word first; 39 address cells checked, 0 not < 0x80000000
+device cell global[10] (ap_planes), EMUTOS-1a7484ab-AES-r3.BIN: 4
+device cell global[10] (ap_planes), NEWTOS.BIN: 16

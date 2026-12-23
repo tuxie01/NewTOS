@@ -1,0 +1,3 @@
+/opt/cross-mint/bin/m68k-atari-mint-gcc -std=c99 -O2 -Wall -Wextra -Werror -Icore -DTD_BIG_ENDIAN_TARGET=1 -DTD_BUILD_ID='"a48a"' core/record.c core/cases.c core/gem.c core/dump.c core/log.c core/runner_aes.c core/dumpaes.c abi/m68k_trap.c -o build/DUMPAES.PRG
+   text	   data	    bss	    dec	    hex	filename
+ 175244	   1588	 124064	 300896	  49760	build/DUMPAES.PRG

@@ -1,0 +1,174 @@
+EMUTOS-1a7484ab-BIOS-mc-paths-disk.BIN vs BIOS.BIN -- area BIOS, 49 cases from gemdos-mc-paths.tsv
+
+case 47  trap 1 function 0x4F  L05 Fsnext -- bdos/fsdir.c:654
+    ret                      EXACT   EMUTOS-1a7484ab-BIOS-mc-paths-disk.BIN = 0x0000000000000000 (0)   BIOS.BIN                               = 0xFFFFFFFFFFFFFFCF (-49)
+    dta:d_length             EXACT   EMUTOS-1a7484ab-BIOS-mc-paths-disk.BIN = 0x000000000001DFEF   BIOS.BIN                               = 0x000000000000001F
+    dta:d_fname[0]           EXACT   EMUTOS-1a7484ab-BIOS-mc-paths-disk.BIN = 0x0000000000000050   BIOS.BIN                               = 0x000000000000004E
+    dta:d_fname[1]           EXACT   EMUTOS-1a7484ab-BIOS-mc-paths-disk.BIN = 0x0000000000000058   BIOS.BIN                               = 0x0000000000000045
+    dta:d_fname[2]           EXACT   EMUTOS-1a7484ab-BIOS-mc-paths-disk.BIN = 0x0000000000000050   BIOS.BIN                               = 0x0000000000000057
+    dta:d_fname[3]           EXACT   EMUTOS-1a7484ab-BIOS-mc-paths-disk.BIN = 0x0000000000000052   BIOS.BIN                               = 0x0000000000000044
+    dta:d_fname[4]           EXACT   EMUTOS-1a7484ab-BIOS-mc-paths-disk.BIN = 0x000000000000004F   BIOS.BIN                               = 0x0000000000000045
+    dta:d_fname[5]           EXACT   EMUTOS-1a7484ab-BIOS-mc-paths-disk.BIN = 0x0000000000000042   BIOS.BIN                               = 0x0000000000000053
+    dta:d_fname[6]           EXACT   EMUTOS-1a7484ab-BIOS-mc-paths-disk.BIN = 0x0000000000000045   BIOS.BIN                               = 0x000000000000004B
+    dta:d_fname[8]           EXACT   EMUTOS-1a7484ab-BIOS-mc-paths-disk.BIN = 0x0000000000000050   BIOS.BIN                               = 0x0000000000000049
+    dta:d_fname[9]           EXACT   EMUTOS-1a7484ab-BIOS-mc-paths-disk.BIN = 0x0000000000000052   BIOS.BIN                               = 0x000000000000004E
+    dta:d_fname[10]          EXACT   EMUTOS-1a7484ab-BIOS-mc-paths-disk.BIN = 0x0000000000000047   BIOS.BIN                               = 0x0000000000000046
+
+case 48  trap 1 function 0x4F  L06 Fsnext
+    ret                      EXACT   EMUTOS-1a7484ab-BIOS-mc-paths-disk.BIN = 0x0000000000000000 (0)   BIOS.BIN                               = 0xFFFFFFFFFFFFFFCF (-49)
+    dta:d_length             EXACT   EMUTOS-1a7484ab-BIOS-mc-paths-disk.BIN = 0x0000000000023680   BIOS.BIN                               = 0x000000000000001F
+    dta:d_fname[0]           EXACT   EMUTOS-1a7484ab-BIOS-mc-paths-disk.BIN = 0x0000000000000050   BIOS.BIN                               = 0x000000000000004E
+    dta:d_fname[1]           EXACT   EMUTOS-1a7484ab-BIOS-mc-paths-disk.BIN = 0x0000000000000058   BIOS.BIN                               = 0x0000000000000045
+    dta:d_fname[2]           EXACT   EMUTOS-1a7484ab-BIOS-mc-paths-disk.BIN = 0x0000000000000050   BIOS.BIN                               = 0x0000000000000057
+    dta:d_fname[3]           EXACT   EMUTOS-1a7484ab-BIOS-mc-paths-disk.BIN = 0x0000000000000052   BIOS.BIN                               = 0x0000000000000044
+    dta:d_fname[4]           EXACT   EMUTOS-1a7484ab-BIOS-mc-paths-disk.BIN = 0x000000000000004F   BIOS.BIN                               = 0x0000000000000045
+    dta:d_fname[5]           EXACT   EMUTOS-1a7484ab-BIOS-mc-paths-disk.BIN = 0x0000000000000042   BIOS.BIN                               = 0x0000000000000053
+    dta:d_fname[6]           EXACT   EMUTOS-1a7484ab-BIOS-mc-paths-disk.BIN = 0x0000000000000045   BIOS.BIN                               = 0x000000000000004B
+    dta:d_fname[8]           EXACT   EMUTOS-1a7484ab-BIOS-mc-paths-disk.BIN = 0x000000000000004E   BIOS.BIN                               = 0x0000000000000049
+    dta:d_fname[9]           EXACT   EMUTOS-1a7484ab-BIOS-mc-paths-disk.BIN = 0x0000000000000041   BIOS.BIN                               = 0x000000000000004E
+    dta:d_fname[10]          EXACT   EMUTOS-1a7484ab-BIOS-mc-paths-disk.BIN = 0x0000000000000050   BIOS.BIN                               = 0x0000000000000046
+
+case 49  trap 1 function 0x4F  L07 Fsnext
+    ret                      EXACT   EMUTOS-1a7484ab-BIOS-mc-paths-disk.BIN = 0x0000000000000000 (0)   BIOS.BIN                               = 0xFFFFFFFFFFFFFFCF (-49)
+    dta:d_length             EXACT   EMUTOS-1a7484ab-BIOS-mc-paths-disk.BIN = 0x0000000000000052   BIOS.BIN                               = 0x000000000000001F
+    dta:d_fname[0]           EXACT   EMUTOS-1a7484ab-BIOS-mc-paths-disk.BIN = 0x0000000000000044   BIOS.BIN                               = 0x000000000000004E
+    dta:d_fname[2]           EXACT   EMUTOS-1a7484ab-BIOS-mc-paths-disk.BIN = 0x000000000000004C   BIOS.BIN                               = 0x0000000000000057
+    dta:d_fname[3]           EXACT   EMUTOS-1a7484ab-BIOS-mc-paths-disk.BIN = 0x000000000000004D   BIOS.BIN                               = 0x0000000000000044
+    dta:d_fname[5]           EXACT   EMUTOS-1a7484ab-BIOS-mc-paths-disk.BIN = 0x000000000000002E   BIOS.BIN                               = 0x0000000000000053
+    dta:d_fname[6]           EXACT   EMUTOS-1a7484ab-BIOS-mc-paths-disk.BIN = 0x0000000000000054   BIOS.BIN                               = 0x000000000000004B
+    dta:d_fname[7]           EXACT   EMUTOS-1a7484ab-BIOS-mc-paths-disk.BIN = 0x0000000000000058   BIOS.BIN                               = 0x000000000000002E
+    dta:d_fname[8]           EXACT   EMUTOS-1a7484ab-BIOS-mc-paths-disk.BIN = 0x0000000000000054   BIOS.BIN                               = 0x0000000000000049
+    dta:d_fname[9]           EXACT   EMUTOS-1a7484ab-BIOS-mc-paths-disk.BIN = 0x0000000000000000   BIOS.BIN                               = 0x000000000000004E
+    dta:d_fname[10]          EXACT   EMUTOS-1a7484ab-BIOS-mc-paths-disk.BIN = 0x0000000000000050   BIOS.BIN                               = 0x0000000000000046
+
+case 50  trap 1 function 0x4F  L08 Fsnext
+    ret                      EXACT   EMUTOS-1a7484ab-BIOS-mc-paths-disk.BIN = 0x0000000000000000 (0)   BIOS.BIN                               = 0xFFFFFFFFFFFFFFCF (-49)
+    dta:d_attrib             EXACT   EMUTOS-1a7484ab-BIOS-mc-paths-disk.BIN = 0x0000000000000010   BIOS.BIN                               = 0x0000000000000020
+    dta:d_length             EXACT   EMUTOS-1a7484ab-BIOS-mc-paths-disk.BIN = 0x0000000000000000   BIOS.BIN                               = 0x000000000000001F
+    dta:d_fname[0]           EXACT   EMUTOS-1a7484ab-BIOS-mc-paths-disk.BIN = 0x0000000000000053   BIOS.BIN                               = 0x000000000000004E
+    dta:d_fname[1]           EXACT   EMUTOS-1a7484ab-BIOS-mc-paths-disk.BIN = 0x0000000000000055   BIOS.BIN                               = 0x0000000000000045
+    dta:d_fname[2]           EXACT   EMUTOS-1a7484ab-BIOS-mc-paths-disk.BIN = 0x0000000000000042   BIOS.BIN                               = 0x0000000000000057
+    dta:d_fname[3]           EXACT   EMUTOS-1a7484ab-BIOS-mc-paths-disk.BIN = 0x0000000000000000   BIOS.BIN                               = 0x0000000000000044
+    dta:d_fname[5]           EXACT   EMUTOS-1a7484ab-BIOS-mc-paths-disk.BIN = 0x000000000000002E   BIOS.BIN                               = 0x0000000000000053
+    dta:d_fname[6]           EXACT   EMUTOS-1a7484ab-BIOS-mc-paths-disk.BIN = 0x0000000000000054   BIOS.BIN                               = 0x000000000000004B
+    dta:d_fname[7]           EXACT   EMUTOS-1a7484ab-BIOS-mc-paths-disk.BIN = 0x0000000000000058   BIOS.BIN                               = 0x000000000000002E
+    dta:d_fname[8]           EXACT   EMUTOS-1a7484ab-BIOS-mc-paths-disk.BIN = 0x0000000000000054   BIOS.BIN                               = 0x0000000000000049
+    dta:d_fname[9]           EXACT   EMUTOS-1a7484ab-BIOS-mc-paths-disk.BIN = 0x0000000000000000   BIOS.BIN                               = 0x000000000000004E
+    dta:d_fname[10]          EXACT   EMUTOS-1a7484ab-BIOS-mc-paths-disk.BIN = 0x0000000000000050   BIOS.BIN                               = 0x0000000000000046
+
+case 51  trap 1 function 0x4F  L09 Fsnext
+    dta:d_attrib             EXACT   EMUTOS-1a7484ab-BIOS-mc-paths-disk.BIN = 0x0000000000000010   BIOS.BIN                               = 0x0000000000000020
+    dta:d_length             EXACT   EMUTOS-1a7484ab-BIOS-mc-paths-disk.BIN = 0x0000000000000000   BIOS.BIN                               = 0x000000000000001F
+    dta:d_fname[0]           EXACT   EMUTOS-1a7484ab-BIOS-mc-paths-disk.BIN = 0x0000000000000053   BIOS.BIN                               = 0x000000000000004E
+    dta:d_fname[1]           EXACT   EMUTOS-1a7484ab-BIOS-mc-paths-disk.BIN = 0x0000000000000055   BIOS.BIN                               = 0x0000000000000045
+    dta:d_fname[2]           EXACT   EMUTOS-1a7484ab-BIOS-mc-paths-disk.BIN = 0x0000000000000042   BIOS.BIN                               = 0x0000000000000057
+    dta:d_fname[3]           EXACT   EMUTOS-1a7484ab-BIOS-mc-paths-disk.BIN = 0x0000000000000000   BIOS.BIN                               = 0x0000000000000044
+    dta:d_fname[5]           EXACT   EMUTOS-1a7484ab-BIOS-mc-paths-disk.BIN = 0x000000000000002E   BIOS.BIN                               = 0x0000000000000053
+    dta:d_fname[6]           EXACT   EMUTOS-1a7484ab-BIOS-mc-paths-disk.BIN = 0x0000000000000054   BIOS.BIN                               = 0x000000000000004B
+    dta:d_fname[7]           EXACT   EMUTOS-1a7484ab-BIOS-mc-paths-disk.BIN = 0x0000000000000058   BIOS.BIN                               = 0x000000000000002E
+    dta:d_fname[8]           EXACT   EMUTOS-1a7484ab-BIOS-mc-paths-disk.BIN = 0x0000000000000054   BIOS.BIN                               = 0x0000000000000049
+    dta:d_fname[9]           EXACT   EMUTOS-1a7484ab-BIOS-mc-paths-disk.BIN = 0x0000000000000000   BIOS.BIN                               = 0x000000000000004E
+    dta:d_fname[10]          EXACT   EMUTOS-1a7484ab-BIOS-mc-paths-disk.BIN = 0x0000000000000050   BIOS.BIN                               = 0x0000000000000046
+
+case 52  trap 1 function 0x4F  L10 Fsnext: ENMFIL -- bdos/fsdir.c:662-663
+    dta:d_attrib             EXACT   EMUTOS-1a7484ab-BIOS-mc-paths-disk.BIN = 0x0000000000000010   BIOS.BIN                               = 0x0000000000000020
+    dta:d_length             EXACT   EMUTOS-1a7484ab-BIOS-mc-paths-disk.BIN = 0x0000000000000000   BIOS.BIN                               = 0x000000000000001F
+    dta:d_fname[0]           EXACT   EMUTOS-1a7484ab-BIOS-mc-paths-disk.BIN = 0x0000000000000053   BIOS.BIN                               = 0x000000000000004E
+    dta:d_fname[1]           EXACT   EMUTOS-1a7484ab-BIOS-mc-paths-disk.BIN = 0x0000000000000055   BIOS.BIN                               = 0x0000000000000045
+    dta:d_fname[2]           EXACT   EMUTOS-1a7484ab-BIOS-mc-paths-disk.BIN = 0x0000000000000042   BIOS.BIN                               = 0x0000000000000057
+    dta:d_fname[3]           EXACT   EMUTOS-1a7484ab-BIOS-mc-paths-disk.BIN = 0x0000000000000000   BIOS.BIN                               = 0x0000000000000044
+    dta:d_fname[5]           EXACT   EMUTOS-1a7484ab-BIOS-mc-paths-disk.BIN = 0x000000000000002E   BIOS.BIN                               = 0x0000000000000053
+    dta:d_fname[6]           EXACT   EMUTOS-1a7484ab-BIOS-mc-paths-disk.BIN = 0x0000000000000054   BIOS.BIN                               = 0x000000000000004B
+    dta:d_fname[7]           EXACT   EMUTOS-1a7484ab-BIOS-mc-paths-disk.BIN = 0x0000000000000058   BIOS.BIN                               = 0x000000000000002E
+    dta:d_fname[8]           EXACT   EMUTOS-1a7484ab-BIOS-mc-paths-disk.BIN = 0x0000000000000054   BIOS.BIN                               = 0x0000000000000049
+    dta:d_fname[9]           EXACT   EMUTOS-1a7484ab-BIOS-mc-paths-disk.BIN = 0x0000000000000000   BIOS.BIN                               = 0x000000000000004E
+    dta:d_fname[10]          EXACT   EMUTOS-1a7484ab-BIOS-mc-paths-disk.BIN = 0x0000000000000050   BIOS.BIN                               = 0x0000000000000046
+
+case 56  trap 1 function 0x4E  L13 Fsfirst(C:\SUB\*.*, FA_SUBDIR): a folder's listing after th
+    ret                      EXACT   EMUTOS-1a7484ab-BIOS-mc-paths-disk.BIN = 0x0000000000000000 (0)   BIOS.BIN                               = 0xFFFFFFFFFFFFFFDE (-34)
+    dta:d_attrib             EXACT   EMUTOS-1a7484ab-BIOS-mc-paths-disk.BIN = 0x0000000000000010   BIOS.BIN                               = 0x00000000000000AD
+    dta:d_time               EXACT   EMUTOS-1a7484ab-BIOS-mc-paths-disk.BIN = 0x0000000000006000   BIOS.BIN                               = 0xFFFFFFFFFFFFDEAD
+    dta:d_date               EXACT   EMUTOS-1a7484ab-BIOS-mc-paths-disk.BIN = 0x0000000000005D51   BIOS.BIN                               = 0xFFFFFFFFFFFFDEAD
+    dta:d_length             EXACT   EMUTOS-1a7484ab-BIOS-mc-paths-disk.BIN = 0x0000000000000000   BIOS.BIN                               = 0xFFFFFFFFDEADDEAD
+    dta:d_fname[0]           EXACT   EMUTOS-1a7484ab-BIOS-mc-paths-disk.BIN = 0x000000000000002E   BIOS.BIN                               = 0x00000000000000AD
+    dta:d_fname[1]           EXACT   EMUTOS-1a7484ab-BIOS-mc-paths-disk.BIN = 0x0000000000000000   BIOS.BIN                               = 0x00000000000000AD
+
+case 58  trap 1 function 0x4F  L15 Fsnext
+    ret                      EXACT   EMUTOS-1a7484ab-BIOS-mc-paths-disk.BIN = 0x0000000000000000 (0)   BIOS.BIN                               = 0xFFFFFFFFFFFFFFCF (-49)
+    dta:d_attrib             EXACT   EMUTOS-1a7484ab-BIOS-mc-paths-disk.BIN = 0x0000000000000010   BIOS.BIN                               = 0x00000000000000AD
+    dta:d_time               EXACT   EMUTOS-1a7484ab-BIOS-mc-paths-disk.BIN = 0x0000000000006000   BIOS.BIN                               = 0xFFFFFFFFFFFFDEAD
+    dta:d_date               EXACT   EMUTOS-1a7484ab-BIOS-mc-paths-disk.BIN = 0x0000000000005D51   BIOS.BIN                               = 0xFFFFFFFFFFFFDEAD
+    dta:d_length             EXACT   EMUTOS-1a7484ab-BIOS-mc-paths-disk.BIN = 0x0000000000000000   BIOS.BIN                               = 0xFFFFFFFFDEADDEAD
+    dta:d_fname[0]           EXACT   EMUTOS-1a7484ab-BIOS-mc-paths-disk.BIN = 0x000000000000002E   BIOS.BIN                               = 0x00000000000000AD
+    dta:d_fname[1]           EXACT   EMUTOS-1a7484ab-BIOS-mc-paths-disk.BIN = 0x000000000000002E   BIOS.BIN                               = 0x00000000000000AD
+    dta:d_fname[2]           EXACT   EMUTOS-1a7484ab-BIOS-mc-paths-disk.BIN = 0x0000000000000000   BIOS.BIN                               = 0x00000000000000AD
+
+case 59  trap 1 function 0x4F  L16 Fsnext
+    ret                      EXACT   EMUTOS-1a7484ab-BIOS-mc-paths-disk.BIN = 0x0000000000000000 (0)   BIOS.BIN                               = 0xFFFFFFFFFFFFFFCF (-49)
+    dta:d_attrib             EXACT   EMUTOS-1a7484ab-BIOS-mc-paths-disk.BIN = 0x0000000000000020   BIOS.BIN                               = 0x00000000000000AD
+    dta:d_time               EXACT   EMUTOS-1a7484ab-BIOS-mc-paths-disk.BIN = 0x0000000000006000   BIOS.BIN                               = 0xFFFFFFFFFFFFDEAD
+    dta:d_date               EXACT   EMUTOS-1a7484ab-BIOS-mc-paths-disk.BIN = 0x0000000000005D51   BIOS.BIN                               = 0xFFFFFFFFFFFFDEAD
+    dta:d_length             EXACT   EMUTOS-1a7484ab-BIOS-mc-paths-disk.BIN = 0x0000000000000062   BIOS.BIN                               = 0xFFFFFFFFDEADDEAD
+    dta:d_fname[0]           EXACT   EMUTOS-1a7484ab-BIOS-mc-paths-disk.BIN = 0x0000000000000049   BIOS.BIN                               = 0x00000000000000AD
+    dta:d_fname[1]           EXACT   EMUTOS-1a7484ab-BIOS-mc-paths-disk.BIN = 0x000000000000004E   BIOS.BIN                               = 0x00000000000000AD
+    dta:d_fname[2]           EXACT   EMUTOS-1a7484ab-BIOS-mc-paths-disk.BIN = 0x000000000000004E   BIOS.BIN                               = 0x00000000000000AD
+    dta:d_fname[3]           EXACT   EMUTOS-1a7484ab-BIOS-mc-paths-disk.BIN = 0x0000000000000045   BIOS.BIN                               = 0x00000000000000AD
+    dta:d_fname[4]           EXACT   EMUTOS-1a7484ab-BIOS-mc-paths-disk.BIN = 0x0000000000000052   BIOS.BIN                               = 0x00000000000000AD
+    dta:d_fname[5]           EXACT   EMUTOS-1a7484ab-BIOS-mc-paths-disk.BIN = 0x000000000000002E   BIOS.BIN                               = 0x00000000000000AD
+    dta:d_fname[6]           EXACT   EMUTOS-1a7484ab-BIOS-mc-paths-disk.BIN = 0x0000000000000054   BIOS.BIN                               = 0x00000000000000AD
+    dta:d_fname[7]           EXACT   EMUTOS-1a7484ab-BIOS-mc-paths-disk.BIN = 0x0000000000000058   BIOS.BIN                               = 0x00000000000000AD
+    dta:d_fname[8]           EXACT   EMUTOS-1a7484ab-BIOS-mc-paths-disk.BIN = 0x0000000000000054   BIOS.BIN                               = 0x00000000000000AD
+    dta:d_fname[9]           EXACT   EMUTOS-1a7484ab-BIOS-mc-paths-disk.BIN = 0x0000000000000000   BIOS.BIN                               = 0x00000000000000AD
+
+case 60  trap 1 function 0x4F  L17 Fsnext: past the end
+    dta:d_attrib             EXACT   EMUTOS-1a7484ab-BIOS-mc-paths-disk.BIN = 0x0000000000000020   BIOS.BIN                               = 0x00000000000000AD
+    dta:d_time               EXACT   EMUTOS-1a7484ab-BIOS-mc-paths-disk.BIN = 0x0000000000006000   BIOS.BIN                               = 0xFFFFFFFFFFFFDEAD
+    dta:d_date               EXACT   EMUTOS-1a7484ab-BIOS-mc-paths-disk.BIN = 0x0000000000005D51   BIOS.BIN                               = 0xFFFFFFFFFFFFDEAD
+    dta:d_length             EXACT   EMUTOS-1a7484ab-BIOS-mc-paths-disk.BIN = 0x0000000000000062   BIOS.BIN                               = 0xFFFFFFFFDEADDEAD
+    dta:d_fname[0]           EXACT   EMUTOS-1a7484ab-BIOS-mc-paths-disk.BIN = 0x0000000000000049   BIOS.BIN                               = 0x00000000000000AD
+    dta:d_fname[1]           EXACT   EMUTOS-1a7484ab-BIOS-mc-paths-disk.BIN = 0x000000000000004E   BIOS.BIN                               = 0x00000000000000AD
+    dta:d_fname[2]           EXACT   EMUTOS-1a7484ab-BIOS-mc-paths-disk.BIN = 0x000000000000004E   BIOS.BIN                               = 0x00000000000000AD
+    dta:d_fname[3]           EXACT   EMUTOS-1a7484ab-BIOS-mc-paths-disk.BIN = 0x0000000000000045   BIOS.BIN                               = 0x00000000000000AD
+    dta:d_fname[4]           EXACT   EMUTOS-1a7484ab-BIOS-mc-paths-disk.BIN = 0x0000000000000052   BIOS.BIN                               = 0x00000000000000AD
+    dta:d_fname[5]           EXACT   EMUTOS-1a7484ab-BIOS-mc-paths-disk.BIN = 0x000000000000002E   BIOS.BIN                               = 0x00000000000000AD
+    dta:d_fname[6]           EXACT   EMUTOS-1a7484ab-BIOS-mc-paths-disk.BIN = 0x0000000000000054   BIOS.BIN                               = 0x00000000000000AD
+    dta:d_fname[7]           EXACT   EMUTOS-1a7484ab-BIOS-mc-paths-disk.BIN = 0x0000000000000058   BIOS.BIN                               = 0x00000000000000AD
+    dta:d_fname[8]           EXACT   EMUTOS-1a7484ab-BIOS-mc-paths-disk.BIN = 0x0000000000000054   BIOS.BIN                               = 0x00000000000000AD
+    dta:d_fname[9]           EXACT   EMUTOS-1a7484ab-BIOS-mc-paths-disk.BIN = 0x0000000000000000   BIOS.BIN                               = 0x00000000000000AD
+
+case 66  trap 1 function 0x3B  S03 Dsetpath(C:\SUB) after the change -- bdos/fsdir.c:1113
+    ret                      EXACT   EMUTOS-1a7484ab-BIOS-mc-paths-disk.BIN = 0x0000000000000000 (0)   BIOS.BIN                               = 0xFFFFFFFFFFFFFFDE (-34)
+
+case 67  trap 13 function 0x09  S04 Mediach(2): EmuTOS 2, Dsetpath did not meet the change
+    ret                      EXACT   EMUTOS-1a7484ab-BIOS-mc-paths-disk.BIN = 0x0000000000000002 (2)   BIOS.BIN                               = 0x0000000000000000 (0)
+
+case 68  trap 1 function 0x47  S05 Dgetpath(C:): "\SUB" -- bdos/fsdir.c:1229
+    capture[0]             EMUTOS-1a7484ab-BIOS-mc-paths-disk.BIN = 0x5C   BIOS.BIN                               = 0x00
+    capture[1]             EMUTOS-1a7484ab-BIOS-mc-paths-disk.BIN = 0x53   BIOS.BIN                               = 0xAD
+    capture[2]             EMUTOS-1a7484ab-BIOS-mc-paths-disk.BIN = 0x55   BIOS.BIN                               = 0xDE
+    capture[3]             EMUTOS-1a7484ab-BIOS-mc-paths-disk.BIN = 0x42   BIOS.BIN                               = 0xAD
+    capture[4]             EMUTOS-1a7484ab-BIOS-mc-paths-disk.BIN = 0x00   BIOS.BIN                               = 0xDE
+
+case 69  trap 1 function 0x36  S06 Dfree(C:): meets a change still pending -- bdos/fsfat.c:337
+    capture[3]             EMUTOS-1a7484ab-BIOS-mc-paths-disk.BIN = 0x19   BIOS.BIN                               = 0x9F
+
+case 73  trap 1 function 0x3B  G00 Dsetpath(C:\SUB), no change pending -- bdos/fsdir.c:1113
+    ret                      EXACT   EMUTOS-1a7484ab-BIOS-mc-paths-disk.BIN = 0x0000000000000000 (0)   BIOS.BIN                               = 0xFFFFFFFFFFFFFFDE (-34)
+
+case 77  trap 1 function 0x47  G03 Dgetpath(C:) after the change -- bdos/fsdir.c:1229-1251
+    capture[0]             EMUTOS-1a7484ab-BIOS-mc-paths-disk.BIN = 0x5C   BIOS.BIN                               = 0x00
+    capture[1]             EMUTOS-1a7484ab-BIOS-mc-paths-disk.BIN = 0x53   BIOS.BIN                               = 0xAD
+    capture[2]             EMUTOS-1a7484ab-BIOS-mc-paths-disk.BIN = 0x55   BIOS.BIN                               = 0xDE
+    capture[3]             EMUTOS-1a7484ab-BIOS-mc-paths-disk.BIN = 0x42   BIOS.BIN                               = 0xAD
+    capture[4]             EMUTOS-1a7484ab-BIOS-mc-paths-disk.BIN = 0x00   BIOS.BIN                               = 0xDE
+
+case 79  trap 1 function 0x36  G05 Dfree(C:) meets it: re-login -- bdos/fsfat.c:337
+    capture[3]             EMUTOS-1a7484ab-BIOS-mc-paths-disk.BIN = 0x19   BIOS.BIN                               = 0x9F
+
+case 94  trap 1 function 0x36  D10 Dfree(C:): meets a change still pending -- bdos/fsfat.c:337
+    capture[3]             EMUTOS-1a7484ab-BIOS-mc-paths-disk.BIN = 0x19   BIOS.BIN                               = 0x9F
+
+case 101  trap 1 function 0x41  F03 Fdelete(C:\DELME.TXT) after the change -- bdos/fsopnclo.c:6
+    ret                      EXACT   EMUTOS-1a7484ab-BIOS-mc-paths-disk.BIN = 0x0000000000000000 (0)   BIOS.BIN                               = 0xFFFFFFFFFFFFFFDF (-33)
+
+19 of 49 cases differ

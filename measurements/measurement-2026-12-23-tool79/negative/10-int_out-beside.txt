@@ -1,0 +1,10 @@
+A-10.BIN vs B-10.BIN -- area AES, 95 cases from aes-r1.tsv
+
+case 72  opcode 108  wind_calc WC_WORK INFO: the second title band
+    int_out[0]             A-10.BIN = 0x0001 (1)   B-10.BIN = 0x0000 (0)
+
+1 of 95 cases differ
+address check, A-10.BIN: format 3, pointer 4 bytes, most significant word first; 95 address cells checked, 0 not < 0x80000000
+address check, B-10.BIN: format 3, pointer 8 bytes, least significant word first; 95 address cells checked, 0 not < 0x80000000
+device cell global[10] (ap_planes), A-10.BIN: 4
+device cell global[10] (ap_planes), B-10.BIN: 16

@@ -1,0 +1,34 @@
+command   cargo xtask tosdump aes tosdump/cases/aes-m05-addrin.tsv --out /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a4c79ba89fe4960a8/newtos/AES-m05 --reference tosdump/reference/EMUTOS-1a7484ab-AES-m05.BIN --scratch /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a4c79ba89fe4960a8/scratch/m05
+cwd       /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a4c79ba89fe4960a8/wt
+tree      /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a4c79ba89fe4960a8/wt (measured: kernel, dumper)
+harness   /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a4c79ba89fe4960a8/wt (instruments: mkcard, mktestdisk, tosdiff, biostrace-check)
+commit    a48a00829bed49265447bd9a3f261e9132baf881
+dirty     0 path(s) in git status --porcelain
+harness commit a48a00829bed49265447bd9a3f261e9132baf881
+features  (none)
+bootargs  serial=on (the default; no --bootargs)
+table     /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a4c79ba89fe4960a8/wt/tosdump/cases/aes-m05-addrin.tsv sha256 2673c8c095716974f588630cbb932eaafec7d32500f2bc0622aef93681dad0b9
+table     names the unit token u:0: no; a program path x:<path>: no
+profile   none (no disk round): no DISKUNIT.TXT, no PROGEXT.TXT (the table needs neither)
+target/   own (7 artifact dep-info files checked before the build)
+building  kernel (cargo xtask build --board rpi4 --release) in the measured tree …
+target/   own (7 artifact dep-info files checked after the build)
+kernel8.img /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a4c79ba89fe4960a8/wt/target/aarch64-unknown-none-softfloat/release/kernel8.img
+kernel8.img sha256 3ac0ffb89c821e84900f09c3960dd039e1f8426aa8f548fd4c0f08a935acc2cc
+kernel ELF  sha256 ed024e4f6cd9022005a7f4432e5c8e3426b2ff0a72f2c8adfcf5d2742264eee7 (/Volumes/Daten/Development/PiRusTOS/target-agents/agent-a4c79ba89fe4960a8/wt/target/aarch64-unknown-none-softfloat/release/kernel)
+building  DUMPAES.NAP (tosdump/build-dumpaes-newtos.sh) in the measured tree …
+dumper build id a48a
+DUMPAES.NAP sha256 92cc77fb8dfbf56744e7fcff201650d575e90a3bb52a89a1b09aa7a2aa967478
+card.img.manifest: image_sha256 7242a104a7caba2b52e4cb1b8da3a12aca905fbe887203f8ee18f47bcf659817
+card.img.manifest: optional_missing none
+card      /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a4c79ba89fe4960a8/scratch/m05/tosdump-25066/card.img sha256 7242a104a7caba2b52e4cb1b8da3a12aca905fbe887203f8ee18f47bcf659817 (booted as an APFS clone)
+qemu      raspi4b, -append serial=on, time limit 480 s
+run       ended normally after 19 s: desktop up after DUMPAES.NAP, rc=0
+card after the run sha256 e3188487d9a5525d1a9ef55f96ed9179ccac1f1dcfecfbd1596a8a92c4e92205
+AES.BIN 632 bytes, sha256 f9420c89a3505d0faa902d46e7a686497b7036d4ef3a19b778d66bf9e2d8eb18
+AES.LOG 293 bytes, sha256 5b3bbffb170f64f17b6c3dafcecb9d393fad7dfa00888280acfcf7668cbde7e8
+tosdiff   /Volumes/Daten/Development/PiRusTOS/target-agents/agent-a4c79ba89fe4960a8/wt/tosdump/host/build/tosdiff sha256 e4231d9ce79642f0729606f7b6fd0686bf006861aa858c5ad89e28f3cddc13c7
+tosdiff --validate: exit 0 AES.BIN: area AES, 5 records of 120 bytes, build a48a, case CRC 215A9E48
+tosdiff EMUTOS-1a7484ab-AES-m05.BIN vs NEWTOS.BIN: exit 0, 0 of 5 cases differ
+total     29 s
+result    run complete (differences above are findings, not failures)
