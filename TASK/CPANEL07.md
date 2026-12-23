@@ -23,4 +23,15 @@ System Info. In the owner's words:
 - on the resolution: "umgestellt ja und fbench durchlaufen lassen"
 - on 32 planes: "32 läuft auch alles auch das cookie stimmt"
 
-The resolution tried was 1280x720 (owner, same day). The files have not been read back from the card yet.
+The resolution tried was 1280x720 (owner, same day). The files read back from the card are evaluated in
+`measurements/measurement-2026-12-22-cpanel07/RUNINFO.TXT`.
+
+## Owner's answers (2026-12-23)
+
+Asked by the lead one by one, answered "ja das passr alles" (all of it fits):
+
+1. The new look (`CPANEL.NAC` 688bd6b9f3997997c90e5f02997a826f8a179bedca17152b5195749814de4258, built from 948332efc) was
+   seen on the real Pi: he likes it, no flicker reported.
+2. The resolution was set back to 1920x1080 and the picture came.
+3. All six pages were looked at; clock and temperature are right.
+4. The 32 planes were switched with the Control Panel, and that counts as the proof for TASK/SYSINFO03.md too.

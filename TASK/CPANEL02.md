@@ -67,7 +67,8 @@ CONFIG.TXT on another computer.
   five modes and back to its original bytes.
 - QEMU raspi4b: choose, save, read the files back; the page at 640x480 and 1920x1080 (QEMU does not evaluate
   `config.txt`).
-- Real Pi 4 (owner): switch to a second resolution and back; note what the monitor does with a mode it cannot show.
+- Real Pi 4 (owner): switch to a second resolution and back. (Trying a mode the monitor cannot show was dropped by the
+  lead on 2026-12-23; the owner was told so and did not object. The behaviour stays undocumented.)
 
 ## Owner's report from the real Pi 4 (2026-12-22)
 
@@ -79,4 +80,7 @@ System Info. In the owner's words:
 - on the resolution: "umgestellt ja und fbench durchlaufen lassen"
 - on 32 planes: "32 läuft auch alles auch das cookie stimmt"
 
-The resolution tried was 1280x720 (owner, same day). The files have not been read back from the card yet.
+The resolution tried was 1280x720 (owner, same day). The files read back from the card are evaluated in
+`measurements/measurement-2026-12-22-cpanel07/RUNINFO.TXT`.
+
+Back to 1920x1080 was done as well, the picture came (owner 2026-12-23, TASK/CPANEL07.md).

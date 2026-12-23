@@ -37,3 +37,7 @@ very well on the real Pi, but does not look good.
   topped.
 - Every setting can still be chosen, saved and read back; the files are the same bytes as before the change.
 - The owner looks at it on the real Pi 4.
+
+## Owner's look at the real Pi 4 (2026-12-23)
+
+Seen with the build of 948332efc and approved; answers in TASK/CPANEL07.md.

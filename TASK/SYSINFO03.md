@@ -44,4 +44,5 @@ sysinfo accessory einbauen").
 ## Owner's report from the real Pi 4 (2026-12-22)
 
 The depth was switched to 32 planes and used after a cold start ("32 läuft auch alles auch das cookie stimmt"); report and
-file hashes: TASK/CPANEL07.md. Whether System Info or the Control Panel was used is not stated; both share the token code.
+file hashes: TASK/CPANEL07.md. It was switched with the
+Control Panel, which has replaced System Info and shares its token code; the owner accepts that as the proof (2026-12-23).
