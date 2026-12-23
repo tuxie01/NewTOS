@@ -1,6 +1,6 @@
 # CPANEL02 — Control Panel: choose the screen resolution, no editing of `config.txt`
 
-Status: IMPLEMENTED (2026-12-22) | Priority: P2 | Commit: self | Missing: tester run (host, QEMU raspi4b); real Pi 4: a second resolution and back
+Status: DONE (2026-12-23) | Priority: P2 | Commit: 5726ea521 | Receipt: CPANEL02-STATUS-DONE.MD
 
 Type: researcher (Track B), owner decision, developer, tester. Owner request 2026-12-22. Starts after the design of
 TASK/CPANEL01.md is approved; the page belongs to its Display topic.
