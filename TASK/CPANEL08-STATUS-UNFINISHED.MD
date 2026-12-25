@@ -1,10 +1,72 @@
 # CPANEL08 — receipt (developer): the release package ships the Control Panel
 
 Role: developer
-Agent: agent-a24cfebfe501279e0
+Agent: agent-a24cfebfe501279e0, agent-aa1e6471dfe95740a
 
 Date 2026-12-23. Branch `cpanel08` from `main` @ `be29c315a`. Spec: `TASK/CPANEL08.md`;
 `docs/analysis/cpanel02-resolution-design-2026-12-22.md` section 2, Q6.
+
+## Texts for 0.8 (2026-12-25)
+
+Second developer run (agent-aa1e6471dfe95740a), branch `cpanel08-texts` from `main` @ `bb68bcd8f`. Work item 2; it settles point 1 of
+"For the lead" below. No code changed, so no build, clippy or `cargo xtask test`.
+
+New files `docs/release/v0.8/README.TXT` and `docs/release/v0.8/LIESMICH.TXT`, made from the 0.7.2 texts. Same changes in both:
+
+| Place | Change | Basis |
+|---|---|---|
+| title, data-loss notice, source tag | 0.8, `v0.8` | owner 2026-12-25 |
+| section 2 | the update paragraph proposed below | tester run 2026-12-23, part E |
+| section 2, in that paragraph | copying everything also replaces `NEWDESK.INF`, `TERADESK.INF`, `KEYBOARD.KBD`: save them first | tester's addition |
+| same place | also `APPS\ZVIEW\ZVIEW.INF`, the second `TERADESK.INF` in `APPS\TERADESK`, and that a deleted `KEYBOARD.KBD` comes back | my addition, from the package's file list |
+| section 3 | `ACC\CPANEL.NAC` instead of `ACC\SYSACC.NAC` | proposed below |
+| section 4 | the 0.7.2 list is gone; it holds the Control Panel only | proposed below |
+| section 5, "No sound" | was false for 0.8: sound at the headphone jack for key click, bell and XBIOS DMA sound; no chip tones; Doom is built without sound | `06d157815`, `68cc81205`, heard on the Pi (`measurements/measurement-2026-12-21-pitest02-pi/RUNINFO.TXT`); `docs/DEVIATIONS.md` |
+| section 5, menu clicks (GitHub #19) | removed: the click fix was already in 0.7.2, the issue is closed | TASK/A127.md |
+
+The other limitations stay: GitHub #8 is open, TASK/DOOM01.md and TASK/USB03.md are parked, TASK/RTC01.md is open. Their
+behaviour was not tested again.
+
+"Keep your own config.txt" holds: since 0.6.1 only `5726ea521` changed `boot/rpi4/config.txt`, and only a comment.
+
+### Checks
+
+- Encoding and line ends as in 0.7.2: README ASCII, LIESMICH UTF-8 with the dash as its only other character; LF, no tab, no trailing
+  blank. No new line is over 78 characters; the longer ones come unchanged from 0.7.2.
+- No `TODO-REL` marker, no `0.7.2` left.
+- `tools/release/package-release.sh 0.8 <work dir> <any>` stops at `release text .../TESTING.TXT missing`, as expected: the other
+  four texts do not exist yet. Its remaining checks need a release build.
+
+### What the release itself must still add
+
+1. **The other news since 0.7.2** in section 4 of both texts. Nothing in the packager notices if they are missing. Candidates from
+   `git log v0.7.2..main`; choice and wording are the release ticket's:
+   - Sound: DMA sound (SND05), bell and key click (SND06). Section 5 only states the limits.
+   - VDI at 32 planes (V62 to V67): section 4 names only the switch. Text effects as in EmuTOS (V41, V39).
+   - BIOS and XBIOS closer to EmuTOS: system variables (BIOS20), `bcon*_vec` (BIOS22), `Getmpb(NULL)` (BIOS06), `Rsconf` (XBIOS06),
+     `Gettime` (XBIOS09), `Random` (XBIOS11), `Jdisint`/`Jenabint`/`Initmous` (XBIOS16), `Bioskeys` (XBIOS19), `Setcolor`/`Setpalette`
+     (XBIOS21), Falcon video queries and `_VDO` (XBIOS22), `Getrez` (XBIOS23).
+   - SDK section, removed because "no changes" is not true for 0.8: `S_NEWTOS_SCRPITCH` (PITEST04), libc build check (SDK09), VDIBench
+     port (TOOL78), Control Panel sources that also build for 68000 and ColdFire (CPANEL06).
+2. **Program changes** go beside the programs, as new files in a folder `apps` in `docs/release/v0.8/`: ZVIEW.TXT (GIF crash and short GIFs, ZVIEW06, GitHub #18) and
+   TERADESK.TXT (Video options at 32 planes, V69). Each becomes a `CHANGES.TXT` in the package and must be in
+   `NAMES_ADDED`. The 0.7.2 sentence "the included programs are the same" is removed.
+3. **The four other texts:** TESTING, TESTANLEITUNG, FEEDBACK, FEEDBACK-EN. The "please try" list of TESTING and TESTANLEITUNG is about
+   0.7.2 and needs new content (Control Panel, resolution, sound).
+4. **Workspace version** 0.8.0 in `Cargo.toml`; the packager refuses anything that does not show as 0.8.
+5. **The call:** `NAMES_REMOVED="KARTE/ACC/SYSACC.NAC"`, `NAMES_ADDED="KARTE/ACC/CPANEL.NAC"` plus the files of point 2.
+6. If `boot/rpi4/config.txt` changes before the release, the sentence about keeping one's own file must be checked again.
+
+### Tester handoff
+
+Read both files against the table above and against each other (same content in both languages). `diff` with the 0.7.2 texts must
+show nothing beyond the table. No boot and no real Pi needed.
+
+### Proposed STATUS line
+
+2026-12-25 | **README and LIESMICH for 0.8 name the Control Panel ([CPANEL08](../TASK/CPANEL08.md)).** `docs/release/v0.8/` tells users who
+update to delete `C:\ACC\SYSACC.NAC` and to save their own settings files first; "No sound" is corrected. The other news, four texts
+and the version bump belong to the release (list in the receipt).
 
 ## For the lead
 
@@ -64,6 +126,8 @@ with `CHECKS.TXT`, `FILES.TSV`, `names-*.txt` and the build logs).
 - `make` of the panel in the packager: no warning. `bash -n` of the script: clean. The packager has no tests of its own.
 
 ## Proposed texts for the next release
+
+Filed in `docs/release/v0.8/` on 2026-12-25, with the additions named at the top; the files are what counts.
 
 `<new>` is its version. All of it is about the system and what is on the card, so it belongs in README and LIESMICH.
 

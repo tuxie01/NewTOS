@@ -1,0 +1,220 @@
+NewTOS 0.8 — Alpha-Testversion
+==============================
+
+(English: see README.TXT)
+
+NewTOS ist das Atari-TOS (GEMDOS, BIOS, XBIOS, VDI, AES) als eigenes
+Betriebssystem fuer den Raspberry Pi 4 — kein Emulator. Atari-Programme
+werden aus ihren Quellen fuer ARM neu uebersetzt und laufen nativ.
+Vorbild und Messlatte ist EmuTOS (Falcon/TOS-4-Profil).
+
+Das ist eine ALPHA-Version. Sie ist zum Ausprobieren und Fehlerfinden da,
+nicht fuer den Alltag. Bitte eine eigene SD-Karte verwenden — nichts
+darauf, das du noch brauchst.
+
+
+WICHTIG fuer 0.7 und 0.6.1 — Datenverlust beim Kopieren/Verschieben
+-------------------------------------------------------------------
+
+NewTOS 0.7 (und 0.6.1) kann Dateiinhalte ohne jede Fehlermeldung
+verlieren: Wer eine Datei auf ein ANDERES Laufwerk kopiert oder
+verschiebt (z. B. von C: nach D:) und dort eine gleichnamige Datei
+ersetzt, konnte eine leere Kopie (0 Byte) bekommen; beim Verschieben
+wurde zusaetzlich das Original geloescht, beide Inhalte waren weg. Das
+passierte nur zufaellig (es haengt davon ab, wo die Dateien in ihren
+Ordnern stehen). Gesehen im NewTOS-Desktop; TeraDesk geht denselben
+Weg. Behoben seit 0.7.1 (also auch in 0.8).
+
+Wenn du 0.7 oder 0.6.1 mit mehr als einem Laufwerk benutzt hast: Pruefe
+die Dateien, die du auf ein anderes Laufwerk ueber eine vorhandene Datei
+kopiert oder verschoben hast. Ist eine davon 0 Byte gross? Nach dem
+Verschieben fehlt auch das Original — dann aus einer Sicherung holen.
+Kopien innerhalb eines Laufwerks und Kopien, die keine Datei ersetzt
+haben, sind nicht betroffen.
+
+
+1. Was du brauchst
+------------------
+
+- Raspberry Pi 4 Model B (RAM-Groesse bitte im Feedback angeben)
+- Monitor an HDMI 0 (die Buchse neben dem USB-C-Strom), Full HD
+- USB-Tastatur und USB-Maus (deutsche oder US-Belegung); Funk-Sets mit
+  einem USB-Empfaenger fuer Tastatur und Maus gehen auch
+- eine microSD-Karte, die du komplett loeschen darfst (2 GB reichen)
+- ein Netzteil fuer den Pi 4
+
+
+2. Installation
+---------------
+
+WICHTIG — so muss die Karte aussehen:
+
+- Partitionstabelle: MBR (nicht GPT).
+- Erste Partition: FAT16, HOECHSTENS 2 GB. Darauf kommt NewTOS (Laufwerk C:).
+- FAT32 und exFAT erkennt NewTOS noch nicht. Der Raspberry Pi Imager und
+  das normale Formatieren unter Windows/macOS erzeugen FAT32 oder exFAT —
+  das funktioniert NICHT.
+- Die Grenze von 2 GB ist hart: FAT16 mit mehr als 2 GB braucht 64-KB-
+  Cluster (Windows erlaubt das bis 4 GB), NewTOS nimmt hoechstens
+  32-KB-Cluster an — wie das Atari-TOS.
+- Optional: weitere Partitionen (primaer oder logisch), ebenfalls FAT16
+  bis 2 GB, erscheinen als Laufwerke D:, E:, ... bis P:. Der Rest der
+  Karte darf einfach frei bleiben.
+
+macOS (Terminal, DISK durch die Karte ersetzen, z. B. disk4 —
+mit "diskutil list" pruefen, sonst loeschst du die falsche Platte):
+
+    diskutil partitionDisk /dev/DISK 2 MBR "MS-DOS FAT16" NEWTOS 2G "Free Space" FREI R
+
+Windows (Eingabeaufforderung als Administrator; N = Nummer der Karte aus
+"list disk" — genau pruefen, "clean" loescht die ganze Platte!):
+
+    diskpart
+    list disk
+    select disk N
+    clean
+    convert mbr
+    create partition primary size=2000
+    format fs=fat quick label=NEWTOS
+    assign
+    exit
+
+Linux (sdX = die Karte, mit "lsblk" pruefen):
+
+    sudo parted /dev/sdX --script mklabel msdos mkpart primary fat16 1MiB 2000MiB
+    sudo mkfs.fat -F 16 -n NEWTOS /dev/sdX1
+
+Dann den INHALT dieses ZIP-Ordners "KARTE" auf die Partition kopieren
+(die Dateien muessen direkt im Wurzelverzeichnis liegen, nicht in einem
+Unterordner), Karte auswerfen, in den Pi stecken, einschalten.
+
+Wenn auf der Karte schon NewTOS ist (Update):
+
+- C:\ACC\SYSACC.NAC loeschen. Das Control Panel (CPANEL.NAC) ersetzt
+  es; bleibt die alte Datei liegen, stehen beide im Desk-Menue.
+- Wer den ganzen Ordner KARTE kopiert, ersetzt auch Dateien mit eigenen
+  Einstellungen: NEWDESK.INF (gesicherter Desktop), TERADESK.INF
+  (TeraDesk; im Wurzelverzeichnis und in APPS\TERADESK),
+  APPS\ZVIEW\ZVIEW.INF (zView) und KEYBOARD.KBD (Tastaturbelegung).
+  Willst du deine behalten, sichere sie vor dem Update an einem anderen
+  Ort und kopiere sie danach zurueck. Hattest du KEYBOARD.KBD fuer eine
+  US-Tastatur geloescht, loesche die Datei danach wieder.
+- Das Update ersetzt config.txt, dadurch steht die Aufloesung wieder
+  auf 1920x1080. Wenn du eine andere gewaehlt hattest, stelle sie danach
+  neu ein: Desk-Menue, Control Panel, Seite Display. Kann dein Monitor
+  kein 1920x1080, dann kopiere config.txt nicht aus dem ZIP, sondern
+  behalte deine eigene.
+- Die uebrigen Einstellungen des Control Panels stehen in CMDLINE.TXT.
+  Diese Datei ist nicht im ZIP, sie bleiben also erhalten.
+
+Nach einigen Sekunden erscheint der Startbildschirm, danach der Desktop.
+
+Tastatur: Voreingestellt ist die deutsche Belegung (Datei KEYBOARD.KBD).
+Fuer eine US-Tastatur KEYBOARD.KBD von der Karte loeschen.
+
+
+3. Was drauf ist
+----------------
+
+    kernel8.img, config.txt,        NewTOS selbst und die Startdateien
+    start4.elf, fixup4.dat,         der Raspberry-Pi-Firmware
+    bcm2711-rpi-4-b.dtb
+    ACC\CPANEL.NAC                  Accessory "Control Panel": System-
+                                    Infos und Einstellungen (Desk-Menue)
+    APPS\TERADESK\DESKTOP.NAP       TeraDesk (alternativer Desktop)
+    APPS\QED\QED.NAP                QED (Texteditor)
+    APPS\ZVIEW\ZVIEW.NAP            zView (Bildbetrachter, 10 Formate)
+    APPS\DOOM\DOOM.NAP              Doom (Shareware-Episode)
+    APPS\COREMARK\CORE.NCP          CoreMark (CPU-Benchmark, Textprogramm)
+    APPS\HYPVIEW\HYP_VIEW.NAP       HypView (Hypertext-Betrachter)
+
+Die Hilfetexte von QED, zView und TeraDesk liegen als .HYP-Datei im
+jeweiligen Programmordner (z. B. APPS\QED\QED.HYP) und lassen sich mit
+HypView oeffnen.
+
+Programmendungen: .NAP = GEM-Programm, .NCP = Textprogramm,
+.NTP = Textprogramm mit Parametern, .NAC = Accessory. Die Atari-Endungen
+.PRG/.TOS/.TTP/.ACC bleiben fuer echte 68000-Programme reserviert —
+die laufen in dieser Version noch NICHT.
+
+
+4. Neu in 0.8
+-------------
+
+4.1 Betriebssystem (NewTOS)
+
+- Control Panel: Ein neues Accessory im Desk-Menue ersetzt "System
+  Info". Es zeigt Angaben zum System und aendert seine Einstellungen,
+  auf sechs Seiten: System, Processor, Display, Memory, SD card,
+  Input & console. Zu jeder Einstellung gibt es eine kurze Erklaerung
+  (auf Englisch).
+  Neu: die Bildschirmaufloesung (1920x1080, 1280x1024, 1280x720,
+  1024x768, 640x480) und die Farbtiefe, die Programme sehen (16 oder
+  32 Planes). Aenderungen wirken ab dem naechsten Kaltstart.
+  Waehle nur eine Aufloesung, die dein Monitor zeigen kann. Bleibt der
+  Bildschirm schwarz, stecke die Karte in einen anderen Rechner und
+  kopiere CONFIG.BAK ueber CONFIG.TXT.
+
+Fruehere Versionen: siehe https://github.com/tuxie01/NewTOS/releases
+
+
+5. Bekannte Einschraenkungen
+----------------------------
+
+- Keine 68000-Programme (.PRG/.TOS/.TTP/.ACC) — nur fuer NewTOS neu
+  uebersetzte Programme laufen.
+- Nur ein Programm gleichzeitig (plus Desktop und Accessories), wie
+  beim Atari ohne MiNT.
+- Ton kommt nur aus der Kopfhoererbuchse des Pi, nicht ueber HDMI: der
+  Tastenklick, die Glocke und Programme, die die XBIOS-Aufrufe fuer
+  DMA-Sound benutzen. Toene des Atari-Soundchips (Giaccess, Dosound)
+  werden nicht gespielt. Die mitgelieferten Programme, auch Doom, haben
+  keinen eigenen Ton.
+- Kein Netzwerk, keine Uhr mit Batterie (nach dem Einschalten beginnt
+  das Datum beim Baudatum des Kerns).
+- Nur FAT16; nur Raspberry Pi 4.
+- Drucken und serielle Schnittstelle fehlen.
+- "Shutdown" in TeraDesk haelt den Pi absichtlich an (wie das Original):
+  danach Strom aus und wieder an.
+- Ein Programm, das in einer Endlosschleife haengt, laesst sich nicht
+  per Ctrl+Alt+Del beenden — dann Strom aus und wieder an.
+- Waehrend eines einzelnen langen Systemaufrufs (z. B. wenn eine
+  Programmdatei von der Karte geladen wird) steht der Mauszeiger fuer
+  diesen Moment still; EmuTOS zeichnet ihn weiter. Wie in frueheren
+  Versionen.
+- Mausrad mancher Kabelmaeuse (Logitech B100, Raspberry-Pi-Maus): scrollt
+  noch nicht; die mittlere Taste wird noch nicht genutzt (GitHub #8).
+- Ausschalten: Warten, bis ein Programm fertig gespeichert hat. Was ein
+  Programm geschrieben, aber noch nicht geschlossen hat, geht verloren,
+  wie beim Atari.
+- Doom kann im Menue haengen bleiben, wenn das Accessory X-Shot
+  installiert ist.
+- Stuerzt ein Programm ab, erscheint ein Absturzbericht; nach einer
+  Taste geht es zurueck zum Desktop. Der Bericht endet mit einem
+  Diagnoseblock (Zeilen mit "crash-walk", "model" und "ladder"). Bitte
+  ein Foto vom GANZEN Bildschirm machen, bevor du eine Taste drueckst!
+
+
+6. Rueckmeldung
+---------------
+
+Einfach ausprobieren (Anregungen in TESTANLEITUNG.TXT) und auf GitHub
+melden: https://github.com/tuxie01/NewTOS/issues -> New issue -> Bug
+report (Deutsch oder Englisch). FEEDBACK.TXT nennt, was uns hilft. Fotos
+von Absturzberichten bitte anhaengen. Jede Rueckmeldung hilft, auch
+"alles lief".
+
+
+7. Lizenz und Quellen
+---------------------
+
+NewTOS steht unter der GNU GPL v2 oder spaeter. Die enthaltenen Programme
+stehen unter ihren eigenen Lizenzen (TeraDesk, QED, zView, HypView, Doom: GPL).
+Die vollstaendigen Quelltexte (NewTOS, SDK und die Anpassungen der
+Programme) liegen auf https://github.com/tuxie01/NewTOS, Tag v0.8.
+Die Raspberry-Pi-Firmware (start4.elf, fixup4.dat, .dtb) stammt von der
+Raspberry Pi Foundation und steht unter deren Lizenz (LICENCE.broadcom,
+liegt dem ZIP bei). DOOM1.WAD ist die frei weitergebbare Shareware-
+Episode von id Software.
+
+Projekt und Fehlermeldungen: https://github.com/tuxie01/NewTOS
