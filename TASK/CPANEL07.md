@@ -1,6 +1,6 @@
 # CPANEL07 — Control Panel step 5: acceptance on the real Pi 4
 
-Status: OPEN (2026-12-22) | Priority: P2
+Status: OBSOLETE (2026-12-25) | Priority: P2 | Reason: owner 2026-12-25: closed as done; acceptance met on the real Pi (owner's answers of 2026-12-23 below), no fix commit, so accept cannot record it
 
 Type: tester, with the owner at the Pi. After TASK/CPANEL05.md. Source: the approved design `docs/analysis/control-panel-design-2026-12-22.md` of TASK/CPANEL01.md.
 
@@ -35,3 +35,7 @@ Asked by the lead one by one, answered "ja das passr alles" (all of it fits):
 2. The resolution was set back to 1920x1080 and the picture came.
 3. All six pages were looked at; clock and temperature are right.
 4. The 32 planes were switched with the Control Panel, and that counts as the proof for TASK/SYSINFO03.md too.
+
+## Status history
+
+- 2026-12-25: set to OBSOLETE by `cargo xtask set-status` (was "Status: OPEN (2026-12-22) | Priority: P2")
