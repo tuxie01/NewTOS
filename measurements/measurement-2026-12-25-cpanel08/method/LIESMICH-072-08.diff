@@ -1,0 +1,123 @@
+1,2c1,2
+< NewTOS 0.7.2 — Alpha-Testversion
+< ================================
+---
+> NewTOS 0.8 — Alpha-Testversion
+> ==============================
+26c26
+< Weg. Behoben seit 0.7.1 (also auch in 0.7.2).
+---
+> Weg. Behoben seit 0.7.1 (also auch in 0.8).
+90a91,109
+> Wenn auf der Karte schon NewTOS ist (Update):
+> 
+> - C:\ACC\SYSACC.NAC loeschen. Das Control Panel (CPANEL.NAC) ersetzt
+>   es; bleibt die alte Datei liegen, stehen beide im Desk-Menue.
+> - Wer den ganzen Ordner KARTE kopiert, ersetzt auch Dateien mit eigenen
+>   Einstellungen: NEWDESK.INF (gesicherter Desktop), TERADESK.INF
+>   (TeraDesk; im Wurzelverzeichnis und in APPS\TERADESK),
+>   APPS\ZVIEW\ZVIEW.INF (zView) und KEYBOARD.KBD (Tastaturbelegung).
+>   Willst du deine behalten, sichere sie vor dem Update an einem anderen
+>   Ort und kopiere sie danach zurueck. Hattest du KEYBOARD.KBD fuer eine
+>   US-Tastatur geloescht, loesche die Datei danach wieder.
+> - Das Update ersetzt config.txt, dadurch steht die Aufloesung wieder
+>   auf 1920x1080. Wenn du eine andere gewaehlt hattest, stelle sie danach
+>   neu ein: Desk-Menue, Control Panel, Seite Display. Kann dein Monitor
+>   kein 1920x1080, dann kopiere config.txt nicht aus dem ZIP, sondern
+>   behalte deine eigene.
+> - Die uebrigen Einstellungen des Control Panels stehen in CMDLINE.TXT.
+>   Diese Datei ist nicht im ZIP, sie bleiben also erhalten.
+> 
+103,104c122,123
+<     ACC\SYSACC.NAC                  Accessory "NewTOS System Information"
+<                                     (Desk-Menue)
+---
+>     ACC\CPANEL.NAC                  Accessory "Control Panel": System-
+>                                     Infos und Einstellungen (Desk-Menue)
+122,123c141,142
+< 4. Neu in 0.7.2
+< ---------------
+---
+> 4. Neu in 0.8
+> -------------
+125,129d143
+< 0.7.2 ist ein Tempo- und Treue-Release: Die Bildschirmausgabe ist viel
+< schneller, und eine Reihe kleiner Unterschiede zu EmuTOS ist weg. Die
+< neuen Zeichenroutinen zeichnen genau dieselben Pixel wie die alten
+< (Bild fuer Bild geprueft).
+< 
+132,164c146,156
+< - VDI: Die grundlegenden Zeichenroutinen nutzen jetzt die Vektoreinheit
+<   des Pi (NEON): Flaechen fuellen, Text und Icons, Bildschirmbereiche
+<   kopieren (Scrollen, Fenster verschieben), Linien und der Mauszeiger.
+<   Gemessen mit Fbench auf einem Raspberry Pi 4 gegen den Zeichencode
+<   von 0.7.1:
+<     - ganzes Fenster fuellen: etwa 16-mal so schnell
+<     - Fenster oeffnen und schliessen: etwa 8-mal so schnell
+<     - Text: etwa 1,8- bis 2,6-mal so schnell
+<     - Vollbildfenster scrollen, Fenster verschieben: etwa doppelt so
+<       schnell
+<     - Mauszeiger zeigen und verbergen: etwa 5-mal so schnell
+<   In der Fbench-Zusammenfassung: VDI-Zeichnen etwa 2,3-mal,
+<   AES-Fensterarbeit etwa 2,4-mal, Vollbildfenster etwa 4,4-mal so
+<   schnell.
+< - VDI: Der Mauszeiger wird einmal je Bild gezeichnet (60-mal in der
+<   Sekunde), wie bei EmuTOS, statt sofort bei jeder Mausbewegung. Die
+<   Position, die ein Programm abfragt, ist immer die aktuelle; das Bild
+<   folgt hoechstens ein Bild spaeter.
+< - VDI: Kleinere Korrekturen, jede an EmuTOS gemessen; sie betreffen
+<   Programme, die diese Funktionen direkt benutzen: vergroesserter Text,
+<   der ueber den Fensterrand ragt, ausgerichteter Text (v_justified), das
+<   Ende einer XOR-Unterstreichung, die Koordinaten, die eine Funktion
+<   sieht, wenn ein Programm weniger uebergibt, als sie liest, die Maus,
+<   wenn ein Programm die Bildschirm-Workstation oeffnet oder schliesst,
+<   ein Wechsel der Zeigerform mit vsc_form, und das Flag fuer die
+<   Bildschirm-Hardcopy (Scrdmp, v_hardcopy; gedruckt wird weiterhin
+<   nicht).
+< - VDI: Eine Flutfuellung (v_contourfill), die bei EmuTOS nie endet,
+<   hoert jetzt nach einer grosszuegigen Grenze auf, statt den Rechner
+<   anzuhalten.
+< - VDI: Das Mausrad im Desktop faellt nicht mehr aus, nachdem ein
+<   Programm den Rad-Handler ausgeliehen und zurueckgegeben hat. Keines
+<   der mitgelieferten Programme tut das.
+---
+> - Control Panel: Ein neues Accessory im Desk-Menue ersetzt "System
+>   Info". Es zeigt Angaben zum System und aendert seine Einstellungen,
+>   auf sechs Seiten: System, Processor, Display, Memory, SD card,
+>   Input & console. Zu jeder Einstellung gibt es eine kurze Erklaerung
+>   (auf Englisch).
+>   Neu: die Bildschirmaufloesung (1920x1080, 1280x1024, 1280x720,
+>   1024x768, 640x480) und die Farbtiefe, die Programme sehen (16 oder
+>   32 Planes). Aenderungen wirken ab dem naechsten Kaltstart.
+>   Waehle nur eine Aufloesung, die dein Monitor zeigen kann. Bleibt der
+>   Bildschirm schwarz, stecke die Karte in einen anderen Rechner und
+>   kopiere CONFIG.BAK ueber CONFIG.TXT.
+166,173d157
+< 4.2 SDK (Bibliotheken fuer portierte Programme)
+< 
+< - Keine Aenderungen seit 0.7.1.
+< 
+< Die mitgelieferten Programme sind dieselben wie in 0.7.1 (unveraenderte
+< Quellen); in dieser Version haben sie keine CHANGES.TXT. Was sich an
+< ihnen in 0.7.1 geaendert hat, steht in den Versionshinweisen von 0.7.1.
+< 
+184,185c168,174
+< - Kein Ton, kein Netzwerk, keine Uhr mit Batterie (nach dem Einschalten
+<   beginnt das Datum beim Baudatum des Kerns).
+---
+> - Ton kommt nur aus der Kopfhoererbuchse des Pi, nicht ueber HDMI: der
+>   Tastenklick, die Glocke und Programme, die die XBIOS-Aufrufe fuer
+>   DMA-Sound benutzen. Toene des Atari-Soundchips (Giaccess, Dosound)
+>   werden nicht gespielt. Die mitgelieferten Programme, auch Doom, haben
+>   keinen eigenen Ton.
+> - Kein Netzwerk, keine Uhr mit Batterie (nach dem Einschalten beginnt
+>   das Datum beim Baudatum des Kerns).
+198,201d186
+< - Menues: Ein Tester meldete fuer 0.7, dass ein Menueeintrag mehrere
+<   Klicks brauchte und die schwarze Markierung stehen blieb. Wir koennen
+<   es nicht nachstellen; falls du es in 0.7.2 noch siehst, bitte in
+<   GitHub #19 melden (ein kurzes Video hilft).
+229c214
+< Programme) liegen auf https://github.com/tuxie01/NewTOS, Tag v0.7.2.
+---
+> Programme) liegen auf https://github.com/tuxie01/NewTOS, Tag v0.8.

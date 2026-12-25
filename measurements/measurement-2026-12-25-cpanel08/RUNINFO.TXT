@@ -1,0 +1,73 @@
+CPANEL08 tester run -- the README and LIESMICH for 0.8 (branch cpanel08-texts, commit afbf69702)
+=================================================================================================
+Scope: the two new release texts checked against the packager's text rules, against the code on the
+commit, against each other and against 0.7.2. Phase test; no accept (not landed).
+Verdict: PASS. No release was built, pushed or published.
+
+Machine: Ingo’s Mac mini; macOS 27.3; Claude Code 2.1.358; QEMU 11.0.2
+host_clang Apple clang version 21.0.0 (clang-2100.5.3.3)
+Tree: target-agents/agent-a0de36c4978cd8df2/wt (git worktree, detached at afbf69702, worktree-setup);
+agent directory 2,2G.
+
+COMMANDS (board; outcome)
+ 1. method/textrules.py on both new files and on the 0.7.2 pair (method/textrules.txt): PASS. README
+    ASCII; LIESMICH UTF-8, only non-ASCII character the em dash; no BOM, CR, TAB, trailing blank,
+    TODO-REL or "0.7.2"; final LF. Lines over 78: all carried over unchanged from 0.7.2.
+ 2. tools/release/package-release.sh 0.8 <dir outside the repository> nix
+      exit 1, "release text .../v0.8/TESTING.TXT missing" (expected: four texts do not exist yet).
+      Its TODO-REL check comes after that line, so step 1 covers it. No build ran.
+ 3. diff v0.7.2 against v0.8 (method/README-072-08.diff, LIESMICH-072-08.diff): the changes are the
+    ones in the receipt's table, nothing else.
+ 4. git diff fc0ba7f4e afbf69702 -- sdk boot tools/release: empty. So the QEMU evidence of
+    measurements/measurement-2026-12-23-cpanel08 (both accessories in the Desk menu, six pages,
+    update resets the resolution, CMDLINE.TXT stays, CONFIG.BAK) is about the same code.
+ 5. bash sdk/gemlib/build-gemlib.sh; bash sdk/run-host-tests.sh: 36 passed, 0 failed, 5 skipped;
+    cmdline-, cpanel-, startfile- and configtxt-host PASS (method/host-tests.txt).
+ 6. cargo xtask build: board-rpi4 OK, board-qemu-virt OK (warnings tos-api 64, kernel 93 on both).
+ 7. method/boot.sh: raspi4b and virt, desktop up (0 drives), 0 EXC/PANIC each (serial/). No SD card,
+    no selftest PASS lines in either log.
+ 8. cargo xtask doc-check on the two texts, TASK/CPANEL08.md and its receipt, also --base bb68bcd8f:
+    0 failures. cargo xtask status-check: 779 checked, 0 rejected, 6 reported.
+ 9. gh issue view (read only): #8 open, #19 closed.
+
+No Rust file in the commit: clippy and cargo xtask test not run. No screendump: nothing renders
+differently.
+
+STATEMENTS CHECKED AGAINST THE CODE (all true)
+  - ACC\CPANEL.NAC, no SYSACC.NAC: tools/release/package-release.sh manifest.
+  - Menu entry "Control Panel"; pages System, Processor, Display, Memory, SD card, Input & console;
+    every setting has a help text: sdk/cpanel/core/panel.c, pages/pg_*.c.
+  - Resolutions 1920x1080, 1280x1024, 1280x720, 1024x768, 640x480; 16 or 32 planes: pg_display.c.
+  - Resolution in config.txt, every other setting in CMDLINE.TXT; CONFIG.BAK keeps the last size
+    that ran: platform/newtos/startfile.c. The manifest has no CMDLINE.TXT.
+  - Files with own settings the package overwrites: NEWDESK.INF, TERADESK.INF (root and
+    APPS\TERADESK), APPS\ZVIEW\ZVIEW.INF, KEYBOARD.KBD, config.txt: the manifest. It also holds
+    an empty APPS\QED\CONFIG.TXT; QED's settings file is qed.cfg (sdk/apps/qed/src/global.h),
+    which is not in the package.
+  - config.txt differs from 0.7.2 in one comment only (git diff v0.7.2 HEAD -- boot/rpi4/config.txt).
+  - Sound: jack only (kernel/src/drivers/bcm2711/pwm_audio.rs); bell and click have a native tone,
+    Giaccess and Dosound none (tos-api/src/xbios/psg.rs, docs/DEVIATIONS.md); audibility on the
+    real Pi from measurements/measurement-2026-12-21-pitest02-pi/RUNINFO.TXT, not from this run.
+  - Doom built without sound: sdk/apps/build-doom.sh.
+
+README AGAINST LIESMICH
+  Same content in every changed place. LIESMICH alone adds "(auf Englisch)" for the panel's
+  explanations (true).
+
+GITIGNORED OUTPUTS (relative to target-agents/agent-a0de36c4978cd8df2/; size; sha256)
+  run/rpi4-kernel8.img  1,7M  7c046f05f02fec109d5f9a48a77a35e1f83388e60db84372a5cd3d76a0f53f68
+  run/virt-kernel.elf  16M  5710ab24dc1d6e9818ef00cd643020078653597c7ac98862d7157389705be987
+No SD image was built or booted, hence no manifest.
+
+COULD NOT VERIFY / real Pi 4 only
+  - That the firmware applies the resolution of config.txt, and that the jack sounds.
+
+KNOWN GAP (release ticket, not this commit)
+  - The other news since 0.7.2, four further texts, apps/ notes and the version bump (receipt,
+    "What the release itself must still add").
+
+Out-of-scope observations
+  - Section 5 still says "No printing, no serial port" (carried over from 0.7.2). AUX output of
+    programs is discarded, but AUX input reads the Pi's UART (kernel/src/console.rs, AuxSerial)
+    and the Control Panel now offers "Serial console"; the release ticket may want to be precise.
+  - QED's "(German menus)" stands in README only, as in 0.7.2.

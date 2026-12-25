@@ -1,0 +1,16 @@
+docs/release/v0.8/README.TXT
+  bytes 8862 BOM False CR 0 TAB 0 final-LF True trailing-blank 0 TODO-REL 0 "0.7.2" 0
+  non-ascii []
+  lines over 78 (line, length) [(28, 82), (64, 87), (81, 81), (200, 81)]
+docs/release/v0.8/LIESMICH.TXT
+  bytes 9648 BOM False CR 0 TAB 0 final-LF True trailing-blank 0 TODO-REL 0 "0.7.2" 0
+  non-ascii ['EM DASH']
+  lines over 78 (line, length) [(67, 87), (84, 81), (212, 79)]
+docs/release/v0.7.2/README.TXT
+  bytes 9458 BOM False CR 0 TAB 0 final-LF True trailing-blank 0 TODO-REL 0 "0.7.2" 6
+  non-ascii []
+  lines over 78 (line, length) [(28, 82), (64, 87), (81, 81), (213, 81)]
+docs/release/v0.7.2/LIESMICH.TXT
+  bytes 10260 BOM False CR 0 TAB 0 final-LF True trailing-blank 0 TODO-REL 0 "0.7.2" 6
+  non-ascii ['EM DASH']
+  lines over 78 (line, length) [(67, 87), (84, 81), (227, 79)]

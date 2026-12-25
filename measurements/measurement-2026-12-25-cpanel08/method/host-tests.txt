@@ -1,0 +1,5 @@
+PASS  cmdline-host
+PASS  cpanel-host
+PASS  startfile-host
+PASS  configtxt-host
+host tests: 36 passed, 0 failed, 5 skipped

@@ -1,0 +1,113 @@
+1,2c1,2
+< NewTOS 0.7.2 - alpha test release
+< =================================
+---
+> NewTOS 0.8 - alpha test release
+> ===============================
+24c24
+< the same path. Fixed since 0.7.1 (so also in 0.7.2).
+---
+> the same path. Fixed since 0.7.1 (so also in 0.8).
+87a88,104
+> Updating a card that already has NewTOS:
+> 
+> - Delete C:\ACC\SYSACC.NAC. The Control Panel (CPANEL.NAC) replaces it;
+>   if the old file stays, both appear in the Desk menu.
+> - Copying everything from KARTE also replaces files with your own
+>   settings: NEWDESK.INF (saved desktop), TERADESK.INF (TeraDesk; in the
+>   root directory and in APPS\TERADESK), APPS\ZVIEW\ZVIEW.INF (zView) and
+>   KEYBOARD.KBD (keyboard layout). To keep yours, save them elsewhere
+>   before the update and copy them back afterwards. If you had deleted
+>   KEYBOARD.KBD for a US keyboard, delete it again.
+> - The update replaces config.txt, so the screen resolution goes back to
+>   1920x1080. If you had chosen another one, set it again afterwards:
+>   Desk menu, Control Panel, page Display. If your monitor cannot show
+>   1920x1080, do not copy config.txt from the ZIP; keep your own.
+> - The other settings of the Control Panel are in CMDLINE.TXT. The ZIP
+>   has no such file, so they stay.
+> 
+100,101c117,118
+<     ACC\SYSACC.NAC                  accessory "NewTOS System Information"
+<                                     (Desk menu)
+---
+>     ACC\CPANEL.NAC                  accessory "Control Panel": system
+>                                     information and settings (Desk menu)
+118,119c135,136
+< 4. New in 0.7.2
+< ---------------
+---
+> 4. New in 0.8
+> -------------
+121,125d137
+< 0.7.2 is a speed and accuracy release: the screen output is much faster,
+< and a number of small differences to EmuTOS are gone. The new drawing
+< routines draw exactly the same pixels as the old ones (checked picture
+< by picture).
+< 
+128,154c140,149
+< - VDI: the basic drawing routines now use the Pi's vector unit (NEON):
+<   filling areas, text and icons, copying screen areas (scrolling, moving
+<   windows), lines and the mouse pointer. Measured with Fbench on a
+<   Raspberry Pi 4 against the drawing code of 0.7.1:
+<     - filling a whole window: about 16 times as fast
+<     - opening and closing a window: about 8 times as fast
+<     - text: about 1.8 to 2.6 times as fast
+<     - scrolling a full-screen window, moving a window: about 2 times
+<     - showing and hiding the mouse pointer: about 5 times as fast
+<   In Fbench's summary: VDI drawing about 2.3 times, AES window work
+<   about 2.4 times, full-screen windows about 4.4 times as fast.
+< - VDI: the mouse pointer is drawn once per screen frame (60 times a
+<   second), as in EmuTOS, instead of right away with every mouse
+<   movement. The position a program asks for is always the current one;
+<   the picture follows at most one frame later.
+< - VDI: smaller corrections, each measured against EmuTOS; they matter to
+<   programs that use these functions directly: enlarged text that
+<   reaches over the window edge, aligned text (v_justified), the end
+<   of an XOR underline, the coordinates a function sees when a program
+<   passes fewer than it reads, the mouse when a program opens or closes the
+<   screen workstation, a pointer shape change by vsc_form, and the
+<   screen-dump flag (Scrdmp, v_hardcopy; there is still no printing).
+< - VDI: a flood fill (v_contourfill) that never ends in EmuTOS now stops
+<   after a generous limit instead of freezing the machine.
+< - VDI: the desktop's mouse wheel no longer stops working after a program
+<   has borrowed the wheel handler and given it back. None of the
+<   included programs does this.
+---
+> - Control Panel: a new accessory in the Desk menu replaces "System
+>   Info". It shows facts about the system and changes its settings, on
+>   six pages: System, Processor, Display, Memory, SD card, Input &
+>   console. Every setting has a short explanation.
+>   New: the screen resolution (1920x1080, 1280x1024, 1280x720, 1024x768,
+>   640x480) and the colour depth that programs see (16 or 32 planes).
+>   Changes take effect at the next cold start.
+>   Choose only a resolution your monitor can show. If the screen stays
+>   black, put the card into another computer and copy CONFIG.BAK over
+>   CONFIG.TXT.
+156,163d150
+< 4.2 SDK (libraries for ported programs)
+< 
+< - No changes since 0.7.1.
+< 
+< The included programs are the same as in 0.7.1 (unchanged sources); they
+< have no CHANGES.TXT in this release. What changed in them for 0.7.1 is
+< in the release notes of 0.7.1.
+< 
+174,175c161,166
+< - No sound, no network, no battery clock (after switching on, the date
+<   starts at the kernel's build date).
+---
+> - Sound comes only from the Pi's headphone jack, not over HDMI: the key
+>   click, the bell and programs that use the XBIOS DMA sound calls. Tones
+>   of the Atari sound chip (Giaccess, Dosound) are not played. The
+>   included programs, Doom too, have no sound of their own.
+> - No network, no battery clock (after switching on, the date starts at
+>   the kernel's build date).
+187,190d177
+< - Menus: a tester reported for 0.7 that a menu entry needed several
+<   clicks and the black highlight stayed. We cannot reproduce it; if you
+<   still see it in 0.7.2, please tell us in GitHub #19 (a short video
+<   helps).
+215c202
+< https://github.com/tuxie01/NewTOS, tag v0.7.2. The Raspberry Pi firmware
+---
+> https://github.com/tuxie01/NewTOS, tag v0.8. The Raspberry Pi firmware
