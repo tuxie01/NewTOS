@@ -1,6 +1,6 @@
 # CPANEL01 — Control Panel: System Info grows into a desk accessory with one page per topic
 
-Status: OPEN (2026-12-22) | Priority: P2
+Status: OBSOLETE (2026-12-25) | Priority: P2 | Reason: owner 2026-12-25: closed as done; design approved and all steps CPANEL02 to CPANEL09 finished; umbrella ticket without a fix commit, so accept cannot record it
 
 Type: researcher (design), owner approval, developer, tester. Owner decision 2026-12-22.
 
@@ -57,3 +57,7 @@ The steps are TASK/CPANEL03.md to TASK/CPANEL07.md.
 - The core builds for m68k and for ColdFire with the cross compiler; the m68k build opens on the pinned oracle in
   Hatari and lists the pages that apply there.
 - Real Pi 4: the owner opens the panel, changes a setting and finds it after the next cold start.
+
+## Status history
+
+- 2026-12-25: set to OBSOLETE by `cargo xtask set-status` (was "Status: OPEN (2026-12-22) | Priority: P2")
