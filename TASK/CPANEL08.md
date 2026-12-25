@@ -1,6 +1,6 @@
 # CPANEL08 — The release package ships the Control Panel instead of System Info
 
-Status: IMPLEMENTED (2026-12-25) | Priority: P3 | Commit: self | Missing: tester check of the 0.8 README and LIESMICH (work item 2); work item 1 is tested
+Status: DONE (2026-12-25) | Priority: P3 | Commit: a26a26c9a | Receipt: CPANEL08-STATUS-DONE.MD
 
 Type: developer, then tester. After TASK/CPANEL07.md, before the next release. Follows from the owner decision of
 2026-12-22 that the Control Panel replaces System Info; found by the developer of TASK/CPANEL05.md.
